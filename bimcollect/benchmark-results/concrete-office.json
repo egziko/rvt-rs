@@ -1,0 +1,98 @@
+{
+  "elements_unchanged": 12667,
+  "coverage_by_class": {
+    "IFCBEAM": {
+      "elements": 8,
+      "expected_fields": 32,
+      "reported_fields": 32,
+      "missing_fields": 0,
+      "missing_fields_with_review_alternative": 0
+    },
+    "IFCCOLUMN": {
+      "elements": 279,
+      "expected_fields": 1116,
+      "reported_fields": 1113,
+      "missing_fields": 3,
+      "missing_fields_with_review_alternative": 0
+    },
+    "IFCDOOR": {
+      "elements": 269,
+      "expected_fields": 807,
+      "reported_fields": 588,
+      "missing_fields": 219,
+      "missing_fields_with_review_alternative": 4
+    },
+    "IFCMEMBER": {
+      "elements": 10003,
+      "expected_fields": 40012,
+      "reported_fields": 29894,
+      "missing_fields": 10118,
+      "missing_fields_with_review_alternative": 9995
+    },
+    "IFCSLAB": {
+      "elements": 63,
+      "expected_fields": 252,
+      "reported_fields": 112,
+      "missing_fields": 140,
+      "missing_fields_with_review_alternative": 0
+    },
+    "IFCWALL": {
+      "elements": 607,
+      "expected_fields": 4856,
+      "reported_fields": 3390,
+      "missing_fields": 1466,
+      "missing_fields_with_review_alternative": 514
+    },
+    "IFCWINDOW": {
+      "elements": 269,
+      "expected_fields": 807,
+      "reported_fields": 807,
+      "missing_fields": 0,
+      "missing_fields_with_review_alternative": 0
+    }
+  },
+  "review_alternatives_vs_reference": [
+    {
+      "class": "IFCDOOR",
+      "alternative": "opening_profile_height",
+      "comparable": 2,
+      "within_1pct": 2
+    },
+    {
+      "class": "IFCDOOR",
+      "alternative": "opening_profile_width",
+      "comparable": 2,
+      "within_1pct": 2
+    },
+    {
+      "class": "IFCDOOR",
+      "alternative": "type_nominal_height",
+      "comparable": 2,
+      "within_1pct": 0
+    },
+    {
+      "class": "IFCDOOR",
+      "alternative": "type_nominal_width",
+      "comparable": 2,
+      "within_1pct": 0
+    },
+    {
+      "class": "IFCMEMBER",
+      "alternative": "volume_equivalent_cross_section_area",
+      "comparable": 9995,
+      "within_1pct": 0
+    },
+    {
+      "class": "IFCWALL",
+      "alternative": "wall_join_trimmed_length",
+      "comparable": 222,
+      "within_1pct": 138
+    },
+    {
+      "class": "IFCWALL",
+      "alternative": "wall_location_curve_length",
+      "comparable": 514,
+      "within_1pct": 340
+    }
+  ]
+}

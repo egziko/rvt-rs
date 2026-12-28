@@ -92,6 +92,7 @@ pub mod element_provenance;
 pub mod element_record_stages;
 pub mod entities;
 pub mod export_content;
+pub mod bimcollect_takeoff;
 pub mod export_decisions;
 mod export_pipeline;
 pub mod family_extrusions;

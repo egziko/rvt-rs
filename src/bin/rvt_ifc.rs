@@ -171,6 +171,9 @@ struct Args {
     /// so does rvt-ifc by default (RE-242).
     #[arg(long)]
     no_base_quantities: bool,
+    /// Write a BIMCollect estimating evidence JSON sidecar; preserves IFC Qto.
+    #[arg(long, value_name = "PATH", conflicts_with_all = ["placeholder", "diagnostic_proxies", "no_base_quantities", "anonymize"])]
+    takeoff_report: Option<PathBuf>,
     /// Leave out the reinforcing bars and the groups that hold them. A structural model can
     /// have more bars than everything else together, so without them the file is a good deal
     /// smaller, for a check that needs none. How many elements were left out is in the
@@ -314,6 +317,40 @@ fn run(args: Args) -> anyhow::Result<()> {
             args.input.display()
         );
     }
+    if let Some(report) = &args.takeoff_report {
+        for other in [
+            Some(&args.input),
+            Some(&out_path),
+            args.diagnostics.as_ref(),
+            args.observation.as_ref(),
+        ]
+        .into_iter()
+        .flatten()
+        {
+            let normal = |p: &std::path::Path| {
+                p.parent()
+                    .and_then(|parent| {
+                        std::fs::canonicalize(if parent.as_os_str().is_empty() {
+                            std::path::Path::new(".")
+                        } else {
+                            parent
+                        })
+                        .ok()
+                    })
+                    .and_then(|parent| p.file_name().map(|name| parent.join(name)))
+            };
+            if report == other
+                || rvt::cli::same_file(report, other)
+                || normal(report)
+                    .zip(normal(other))
+                    .is_some_and(|(a, b)| a == b)
+            {
+                anyhow::bail!(
+                    "takeoff report must use a distinct path from input, IFC, diagnostics and observation"
+                );
+            }
+        }
+    }
     let mut rf = RevitFile::open_with_limits(
         &args.input,
         rvt::cli::open_limits(
@@ -330,6 +367,7 @@ fn run(args: Args) -> anyhow::Result<()> {
     )?;
     let model = run.model;
     let diagnostics = run.diagnostics;
+    let takeoff = run.takeoff_report;
     for note in &run.notes {
         // The room fallback names a phase, the project's own text.
         if args.anonymize {
@@ -433,6 +471,15 @@ fn run(args: Args) -> anyhow::Result<()> {
     if let Some(diagnostics_path) = &args.diagnostics {
         write_diagnostics_sidecar(diagnostics_path, &diagnostics, args.anonymize)?;
     }
+    if let (Some(path), Some(report)) = (&args.takeoff_report, &takeoff) {
+        let json = serde_json::to_vec_pretty(report)?;
+        write_whole(path, &json)?;
+        eprintln!(
+            "rvt-ifc: wrote takeoff evidence {} bytes to {}",
+            json.len(),
+            path.display()
+        );
+    }
     if let (Some(observation_path), Some(step)) = (&args.observation, &observed_step) {
         write_observation(
             observation_path,
@@ -487,6 +534,7 @@ fn export_options(args: &Args) -> ExportOptions {
         .with_site_lines(args.site_lines)
         .with_nested_parts(args.nested_parts)
         .with_no_base_quantities(args.no_base_quantities)
+        .with_bimcollect_takeoff(args.takeoff_report.is_some())
         .with_no_reinforcement(args.no_reinforcement)
         .with_phase(args.phase.clone())
         .with_element_provenance(args.element_provenance)

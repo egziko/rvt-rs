@@ -1,0 +1,47 @@
+{
+  "elements_unchanged": 19,
+  "coverage_by_class": {
+    "IFCDOOR": {
+      "elements": 1,
+      "expected_fields": 3,
+      "reported_fields": 3,
+      "missing_fields": 0,
+      "missing_fields_with_review_alternative": 0
+    },
+    "IFCROOF": {
+      "elements": 1,
+      "expected_fields": 2,
+      "reported_fields": 0,
+      "missing_fields": 2,
+      "missing_fields_with_review_alternative": 0
+    },
+    "IFCWALL": {
+      "elements": 5,
+      "expected_fields": 40,
+      "reported_fields": 32,
+      "missing_fields": 8,
+      "missing_fields_with_review_alternative": 3
+    },
+    "IFCWINDOW": {
+      "elements": 3,
+      "expected_fields": 9,
+      "reported_fields": 9,
+      "missing_fields": 0,
+      "missing_fields_with_review_alternative": 0
+    }
+  },
+  "review_alternatives_vs_reference": [
+    {
+      "class": "IFCWALL",
+      "alternative": "wall_join_trimmed_length",
+      "comparable": 3,
+      "within_1pct": 3
+    },
+    {
+      "class": "IFCWALL",
+      "alternative": "wall_location_curve_length",
+      "comparable": 3,
+      "within_1pct": 0
+    }
+  ]
+}

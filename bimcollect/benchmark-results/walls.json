@@ -1,0 +1,26 @@
+{
+  "elements_unchanged": 5,
+  "coverage_by_class": {
+    "IFCWALL": {
+      "elements": 5,
+      "expected_fields": 40,
+      "reported_fields": 39,
+      "missing_fields": 1,
+      "missing_fields_with_review_alternative": 1
+    }
+  },
+  "review_alternatives_vs_reference": [
+    {
+      "class": "IFCWALL",
+      "alternative": "wall_join_trimmed_length",
+      "comparable": 1,
+      "within_1pct": 1
+    },
+    {
+      "class": "IFCWALL",
+      "alternative": "wall_location_curve_length",
+      "comparable": 1,
+      "within_1pct": 0
+    }
+  ]
+}

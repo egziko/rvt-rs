@@ -119,6 +119,8 @@ pub struct ExportOptions {
     pub revit_set_placement: bool,
     /// Leave out the base quantities (`--no-base-quantities`).
     pub no_base_quantities: bool,
+    /// Collect a separate estimate-readiness report without changing IFC quantities.
+    pub bimcollect_takeoff: bool,
     /// Leave out the reinforcing bars and the groups of them (`--no-reinforcement`, #1829),
     /// before their lines, shapes and types are read. The diagnostics count the elements left
     /// out, as the `skipped` item `element_record_reinforcement_off`.
@@ -178,6 +180,7 @@ impl Default for ExportOptions {
             revit_property_sets: false,
             revit_set_placement: false,
             no_base_quantities: false,
+            bimcollect_takeoff: false,
             no_reinforcement: false,
             phase: None,
             element_provenance: false,
@@ -256,6 +259,13 @@ impl ExportOptions {
     #[must_use]
     pub fn with_no_base_quantities(mut self, no_base_quantities: bool) -> Self {
         self.no_base_quantities = no_base_quantities;
+        self
+    }
+
+    /// Whether to collect BIMCollect estimating evidence.
+    #[must_use]
+    pub fn with_bimcollect_takeoff(mut self, enabled: bool) -> Self {
+        self.bimcollect_takeoff = enabled;
         self
     }
 
@@ -703,6 +713,8 @@ pub struct ExportRun {
     pub unread: Vec<UnreadStream>,
     /// What the steps reported, in step order.
     pub notes: Vec<ExportNote>,
+    /// Optional quantity coverage and review alternatives.
+    pub takeoff_report: Option<super::bimcollect_takeoff::TakeoffReport>,
 }
 
 /// The model `rvt-ifc` writes the IFC from, built as `rvt-ifc` builds it, under
@@ -858,6 +870,19 @@ fn run_export_steps(
             log_provenance = Some(super::element_provenance::build(rf, limits));
         }
     }
+
+    // Collect native alternatives while the production walk is still cached.
+    let takeoff_evidence = if options.bimcollect_takeoff && options.kind == ExportKind::Document {
+        let elements = crate::walker::walk_shared(
+            rf,
+            crate::walker::PRODUCTION_ELEMENT_MIN_SCORE,
+            limits,
+            control,
+        )?;
+        Some(super::bimcollect_takeoff::collect(&elements))
+    } else {
+        None
+    };
 
     // #1977: the groups of the multistory stairs are read here, while the
     // handle still holds the partitions' inflated copies, which the
@@ -1208,10 +1233,14 @@ fn run_export_steps(
     // #1075: the steps above may have read more streams than the export did.
     record_unread_streams(&mut diagnostics, rf.unread_streams());
     let unread = rf.unread_streams().to_vec();
+    let takeoff_report = takeoff_evidence
+        .as_ref()
+        .map(|e| super::bimcollect_takeoff::report(&model, e));
     Ok(ExportRun {
         model,
         diagnostics,
         unread,
         notes,
+        takeoff_report,
     })
 }
