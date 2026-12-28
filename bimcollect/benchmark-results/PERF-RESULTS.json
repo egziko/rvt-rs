@@ -1,0 +1,1012 @@
+{
+  "baseline_commit": "4368e3eb7ff7718071b644add89c19b943702d5a",
+  "compiler": "rustc 1.101.0; locked ci profile; default features; Linux x86_64",
+  "fixed_source_date_epoch": 946684800,
+  "fixture_sources": "Pinned upstream research/r2025-models.tsv and research/bim4lca-measure.tsv",
+  "initial_profile": [
+    {
+      "fixture": "01_Walls.rvt",
+      "rvt_bytes": 462848,
+      "rvt_sha256": "c2c8bfab7df21f36b775e0f91b462374583d84c0e23f87cf1a73d0edca5d175a",
+      "samples": {
+        "baseline": [
+          {
+            "seconds": 0.25238223800033666,
+            "cpu_seconds": 0.25155099999999997,
+            "peak_rss_kib": 31268,
+            "ifc_bytes": 43561,
+            "ifc_sha256": "4fd0871d004e8dc4fe95e76d27101d4f685978b405a84a1cad5a5ce945182577",
+            "diagnostics_sha256": "a3b2e2d7a3af10c3aea87b133494ed0fe0631c5e066fb0e6fea77b983733f5a7",
+            "takeoff_sha256": "31a99da4158de3fea7cd56fc87aad59369d411bbb30ea3b45d2c35efb96d986d",
+            "stages_ms": {
+              "build_takeoff_report": 0.021941,
+              "collect_takeoff": 0.01833,
+              "decode_and_build": 210.135296,
+              "element_provenance": 0.00020800000000000001,
+              "export_total": 235.62211,
+              "finalize_model": 0.0029720000000000002,
+              "initialize_export": 0.0013629999999999998,
+              "open": 4.64032,
+              "options_setup": 0.000765,
+              "post_mesh_geometry": 0.014262,
+              "pre_mesh_geometry": 0.002531,
+              "revit_parameter_sets": 16.548292999999997,
+              "saved_meshes": 8.858925,
+              "sidecars_and_summary": 0.294673,
+              "step_writer": 6.7663139999999995,
+              "total": 247.430868
+            }
+          }
+        ],
+        "candidate": []
+      },
+      "median": {
+        "baseline": {
+          "seconds": 0.25238223800033666,
+          "cpu_seconds": 0.25155099999999997,
+          "peak_rss_kib": 31268,
+          "stages_ms": {
+            "build_takeoff_report": 0.021941,
+            "collect_takeoff": 0.01833,
+            "decode_and_build": 210.135296,
+            "element_provenance": 0.00020800000000000001,
+            "export_total": 235.62211,
+            "finalize_model": 0.0029720000000000002,
+            "initialize_export": 0.0013629999999999998,
+            "open": 4.64032,
+            "options_setup": 0.000765,
+            "post_mesh_geometry": 0.014262,
+            "pre_mesh_geometry": 0.002531,
+            "revit_parameter_sets": 16.548292999999997,
+            "saved_meshes": 8.858925,
+            "sidecars_and_summary": 0.294673,
+            "step_writer": 6.7663139999999995,
+            "total": 247.430868
+          }
+        }
+      },
+      "byte_identical": true
+    },
+    {
+      "fixture": "12_Rooms_Door_Windows.rvt",
+      "rvt_bytes": 2961408,
+      "rvt_sha256": "24a0eabd4e91a7433a9760ad975f3ca1131fa29a4e2d721287541fee1dc7e3c7",
+      "samples": {
+        "baseline": [
+          {
+            "seconds": 0.6833823900001335,
+            "cpu_seconds": 0.699792,
+            "peak_rss_kib": 65756,
+            "ifc_bytes": 286091,
+            "ifc_sha256": "fdaf26c3a1713ccd7455c166a903e9062d86658b1219feb8ae677892e7d19cd7",
+            "diagnostics_sha256": "34b1635562cc7fd7a1b826143015aa13a2c0bce73fcdcaf924c5351bf3e7957b",
+            "takeoff_sha256": "153b1964af76c94bf0f9bd79afcbff050dd51ac0e886d24541e2b295a861086e",
+            "stages_ms": {
+              "build_takeoff_report": 0.160702,
+              "collect_takeoff": 0.040813999999999996,
+              "decode_and_build": 533.069604,
+              "element_provenance": 0.000313,
+              "export_total": 644.818726,
+              "finalize_model": 0.004133,
+              "initialize_export": 0.001894,
+              "open": 20.656464,
+              "options_setup": 0.000455,
+              "post_mesh_geometry": 0.484157,
+              "pre_mesh_geometry": 0.0031200000000000004,
+              "revit_parameter_sets": 78.68917,
+              "saved_meshes": 32.341483999999994,
+              "sidecars_and_summary": 0.402632,
+              "step_writer": 11.816938,
+              "total": 677.850648
+            }
+          }
+        ],
+        "candidate": []
+      },
+      "median": {
+        "baseline": {
+          "seconds": 0.6833823900001335,
+          "cpu_seconds": 0.699792,
+          "peak_rss_kib": 65756,
+          "stages_ms": {
+            "build_takeoff_report": 0.160702,
+            "collect_takeoff": 0.040813999999999996,
+            "decode_and_build": 533.069604,
+            "element_provenance": 0.000313,
+            "export_total": 644.818726,
+            "finalize_model": 0.004133,
+            "initialize_export": 0.001894,
+            "open": 20.656464,
+            "options_setup": 0.000455,
+            "post_mesh_geometry": 0.484157,
+            "pre_mesh_geometry": 0.0031200000000000004,
+            "revit_parameter_sets": 78.68917,
+            "saved_meshes": 32.341483999999994,
+            "sidecars_and_summary": 0.402632,
+            "step_writer": 11.816938,
+            "total": 677.850648
+          }
+        }
+      },
+      "byte_identical": true
+    },
+    {
+      "fixture": "ARK_NordicLCA_Office_Concrete_As-Built.rvt",
+      "rvt_bytes": 64622592,
+      "rvt_sha256": "747120005b4b35c7cb66ec61158aab50ded95e052e172cb387b86cd15b31d906",
+      "samples": {
+        "baseline": [
+          {
+            "seconds": 45.49796690200037,
+            "cpu_seconds": 50.451623000000005,
+            "peak_rss_kib": 1082344,
+            "ifc_bytes": 79302606,
+            "ifc_sha256": "2344baffc1d0df1e9f11b8466f622859176cd0db0a41eb003f2ff5393b3ddf0c",
+            "diagnostics_sha256": "7f83855b32d6e54691301101a055a4156fa521cc5341316eeb5cbd4ad47fb0cc",
+            "takeoff_sha256": "5d9e8ef88375bcf4c41be6b3c7792ddc620a48f515112bac781dedf0d05c0af2",
+            "stages_ms": {
+              "build_takeoff_report": 68.748715,
+              "collect_takeoff": 10.799845000000001,
+              "decode_and_build": 30336.796662,
+              "element_provenance": 0.00028000000000000003,
+              "export_total": 43758.989575,
+              "finalize_model": 75.882362,
+              "initialize_export": 0.002893,
+              "open": 188.597774,
+              "options_setup": 0.000577,
+              "post_mesh_geometry": 306.07712399999997,
+              "pre_mesh_geometry": 67.229495,
+              "revit_parameter_sets": 5685.415542000001,
+              "saved_meshes": 7206.685075,
+              "sidecars_and_summary": 56.048513,
+              "step_writer": 1361.754351,
+              "total": 45365.479129
+            }
+          }
+        ],
+        "candidate": []
+      },
+      "median": {
+        "baseline": {
+          "seconds": 45.49796690200037,
+          "cpu_seconds": 50.451623000000005,
+          "peak_rss_kib": 1082344,
+          "stages_ms": {
+            "build_takeoff_report": 68.748715,
+            "collect_takeoff": 10.799845000000001,
+            "decode_and_build": 30336.796662,
+            "element_provenance": 0.00028000000000000003,
+            "export_total": 43758.989575,
+            "finalize_model": 75.882362,
+            "initialize_export": 0.002893,
+            "open": 188.597774,
+            "options_setup": 0.000577,
+            "post_mesh_geometry": 306.07712399999997,
+            "pre_mesh_geometry": 67.229495,
+            "revit_parameter_sets": 5685.415542000001,
+            "saved_meshes": 7206.685075,
+            "sidecars_and_summary": 56.048513,
+            "step_writer": 1361.754351,
+            "total": 45365.479129
+          }
+        }
+      },
+      "byte_identical": true
+    },
+    {
+      "fixture": "ARK_NordicLCA_Housing_Concrete_As-Built.rvt",
+      "rvt_bytes": 99500032,
+      "rvt_sha256": "b0664857d29f1f1dd854b3170937f0f90b68d97c6c18b18d0ddcdc087d46421c",
+      "samples": {
+        "baseline": [
+          {
+            "seconds": 39.135494993000066,
+            "cpu_seconds": 41.165835,
+            "peak_rss_kib": 1014076,
+            "ifc_bytes": 23049191,
+            "ifc_sha256": "b4444f1d5f3fd04d565a25d10daf4f8ad4dbf4c3f06a87708468df4bc350fa96",
+            "diagnostics_sha256": "04f4014348bc2d41aa3b8a00230d87b26fdee7db100a26b4d0a1ad20875d3f78",
+            "takeoff_sha256": "5f8083b4e2431ce73b7000f20f3f4e6819490c816222e220eaeaabbe9440f4a4",
+            "stages_ms": {
+              "build_takeoff_report": 4.008786000000001,
+              "collect_takeoff": 1.884267,
+              "decode_and_build": 24466.229075000003,
+              "element_provenance": 0.00030199999999999997,
+              "export_total": 38257.577866,
+              "finalize_model": 5.845203000000001,
+              "initialize_export": 0.003268,
+              "open": 465.38446799999997,
+              "options_setup": 0.000809,
+              "post_mesh_geometry": 14.195865,
+              "pre_mesh_geometry": 17.226774,
+              "revit_parameter_sets": 3707.315447,
+              "saved_meshes": 10040.716568,
+              "sidecars_and_summary": 8.836181,
+              "step_writer": 352.712924,
+              "total": 39084.626768
+            }
+          }
+        ],
+        "candidate": []
+      },
+      "median": {
+        "baseline": {
+          "seconds": 39.135494993000066,
+          "cpu_seconds": 41.165835,
+          "peak_rss_kib": 1014076,
+          "stages_ms": {
+            "build_takeoff_report": 4.008786000000001,
+            "collect_takeoff": 1.884267,
+            "decode_and_build": 24466.229075000003,
+            "element_provenance": 0.00030199999999999997,
+            "export_total": 38257.577866,
+            "finalize_model": 5.845203000000001,
+            "initialize_export": 0.003268,
+            "open": 465.38446799999997,
+            "options_setup": 0.000809,
+            "post_mesh_geometry": 14.195865,
+            "pre_mesh_geometry": 17.226774,
+            "revit_parameter_sets": 3707.315447,
+            "saved_meshes": 10040.716568,
+            "sidecars_and_summary": 8.836181,
+            "step_writer": 352.712924,
+            "total": 39084.626768
+          }
+        }
+      },
+      "byte_identical": true
+    }
+  ],
+  "paired_run": [
+    {
+      "fixture": "01_Walls.rvt",
+      "rvt_bytes": 462848,
+      "rvt_sha256": "c2c8bfab7df21f36b775e0f91b462374583d84c0e23f87cf1a73d0edca5d175a",
+      "samples": {
+        "baseline": [
+          {
+            "seconds": 0.16430663799974354,
+            "cpu_seconds": 0.166273,
+            "peak_rss_kib": 31368,
+            "ifc_bytes": 43561,
+            "ifc_sha256": "4fd0871d004e8dc4fe95e76d27101d4f685978b405a84a1cad5a5ce945182577",
+            "diagnostics_sha256": "a3b2e2d7a3af10c3aea87b133494ed0fe0631c5e066fb0e6fea77b983733f5a7",
+            "takeoff_sha256": "31a99da4158de3fea7cd56fc87aad59369d411bbb30ea3b45d2c35efb96d986d",
+            "stages_ms": {
+              "build_takeoff_report": 0.024829,
+              "collect_takeoff": 0.019011,
+              "decode_and_build": 140.45079099999998,
+              "element_provenance": 0.000197,
+              "export_total": 155.962567,
+              "finalize_model": 0.015632,
+              "initialize_export": 0.0014249999999999998,
+              "open": 0.834044,
+              "options_setup": 0.087266,
+              "post_mesh_geometry": 0.030093,
+              "pre_mesh_geometry": 0.00654,
+              "revit_parameter_sets": 9.030055,
+              "saved_meshes": 6.256132999999999,
+              "sidecars_and_summary": 0.13152,
+              "step_writer": 3.1976259999999996,
+              "total": 160.187137
+            }
+          }
+        ],
+        "candidate": [
+          {
+            "seconds": 0.16050143599977673,
+            "cpu_seconds": 0.15712099999999998,
+            "peak_rss_kib": 31088,
+            "ifc_bytes": 43561,
+            "ifc_sha256": "4fd0871d004e8dc4fe95e76d27101d4f685978b405a84a1cad5a5ce945182577",
+            "diagnostics_sha256": "a3b2e2d7a3af10c3aea87b133494ed0fe0631c5e066fb0e6fea77b983733f5a7",
+            "takeoff_sha256": "31a99da4158de3fea7cd56fc87aad59369d411bbb30ea3b45d2c35efb96d986d",
+            "stages_ms": {
+              "build_takeoff_report": 0.0248,
+              "collect_takeoff": 0.016647,
+              "decode_and_build": 129.291028,
+              "element_provenance": 0.000542,
+              "export_total": 148.22795299999999,
+              "finalize_model": 0.033551,
+              "initialize_export": 0.002002,
+              "open": 0.547148,
+              "options_setup": 0.000557,
+              "post_mesh_geometry": 0.016874,
+              "pre_mesh_geometry": 0.0026709999999999998,
+              "revit_parameter_sets": 10.284786,
+              "saved_meshes": 8.539003999999998,
+              "sidecars_and_summary": 0.140829,
+              "step_writer": 5.434966,
+              "total": 154.404113
+            }
+          }
+        ]
+      },
+      "median": {
+        "baseline": {
+          "seconds": 0.16430663799974354,
+          "cpu_seconds": 0.166273,
+          "peak_rss_kib": 31368,
+          "stages_ms": {
+            "build_takeoff_report": 0.024829,
+            "collect_takeoff": 0.019011,
+            "decode_and_build": 140.45079099999998,
+            "element_provenance": 0.000197,
+            "export_total": 155.962567,
+            "finalize_model": 0.015632,
+            "initialize_export": 0.0014249999999999998,
+            "open": 0.834044,
+            "options_setup": 0.087266,
+            "post_mesh_geometry": 0.030093,
+            "pre_mesh_geometry": 0.00654,
+            "revit_parameter_sets": 9.030055,
+            "saved_meshes": 6.256132999999999,
+            "sidecars_and_summary": 0.13152,
+            "step_writer": 3.1976259999999996,
+            "total": 160.187137
+          }
+        },
+        "candidate": {
+          "seconds": 0.16050143599977673,
+          "cpu_seconds": 0.15712099999999998,
+          "peak_rss_kib": 31088,
+          "stages_ms": {
+            "build_takeoff_report": 0.0248,
+            "collect_takeoff": 0.016647,
+            "decode_and_build": 129.291028,
+            "element_provenance": 0.000542,
+            "export_total": 148.22795299999999,
+            "finalize_model": 0.033551,
+            "initialize_export": 0.002002,
+            "open": 0.547148,
+            "options_setup": 0.000557,
+            "post_mesh_geometry": 0.016874,
+            "pre_mesh_geometry": 0.0026709999999999998,
+            "revit_parameter_sets": 10.284786,
+            "saved_meshes": 8.539003999999998,
+            "sidecars_and_summary": 0.140829,
+            "step_writer": 5.434966,
+            "total": 154.404113
+          }
+        }
+      },
+      "byte_identical": true,
+      "speedup_percent": 2.3159149540706636,
+      "rss_reduction_percent": 0.8926294312675331
+    },
+    {
+      "fixture": "12_Rooms_Door_Windows.rvt",
+      "rvt_bytes": 2961408,
+      "rvt_sha256": "24a0eabd4e91a7433a9760ad975f3ca1131fa29a4e2d721287541fee1dc7e3c7",
+      "samples": {
+        "baseline": [
+          {
+            "seconds": 0.8329682769999636,
+            "cpu_seconds": 0.868678,
+            "peak_rss_kib": 66080,
+            "ifc_bytes": 286091,
+            "ifc_sha256": "fdaf26c3a1713ccd7455c166a903e9062d86658b1219feb8ae677892e7d19cd7",
+            "diagnostics_sha256": "34b1635562cc7fd7a1b826143015aa13a2c0bce73fcdcaf924c5351bf3e7957b",
+            "takeoff_sha256": "153b1964af76c94bf0f9bd79afcbff050dd51ac0e886d24541e2b295a861086e",
+            "stages_ms": {
+              "build_takeoff_report": 0.050328000000000005,
+              "collect_takeoff": 0.038834,
+              "decode_and_build": 534.446532,
+              "element_provenance": 0.000216,
+              "export_total": 811.509672,
+              "finalize_model": 0.004582,
+              "initialize_export": 0.002042,
+              "open": 1.882256,
+              "options_setup": 0.000692,
+              "post_mesh_geometry": 0.462294,
+              "pre_mesh_geometry": 0.003009,
+              "revit_parameter_sets": 109.748677,
+              "saved_meshes": 166.687966,
+              "sidecars_and_summary": 0.254009,
+              "step_writer": 11.756256,
+              "total": 825.502429
+            }
+          }
+        ],
+        "candidate": [
+          {
+            "seconds": 0.759359054000015,
+            "cpu_seconds": 0.776068,
+            "peak_rss_kib": 65964,
+            "ifc_bytes": 286091,
+            "ifc_sha256": "fdaf26c3a1713ccd7455c166a903e9062d86658b1219feb8ae677892e7d19cd7",
+            "diagnostics_sha256": "34b1635562cc7fd7a1b826143015aa13a2c0bce73fcdcaf924c5351bf3e7957b",
+            "takeoff_sha256": "153b1964af76c94bf0f9bd79afcbff050dd51ac0e886d24541e2b295a861086e",
+            "stages_ms": {
+              "build_takeoff_report": 0.051672,
+              "collect_takeoff": 0.044597,
+              "decode_and_build": 565.542463,
+              "element_provenance": 0.000794,
+              "export_total": 738.875968,
+              "finalize_model": 0.16039,
+              "initialize_export": 0.002258,
+              "open": 3.155213,
+              "options_setup": 0.000576,
+              "post_mesh_geometry": 0.052407999999999996,
+              "pre_mesh_geometry": 0.002762,
+              "revit_parameter_sets": 144.059212,
+              "saved_meshes": 28.943886,
+              "sidecars_and_summary": 0.276689,
+              "step_writer": 9.25127,
+              "total": 751.689435
+            }
+          }
+        ]
+      },
+      "median": {
+        "baseline": {
+          "seconds": 0.8329682769999636,
+          "cpu_seconds": 0.868678,
+          "peak_rss_kib": 66080,
+          "stages_ms": {
+            "build_takeoff_report": 0.050328000000000005,
+            "collect_takeoff": 0.038834,
+            "decode_and_build": 534.446532,
+            "element_provenance": 0.000216,
+            "export_total": 811.509672,
+            "finalize_model": 0.004582,
+            "initialize_export": 0.002042,
+            "open": 1.882256,
+            "options_setup": 0.000692,
+            "post_mesh_geometry": 0.462294,
+            "pre_mesh_geometry": 0.003009,
+            "revit_parameter_sets": 109.748677,
+            "saved_meshes": 166.687966,
+            "sidecars_and_summary": 0.254009,
+            "step_writer": 11.756256,
+            "total": 825.502429
+          }
+        },
+        "candidate": {
+          "seconds": 0.759359054000015,
+          "cpu_seconds": 0.776068,
+          "peak_rss_kib": 65964,
+          "stages_ms": {
+            "build_takeoff_report": 0.051672,
+            "collect_takeoff": 0.044597,
+            "decode_and_build": 565.542463,
+            "element_provenance": 0.000794,
+            "export_total": 738.875968,
+            "finalize_model": 0.16039,
+            "initialize_export": 0.002258,
+            "open": 3.155213,
+            "options_setup": 0.000576,
+            "post_mesh_geometry": 0.052407999999999996,
+            "pre_mesh_geometry": 0.002762,
+            "revit_parameter_sets": 144.059212,
+            "saved_meshes": 28.943886,
+            "sidecars_and_summary": 0.276689,
+            "step_writer": 9.25127,
+            "total": 751.689435
+          }
+        }
+      },
+      "byte_identical": true,
+      "speedup_percent": 8.83697795371765,
+      "rss_reduction_percent": 0.17554479418886437
+    },
+    {
+      "fixture": "18_WallJoins.rvt",
+      "rvt_bytes": 483328,
+      "rvt_sha256": "e1a415e779f3f7bad21ba6ac7be9e1716ea6d2df1d130bfbea2247f031fba686",
+      "samples": {
+        "baseline": [
+          {
+            "seconds": 0.20732813399990846,
+            "cpu_seconds": 0.209528,
+            "peak_rss_kib": 31752,
+            "ifc_bytes": 63424,
+            "ifc_sha256": "0fcf51df6c488d8b8bbf6fc1b38288201c5eb352e743f24e1f3b711e6933d48d",
+            "diagnostics_sha256": "777b8e3dab44b205cc68a1b46e4aec4477f9aded4107fe27ee5748d4435b3fc8",
+            "takeoff_sha256": "546d702b997859ea9653a6f7214247790af83d1d7e457f04afd3aa06af1e265e",
+            "stages_ms": {
+              "build_takeoff_report": 0.032848,
+              "collect_takeoff": 0.051010999999999994,
+              "decode_and_build": 174.311882,
+              "element_provenance": 0.000212,
+              "export_total": 196.30642,
+              "finalize_model": 0.003104,
+              "initialize_export": 0.001977,
+              "open": 2.442887,
+              "options_setup": 0.000627,
+              "post_mesh_geometry": 0.021962000000000002,
+              "pre_mesh_geometry": 0.009285,
+              "revit_parameter_sets": 11.077286,
+              "saved_meshes": 10.775539,
+              "sidecars_and_summary": 0.2396,
+              "step_writer": 4.393473,
+              "total": 203.463674
+            }
+          }
+        ],
+        "candidate": [
+          {
+            "seconds": 0.1804431430000477,
+            "cpu_seconds": 0.183352,
+            "peak_rss_kib": 31264,
+            "ifc_bytes": 63424,
+            "ifc_sha256": "0fcf51df6c488d8b8bbf6fc1b38288201c5eb352e743f24e1f3b711e6933d48d",
+            "diagnostics_sha256": "777b8e3dab44b205cc68a1b46e4aec4477f9aded4107fe27ee5748d4435b3fc8",
+            "takeoff_sha256": "546d702b997859ea9653a6f7214247790af83d1d7e457f04afd3aa06af1e265e",
+            "stages_ms": {
+              "build_takeoff_report": 0.03134,
+              "collect_takeoff": 0.022013,
+              "decode_and_build": 135.224513,
+              "element_provenance": 0.000335,
+              "export_total": 165.816449,
+              "finalize_model": 0.052685,
+              "initialize_export": 0.001959,
+              "open": 0.6063839999999999,
+              "options_setup": 0.000581,
+              "post_mesh_geometry": 0.022171000000000003,
+              "pre_mesh_geometry": 0.007641,
+              "revit_parameter_sets": 21.819825,
+              "saved_meshes": 8.621034,
+              "sidecars_and_summary": 0.254345,
+              "step_writer": 10.936606,
+              "total": 177.754814
+            }
+          }
+        ]
+      },
+      "median": {
+        "baseline": {
+          "seconds": 0.20732813399990846,
+          "cpu_seconds": 0.209528,
+          "peak_rss_kib": 31752,
+          "stages_ms": {
+            "build_takeoff_report": 0.032848,
+            "collect_takeoff": 0.051010999999999994,
+            "decode_and_build": 174.311882,
+            "element_provenance": 0.000212,
+            "export_total": 196.30642,
+            "finalize_model": 0.003104,
+            "initialize_export": 0.001977,
+            "open": 2.442887,
+            "options_setup": 0.000627,
+            "post_mesh_geometry": 0.021962000000000002,
+            "pre_mesh_geometry": 0.009285,
+            "revit_parameter_sets": 11.077286,
+            "saved_meshes": 10.775539,
+            "sidecars_and_summary": 0.2396,
+            "step_writer": 4.393473,
+            "total": 203.463674
+          }
+        },
+        "candidate": {
+          "seconds": 0.1804431430000477,
+          "cpu_seconds": 0.183352,
+          "peak_rss_kib": 31264,
+          "stages_ms": {
+            "build_takeoff_report": 0.03134,
+            "collect_takeoff": 0.022013,
+            "decode_and_build": 135.224513,
+            "element_provenance": 0.000335,
+            "export_total": 165.816449,
+            "finalize_model": 0.052685,
+            "initialize_export": 0.001959,
+            "open": 0.6063839999999999,
+            "options_setup": 0.000581,
+            "post_mesh_geometry": 0.022171000000000003,
+            "pre_mesh_geometry": 0.007641,
+            "revit_parameter_sets": 21.819825,
+            "saved_meshes": 8.621034,
+            "sidecars_and_summary": 0.254345,
+            "step_writer": 10.936606,
+            "total": 177.754814
+          }
+        }
+      },
+      "byte_identical": true,
+      "speedup_percent": 12.96736264450854,
+      "rss_reduction_percent": 1.5369110607205805
+    },
+    {
+      "fixture": "ARK_NordicLCA_Office_Concrete_As-Built.rvt",
+      "rvt_bytes": 64622592,
+      "rvt_sha256": "747120005b4b35c7cb66ec61158aab50ded95e052e172cb387b86cd15b31d906",
+      "samples": {
+        "baseline": [
+          {
+            "seconds": 48.8258509289999,
+            "cpu_seconds": 54.221792,
+            "peak_rss_kib": 1085528,
+            "ifc_bytes": 79302606,
+            "ifc_sha256": "2344baffc1d0df1e9f11b8466f622859176cd0db0a41eb003f2ff5393b3ddf0c",
+            "diagnostics_sha256": "7f83855b32d6e54691301101a055a4156fa521cc5341316eeb5cbd4ad47fb0cc",
+            "takeoff_sha256": "5d9e8ef88375bcf4c41be6b3c7792ddc620a48f515112bac781dedf0d05c0af2",
+            "stages_ms": {
+              "build_takeoff_report": 82.45258299999999,
+              "collect_takeoff": 9.010542,
+              "decode_and_build": 31826.397715,
+              "element_provenance": 0.000239,
+              "export_total": 46996.440985,
+              "finalize_model": 95.219555,
+              "initialize_export": 0.003267,
+              "open": 105.127131,
+              "options_setup": 0.000651,
+              "post_mesh_geometry": 300.794115,
+              "pre_mesh_geometry": 70.95393299999999,
+              "revit_parameter_sets": 5663.019767,
+              "saved_meshes": 8947.22819,
+              "sidecars_and_summary": 54.203252,
+              "step_writer": 1545.6327110000002,
+              "total": 48701.582565000004
+            }
+          }
+        ],
+        "candidate": [
+          {
+            "seconds": 41.8314739729999,
+            "cpu_seconds": 46.456970999999996,
+            "peak_rss_kib": 1087368,
+            "ifc_bytes": 79302606,
+            "ifc_sha256": "2344baffc1d0df1e9f11b8466f622859176cd0db0a41eb003f2ff5393b3ddf0c",
+            "diagnostics_sha256": "7f83855b32d6e54691301101a055a4156fa521cc5341316eeb5cbd4ad47fb0cc",
+            "takeoff_sha256": "5d9e8ef88375bcf4c41be6b3c7792ddc620a48f515112bac781dedf0d05c0af2",
+            "stages_ms": {
+              "build_takeoff_report": 77.618435,
+              "collect_takeoff": 8.517537,
+              "decode_and_build": 28006.126257999997,
+              "element_provenance": 0.000396,
+              "export_total": 39843.954269,
+              "finalize_model": 111.64839599999999,
+              "initialize_export": 0.003411,
+              "open": 76.441547,
+              "options_setup": 0.0005239999999999999,
+              "post_mesh_geometry": 20.81227,
+              "pre_mesh_geometry": 60.380613,
+              "revit_parameter_sets": 5738.744823,
+              "saved_meshes": 5819.212511,
+              "sidecars_and_summary": 64.78065299999999,
+              "step_writer": 1651.550862,
+              "total": 41640.022617
+            }
+          }
+        ]
+      },
+      "median": {
+        "baseline": {
+          "seconds": 48.8258509289999,
+          "cpu_seconds": 54.221792,
+          "peak_rss_kib": 1085528,
+          "stages_ms": {
+            "build_takeoff_report": 82.45258299999999,
+            "collect_takeoff": 9.010542,
+            "decode_and_build": 31826.397715,
+            "element_provenance": 0.000239,
+            "export_total": 46996.440985,
+            "finalize_model": 95.219555,
+            "initialize_export": 0.003267,
+            "open": 105.127131,
+            "options_setup": 0.000651,
+            "post_mesh_geometry": 300.794115,
+            "pre_mesh_geometry": 70.95393299999999,
+            "revit_parameter_sets": 5663.019767,
+            "saved_meshes": 8947.22819,
+            "sidecars_and_summary": 54.203252,
+            "step_writer": 1545.6327110000002,
+            "total": 48701.582565000004
+          }
+        },
+        "candidate": {
+          "seconds": 41.8314739729999,
+          "cpu_seconds": 46.456970999999996,
+          "peak_rss_kib": 1087368,
+          "stages_ms": {
+            "build_takeoff_report": 77.618435,
+            "collect_takeoff": 8.517537,
+            "decode_and_build": 28006.126257999997,
+            "element_provenance": 0.000396,
+            "export_total": 39843.954269,
+            "finalize_model": 111.64839599999999,
+            "initialize_export": 0.003411,
+            "open": 76.441547,
+            "options_setup": 0.0005239999999999999,
+            "post_mesh_geometry": 20.81227,
+            "pre_mesh_geometry": 60.380613,
+            "revit_parameter_sets": 5738.744823,
+            "saved_meshes": 5819.212511,
+            "sidecars_and_summary": 64.78065299999999,
+            "step_writer": 1651.550862,
+            "total": 41640.022617
+          }
+        }
+      },
+      "byte_identical": true,
+      "speedup_percent": 14.325151170782192,
+      "rss_reduction_percent": -0.16950276731690916
+    },
+    {
+      "fixture": "ARK_NordicLCA_Housing_Concrete_As-Built.rvt",
+      "rvt_bytes": 99500032,
+      "rvt_sha256": "b0664857d29f1f1dd854b3170937f0f90b68d97c6c18b18d0ddcdc087d46421c",
+      "samples": {
+        "baseline": [
+          {
+            "seconds": 36.154438574000324,
+            "cpu_seconds": 38.034749000000005,
+            "peak_rss_kib": 983904,
+            "ifc_bytes": 23049191,
+            "ifc_sha256": "b4444f1d5f3fd04d565a25d10daf4f8ad4dbf4c3f06a87708468df4bc350fa96",
+            "diagnostics_sha256": "04f4014348bc2d41aa3b8a00230d87b26fdee7db100a26b4d0a1ad20875d3f78",
+            "takeoff_sha256": "5f8083b4e2431ce73b7000f20f3f4e6819490c816222e220eaeaabbe9440f4a4",
+            "stages_ms": {
+              "build_takeoff_report": 4.344309999999999,
+              "collect_takeoff": 1.987385,
+              "decode_and_build": 22972.975412,
+              "element_provenance": 0.000345,
+              "export_total": 35608.764864000004,
+              "finalize_model": 6.906591,
+              "initialize_export": 0.002764,
+              "open": 169.54897699999998,
+              "options_setup": 0.0008449999999999999,
+              "post_mesh_geometry": 11.468316,
+              "pre_mesh_geometry": 17.538498,
+              "revit_parameter_sets": 3287.793882,
+              "saved_meshes": 9305.510339999999,
+              "sidecars_and_summary": 8.196629,
+              "step_writer": 328.367956,
+              "total": 36114.966573
+            }
+          }
+        ],
+        "candidate": [
+          {
+            "seconds": 38.99990573800005,
+            "cpu_seconds": 40.937787,
+            "peak_rss_kib": 989432,
+            "ifc_bytes": 23049191,
+            "ifc_sha256": "b4444f1d5f3fd04d565a25d10daf4f8ad4dbf4c3f06a87708468df4bc350fa96",
+            "diagnostics_sha256": "04f4014348bc2d41aa3b8a00230d87b26fdee7db100a26b4d0a1ad20875d3f78",
+            "takeoff_sha256": "5f8083b4e2431ce73b7000f20f3f4e6819490c816222e220eaeaabbe9440f4a4",
+            "stages_ms": {
+              "build_takeoff_report": 4.082795,
+              "collect_takeoff": 2.636031,
+              "decode_and_build": 24774.875759,
+              "element_provenance": 0.001315,
+              "export_total": 38482.057061,
+              "finalize_model": 7.641703,
+              "initialize_export": 0.003281,
+              "open": 143.635811,
+              "options_setup": 0.00051,
+              "post_mesh_geometry": 11.62925,
+              "pre_mesh_geometry": 20.6549,
+              "revit_parameter_sets": 3241.853116,
+              "saved_meshes": 10418.447151,
+              "sidecars_and_summary": 8.317083,
+              "step_writer": 326.958661,
+              "total": 38961.124355
+            }
+          }
+        ]
+      },
+      "median": {
+        "baseline": {
+          "seconds": 36.154438574000324,
+          "cpu_seconds": 38.034749000000005,
+          "peak_rss_kib": 983904,
+          "stages_ms": {
+            "build_takeoff_report": 4.344309999999999,
+            "collect_takeoff": 1.987385,
+            "decode_and_build": 22972.975412,
+            "element_provenance": 0.000345,
+            "export_total": 35608.764864000004,
+            "finalize_model": 6.906591,
+            "initialize_export": 0.002764,
+            "open": 169.54897699999998,
+            "options_setup": 0.0008449999999999999,
+            "post_mesh_geometry": 11.468316,
+            "pre_mesh_geometry": 17.538498,
+            "revit_parameter_sets": 3287.793882,
+            "saved_meshes": 9305.510339999999,
+            "sidecars_and_summary": 8.196629,
+            "step_writer": 328.367956,
+            "total": 36114.966573
+          }
+        },
+        "candidate": {
+          "seconds": 38.99990573800005,
+          "cpu_seconds": 40.937787,
+          "peak_rss_kib": 989432,
+          "stages_ms": {
+            "build_takeoff_report": 4.082795,
+            "collect_takeoff": 2.636031,
+            "decode_and_build": 24774.875759,
+            "element_provenance": 0.001315,
+            "export_total": 38482.057061,
+            "finalize_model": 7.641703,
+            "initialize_export": 0.003281,
+            "open": 143.635811,
+            "options_setup": 0.00051,
+            "post_mesh_geometry": 11.62925,
+            "pre_mesh_geometry": 20.6549,
+            "revit_parameter_sets": 3241.853116,
+            "saved_meshes": 10418.447151,
+            "sidecars_and_summary": 8.317083,
+            "step_writer": 326.958661,
+            "total": 38961.124355
+          }
+        }
+      },
+      "byte_identical": true,
+      "speedup_percent": -7.8703121282762245,
+      "rss_reduction_percent": -0.5618434318795273
+    }
+  ],
+  "housing_reverse_order_repeat": {
+    "fixture": "ARK_NordicLCA_Housing_Concrete_As-Built.rvt",
+    "rvt_bytes": 99500032,
+    "rvt_sha256": "b0664857d29f1f1dd854b3170937f0f90b68d97c6c18b18d0ddcdc087d46421c",
+    "samples": {
+      "baseline": [
+        {
+          "seconds": 37.14481619600019,
+          "cpu_seconds": 38.924954,
+          "peak_rss_kib": 1005984,
+          "ifc_bytes": 23049191,
+          "ifc_sha256": "b4444f1d5f3fd04d565a25d10daf4f8ad4dbf4c3f06a87708468df4bc350fa96",
+          "diagnostics_sha256": "04f4014348bc2d41aa3b8a00230d87b26fdee7db100a26b4d0a1ad20875d3f78",
+          "takeoff_sha256": "5f8083b4e2431ce73b7000f20f3f4e6819490c816222e220eaeaabbe9440f4a4",
+          "stages_ms": {
+            "build_takeoff_report": 4.293388,
+            "collect_takeoff": 2.783735,
+            "decode_and_build": 23108.720675,
+            "element_provenance": 0.000233,
+            "export_total": 36665.099707,
+            "finalize_model": 5.704843,
+            "initialize_export": 0.0024660000000000003,
+            "open": 87.258952,
+            "options_setup": 0.000627,
+            "post_mesh_geometry": 12.870026,
+            "pre_mesh_geometry": 19.749001,
+            "revit_parameter_sets": 3797.2948739999997,
+            "saved_meshes": 9713.563414999999,
+            "sidecars_and_summary": 8.742859000000001,
+            "step_writer": 344.165267,
+            "total": 37105.536153
+          }
+        }
+      ],
+      "candidate": [
+        {
+          "seconds": 40.89998661899972,
+          "cpu_seconds": 42.733208,
+          "peak_rss_kib": 987400,
+          "ifc_bytes": 23049191,
+          "ifc_sha256": "b4444f1d5f3fd04d565a25d10daf4f8ad4dbf4c3f06a87708468df4bc350fa96",
+          "diagnostics_sha256": "04f4014348bc2d41aa3b8a00230d87b26fdee7db100a26b4d0a1ad20875d3f78",
+          "takeoff_sha256": "5f8083b4e2431ce73b7000f20f3f4e6819490c816222e220eaeaabbe9440f4a4",
+          "stages_ms": {
+            "build_takeoff_report": 5.6875409999999995,
+            "collect_takeoff": 1.512626,
+            "decode_and_build": 26151.838255000002,
+            "element_provenance": 0.000762,
+            "export_total": 40023.563957,
+            "finalize_model": 11.34926,
+            "initialize_export": 0.003071,
+            "open": 313.191824,
+            "options_setup": 0.000515,
+            "post_mesh_geometry": 11.161648,
+            "pre_mesh_geometry": 16.036876,
+            "revit_parameter_sets": 4059.4365530000005,
+            "saved_meshes": 9766.374872,
+            "sidecars_and_summary": 9.284489,
+            "step_writer": 504.165396,
+            "total": 40850.696513999996
+          }
+        }
+      ]
+    },
+    "median": {
+      "baseline": {
+        "seconds": 37.14481619600019,
+        "cpu_seconds": 38.924954,
+        "peak_rss_kib": 1005984,
+        "stages_ms": {
+          "build_takeoff_report": 4.293388,
+          "collect_takeoff": 2.783735,
+          "decode_and_build": 23108.720675,
+          "element_provenance": 0.000233,
+          "export_total": 36665.099707,
+          "finalize_model": 5.704843,
+          "initialize_export": 0.0024660000000000003,
+          "open": 87.258952,
+          "options_setup": 0.000627,
+          "post_mesh_geometry": 12.870026,
+          "pre_mesh_geometry": 19.749001,
+          "revit_parameter_sets": 3797.2948739999997,
+          "saved_meshes": 9713.563414999999,
+          "sidecars_and_summary": 8.742859000000001,
+          "step_writer": 344.165267,
+          "total": 37105.536153
+        }
+      },
+      "candidate": {
+        "seconds": 40.89998661899972,
+        "cpu_seconds": 42.733208,
+        "peak_rss_kib": 987400,
+        "stages_ms": {
+          "build_takeoff_report": 5.6875409999999995,
+          "collect_takeoff": 1.512626,
+          "decode_and_build": 26151.838255000002,
+          "element_provenance": 0.000762,
+          "export_total": 40023.563957,
+          "finalize_model": 11.34926,
+          "initialize_export": 0.003071,
+          "open": 313.191824,
+          "options_setup": 0.000515,
+          "post_mesh_geometry": 11.161648,
+          "pre_mesh_geometry": 16.036876,
+          "revit_parameter_sets": 4059.4365530000005,
+          "saved_meshes": 9766.374872,
+          "sidecars_and_summary": 9.284489,
+          "step_writer": 504.165396,
+          "total": 40850.696513999996
+        }
+      }
+    },
+    "byte_identical": true,
+    "speedup_percent": -10.109541000781386,
+    "rss_reduction_percent": 1.8473454846200332
+  },
+  "housing_two_pair_median_seconds": {
+    "baseline": 36.64962738500026,
+    "candidate": 39.949946178499886
+  },
+  "housing_median_speedup_percent": -9.005054154657955,
+  "optout_smoke": [
+    {
+      "fixture": "01_Walls.rvt",
+      "rvt_bytes": 462848,
+      "rvt_sha256": "c2c8bfab7df21f36b775e0f91b462374583d84c0e23f87cf1a73d0edca5d175a",
+      "samples": {
+        "baseline": [
+          {
+            "seconds": 0.22688253599972086,
+            "cpu_seconds": 0.22745300000000002,
+            "peak_rss_kib": 30904,
+            "ifc_bytes": 43561,
+            "ifc_sha256": "4fd0871d004e8dc4fe95e76d27101d4f685978b405a84a1cad5a5ce945182577",
+            "diagnostics_sha256": "a3b2e2d7a3af10c3aea87b133494ed0fe0631c5e066fb0e6fea77b983733f5a7",
+            "takeoff_sha256": null,
+            "stages_ms": null
+          }
+        ],
+        "candidate": [
+          {
+            "seconds": 0.15025569599993105,
+            "cpu_seconds": 0.147745,
+            "peak_rss_kib": 30976,
+            "ifc_bytes": 43561,
+            "ifc_sha256": "4fd0871d004e8dc4fe95e76d27101d4f685978b405a84a1cad5a5ce945182577",
+            "diagnostics_sha256": "a3b2e2d7a3af10c3aea87b133494ed0fe0631c5e066fb0e6fea77b983733f5a7",
+            "takeoff_sha256": null,
+            "stages_ms": null
+          }
+        ]
+      },
+      "median": {
+        "baseline": {
+          "seconds": 0.22688253599972086,
+          "cpu_seconds": 0.22745300000000002,
+          "peak_rss_kib": 30904
+        },
+        "candidate": {
+          "seconds": 0.15025569599993105,
+          "cpu_seconds": 0.147745,
+          "peak_rss_kib": 30976
+        }
+      },
+      "byte_identical": true,
+      "speedup_percent": 33.77379385422776,
+      "rss_reduction_percent": -0.23297954957286482
+    }
+  ],
+  "contract_tests_passed": 3
+}

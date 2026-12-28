@@ -160,6 +160,11 @@ impl WalkerControl {
         }
     }
 
+    /// Whether the caller requested progress callbacks.
+    pub(crate) fn has_progress(&self) -> bool {
+        self.progress.is_some()
+    }
+
     /// Emit a progress event if a callback is attached.
     pub fn report(&self, stage: Stage, done: u64, total: Option<u64>) {
         if let Some(progress) = &self.progress {

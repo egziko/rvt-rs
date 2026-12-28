@@ -350,18 +350,23 @@ fn mesh_elements(
     let build = |id: u64| -> Result<SavedElement> {
         run.control.check()?;
         let element = mesh(id);
-        let mut done = run.done.lock().unwrap_or_else(|e| e.into_inner());
-        *done += 1;
-        run.control
-            .report(Stage::SavedMeshes, *done, Some(run.total));
+        if run.control.has_progress() {
+            let mut done = run.done.lock().unwrap_or_else(|e| e.into_inner());
+            *done += 1;
+            run.control
+                .report(Stage::SavedMeshes, *done, Some(run.total));
+        }
         element
     };
-    if workers() == 1 {
+    // No work is assigned to workers beyond the number of elements in this
+    // batch. Avoid thread creation for singleton/tiny groups.
+    let worker_count = workers().min(ids.len());
+    if worker_count <= 1 {
         return ids.iter().map(|&id| build(id)).collect::<Result<Vec<_>>>();
     }
     let next = std::sync::atomic::AtomicUsize::new(0);
     let mut built: Vec<(usize, Result<SavedElement>)> = std::thread::scope(|scope| {
-        let handles: Vec<_> = (0..workers())
+        let handles: Vec<_> = (0..worker_count)
             .map(|_| {
                 scope.spawn(|| {
                     let mut out = Vec::new();

@@ -7,7 +7,7 @@
 //! those left out, every member matches its own trailer (RE-518).
 //!
 //! The inflate here skips the header and reads the raw DEFLATE body through
-//! `flate2::read::DeflateDecoder`, so a member whose trailer is missing or cut
+//! `flate2::bufread::DeflateDecoder`, so a member whose trailer is missing or cut
 //! off still gives its data.
 
 use crate::le_bytes;
@@ -15,7 +15,7 @@ use crate::stream_layout::{
     DATA_LEN, strip_layout_gaps, strip_layout_gaps_in_place, uses_chunked_layout,
 };
 use crate::{Error, Result};
-use flate2::read::DeflateDecoder;
+use flate2::bufread::DeflateDecoder;
 use std::io::{Read, Write};
 
 pub const GZIP_MAGIC: [u8; 3] = [0x1F, 0x8B, 0x08];
@@ -718,6 +718,9 @@ fn inflate_member_into(
         .ok_or_else(|| Error::Decompress("gzip header extends past input".into()))?;
     let base = out.len();
     // Chunked read loop so we can enforce the cap deterministically.
+    // A byte slice already implements BufRead. Avoid the read:: adapter's
+    // extra allocated input buffer and compressed-byte copy for each member.
+    // The bounded output loop, raw-DEFLATE decoding and total_in stay the same.
     let mut decoder = DeflateDecoder::new(body);
     let mut buf = [0u8; 8192];
     loop {
@@ -793,7 +796,9 @@ pub fn inflate_at_auto_with_limits(data: &[u8], limits: InflateLimits) -> Result
     // prefer the observed offset over a hard-coded constant because
     // the hard-coded value panicked on the first project-file Global/
     // History we probed.
-    let offset = find_gzip_offsets(data).into_iter().next().unwrap_or(8);
+    // Single-member callers need only the first candidate. Searching the
+    // remaining stream or allocating every offset does not change that choice.
+    let offset = memchr::memmem::find(data, &GZIP_MAGIC).unwrap_or(8);
     let out = inflate_at_with_limits(data, offset, limits)?;
     Ok((offset, out))
 }
@@ -801,17 +806,10 @@ pub fn inflate_at_auto_with_limits(data: &[u8], limits: InflateLimits) -> Result
 /// Find every gzip magic byte-triple in `data`.
 /// Used for streams like `Partitions/NN` that pack multiple GZIP segments.
 pub fn find_gzip_offsets(data: &[u8]) -> Vec<usize> {
-    let mut hits = Vec::new();
-    let mut i = 0;
-    while i + 3 <= data.len() {
-        if data[i..i + 3] == GZIP_MAGIC {
-            hits.push(i);
-            i += 3;
-        } else {
-            i += 1;
-        }
-    }
-    hits
+    // memmem finds non-overlapping matches in ascending order, exactly
+    // the old scalar scan's behavior; gzip magic has no self-overlap.
+    // Keep false positives: header/body validation is still done by callers.
+    memchr::memmem::find_iter(data, &GZIP_MAGIC).collect()
 }
 
 /// Inflate every GZIP chunk in `data`, concatenating the outputs,

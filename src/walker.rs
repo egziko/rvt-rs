@@ -1890,11 +1890,16 @@ pub fn scan_candidates_with_control(
     // Index the schema by class tag. Classes without an explicit
     // tag (parent-only entries) are skipped — they won't appear as
     // instance headers anyway.
-    let mut tag_to_class: std::collections::HashMap<u16, Vec<&formats::ClassEntry>> =
-        std::collections::HashMap::with_capacity(schema.classes.len());
+    // Class tags are u16 wire ordinals. A dense index bounded by the
+    // largest tag (at most 65,536 slots) avoids hashing every two scanned
+    // bytes; sparse/unknown tags still yield no candidates. Preserve the
+    // schema's order within a tag, including repeated tags.
+    let max_tag = schema.classes.iter().filter_map(|cls| cls.tag).max();
+    let mut tag_to_class: Vec<Vec<&formats::ClassEntry>> =
+        vec![Vec::new(); max_tag.map_or(0, |tag| usize::from(tag) + 1)];
     for cls in &schema.classes {
         if let Some(tag) = cls.tag {
-            tag_to_class.entry(tag).or_default().push(cls);
+            tag_to_class[usize::from(tag)].push(cls);
         }
     }
 
@@ -1922,7 +1927,7 @@ pub fn scan_candidates_with_control(
             control.report(Stage::CandidateScan, i as u64, Some(bytes.len() as u64));
         }
         let tag = u16::from_le_bytes([bytes[i], bytes[i + 1]]);
-        if let Some(classes) = tag_to_class.get(&tag) {
+        if let Some(classes) = tag_to_class.get(usize::from(tag)) {
             // Instance data starts AFTER the tag. Give trial_walk
             // the post-tag slice.
             let instance_start = i + 2;

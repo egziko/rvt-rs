@@ -68,6 +68,9 @@ struct Args {
     /// Output path. If omitted, writes `<input>.ifc` next to the input.
     #[arg(short, long)]
     output: Option<PathBuf>,
+    /// Print one JSON line of stage timings to stderr (no model data).
+    #[arg(long)]
+    profile_timings: bool,
     /// Use the placeholder exporter (empty project body) instead of the
     /// document exporter. Mostly useful for testing the STEP writer.
     /// Kept as `--null` for backward compatibility with earlier versions.
@@ -351,6 +354,7 @@ fn run(args: Args) -> anyhow::Result<()> {
             }
         }
     }
+    let profile_start = args.profile_timings.then(std::time::Instant::now);
     let mut rf = RevitFile::open_with_limits(
         &args.input,
         rvt::cli::open_limits(
@@ -359,12 +363,16 @@ fn run(args: Args) -> anyhow::Result<()> {
             args.large_model,
         ),
     )?;
+    let open_ms = profile_start.map(|t| t.elapsed().as_secs_f64() * 1000.0);
+    let export_start = args.profile_timings.then(std::time::Instant::now);
     let quality_mode = ExportQualityMode::from(args.mode);
     let run = run_export_with_limits(
         &mut rf,
         &export_options(&args),
         walker_limits_from_args(&args),
     )?;
+    let export_ms = export_start.map(|t| t.elapsed().as_secs_f64() * 1000.0);
+    let mut profile = run.timings_ms;
     let model = run.model;
     let diagnostics = run.diagnostics;
     let takeoff = run.takeoff_report;
@@ -417,6 +425,7 @@ fn run(args: Args) -> anyhow::Result<()> {
 
     warn_about_export_quality(&diagnostics);
 
+    let writer_start = args.profile_timings.then(std::time::Instant::now);
     let options = StepOptions { timestamp };
     // The witness observation reads the text back; otherwise it is written as
     // it is built, after the file handle and the partitions it holds inflated
@@ -460,6 +469,8 @@ fn run(args: Args) -> anyhow::Result<()> {
             }
         }
     };
+    let writer_ms = writer_start.map(|t| t.elapsed().as_secs_f64() * 1000.0);
+    let sidecars_start = args.profile_timings.then(std::time::Instant::now);
     eprintln!("rvt-ifc: wrote {written} bytes to {}", out_path.display());
     for line in export_summary(
         &diagnostics,
@@ -494,6 +505,19 @@ fn run(args: Args) -> anyhow::Result<()> {
             "note: no project name extracted; output IFC uses \"Untitled\". \
              Title typically comes from PartAtom — this file may not have one."
         );
+    }
+    if let (Some(total), Some(open), Some(export), Some(writer), Some(sidecars)) =
+        (profile_start, open_ms, export_ms, writer_ms, sidecars_start)
+    {
+        profile.insert("open", open);
+        profile.insert("export_total", export);
+        profile.insert("step_writer", writer);
+        profile.insert(
+            "sidecars_and_summary",
+            sidecars.elapsed().as_secs_f64() * 1000.0,
+        );
+        profile.insert("total", total.elapsed().as_secs_f64() * 1000.0);
+        eprintln!("rvt-ifc-profile: {}", serde_json::to_string(&profile)?);
     }
     Ok(())
 }
@@ -535,6 +559,7 @@ fn export_options(args: &Args) -> ExportOptions {
         .with_nested_parts(args.nested_parts)
         .with_no_base_quantities(args.no_base_quantities)
         .with_bimcollect_takeoff(args.takeoff_report.is_some())
+        .with_profile_timings(args.profile_timings)
         .with_no_reinforcement(args.no_reinforcement)
         .with_phase(args.phase.clone())
         .with_element_provenance(args.element_provenance)

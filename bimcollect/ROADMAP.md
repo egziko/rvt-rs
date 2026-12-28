@@ -12,7 +12,15 @@ For each iteration: reproduce a concrete gap using pinned public or authorized f
 
 ## Ordered work
 
-### M3 — Native parameters and opening dimensions (P0, next)
+### P0 — Parsing and conversion performance (prioritized before M3)
+
+- [x] Establish sequential, stage-level timing and peak RSS for repeatable real-model conversions; record exact IFC, diagnostics and sidecar hashes with a fixed timestamp.
+- [x] First experimental slice (not promoted; housing regression): eliminate redundant stream scans/copies and class-tag hashing; reduce avoidable diagnostic recounts and excess worker creation, without lowering output quality or limits.
+- [ ] Profile native recovery passes and duplicated partition inflation; investigate tighter indexes, reusable record inventories, parameter selection and bounded partition-level parallelism. Reuse decoded state when multiple output formats are requested instead of repeatedly parsing.
+- [ ] Compare memory and time in representative native release builds (including upstream's optional Linux allocator); keep output and resource safety unchanged. Test large and corrupt inputs separately.
+- **Gate:** exact same IFC/diagnostics/takeoff artifacts on all existing public fixtures at a fixed timestamp. Measure stage times, median wall time and peak RSS on the same hardware, compiler, flags and input bytes; do not claim gains based on different geometry/quantity completeness. [Upstream #1075](https://github.com/DrunkOnJava/rvt-rs/issues/1075) tracks large-model memory.
+
+### M3 — Native parameters and opening dimensions (P0, after performance slice)
 
 - [ ] Trace saved instance/type parameter stores, actual width and height identifiers, shared-parameter GUIDs and units, and type/instance precedence. Start with existing `partition_type_parameters`, saved parameter decoding, and the parameter paths in `rvt-elements`; do not invent byte layouts.
 - [ ] Reproduce office door misses (72 comparable heights/widths/areas) and housing's elevator doors and six windows. Separate nominal width/height, opening cut, overall frame, and drawn geometry. Do not subtract fixed frame dimensions.
@@ -78,4 +86,4 @@ Initial target is high-confidence quantity extraction, not maximum coverage at a
 
 The fork was based on v0.31.0. Upstream is actively changing; re-check current issue status, relevant diffs, and release criteria before each milestone. Prefer small clean changes; integrate proven upstream fixes only after replaying fork regressions, rather than blind merges. Use [upstream issue tracker](https://github.com/DrunkOnJava/rvt-rs/issues), [upstream roadmap](https://github.com/DrunkOnJava/rvt-rs/blob/main/ROADMAP.md), and the checked-in clean-room evidence. Some issue bodies predate later fixes, so verify current behavior at the actual commit instead of treating old counts as current. Do not comment or assign work on upstream issues from this fork.
 
-**Next execution:** M3, first reproduce missing native Width/Height in the two public models and isolate the existing parameter-store path. M7 regression/CI groundwork runs alongside each milestone, and M8 remains a private acceptance gate.
+**Next execution:** P0 second performance slice: profile native record passes and repeated partition work; prototype bounded independent partition parsing without losing cancellation, memory caps or deterministic ordering. Then M3: reproduce missing native Width/Height in the two public models and isolate the existing parameter-store path. See [performance evidence](benchmark-results/PERF-RESULTS.md). M7 regression/CI groundwork runs alongside each milestone, and M8 remains a private acceptance gate.

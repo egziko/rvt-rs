@@ -5881,6 +5881,16 @@ pub(super) fn push_f64_6(out: &mut String, v: f64) {
 /// (single quotes, a quote doubled within) is skipped, so a name that reads
 /// `NaN` is not one.
 fn holds_non_finite(body: &str) -> bool {
+    // Finite geometry dominates STEP text (often multi-megabyte coordinate
+    // and index lists). None of the invalid tokens can occur without one
+    // of these three-byte substrings. Keep the full quote-aware validator
+    // for a positive hit, including names containing these strings.
+    if body.len() >= 32
+        && memchr::memmem::find(body.as_bytes(), b"NaN").is_none()
+        && memchr::memmem::find(body.as_bytes(), b"inf").is_none()
+    {
+        return false;
+    }
     let bad = |token: &str| matches!(token, "NaN" | "inf" | "-inf" | "+inf");
     let mut in_string = false;
     let mut start: Option<usize> = None;
