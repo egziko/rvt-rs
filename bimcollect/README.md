@@ -42,3 +42,36 @@ python bimcollect/run_regression.py \
 ```
 
 Alternatively use `--baseline-ifc` for an already-produced baseline with identical exporter flags. The script insists on a new output directory and stores both logs and the verifier's summary locally, without uploading model data. See the public fixture manifests mentioned above. The verifier accepts both schema versions and compares each candidate to the native reference, records union hits per missing field, and checks that diagnostic values are not counted as recoveries.
+
+## Performance profiling
+
+```sh
+rvt-ifc model.rvt -o model.ifc --mode geometry --revit-property-sets --takeoff-report model.takeoff.json --profile-timings
+```
+
+The opt-in native CLI flag emits one `rvt-ifc-profile:` JSON line to
+stderr with wall-clock times in milliseconds: open, decode and build,
+saved meshes, native Revit parameter sets, STEP writer, takeoff and other
+pipeline stages. `export_total` is the encompassing in-memory export;
+`total` encompasses the entire CLI conversion. They must not be summed
+with their own component durations. The timing data is not part of
+the IFC/diagnostics or takeoff report and does not contain model contents.
+
+For a controlled before/after test, build both versions with the same
+Rust compiler, profile and features, then run the Linux benchmark:
+
+```sh
+python bimcollect/benchmark_performance.py --baseline-bin /path/to/baseline/rvt-ifc \\
+  --candidate-bin target/ci/rvt-ifc --out-dir /path/to/new-benchmark-results \\
+  --takeoff --repeat 3 /path/to/model-a.rvt /path/to/model-b.rvt
+```
+
+Omit `--takeoff` to benchmark plain IFC conversion; use
+`--no-timings` for uninstrumented runs on builds without the timing
+flag. The script alternates binaries, uses separate processes on the
+same machine, fixes the STEP timestamp, verifies byte-identical IFC,
+diagnostics and optional sidecar, and records wall/CPU time, peak
+RSS, input SHA-256 and per-stage measurements. Model artifacts remain
+in the supplied local directory. Do not publish reports with private
+model names or hashes. The timing profile is available on native targets;
+the optional takeoff remains a separate, review-only sidecar.

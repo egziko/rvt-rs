@@ -121,6 +121,8 @@ pub struct ExportOptions {
     pub no_base_quantities: bool,
     /// Collect a separate estimate-readiness report without changing IFC quantities.
     pub bimcollect_takeoff: bool,
+    /// Collect elapsed wall-clock times of native export stages (native only).
+    pub profile_timings: bool,
     /// Leave out the reinforcing bars and the groups of them (`--no-reinforcement`, #1829),
     /// before their lines, shapes and types are read. The diagnostics count the elements left
     /// out, as the `skipped` item `element_record_reinforcement_off`.
@@ -181,6 +183,7 @@ impl Default for ExportOptions {
             revit_set_placement: false,
             no_base_quantities: false,
             bimcollect_takeoff: false,
+            profile_timings: false,
             no_reinforcement: false,
             phase: None,
             element_provenance: false,
@@ -193,6 +196,13 @@ impl Default for ExportOptions {
 }
 
 impl ExportOptions {
+    /// Enable elapsed stage timing, without changing the model or diagnostics.
+    #[must_use]
+    pub fn with_profile_timings(mut self, enabled: bool) -> Self {
+        self.profile_timings = enabled;
+        self
+    }
+
     /// Which exporter builds the model.
     #[must_use]
     pub fn with_kind(mut self, kind: ExportKind) -> Self {
@@ -715,6 +725,8 @@ pub struct ExportRun {
     pub notes: Vec<ExportNote>,
     /// Optional quantity coverage and review alternatives.
     pub takeoff_report: Option<super::bimcollect_takeoff::TakeoffReport>,
+    /// Sequential, non-overlapping export stages (milliseconds), when requested.
+    pub timings_ms: std::collections::BTreeMap<&'static str, f64>,
 }
 
 /// The model `rvt-ifc` writes the IFC from, built as `rvt-ifc` builds it, under
@@ -819,6 +831,19 @@ fn run_export_steps(
     limits: WalkerLimits,
     control: &WalkerControl,
 ) -> Result<ExportRun> {
+    // Timing is explicitly opt-in; std's monotonic clock is unavailable in
+    // browser wasm. Avoid clock reads, allocation and stage progress changes
+    // on the normal path.
+    let mut tick =
+        (options.profile_timings && !cfg!(target_arch = "wasm32")).then(std::time::Instant::now);
+    let mut timings_ms = std::collections::BTreeMap::new();
+    let mut finish_stage = |name| {
+        if let Some(previous) = tick {
+            let now = std::time::Instant::now();
+            timings_ms.insert(name, now.duration_since(previous).as_secs_f64() * 1000.0);
+            tick = Some(now);
+        }
+    };
     if let Some(phase) = &options.phase {
         rf.set_export_phase(phase)?;
     }
@@ -829,6 +854,7 @@ fn run_export_steps(
     // #1389: the frames of a Revit 2008 to 2023 file that stop are listed only
     // for the log of decisions; their counts are kept either way.
     rf.record_frame_decisions(options.export_decisions);
+    finish_stage("options_setup");
     let result = match options.kind {
         ExportKind::Document => RvtDocExporter.export_with_diagnostics_mode_limits_and_control(
             rf,
@@ -841,6 +867,7 @@ fn run_export_steps(
         }
         ExportKind::Placeholder => PlaceholderExporter.export_with_diagnostics(rf)?,
     };
+    finish_stage("decode_and_build");
     let mut model = result.model;
     let mut diagnostics = result.diagnostics;
     let mut decisions = result.decisions;
@@ -854,6 +881,7 @@ fn run_export_steps(
         });
     }
 
+    finish_stage("initialize_export");
     // #1325: built from the walk the exporter just made, which the handle
     // memoised, before the steps below touch the handle again. The log of
     // decisions (#1326) reads the same table for the place of an element's
@@ -871,6 +899,7 @@ fn run_export_steps(
         }
     }
 
+    finish_stage("element_provenance");
     // Collect native alternatives while the production walk is still cached.
     let takeoff_evidence = if options.bimcollect_takeoff && options.kind == ExportKind::Document {
         let elements = crate::walker::walk_shared(
@@ -884,6 +913,7 @@ fn run_export_steps(
         None
     };
 
+    finish_stage("collect_takeoff");
     // #1977: the groups of the multistory stairs are read here, while the
     // handle still holds the partitions' inflated copies, which the
     // saved-graphics pass below lets go: a read after it inflates the whole
@@ -900,6 +930,7 @@ fn run_export_steps(
         recount_exported(&mut diagnostics, &model);
     }
 
+    finish_stage("pre_mesh_geometry");
     let scope = match (options.kind, options.saved_meshes) {
         (ExportKind::Placeholder, _) | (_, SavedMeshChoice::Off) => None,
         (_, SavedMeshChoice::All) => Some(SavedMeshScope::All),
@@ -978,6 +1009,7 @@ fn run_export_steps(
         }
     }
 
+    finish_stage("saved_meshes");
     // #2368: a family instance is the whole of the ones nested in it, where that's asked for.
     if options.nested_parts && options.kind != ExportKind::Placeholder {
         match super::nested_parts::attach(rf, &mut model, &mut draw_nothing) {
@@ -1094,6 +1126,7 @@ fn run_export_steps(
         }
     }
 
+    finish_stage("post_mesh_geometry");
     if options.revit_property_sets {
         match super::revit_property_sets::attach_counting_local_only(rf, &mut model) {
             Ok((report, local_only_values)) => {
@@ -1118,6 +1151,7 @@ fn run_export_steps(
         }
     }
 
+    finish_stage("revit_parameter_sets");
     if options.revit_set_placement {
         match super::revit_set_placement::attach(rf, &mut model) {
             Ok(report) => {
@@ -1233,14 +1267,17 @@ fn run_export_steps(
     // #1075: the steps above may have read more streams than the export did.
     record_unread_streams(&mut diagnostics, rf.unread_streams());
     let unread = rf.unread_streams().to_vec();
+    finish_stage("finalize_model");
     let takeoff_report = takeoff_evidence
         .as_ref()
         .map(|e| super::bimcollect_takeoff::report(&model, e));
+    finish_stage("build_takeoff_report");
     Ok(ExportRun {
         model,
         diagnostics,
         unread,
         notes,
         takeoff_report,
+        timings_ms,
     })
 }
