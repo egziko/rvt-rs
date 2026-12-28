@@ -1,0 +1,81 @@
+# Standalone RVT reader and converter — execution roadmap
+
+Reviewed 2026-12-29 (Algeria time). This is the fork's development plan, not the upstream project's `ROADMAP.md` or a claim of production readiness. Work on `bimcollect-dev`; keep BIMCollect production and upstream main unchanged. The aim is a local, Revit-independent, trustworthy RVT reader that can supply accurate element properties, geometry, and estimating quantities to a downstream BIM application.
+
+## Baseline and guardrails
+
+- [x] M1: opt-in SI takeoff sidecar; provenance, missing quantities, reviewed alternatives; IFC output unchanged.
+- [x] M2: schema v2 conflict/diagnostic separation, native slab volumes, opening evidence and repeatable regression tools. [M2 results](benchmark-results/M2-RESULTS.md): five paired public models, 14,138 unchanged non-opening IFC identities and existing dimensional Qto values, 29/29 matching slab NetVolume candidates within 1%. This validates the observed subset, not all quantities. Missing native parameter values and weak width/area candidates remain.
+- [ ] Private held-out validation awaits an authorized matching RVT and native IFC export of the same model, phase and export settings. This must not block public-corpus research.
+
+For each iteration: reproduce a concrete gap using pinned public or authorized fixtures; inspect current upstream commits/issues first; derive source-supported semantics (not a model-name hack); implement the smallest tested slice; collect before/after benchmark counts; check units, identity, geometry and IFC semantic integrity; commit to the fork; update this checklist and results. Never include client models, names, parameter dumps or credentials in the public fork. Follow upstream CLEANROOM.md; do not use undocumented proprietary internals. Read-only RVT is the scope; semantic RVT writing is excluded.
+
+## Ordered work
+
+### M3 — Native parameters and opening dimensions (P0, next)
+
+- [ ] Trace saved instance/type parameter stores, actual width and height identifiers, shared-parameter GUIDs and units, and type/instance precedence. Start with existing `partition_type_parameters`, saved parameter decoding, and the parameter paths in `rvt-elements`; do not invent byte layouts.
+- [ ] Reproduce office door misses (72 comparable heights/widths/areas) and housing's elevator doors and six windows. Separate nominal width/height, opening cut, overall frame, and drawn geometry. Do not subtract fixed frame dimensions.
+- [ ] Add typed native property values and provenance to the sidecar; include element/type IDs, storage unit and SI unit. Keep ambiguous or missing fields explicit.
+- **Gate:** same five M2 fixtures pass; improve coverage of directly decoded Width/Height on target families, with 100% agreement within the stated tolerance for any value designated verified on development and at least one held-out model. Record coverage/missing, close matches, wrong values, false additions separately. If an extractor cannot meet the gate, retain review-only evidence rather than substituting it.
+
+Upstream: [#155 parameter stores and units](https://github.com/DrunkOnJava/rvt-rs/issues/155), [#35 parameter exposure (closed)](https://github.com/DrunkOnJava/rvt-rs/issues/35), [#1158 older releases](https://github.com/DrunkOnJava/rvt-rs/issues/1158), [#227 opening geometry](https://github.com/DrunkOnJava/rvt-rs/issues/227), [#2299 type identity](https://github.com/DrunkOnJava/rvt-rs/issues/2299). #1158 notes older-release door sizes are already being investigated upstream; prioritize 2024/25 and re-evaluate upstream changes before duplicating work.
+
+### M4 — Joined walls, slab and material takeoff (P0)
+
+- [ ] Read wall join topology, geometry and cuts, distinguish location line, trimmed body, and final quantity definition. Compare remaining office/housing/WallJoins candidates; M2 only found at least one matching value for 464/514 and 283/342 office/housing missing wall lengths respectively, not a safe selection rule.
+- [ ] Recover the remaining saved-mesh slab volume using independently checked mesh closure; measure GrossVolume vs NetVolume, multilayer areas, slab/sketch perimeter and sloped depth. Keep layer volumes separate from whole body volumes.
+- [ ] Expose layer thickness, material identity, opening deductions and net/gross area evidence; check double-counting of split elements, hosted cuts and components.
+- **Gate:** preserve existing correct Qto; no bounding-box-derived volume marked verified. Each new net/gross field agrees on independent paired fixtures and reconciles with the material/body totals where the semantics warrant it.
+
+Upstream: [#1046 joined quantities](https://github.com/DrunkOnJava/rvt-rs/issues/1046), [#1208 slab dimensions and landing volumes](https://github.com/DrunkOnJava/rvt-rs/issues/1208), [#1194 remaining geometry](https://github.com/DrunkOnJava/rvt-rs/issues/1194), [#1165 missing additional cuts](https://github.com/DrunkOnJava/rvt-rs/issues/1165), [#1209 covering quantities](https://github.com/DrunkOnJava/rvt-rs/issues/1209), [#1016 quantity umbrella](https://github.com/DrunkOnJava/rvt-rs/issues/1016).
+
+### M5 — Structural sections and native family geometry (P0/P1)
+
+- [ ] Decode actual type and instance section dimensions for beams, columns, bracing and mullions; validate hollow, round, rectangular and steel profiles. Avoid interpreting record-box height as section depth. Separate nominal section area from IFC-export-specific quantities (V/L is not nominal area).
+- [ ] Recover native family symbol bodies and instance transforms; share symbol geometry where safe. Distinguish exact, saved-mesh, repaired/partial, box and absent bodies with provenance.
+- [ ] Evaluate bounded loop stitching, orientation, mesh closure and cut geometry. Partial display surfaces must not be trusted as solids for volume or clash decisions.
+- **Gate:** public concrete, steel and framed models with known section types; geometry volume, placement, profile dimensions and identifiers compared to native reference; no new unsupported geometry silently labeled exact. Publish counts of remaining boxes/open meshes and worst errors.
+
+Upstream: [#2158 beam section bug](https://github.com/DrunkOnJava/rvt-rs/issues/2158), [#1698 housing beams](https://github.com/DrunkOnJava/rvt-rs/issues/1698), [#1839 cutback beams](https://github.com/DrunkOnJava/rvt-rs/issues/1839), [#2085 family geometry](https://github.com/DrunkOnJava/rvt-rs/issues/2085), [#2580 loop closure](https://github.com/DrunkOnJava/rvt-rs/issues/2580), [#2213 nonclosed meshes](https://github.com/DrunkOnJava/rvt-rs/issues/2213), [#1798 mullion surface](https://github.com/DrunkOnJava/rvt-rs/issues/1798).
+
+### M6 — Reliable project semantics and reusable interface (P1)
+
+- [ ] Inspect category/family/type and classification, stable element identifiers, type-to-instance references, host, phases/design options, level and project/site coordinates. Expose unresolved references independently instead of guessing.
+- [ ] Expand estimating coverage to rooms/spaces, ceilings, MEP quantities, foundation and structural assemblies; verify class and subtype mapping. Distinguish project-wide dimensions from type values and instance overrides.
+- [ ] Provide versioned streaming JSON/CSV and a documented library or CLI adapter: elements, typed properties, quantities, materials, assemblies, and geometry handles; use SI internally and preserve original units. Include French/English display aliases without relying on localized labels as IDs.
+- **Gate:** repeatable outputs, stable joins from element ID to type/level/host/material, correct phases/units, explicit unsupported classes, no duplicate cost-bearing quantities. Cross-check with native IFC/reference schedules, not geometry alone.
+
+Upstream: [#2546 localized parameter labels](https://github.com/DrunkOnJava/rvt-rs/issues/2546), [#2281 foundations](https://github.com/DrunkOnJava/rvt-rs/issues/2281), [#1207 spaces](https://github.com/DrunkOnJava/rvt-rs/issues/1207), [#96 MEP](https://github.com/DrunkOnJava/rvt-rs/issues/96), [#2581 placement offsets](https://github.com/DrunkOnJava/rvt-rs/issues/2581), [#1842 storey binding](https://github.com/DrunkOnJava/rvt-rs/issues/1842).
+
+### M7 — Scaling, version support, automated QA (P1; groundwork starts now)
+
+- [ ] Add pinned regression commands and CI for fast public fixtures, separate longer public corpus jobs; report invariant checks, wall time/peak RSS, memory limits, unsupported content and per-version coverage.
+- [ ] Treat older and newer RVT releases as separate capabilities. Prioritize 2024/25, then 2023/26, then 2015–22/27 based on verified pairs; verify actual versions required. Test architectural, structural and MEP models, large and corrupt inputs, timeouts and cancellation.
+- [ ] Profile and reduce memory on large partitions, support bounded streaming, progress/cancel, no silent empty export or partial masquerading as complete. Compare 100 MB, 400 MB and >1 GB fixtures when legitimately available.
+- **Gate:** no regressions on supported versions, no silent failure, benchmark cold and repeated exports independently. Publish measured runtime and peak RSS per model size and capability matrix, not universal performance claims.
+
+Upstream: [#421 record framing](https://github.com/DrunkOnJava/rvt-rs/issues/421), [#1190 multi-release geometry/properties](https://github.com/DrunkOnJava/rvt-rs/issues/1190), [#1075 large models](https://github.com/DrunkOnJava/rvt-rs/issues/1075), [#408 held-out validation](https://github.com/DrunkOnJava/rvt-rs/issues/408), [#1636 second-model test inventory](https://github.com/DrunkOnJava/rvt-rs/issues/1636).
+
+### M8 — Release candidate and private pilot (P0 release gate, P2 before)
+
+- [ ] Run approved matched private RVT/IFC pairs offline, without putting private bytes/results on the public fork; include architectural/structural/MEP examples and different released versions. If authorization or matching reference is missing, keep this gate blocked.
+- [ ] Compare category counts, GUID/type identity, material layers, every scoped Qto in SI, placement, physical meshes and estimating totals for mapped categories. Track missing/different/extra separately; do not claim zero errors from absence of values.
+- [ ] Document schema, supported versions, diagnostics, installation, limits and reproducibility; produce versioned testable CLI/library artifacts and a downstream adapter contract before any production pilot.
+- **Gate:** no unexplained identity or unit regressions, no unverified values silently made authoritative, agreed per-category acceptance thresholds and approved validation results. Only then consider a production integration, separate from this public fork. Review and publish release notes; no upstream PR without a deliberate decision.
+
+## KPI scoreboard (update after every tested commit)
+
+1. Element and type identity (matched/missing/extra/duplicate).
+2. Quantity correctness (within 1% relative or 1e-5 SI absolute for dimensional fields, with absolute and relative residuals; exact IDs and units); denominator is reference values, not only values emitted.
+3. Quantity completeness and review-only alternatives separately; disagreements and withheld geometry.
+4. Geometry quality by class and provenance: closed mesh/body volumes, dimensions, placement, fallbacks and approximations.
+5. Reliability by Revit release and discipline, conversion time, peak RSS and error/cancellation behavior.
+
+Initial target is high-confidence quantity extraction, not maximum coverage at any cost. Validate against native Revit IFC truth where available, and independent geometry/schedules where export quantities have different semantics. Existing standard IFC Qto and identity must not regress. New authoritative values require independent fixtures; no percentage is a blanket production-quality claim.
+
+## Upstream maintenance
+
+The fork was based on v0.31.0. Upstream is actively changing; re-check current issue status, relevant diffs, and release criteria before each milestone. Prefer small clean changes; integrate proven upstream fixes only after replaying fork regressions, rather than blind merges. Use [upstream issue tracker](https://github.com/DrunkOnJava/rvt-rs/issues), [upstream roadmap](https://github.com/DrunkOnJava/rvt-rs/blob/main/ROADMAP.md), and the checked-in clean-room evidence. Some issue bodies predate later fixes, so verify current behavior at the actual commit instead of treating old counts as current. Do not comment or assign work on upstream issues from this fork.
+
+**Next execution:** M3, first reproduce missing native Width/Height in the two public models and isolate the existing parameter-store path. M7 regression/CI groundwork runs alongside each milestone, and M8 remains a private acceptance gate.
