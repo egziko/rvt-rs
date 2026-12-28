@@ -1,0 +1,639 @@
+{
+  "baseline": "official rvt-rs v0.31.0",
+  "schema_version": 2,
+  "compiler": "Rust 1.101.0, cargo build --locked --profile ci --bin rvt-ifc",
+  "build_passed": true,
+  "opt_out_passed": true,
+  "source_collision_rejected_and_source_sha256_unchanged": true,
+  "fixtures": {
+    "01_Walls": {
+      "elements_unchanged": 5,
+      "coverage_by_class": {
+        "IFCWALL": {
+          "elements": 5,
+          "expected_fields": 40,
+          "reported_fields": 39,
+          "missing_fields": 1,
+          "missing_fields_with_review_alternative": 1
+        }
+      },
+      "review_alternatives_vs_reference": [
+        {
+          "class": "IFCWALL",
+          "alternative": "wall_join_trimmed_length",
+          "comparable": 1,
+          "within_1pct": 1
+        },
+        {
+          "class": "IFCWALL",
+          "alternative": "wall_location_curve_length",
+          "comparable": 1,
+          "within_1pct": 0
+        }
+      ],
+      "review_coverage_vs_reference": [
+        {
+          "class": "IFCWALL",
+          "field": "Length",
+          "comparable_elements": 1,
+          "at_least_one_within_1pct": 1,
+          "all_within_1pct": 0
+        }
+      ],
+      "report_checks": {
+        "diagnostic_observations": 0,
+        "conflicting_fields": 1
+      },
+      "timing": {
+        "candidate_seconds": 0.2523780269998497
+      }
+    },
+    "12_Rooms_Door_Windows": {
+      "elements_unchanged": 19,
+      "coverage_by_class": {
+        "IFCDOOR": {
+          "elements": 1,
+          "expected_fields": 3,
+          "reported_fields": 3,
+          "missing_fields": 0,
+          "missing_fields_with_review_alternative": 0
+        },
+        "IFCROOF": {
+          "elements": 1,
+          "expected_fields": 2,
+          "reported_fields": 0,
+          "missing_fields": 2,
+          "missing_fields_with_review_alternative": 0
+        },
+        "IFCWALL": {
+          "elements": 5,
+          "expected_fields": 40,
+          "reported_fields": 32,
+          "missing_fields": 8,
+          "missing_fields_with_review_alternative": 3
+        },
+        "IFCWINDOW": {
+          "elements": 3,
+          "expected_fields": 9,
+          "reported_fields": 9,
+          "missing_fields": 0,
+          "missing_fields_with_review_alternative": 0
+        }
+      },
+      "review_alternatives_vs_reference": [
+        {
+          "class": "IFCWALL",
+          "alternative": "wall_join_trimmed_length",
+          "comparable": 3,
+          "within_1pct": 3
+        },
+        {
+          "class": "IFCWALL",
+          "alternative": "wall_location_curve_length",
+          "comparable": 3,
+          "within_1pct": 0
+        }
+      ],
+      "review_coverage_vs_reference": [
+        {
+          "class": "IFCWALL",
+          "field": "Length",
+          "comparable_elements": 3,
+          "at_least_one_within_1pct": 3,
+          "all_within_1pct": 0
+        }
+      ],
+      "report_checks": {
+        "diagnostic_observations": 0,
+        "conflicting_fields": 3
+      },
+      "timing": {
+        "candidate_seconds": 0.9700396989999263
+      }
+    },
+    "18_WallJoins": {
+      "elements_unchanged": 9,
+      "coverage_by_class": {
+        "IFCWALL": {
+          "elements": 9,
+          "expected_fields": 72,
+          "reported_fields": 65,
+          "missing_fields": 7,
+          "missing_fields_with_review_alternative": 5
+        }
+      },
+      "review_alternatives_vs_reference": [
+        {
+          "class": "IFCWALL",
+          "alternative": "wall_join_trimmed_length",
+          "comparable": 3,
+          "within_1pct": 3
+        },
+        {
+          "class": "IFCWALL",
+          "alternative": "wall_location_curve_length",
+          "comparable": 5,
+          "within_1pct": 0
+        }
+      ],
+      "review_coverage_vs_reference": [
+        {
+          "class": "IFCWALL",
+          "field": "Length",
+          "comparable_elements": 5,
+          "at_least_one_within_1pct": 3,
+          "all_within_1pct": 0
+        }
+      ],
+      "report_checks": {
+        "diagnostic_observations": 0,
+        "conflicting_fields": 3
+      },
+      "timing": {
+        "candidate_seconds": 0.20703611499993713
+      }
+    },
+    "housing": {
+      "elements_unchanged": 1438,
+      "coverage_by_class": {
+        "IFCBEAM": {
+          "elements": 22,
+          "expected_fields": 88,
+          "reported_fields": 88,
+          "missing_fields": 0,
+          "missing_fields_with_review_alternative": 0
+        },
+        "IFCCOLUMN": {
+          "elements": 7,
+          "expected_fields": 28,
+          "reported_fields": 28,
+          "missing_fields": 0,
+          "missing_fields_with_review_alternative": 0
+        },
+        "IFCDOOR": {
+          "elements": 74,
+          "expected_fields": 222,
+          "reported_fields": 195,
+          "missing_fields": 27,
+          "missing_fields_with_review_alternative": 21
+        },
+        "IFCMEMBER": {
+          "elements": 356,
+          "expected_fields": 1424,
+          "reported_fields": 1064,
+          "missing_fields": 360,
+          "missing_fields_with_review_alternative": 0
+        },
+        "IFCROOF": {
+          "elements": 4,
+          "expected_fields": 8,
+          "reported_fields": 0,
+          "missing_fields": 8,
+          "missing_fields_with_review_alternative": 0
+        },
+        "IFCSLAB": {
+          "elements": 45,
+          "expected_fields": 180,
+          "reported_fields": 87,
+          "missing_fields": 93,
+          "missing_fields_with_review_alternative": 7
+        },
+        "IFCWALL": {
+          "elements": 369,
+          "expected_fields": 2952,
+          "reported_fields": 2054,
+          "missing_fields": 898,
+          "missing_fields_with_review_alternative": 342
+        },
+        "IFCWINDOW": {
+          "elements": 64,
+          "expected_fields": 192,
+          "reported_fields": 174,
+          "missing_fields": 18,
+          "missing_fields_with_review_alternative": 18
+        }
+      },
+      "review_alternatives_vs_reference": [
+        {
+          "class": "IFCDOOR",
+          "alternative": "ifc_overall_height",
+          "comparable": 7,
+          "within_1pct": 2
+        },
+        {
+          "class": "IFCDOOR",
+          "alternative": "ifc_overall_rectangle_area",
+          "comparable": 7,
+          "within_1pct": 2
+        },
+        {
+          "class": "IFCDOOR",
+          "alternative": "ifc_overall_width",
+          "comparable": 7,
+          "within_1pct": 2
+        },
+        {
+          "class": "IFCDOOR",
+          "alternative": "instance_box_height",
+          "comparable": 6,
+          "within_1pct": 1
+        },
+        {
+          "class": "IFCDOOR",
+          "alternative": "instance_box_rectangle_area",
+          "comparable": 6,
+          "within_1pct": 1
+        },
+        {
+          "class": "IFCDOOR",
+          "alternative": "instance_box_width",
+          "comparable": 6,
+          "within_1pct": 1
+        },
+        {
+          "class": "IFCDOOR",
+          "alternative": "opening_profile_height",
+          "comparable": 1,
+          "within_1pct": 1
+        },
+        {
+          "class": "IFCDOOR",
+          "alternative": "opening_profile_rectangle_area",
+          "comparable": 1,
+          "within_1pct": 1
+        },
+        {
+          "class": "IFCDOOR",
+          "alternative": "opening_profile_width",
+          "comparable": 1,
+          "within_1pct": 1
+        },
+        {
+          "class": "IFCSLAB",
+          "alternative": "closed_saved_mesh_net_body_volume",
+          "comparable": 5,
+          "within_1pct": 5
+        },
+        {
+          "class": "IFCSLAB",
+          "alternative": "native_tread_landing_net_body_volume",
+          "comparable": 2,
+          "within_1pct": 2
+        },
+        {
+          "class": "IFCWALL",
+          "alternative": "wall_join_trimmed_length",
+          "comparable": 135,
+          "within_1pct": 120
+        },
+        {
+          "class": "IFCWALL",
+          "alternative": "wall_location_curve_length",
+          "comparable": 342,
+          "within_1pct": 163
+        },
+        {
+          "class": "IFCWINDOW",
+          "alternative": "cut_solid_height",
+          "comparable": 6,
+          "within_1pct": 0
+        },
+        {
+          "class": "IFCWINDOW",
+          "alternative": "cut_solid_rectangle_area",
+          "comparable": 6,
+          "within_1pct": 0
+        },
+        {
+          "class": "IFCWINDOW",
+          "alternative": "cut_solid_width",
+          "comparable": 6,
+          "within_1pct": 0
+        },
+        {
+          "class": "IFCWINDOW",
+          "alternative": "ifc_overall_height",
+          "comparable": 6,
+          "within_1pct": 0
+        },
+        {
+          "class": "IFCWINDOW",
+          "alternative": "ifc_overall_rectangle_area",
+          "comparable": 6,
+          "within_1pct": 0
+        },
+        {
+          "class": "IFCWINDOW",
+          "alternative": "ifc_overall_width",
+          "comparable": 6,
+          "within_1pct": 0
+        },
+        {
+          "class": "IFCWINDOW",
+          "alternative": "instance_box_height",
+          "comparable": 6,
+          "within_1pct": 0
+        },
+        {
+          "class": "IFCWINDOW",
+          "alternative": "instance_box_rectangle_area",
+          "comparable": 6,
+          "within_1pct": 0
+        },
+        {
+          "class": "IFCWINDOW",
+          "alternative": "instance_box_width",
+          "comparable": 6,
+          "within_1pct": 0
+        },
+        {
+          "class": "IFCWINDOW",
+          "alternative": "symbol_wire_width",
+          "comparable": 6,
+          "within_1pct": 0
+        }
+      ],
+      "review_coverage_vs_reference": [
+        {
+          "class": "IFCDOOR",
+          "field": "Area",
+          "comparable_elements": 7,
+          "at_least_one_within_1pct": 2,
+          "all_within_1pct": 2
+        },
+        {
+          "class": "IFCDOOR",
+          "field": "Height",
+          "comparable_elements": 7,
+          "at_least_one_within_1pct": 2,
+          "all_within_1pct": 2
+        },
+        {
+          "class": "IFCDOOR",
+          "field": "Width",
+          "comparable_elements": 7,
+          "at_least_one_within_1pct": 2,
+          "all_within_1pct": 2
+        },
+        {
+          "class": "IFCSLAB",
+          "field": "NetVolume",
+          "comparable_elements": 7,
+          "at_least_one_within_1pct": 7,
+          "all_within_1pct": 7
+        },
+        {
+          "class": "IFCWALL",
+          "field": "Length",
+          "comparable_elements": 342,
+          "at_least_one_within_1pct": 283,
+          "all_within_1pct": 148
+        },
+        {
+          "class": "IFCWINDOW",
+          "field": "Area",
+          "comparable_elements": 6,
+          "at_least_one_within_1pct": 0,
+          "all_within_1pct": 0
+        },
+        {
+          "class": "IFCWINDOW",
+          "field": "Height",
+          "comparable_elements": 6,
+          "at_least_one_within_1pct": 0,
+          "all_within_1pct": 0
+        },
+        {
+          "class": "IFCWINDOW",
+          "field": "Width",
+          "comparable_elements": 6,
+          "at_least_one_within_1pct": 0,
+          "all_within_1pct": 0
+        }
+      ],
+      "report_checks": {
+        "diagnostic_observations": 357,
+        "conflicting_fields": 147,
+        "missing_report_guid": 3
+      },
+      "timing": {
+        "candidate_seconds": 36.11376599899995
+      }
+    },
+    "office": {
+      "elements_unchanged": 12667,
+      "coverage_by_class": {
+        "IFCBEAM": {
+          "elements": 8,
+          "expected_fields": 32,
+          "reported_fields": 32,
+          "missing_fields": 0,
+          "missing_fields_with_review_alternative": 0
+        },
+        "IFCCOLUMN": {
+          "elements": 279,
+          "expected_fields": 1116,
+          "reported_fields": 1113,
+          "missing_fields": 3,
+          "missing_fields_with_review_alternative": 1
+        },
+        "IFCDOOR": {
+          "elements": 269,
+          "expected_fields": 807,
+          "reported_fields": 588,
+          "missing_fields": 219,
+          "missing_fields_with_review_alternative": 216
+        },
+        "IFCMEMBER": {
+          "elements": 10003,
+          "expected_fields": 40012,
+          "reported_fields": 29894,
+          "missing_fields": 10118,
+          "missing_fields_with_review_alternative": 0
+        },
+        "IFCSLAB": {
+          "elements": 63,
+          "expected_fields": 252,
+          "reported_fields": 112,
+          "missing_fields": 140,
+          "missing_fields_with_review_alternative": 22
+        },
+        "IFCWALL": {
+          "elements": 607,
+          "expected_fields": 4856,
+          "reported_fields": 3390,
+          "missing_fields": 1466,
+          "missing_fields_with_review_alternative": 514
+        },
+        "IFCWINDOW": {
+          "elements": 269,
+          "expected_fields": 807,
+          "reported_fields": 807,
+          "missing_fields": 0,
+          "missing_fields_with_review_alternative": 0
+        }
+      },
+      "review_alternatives_vs_reference": [
+        {
+          "class": "IFCCOLUMN",
+          "alternative": "native_circular_section_area",
+          "comparable": 1,
+          "within_1pct": 1
+        },
+        {
+          "class": "IFCDOOR",
+          "alternative": "ifc_overall_height",
+          "comparable": 72,
+          "within_1pct": 68
+        },
+        {
+          "class": "IFCDOOR",
+          "alternative": "ifc_overall_rectangle_area",
+          "comparable": 72,
+          "within_1pct": 2
+        },
+        {
+          "class": "IFCDOOR",
+          "alternative": "ifc_overall_width",
+          "comparable": 72,
+          "within_1pct": 6
+        },
+        {
+          "class": "IFCDOOR",
+          "alternative": "instance_box_height",
+          "comparable": 70,
+          "within_1pct": 66
+        },
+        {
+          "class": "IFCDOOR",
+          "alternative": "instance_box_rectangle_area",
+          "comparable": 70,
+          "within_1pct": 0
+        },
+        {
+          "class": "IFCDOOR",
+          "alternative": "instance_box_width",
+          "comparable": 70,
+          "within_1pct": 4
+        },
+        {
+          "class": "IFCDOOR",
+          "alternative": "opening_profile_height",
+          "comparable": 2,
+          "within_1pct": 2
+        },
+        {
+          "class": "IFCDOOR",
+          "alternative": "opening_profile_rectangle_area",
+          "comparable": 2,
+          "within_1pct": 2
+        },
+        {
+          "class": "IFCDOOR",
+          "alternative": "opening_profile_width",
+          "comparable": 2,
+          "within_1pct": 2
+        },
+        {
+          "class": "IFCDOOR",
+          "alternative": "symbol_wire_width",
+          "comparable": 70,
+          "within_1pct": 4
+        },
+        {
+          "class": "IFCDOOR",
+          "alternative": "type_nominal_height",
+          "comparable": 2,
+          "within_1pct": 0
+        },
+        {
+          "class": "IFCDOOR",
+          "alternative": "type_nominal_rectangle_area",
+          "comparable": 2,
+          "within_1pct": 0
+        },
+        {
+          "class": "IFCDOOR",
+          "alternative": "type_nominal_width",
+          "comparable": 2,
+          "within_1pct": 0
+        },
+        {
+          "class": "IFCSLAB",
+          "alternative": "closed_joined_landing_net_body_volume",
+          "comparable": 21,
+          "within_1pct": 21
+        },
+        {
+          "class": "IFCSLAB",
+          "alternative": "native_tread_landing_net_body_volume",
+          "comparable": 1,
+          "within_1pct": 1
+        },
+        {
+          "class": "IFCWALL",
+          "alternative": "wall_join_trimmed_length",
+          "comparable": 222,
+          "within_1pct": 138
+        },
+        {
+          "class": "IFCWALL",
+          "alternative": "wall_location_curve_length",
+          "comparable": 514,
+          "within_1pct": 340
+        }
+      ],
+      "review_coverage_vs_reference": [
+        {
+          "class": "IFCCOLUMN",
+          "field": "CrossSectionArea",
+          "comparable_elements": 1,
+          "at_least_one_within_1pct": 1,
+          "all_within_1pct": 1
+        },
+        {
+          "class": "IFCDOOR",
+          "field": "Area",
+          "comparable_elements": 72,
+          "at_least_one_within_1pct": 2,
+          "all_within_1pct": 0
+        },
+        {
+          "class": "IFCDOOR",
+          "field": "Height",
+          "comparable_elements": 72,
+          "at_least_one_within_1pct": 68,
+          "all_within_1pct": 66
+        },
+        {
+          "class": "IFCDOOR",
+          "field": "Width",
+          "comparable_elements": 72,
+          "at_least_one_within_1pct": 6,
+          "all_within_1pct": 4
+        },
+        {
+          "class": "IFCSLAB",
+          "field": "NetVolume",
+          "comparable_elements": 22,
+          "at_least_one_within_1pct": 22,
+          "all_within_1pct": 22
+        },
+        {
+          "class": "IFCWALL",
+          "field": "Length",
+          "comparable_elements": 514,
+          "at_least_one_within_1pct": 464,
+          "all_within_1pct": 257
+        }
+      ],
+      "report_checks": {
+        "diagnostic_observations": 10000,
+        "conflicting_fields": 214
+      },
+      "timing": {
+        "candidate_seconds": 44.94610397500014
+      }
+    }
+  }
+}

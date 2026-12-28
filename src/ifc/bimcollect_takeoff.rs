@@ -4,9 +4,10 @@
 
 use super::{
     IfcModel,
-    entities::{IfcEntity, PropertySet, PropertyValue},
+    entities::{IfcEntity, IndexedCurve, ProfileDef, PropertySet, PropertyValue, SolidShape},
     step_writer::{self, Placement},
 };
+use crate::element_record_plan_profiles as plans;
 use crate::partition_schema_mvp as mvp;
 use crate::walker::{DEFAULT_MIN_ELEMENT_CONFIDENCE, DecodedElement, InstanceField};
 use serde::Serialize;
@@ -71,6 +72,11 @@ pub(crate) fn collect(elements: &[DecodedElement]) -> NativeEvidence {
         };
         for (key, name, source) in [
             (
+                mvp::WALL_LENGTH_FIELD,
+                "wall_confirmed_native_length",
+                "decoded_confirmed_wall_length",
+            ),
+            (
                 mvp::WALL_CURVE_LENGTH_FIELD,
                 "wall_location_curve_length",
                 "decoded_location_curve",
@@ -107,6 +113,7 @@ pub(crate) fn collect(elements: &[DecodedElement]) -> NativeEvidence {
                 [size.width_feet, size.height_feet],
                 "type_nominal_width",
                 "type_nominal_height",
+                "type_nominal_rectangle_area",
                 "decoded_type_parameters",
             );
         }
@@ -116,8 +123,114 @@ pub(crate) fn collect(elements: &[DecodedElement]) -> NativeEvidence {
                 size,
                 "opening_profile_width",
                 "opening_profile_height",
+                "opening_profile_rectangle_area",
                 "decoded_cut_loop",
             );
+        }
+        if matches!(element.class.as_str(), "Door" | "Window") {
+            if let Some([width, _, height]) = mvp::cut_solid_size_from_fields(&element.fields) {
+                push_opening_size(
+                    &mut values,
+                    [width, height],
+                    "cut_solid_width",
+                    "cut_solid_height",
+                    "cut_solid_rectangle_area",
+                    "decoded_cut_solid_extents",
+                );
+            }
+            if let Some(size) = mvp::instance_box_size_from_fields(&element.fields) {
+                push_opening_size(
+                    &mut values,
+                    size,
+                    "instance_box_width",
+                    "instance_box_height",
+                    "instance_box_rectangle_area",
+                    "decoded_instance_local_box",
+                );
+            }
+            if let Some(value) = mvp::symbol_wire_width_from_fields(&element.fields).and_then(|v| {
+                alternative(
+                    "symbol_wire_width",
+                    "Width",
+                    v * FT,
+                    "m",
+                    "decoded_symbol_wire",
+                )
+            }) {
+                values.push(value);
+            }
+        }
+        // Work only with the decoded single-piece floor sketch. A type thickness
+        // times plan area is not a cut or shape-edited solid's net volume.
+        if element.class == "Floor"
+            && element.fields.iter().any(|(key, v)| {
+                key == plans::PLAN_PROFILE_SOURCE_FIELD
+                    && matches!(v, InstanceField::String(source) if source == plans::PLAN_PROFILE_SOURCE)
+            })
+            && let Some(plan) = plans::plan_profile_from_fields(&element.fields)
+            && plan.pieces.is_empty()
+            && plan.outer_xy.len() >= 3
+            && plan.inner_xy.iter().all(|ring| ring.len() >= 3)
+        {
+            let outer = super::from_decoded::polygon_area_sqft(&plan.outer_xy);
+            let holes = plan.inner_xy.iter().map(|ring| super::from_decoded::polygon_area_sqft(ring)).sum::<f64>();
+            let area = outer - holes;
+            let known_flat = mvp::slab_shape_read_from_fields(&element.fields)
+                && mvp::slab_top_plane_from_fields(&element.fields).is_none()
+                && mvp::slab_shape_unread_from_fields(&element.fields).is_none();
+            if known_flat && area.is_finite() && area > 0.0 {
+                if let Some(value) = alternative("flat_sketch_area_less_holes", "GrossArea",
+                    area * FT * FT, "m2", "decoded_flat_floor_sketch") {
+                    values.push(value);
+                }
+                let uncut = element.fields.iter().any(|(key, v)| {
+                    key == mvp::SLAB_UNCUT_FIELD && matches!(v, InstanceField::Bool(true))
+                });
+                if uncut && plan.void_openings.is_empty()
+                    && let Some(thickness) = float(mvp::SLAB_TYPE_THICKNESS_FIELD)
+                    && thickness.is_finite() && thickness > 0.0
+                {
+                    for (name, field) in [("uncut_flat_sketch_gross_volume", "GrossVolume"),
+                        ("uncut_flat_sketch_net_volume", "NetVolume")] {
+                        if let Some(value) = alternative(name, field, area * thickness * FT * FT * FT,
+                            "m3", "decoded_flat_sketch_times_type_thickness") {
+                            values.push(value);
+                        }
+                    }
+                }
+            }
+        }
+        // Only genuine decoded section parameters, not a box or V/L, describe
+        // nominal solid rectangular/round cross sections.
+        if matches!(element.class.as_str(), "Column" | "StructuralColumn") {
+            if let Some([b, h]) = mvp::column_rectangle_from_fields(&element.fields)
+                && b.is_finite()
+                && h.is_finite()
+                && b > 0.0
+                && h > 0.0
+                && let Some(value) = alternative(
+                    "native_rectangular_section_area",
+                    "CrossSectionArea",
+                    b * h * FT * FT,
+                    "m2",
+                    "decoded_type_section_parameters",
+                )
+            {
+                values.push(value);
+            }
+            if let Some(d) = mvp::column_diameter_from_fields(&element.fields)
+                && d.is_finite()
+                && d > 0.0
+                && let Some(value) = alternative(
+                    "native_circular_section_area",
+                    "CrossSectionArea",
+                    std::f64::consts::PI * d * d * FT * FT / 4.0,
+                    "m2",
+                    "decoded_type_section_parameters",
+                )
+            {
+                values.push(value);
+            }
         }
         if values.is_empty() || ambiguous.contains(&id) {
             continue;
@@ -139,12 +252,26 @@ fn push_opening_size(
     dimensions: [f64; 2],
     wn: &'static str,
     hn: &'static str,
+    an: &'static str,
     source: &'static str,
 ) {
     if let Some(v) = alternative(wn, "Width", dimensions[0] * FT, "m", source) {
         out.push(v);
     }
     if let Some(v) = alternative(hn, "Height", dimensions[1] * FT, "m", source) {
+        out.push(v);
+    }
+    // Rectangle envelope, not a measured curved opening area. Never mix
+    // dimensions from different sources to produce an area.
+    if dimensions.iter().all(|v| v.is_finite() && *v > 0.0)
+        && let Some(v) = alternative(
+            an,
+            "Area",
+            dimensions[0] * dimensions[1] * FT * FT,
+            "m2",
+            source,
+        )
+    {
         out.push(v);
     }
 }
@@ -168,6 +295,10 @@ pub struct ElementTakeoff {
     pub quantities: BTreeMap<String, Quantity>,
     pub missing_fields: Vec<&'static str>,
     pub review_alternatives: Vec<Alternative>,
+    /// Mathematical observations that are not substitutes for IFC quantities.
+    pub diagnostics: BTreeMap<String, Quantity>,
+    /// Missing fields with two review alternatives differing by more than 1%.
+    pub conflicting_fields: Vec<&'static str>,
 }
 
 #[derive(Debug, Serialize)]
@@ -243,13 +374,40 @@ fn text_property(set: Option<&PropertySet>, name: &str) -> Option<String> {
 pub(crate) fn report(model: &IfcModel, native: &NativeEvidence) -> TakeoffReport {
     let placements = step_writer::placements(model);
     let mut sets = BTreeMap::<usize, Vec<&PropertySet>>::new();
-    for entity in &model.entities {
-        if let IfcEntity::ElementPropertySet { element, set } = entity {
-            sets.entry(*element).or_default().push(set);
+    let mut explicit_void_hosts = BTreeSet::new();
+    let mut tag_counts = BTreeMap::<&str, usize>::new();
+    for (index, entity) in model.entities.iter().enumerate() {
+        match entity {
+            IfcEntity::ElementPropertySet { element, set } => {
+                sets.entry(*element).or_default().push(set);
+            }
+            IfcEntity::VoidOpening { host, .. }
+            | IfcEntity::HostedCutOpening { host, .. }
+            | IfcEntity::WallProfileOpening { host, .. }
+            | IfcEntity::WallCutOpening { host, .. } => {
+                explicit_void_hosts.insert(*host);
+            }
+            IfcEntity::BuildingElement {
+                type_guid,
+                host_element_index,
+                ..
+            } => {
+                if let Some(host) = host_element_index {
+                    explicit_void_hosts.insert(*host);
+                }
+                if !matches!(
+                    placements.get(index),
+                    Some(Some(Placement::Folded | Placement::Opening { .. }))
+                ) && let Some(tag) = type_guid.as_deref()
+                {
+                    *tag_counts.entry(tag).or_default() += 1;
+                }
+            }
+            _ => {}
         }
     }
     let mut out = TakeoffReport {
-        schema_version: 1,
+        schema_version: 2,
         basis: "BIMCollect estimating profile; expected fields are review targets, not IFC requirements",
         quantity_source: "exported IFC Qto; alternatives are separate and never automatically substituted",
         coverage_by_class: BTreeMap::new(),
@@ -260,6 +418,8 @@ pub(crate) fn report(model: &IfcModel, native: &NativeEvidence) -> TakeoffReport
             ifc_type,
             type_guid,
             property_set,
+            solid_shape,
+            representation_map_index,
             ..
         } = entity
         else {
@@ -293,8 +453,10 @@ pub(crate) fn report(model: &IfcModel, native: &NativeEvidence) -> TakeoffReport
             .filter(|n| !quantities.contains_key(*n))
             .collect();
         let mut review_alternatives = Vec::new();
+        let mut diagnostics = BTreeMap::new();
         if let Some(values) = type_guid
-            .as_ref()
+            .as_deref()
+            .filter(|tag| tag_counts.get(tag) == Some(&1))
             .and_then(|id| id.parse::<u32>().ok())
             .and_then(|id| native.get(&id))
         {
@@ -305,28 +467,151 @@ pub(crate) fn report(model: &IfcModel, native: &NativeEvidence) -> TakeoffReport
                     .cloned(),
             );
         }
-        if matches!(ifc_type.as_str(), "IFCMEMBER" | "IFCBEAM" | "IFCCOLUMN")
-            && missing_fields.contains(&"CrossSectionArea")
-        {
-            if let (Some(v), Some(l)) = (quantities.get("NetVolume"), quantities.get("Length"))
-                && l.value > 0.0
-            {
-                if let Some(value) = alternative(
-                    "volume_equivalent_cross_section_area",
-                    "CrossSectionArea",
-                    v.value / l.value,
-                    "m2",
-                    "derived_net_volume_divided_by_length",
-                ) {
-                    review_alternatives.push(value);
-                }
+        // The flat sketch times the full type thickness is not Revit's
+        // GrossVolume definition for multilayer slabs (0/8 public reference
+        // values agree). Preserve the observation as a diagnostic only.
+        review_alternatives.retain(|value| {
+            if value.name == "uncut_flat_sketch_gross_volume" {
+                diagnostics.insert(
+                    "sketch_times_type_thickness_volume".into(),
+                    value.quantity.clone(),
+                );
+                false
+            } else {
+                true
             }
+        });
+        if matches!(ifc_type.as_str(), "IFCDOOR" | "IFCWINDOW")
+            && let Some(size) = model.filler_sizes.get(&index)
+        {
+            let mut alternatives = Vec::new();
+            push_opening_size(
+                &mut alternatives,
+                [size.width_feet, size.height_feet],
+                "ifc_overall_width",
+                "ifc_overall_height",
+                "ifc_overall_rectangle_area",
+                "exported_ifc_overall_dimensions",
+            );
+            review_alternatives.extend(
+                alternatives
+                    .into_iter()
+                    .filter(|v| missing_fields.contains(&v.candidate_for)),
+            );
         }
         let geometry_source = text_property(property_set.as_ref(), "BodySource");
         let bounding_box_approximation = geometry_source.as_deref().is_some_and(|v| {
-            v == super::export_content::RECORD_BBOX_BODY_SOURCE
-                || v == super::export_content::BEAM_BOX_BODY_SOURCE
+            matches!(
+                v,
+                super::export_content::RECORD_BBOX_BODY_SOURCE
+                    | super::export_content::BEAM_BOX_BODY_SOURCE
+                    | super::export_content::INSTANCE_TURNED_BODY_SOURCE
+                    | super::export_content::INSTANCE_ORIENTED_BODY_SOURCE
+            )
         });
+        // Only a measured native body, never a record bounding box. Joined
+        // landing breps are rebuilt from native stair/landing geometry, and
+        // tread landings have an analytic indexed curve and extrusion depth.
+        // Separate openings and body pieces are intentionally out of scope.
+        if ifc_type == "IFCSLAB"
+            && missing_fields.contains(&"NetVolume")
+            && representation_map_index.is_none()
+            && !model.body_pieces.contains_key(&index)
+            && !explicit_void_hosts.contains(&index)
+        {
+            let evidence = match (geometry_source.as_deref(), solid_shape) {
+                (
+                    Some(source),
+                    Some(
+                        SolidShape::TriangulatedFaceSet {
+                            vertices_feet,
+                            triangles,
+                        }
+                        | SolidShape::FacetedBrep {
+                            vertices_feet,
+                            triangles,
+                        },
+                    ),
+                ) if source == super::saved_meshes::SAVED_MESH_BODY_SOURCE
+                    || source == super::export_content::JOINED_LANDING_BODY_SOURCE =>
+                {
+                    super::mesh_volume::closed_mesh_volume(vertices_feet, triangles).map(|v| {
+                        if source == super::export_content::JOINED_LANDING_BODY_SOURCE {
+                            (
+                                v,
+                                "closed_joined_landing_net_body_volume",
+                                "closed_native_landing_brep",
+                            )
+                        } else {
+                            (
+                                v,
+                                "closed_saved_mesh_net_body_volume",
+                                "closed_oriented_saved_mesh",
+                            )
+                        }
+                    })
+                }
+                (
+                    Some(super::export_content::LANDING_TREAD_BODY_SOURCE),
+                    Some(SolidShape::PlacedExtrusion {
+                        profile: ProfileDef::IndexedPolyCurve { points, segments },
+                        depth_feet,
+                        ..
+                    }),
+                ) if depth_feet.is_finite() && *depth_feet > 0.0 => {
+                    let curve = IndexedCurve {
+                        points: points.clone(),
+                        segments: segments.clone(),
+                    };
+                    super::export_content::curve_area_length(&curve).map(|(area, _)| {
+                        (
+                            area.abs() * depth_feet,
+                            "native_tread_landing_net_body_volume",
+                            "analytic_landing_profile_times_depth",
+                        )
+                    })
+                }
+                _ => None,
+            };
+            if let Some((volume, name, source)) = evidence
+                && let Some(value) =
+                    alternative(name, "NetVolume", volume * FT * FT * FT, "m3", source)
+            {
+                review_alternatives.push(value);
+            }
+        }
+        if matches!(ifc_type.as_str(), "IFCMEMBER" | "IFCBEAM" | "IFCCOLUMN")
+            && missing_fields.contains(&"CrossSectionArea")
+            && let (Some(v), Some(l)) = (quantities.get("NetVolume"), quantities.get("Length"))
+            && l.value > 0.0
+            && let Some(value) = alternative(
+                "volume_equivalent_cross_section_area",
+                "CrossSectionArea",
+                v.value / l.value,
+                "m2",
+                "derived_net_volume_divided_by_length",
+            )
+        {
+            // M1 benchmark found no match to the native reference field. Do not
+            // count this as a quantity recovery or imply nominal section area.
+            diagnostics.insert(value.name.to_owned(), value.quantity);
+        }
+        let conflicting_fields = missing_fields
+            .iter()
+            .copied()
+            .filter(|field| {
+                let mut low = f64::INFINITY;
+                let mut high = 0.0_f64;
+                for alt in review_alternatives
+                    .iter()
+                    .filter(|alt| alt.candidate_for == *field)
+                {
+                    low = low.min(alt.quantity.value);
+                    high = high.max(alt.quantity.value);
+                }
+                high > 0.0 && high - low > (0.01 * high).max(1e-5)
+            })
+            .collect();
         let coverage = out.coverage_by_class.entry(ifc_type.clone()).or_default();
         coverage.elements += 1;
         coverage.expected_fields += expected.len();
@@ -349,6 +634,8 @@ pub(crate) fn report(model: &IfcModel, native: &NativeEvidence) -> TakeoffReport
             quantities,
             missing_fields,
             review_alternatives,
+            diagnostics,
+            conflicting_fields,
         });
     }
     out
