@@ -115,7 +115,7 @@ yarn-error.log*
 # keep them out of git.
 /samples/
 /test-files/
-*.rvt
+# *.rvt
 *.rfa
 *.rte
 *.rft
