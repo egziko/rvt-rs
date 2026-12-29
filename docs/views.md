@@ -5,9 +5,11 @@ records, `rvt-views` prints the catalog as JSON, and
 `probes/examples/probe_1117_views.rs` prints its counts, sheets, placed
 viewports and 3D cameras. It is the reader behind #1117: before
 it, a view's name, a sheet's number and a viewport's position on its sheet
-could not be read through the API. It is a research module, behind the
-`unstable-research` feature, so it can still change between releases: the
-box-centre rule rests on one viewport (below).
+could not be read through the API. BIMCollect M9 exposes these measured
+fields through the default-feature `rvt::views` API and optional
+schema-versioned JSON sidecar. The underlying research parser remains
+evidence-scoped and may refuse unsupported records. The native catalog
+is not an exact plotted Revit sheet or view-specific element membership.
 
 ## What is read
 
@@ -62,9 +64,8 @@ the turn and the uncropped extent are not measured.
 ## Usage
 
 ```rust
-// Cargo.toml: rvt = { version = "...", features = ["unstable-research"] }
 use rvt::RevitFile;
-use rvt::research::views::ViewCatalog;
+use rvt::views::ViewCatalog;
 
 let mut file = RevitFile::open("project.rvt")?;
 let catalog = ViewCatalog::read(&mut file)?;
@@ -77,10 +78,40 @@ for sheet in &catalog.sheets {
 ```
 
 ```bash
-cargo install rvt --features unstable-research
+cargo install rvt
+# Historical raw JSON shape is retained on stdout.
 rvt-views project.rvt
-rvt-views large-project.rvt --large-model > views.json
+# Versioned interchange, stdout or a new exclusive-create sidecar:
+rvt-views large-project.rvt --large-model --versioned > views.json
+rvt-views project.rvt --output views-v1.json
 ```
+
+The versioned sidecar contains `schema_version: 1`, saved `source_release`,
+actual `layout_release`, explicit `source_units`, `limitations`,
+native-reader `diagnostics`, the native `views`, `sheets` and `viewports`
+arrays, `sheet_layout` and `plan_generated_level_ids` (positive DBViewPlan
+`m_genElemId` references, keyed by view id). The level references are not
+resolved by guessed coordinates. Lengths remain in feet, axes dimensionless,
+scale the reciprocal denominator (0.01 is 1:100), IDs exact JSON integers
+(use a lossless integer parser in JavaScript for 64-bit values). Missing,
+unread or disabled values remain null or omitted. Selected-reader graph
+counts and refusal ids are coverage indicators, not a completeness guarantee.
+The versioned report normalizes `sheets[].viewport_ids` from the native
+viewport owner relationship (`Viewport.m_ownerDBViewId`), retaining the
+sheet's own raw internal viewport lists separately as
+`sheet_layout.native_sheet_viewport_ids` (#2503). It projects the finite
+XY crop of a resolved plan or section onto the sheet for measured
+orientations 0 (unturned), 1 (clockwise), and 2 (counterclockwise), positive
+finite scale, a matching native view crop and all four XY bounds active.
+Its `sheet_layout.crop_rectangles_by_viewport` stores projected bounds and
+`layout_status_by_viewport` gives a refusal reason when not measured. The
+center is only a crop projection, not a printed annotation bounding box.
+The native annotation-crop active flag and measured offsets in sheet
+feet are reported as `annotation_crop_by_view`; no annotation extent is
+inferred. The historical raw stdout shape and values remain unchanged. The stable Rust entry point is
+`rvt::views::ViewCatalogReport::read(&mut file)`; its `catalog` member
+holds the records. The machine-readable interchange contract is
+[`docs/schemas/view-catalog-v1.schema.json`](schemas/view-catalog-v1.schema.json).
 
 `probes/examples/probe_1117_views.rs` prints the same catalog as counts and
 one line per sheet, placed viewport and 3D camera:
@@ -91,10 +122,13 @@ cargo run --profile ci -p rvt-probes --example probe_1117_views -- project.rvt
 
 ## Evidence boundary
 
-- The box-centre rule is measured on **one** viewport of one Revit 2024
-  project, against the Revit API (#1117). It is not re-measured on the office
-  model's 21 viewports (on 18 sheets), because no Revit API dump of that model
-  is here.
+- The raw catalog box-centre rule was measured on **one** viewport of
+  one Revit 2024 project, against the Revit API (#1117). M9 also applies
+  the measured crop projection rotations and owner-derived sheet membership
+  described in upstream #2502/#2503. The raw catalog does not change. The
+  versioned report says crop projection, not printed viewport extent:
+  annotation can widen the API box asymmetrically. Native annotation crop
+  margins are preserved where measured, not used to fabricate printed bounds.
 - The reader is measured on a local Revit 2024 project (`rmeadvancedsampleproject`):
   165 views (75 plans, 39 sections, 19 3D views, 14 schedules, 8 sheets,
   7 legends, 2 drafting views and 1 report), 8 sheets, 161 viewport records,
@@ -127,7 +161,7 @@ cargo run --profile ci -p rvt-probes --example probe_1117_views -- project.rvt
   partition records, so `read` returns their stream error rather than an empty
   catalog. A test uses the office model under `RVT_NORDIC_LCA_DIR` instead.
 - Not read: view graphics and visibility overrides (#1973), per-view filters,
-  the view title's printed position, a turned viewport's placement, the
+  the view title's printed position, arbitrary viewport orientations, the
   uncropped view's extent, sheet size, and anything that needs Revit to
   print. The browser viewer, Python bindings and MCP server do not expose the
   catalog yet.

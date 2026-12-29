@@ -128,6 +128,7 @@ pub mod revit_set_placement;
 pub mod saved_meshes;
 pub mod scene_graph;
 pub mod schedule_csv;
+pub mod selected_view;
 pub mod share;
 pub mod sheet;
 pub mod site_footprints;

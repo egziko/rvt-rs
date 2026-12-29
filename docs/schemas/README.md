@@ -25,6 +25,7 @@ closed.
 | [`export-diagnostics.schema.json`](export-diagnostics.schema.json) | `rvt-ifc --diagnostics`, Python `export_diagnostics_json()` |
 | [`corpus-report.schema.json`](corpus-report.schema.json) | `rvt-corpus -f json` |
 | [`corpus-doctor.schema.json`](corpus-doctor.schema.json) | `rvt-corpus doctor --json` |
+| [`view-catalog-v1.schema.json`](view-catalog-v1.schema.json) | `rvt-views --versioned` or `--output PATH` (`rvt::views::ViewCatalogReport`) |
 | [`support-matrix.schema.json`](support-matrix.schema.json) | Checked-in [`docs/support-matrix.json`](../support-matrix.json) (audit A3) |
 | [`capability-manifest.schema.json`](capability-manifest.schema.json) | `rvt-capabilities` honest snapshot (`capability::CapabilityManifest`) |
 | [`elem-table.schema.json`](elem-table.schema.json) | `rvt-elem-table --json` (`Global/ElemTable` header and records) |

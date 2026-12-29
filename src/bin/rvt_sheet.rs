@@ -35,7 +35,8 @@ use std::process::ExitCode;
     about = "Render a 2D plan view of a Revit file as SVG",
     after_help = "Examples:\n  \
         rvt-sheet model.rvt                          writes model.svg next to the input\n  \
-        rvt-sheet model.rvt -o plan.svg --width 2000 --height 1500 --no-labels"
+        rvt-sheet model.rvt -o plan.svg --width 2000 --height 1500 --no-labels\n  \
+        rvt-sheet model.rvt --view-id 123 -o selected.svg   native plan cut preview"
 )]
 struct Cli {
     /// Revit file to render (.rvt / .rfa / .rte / .rft).
@@ -46,7 +47,7 @@ struct Cli {
     )]
     input: Option<PathBuf>,
 
-    /// Output .svg path. Default: the input path with a `.svg` extension.
+    /// Output .svg path. Defaults to `model.svg` (selected: `model.view-ID.svg`).
     #[arg(short = 'o', long = "output", alias = "dst", short_alias = 'd')]
     output: Option<PathBuf>,
 
@@ -62,17 +63,22 @@ struct Cli {
     #[arg(long, default_value_t = 800)]
     height: u32,
 
-    /// Interior margin in pixels.
+    /// Interior margin in pixels for the generic plan (selected crop uses its native extent).
     #[arg(long, default_value_t = 40.0)]
     margin: f32,
 
-    /// Omit element name labels (useful for dense plans).
+    /// Omit element name labels (selected preview: omit element title tooltips).
     #[arg(long)]
     no_labels: bool,
 
     /// Omit the white background (emit a transparent SVG).
     #[arg(long)]
     no_background: bool,
+
+    /// Opt-in geometric section of one native non-template floor plan.
+    /// Uses measured cut height and active XY crop; not a plotted Revit view.
+    #[arg(long)]
+    view_id: Option<u64>,
 
     /// Print element count + output size on success.
     #[arg(long)]
@@ -113,14 +119,49 @@ fn resolve_paths(
 }
 
 fn run(cli: &Cli) -> Result<(), String> {
+    let extension = cli
+        .view_id
+        .map_or_else(|| "svg".to_string(), |id| format!("view-{id}.svg"));
     let (input, output) = resolve_paths(
         cli.input.as_deref(),
         cli.src.as_deref(),
         cli.output.as_deref(),
-        "svg",
+        &extension,
     )?;
     // Open errors from the library already name the file.
     let mut rf = RevitFile::open(&input).map_err(|e| e.to_string())?;
+    if let Some(view_id) = cli.view_id {
+        let options = SheetOptions {
+            width_px: cli.width,
+            height_px: cli.height,
+            margin_px: cli.margin,
+            show_labels: !cli.no_labels,
+            background: if cli.no_background {
+                None
+            } else {
+                Some("#FFFFFF".into())
+            },
+        };
+        let preview = rvt::ifc::selected_view::render_selected_plan_svg(&mut rf, view_id, &options)
+            .map_err(|e| format!("selected plan {view_id}: {e}"))?;
+        fs::write(&output, preview.svg.as_bytes())
+            .map_err(|e| format!("write {}: {e}", output.display()))?;
+        eprintln!(
+            "rvt-sheet: selected plan is a crop-bounded model geometry cut preview, not exact Revit view visibility or plotted sheet"
+        );
+        if cli.verbose {
+            println!(
+                "rvt-sheet: wrote {} bytes ({} drawn elements, {} segments, cut {:.6} ft, {} unsupported omitted) to {}",
+                preview.svg.len(),
+                preview.drawn_elements,
+                preview.drawn_segments,
+                preview.cut_elevation_feet,
+                preview.skipped_unsupported_elements,
+                output.display()
+            );
+        }
+        return Ok(());
+    }
     let model = RvtDocExporter
         .export(&mut rf)
         .map_err(|e| format!("export {}: {e}", input.display()))?;

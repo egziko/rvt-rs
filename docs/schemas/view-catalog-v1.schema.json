@@ -1,0 +1,899 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://drunkonjava.github.io/rvt-rs/schemas/view-catalog-v1.schema.json",
+  "title": "Native view catalog JSON (BIMCollect M9)",
+  "description": "Schema-versioned read-only extracted native view, sheet and viewport metadata. Not plotted sheet geometry or a view visibility membership graph.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "source_release",
+    "layout_release",
+    "source_units",
+    "limitations",
+    "diagnostics",
+    "plan_generated_level_ids",
+    "views",
+    "sheets",
+    "viewports",
+    "sheet_layout"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "source_release": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "layout_release": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "source_units": {
+      "$ref": "#/$defs/source_units"
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "diagnostics": {
+      "$ref": "#/$defs/diagnostics"
+    },
+    "plan_generated_level_ids": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[0-9]+$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/id"
+      }
+    },
+    "views": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/view"
+      }
+    },
+    "sheets": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/sheet"
+      }
+    },
+    "viewports": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/viewport"
+      }
+    },
+    "sheet_layout": {
+      "$ref": "#/$defs/sheet_layout"
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "id": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "vec2": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "vec3": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "view_plane": {
+      "type": "object",
+      "required": [
+        "origin",
+        "right",
+        "up",
+        "look"
+      ],
+      "properties": {
+        "origin": {
+          "$ref": "#/$defs/vec3"
+        },
+        "right": {
+          "$ref": "#/$defs/vec3"
+        },
+        "up": {
+          "$ref": "#/$defs/vec3"
+        },
+        "look": {
+          "$ref": "#/$defs/vec3"
+        }
+      },
+      "additionalProperties": true
+    },
+    "view_range": {
+      "type": "object",
+      "required": [
+        "bottom",
+        "column_symbol",
+        "cut_plane",
+        "view_depth",
+        "top"
+      ],
+      "properties": {
+        "bottom": {
+          "type": "number"
+        },
+        "column_symbol": {
+          "type": "number"
+        },
+        "cut_plane": {
+          "type": "number"
+        },
+        "view_depth": {
+          "type": "number"
+        },
+        "top": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": true
+    },
+    "crop_sides": {
+      "type": "object",
+      "required": [
+        "x_min",
+        "x_max",
+        "y_min",
+        "y_max",
+        "z_min",
+        "z_max"
+      ],
+      "properties": {
+        "x_min": {
+          "type": "boolean"
+        },
+        "x_max": {
+          "type": "boolean"
+        },
+        "y_min": {
+          "type": "boolean"
+        },
+        "y_max": {
+          "type": "boolean"
+        },
+        "z_min": {
+          "type": "boolean"
+        },
+        "z_max": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": true
+    },
+    "crop_box": {
+      "type": "object",
+      "required": [
+        "x_min",
+        "x_max",
+        "y_min",
+        "y_max",
+        "z_min",
+        "z_max",
+        "active"
+      ],
+      "properties": {
+        "x_min": {
+          "type": "number"
+        },
+        "x_max": {
+          "type": "number"
+        },
+        "y_min": {
+          "type": "number"
+        },
+        "y_max": {
+          "type": "number"
+        },
+        "z_min": {
+          "type": "number"
+        },
+        "z_max": {
+          "type": "number"
+        },
+        "active": {
+          "$ref": "#/$defs/crop_sides"
+        }
+      },
+      "additionalProperties": true
+    },
+    "camera": {
+      "type": "object",
+      "required": [
+        "eye",
+        "target",
+        "up",
+        "look",
+        "projection_method",
+        "projection_distance"
+      ],
+      "properties": {
+        "eye": {
+          "$ref": "#/$defs/vec3"
+        },
+        "target": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/vec3"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "up": {
+          "$ref": "#/$defs/vec3"
+        },
+        "look": {
+          "$ref": "#/$defs/vec3"
+        },
+        "projection_method": {
+          "type": "integer"
+        },
+        "projection_distance": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": true
+    },
+    "viewer": {
+      "type": "object",
+      "required": [
+        "crop_center",
+        "crop",
+        "reflected",
+        "camera",
+        "frame"
+      ],
+      "properties": {
+        "crop_center": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/vec2"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "crop": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/crop_box"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reflected": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "camera": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/camera"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "frame": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/view_plane"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "view": {
+      "type": "object",
+      "required": [
+        "id",
+        "class",
+        "kind",
+        "name",
+        "description",
+        "scale",
+        "plane",
+        "viewer",
+        "view_range",
+        "template_id",
+        "is_template",
+        "sheet_number"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "class": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "description": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "scale": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "plane": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/view_plane"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "viewer": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/viewer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "view_range": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/view_range"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "template_id": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "is_template": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "sheet_number": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "sheet": {
+      "type": "object",
+      "required": [
+        "id",
+        "number",
+        "name",
+        "date",
+        "drawn_by",
+        "checked_by",
+        "designed_by",
+        "approved_by",
+        "issue_date",
+        "scheduled",
+        "viewport_ids",
+        "revision_ids",
+        "parameters"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "number": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "date": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "drawn_by": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "checked_by": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "designed_by": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "approved_by": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "issue_date": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "scheduled": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "viewport_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "revision_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "parameters": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[0-9]+$"
+          },
+          "additionalProperties": {
+            "type": [
+              "string",
+              "integer"
+            ]
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "viewport": {
+      "type": "object",
+      "required": [
+        "id",
+        "sheet_id",
+        "view_id",
+        "detail_number",
+        "offset",
+        "scale",
+        "orientation",
+        "label_origin",
+        "label_length",
+        "center",
+        "crop",
+        "title_visible",
+        "extension_line",
+        "title_family"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "sheet_id": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "view_id": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "detail_number": {
+          "type": "string"
+        },
+        "offset": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/vec3"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scale": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "orientation": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "label_origin": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/vec3"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "label_length": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "center": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/vec2"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "crop": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/crop_box"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "title_visible": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "extension_line": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "title_family": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0
+        }
+      },
+      "additionalProperties": true
+    },
+    "source_units": {
+      "type": "object",
+      "required": [
+        "model_length",
+        "sheet_length",
+        "drawing_scale",
+        "direction_vectors",
+        "element_id"
+      ],
+      "properties": {
+        "model_length": {
+          "const": "ft"
+        },
+        "sheet_length": {
+          "const": "ft"
+        },
+        "drawing_scale": {
+          "const": "reciprocal_denominator"
+        },
+        "direction_vectors": {
+          "const": "dimensionless"
+        },
+        "element_id": {
+          "const": "u64_json_integer"
+        }
+      },
+      "additionalProperties": true
+    },
+    "diagnostics": {
+      "type": "object",
+      "required": [
+        "selected_records_emitted",
+        "complete_graph_records",
+        "unsupported_graph_records",
+        "current_records_outside_route",
+        "view_count",
+        "sheet_count",
+        "viewport_count",
+        "placed_viewport_count",
+        "legacy_centers_withheld",
+        "refused_graph_ids",
+        "unread_partitions",
+        "routed_to_unread_partitions",
+        "selected_ids_without_records",
+        "placed_viewports_without_catalog_view",
+        "placed_viewports_without_catalog_sheet"
+      ],
+      "properties": {
+        "selected_records_emitted": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "complete_graph_records": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unsupported_graph_records": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "current_records_outside_route": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "view_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sheet_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "viewport_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "placed_viewport_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "legacy_centers_withheld": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "refused_graph_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "unread_partitions": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "routed_to_unread_partitions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "selected_ids_without_records": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "placed_viewports_without_catalog_view": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "placed_viewports_without_catalog_sheet": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "annotation_crop": {
+      "type": "object",
+      "required": [
+        "left",
+        "right",
+        "top",
+        "bottom"
+      ],
+      "properties": {
+        "left": {
+          "type": "number",
+          "minimum": 0
+        },
+        "right": {
+          "type": "number",
+          "minimum": 0
+        },
+        "top": {
+          "type": "number",
+          "minimum": 0
+        },
+        "bottom": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": true
+    },
+    "annotation_crop_state": {
+      "type": "object",
+      "required": [
+        "active",
+        "margins"
+      ],
+      "properties": {
+        "active": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "margins": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/annotation_crop"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": true
+    },
+    "crop_rectangle": {
+      "type": "object",
+      "required": [
+        "center",
+        "bounds_xyxy",
+        "orientation",
+        "units",
+        "method",
+        "not_printed_viewport_extent"
+      ],
+      "properties": {
+        "center": {
+          "$ref": "#/$defs/vec2"
+        },
+        "bounds_xyxy": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 4,
+          "maxItems": 4
+        },
+        "orientation": {
+          "type": "integer"
+        },
+        "units": {
+          "const": "ft_on_sheet"
+        },
+        "method": {
+          "type": "string"
+        },
+        "not_printed_viewport_extent": {
+          "const": true
+        }
+      },
+      "additionalProperties": true
+    },
+    "sheet_layout": {
+      "type": "object",
+      "required": [
+        "placed_membership_source",
+        "native_sheet_viewport_ids",
+        "annotation_crop_by_view",
+        "crop_rectangles_by_viewport",
+        "layout_status_by_viewport",
+        "legacy_centers_withheld"
+      ],
+      "properties": {
+        "placed_membership_source": {
+          "const": "Viewport.m_ownerDBViewId"
+        },
+        "native_sheet_viewport_ids": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[0-9]+$"
+          },
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/id"
+            }
+          }
+        },
+        "annotation_crop_by_view": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[0-9]+$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/annotation_crop_state"
+          }
+        },
+        "crop_rectangles_by_viewport": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[0-9]+$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/crop_rectangle"
+          }
+        },
+        "layout_status_by_viewport": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[0-9]+$"
+          },
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "legacy_centers_withheld": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": true
+    }
+  }
+}

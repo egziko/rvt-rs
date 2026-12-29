@@ -99,6 +99,11 @@ pub struct View {
     pub template_id: Option<u64>,
     /// `m_isTemplate`.
     pub is_template: Option<bool>,
+    /// A plan's native generated level reference (DBViewPlan.m_genElemId).
+    /// The legacy raw catalog JSON is unchanged; the versioned report
+    /// exposes these ids in a separate map keyed by view id.
+    #[serde(skip_serializing)]
+    pub generated_level_id: Option<u64>,
     /// A sheet's `m_sheetNumber`.
     pub sheet_number: Option<String>,
 }
@@ -131,6 +136,13 @@ pub struct Viewer {
     pub crop_center: Option<[f64; 2]>,
     /// The active crop extent, when one is read.
     pub crop: Option<CropBox>,
+    /// Raw native annotation-crop state. Omitted from the historical
+    /// unversioned JSON; the versioned sheet layout exports it explicitly.
+    #[serde(skip_serializing)]
+    pub annotation_crop_active: Option<bool>,
+    /// Measured native annotation crop margins, when active and valid.
+    #[serde(skip_serializing)]
+    pub annotation_crop: Option<AnnotationCrop>,
     /// `m_bReflected`: a ceiling plan looks up.
     pub reflected: Option<bool>,
     /// The 3D camera, when the viewer's fields describe one.
@@ -166,6 +178,16 @@ pub struct CropBox {
     /// still holds its stored value (#2289). A section's far clip off is
     /// `z_max` inactive.
     pub active: CropSides,
+}
+
+/// Native annotation-crop margins in sheet feet. These values are not a
+/// measured annotation extent or a printed viewport box. See #2502/#2503.
+#[derive(Debug, Clone, Copy, PartialEq, Serialize)]
+pub struct AnnotationCrop {
+    pub left: f64,
+    pub right: f64,
+    pub top: f64,
+    pub bottom: f64,
 }
 
 /// Each side of a crop box: whether it bounds the view.
@@ -223,7 +245,10 @@ pub struct Sheet {
     pub issue_date: Option<String>,
     /// `m_bScheduled`: whether the sheet appears in a sheet list.
     pub scheduled: Option<bool>,
-    /// `m_sheetViewportElemId` and `m_sheetViewportElemIds`.
+    /// In the raw catalog, the native `m_sheetViewportElemId` and
+    /// `m_sheetViewportElemIds` list (not placement membership). The versioned
+    /// report normalizes this field from viewport owner IDs and separately
+    /// preserves the native list in its sheet layout metadata (#2503).
     pub viewport_ids: Vec<u64>,
     /// `m_explicitlyPresentRevisionIds`: the revisions the sheet shows
     /// because they were set on it, in stored order (#2289).
@@ -311,6 +336,14 @@ impl ViewCatalog {
 /// file whose release is outside that range or whose record framing does not
 /// decode returns an error rather than an empty catalog.
 pub fn read(file: &mut RevitFile) -> Result<ViewCatalog> {
+    read_with_summary(file).map(|(catalog, _)| catalog)
+}
+
+/// The stable versioned report also retains the selected native reader's
+/// coverage counters and refusal ids. This is the same read, not a second walk.
+pub(crate) fn read_with_summary(
+    file: &mut RevitFile,
+) -> Result<(ViewCatalog, native_document::Summary)> {
     let classes = native_document::class_names(file)?
         .into_iter()
         .filter(|class| {
@@ -338,7 +371,8 @@ pub fn read(file: &mut RevitFile) -> Result<ViewCatalog> {
     };
     let mut records: BTreeMap<u64, (String, Value)> = BTreeMap::new();
     let mut parameters: BTreeMap<u64, BTreeMap<u64, ParameterValue>> = BTreeMap::new();
-    native_document::extract_graphs(file, &options, |record| {
+    let mut annotation_crops: BTreeMap<u64, AnnotationCrop> = BTreeMap::new();
+    let summary = native_document::extract_graphs(file, &options, |record| {
         let Some(graph) = record.graph.as_ref() else {
             return Ok(());
         };
@@ -350,6 +384,14 @@ pub fn read(file: &mut RevitFile) -> Result<ViewCatalog> {
                 let values = sheet_parameters(graph);
                 if !values.is_empty() {
                     parameters.insert(record.identity.element_id, values);
+                }
+            }
+            if matches!(
+                class.as_str(),
+                "Viewer" | "Viewer3d" | "Section" | "InteriorElevArrow"
+            ) {
+                if let Some(margins) = annotation_crop(graph) {
+                    annotation_crops.insert(record.identity.element_id, margins);
                 }
             }
             records.insert(record.identity.element_id, (class, root.fields.to_json()));
@@ -388,7 +430,7 @@ pub fn read(file: &mut RevitFile) -> Result<ViewCatalog> {
                 );
             }
             _ if is_view_class(class) => {
-                if let Some(view) = view(*id, class, fields, &viewers) {
+                if let Some(view) = view(*id, class, fields, &viewers, &annotation_crops) {
                     if let Some(number) = view.sheet_number.clone() {
                         let values = parameters.remove(id).unwrap_or_default();
                         sheets.push(sheet(*id, &number, fields, values));
@@ -414,7 +456,7 @@ pub fn read(file: &mut RevitFile) -> Result<ViewCatalog> {
             .and_then(|(_, view)| {
                 id_of(view, "m_viewerId")
                     .and_then(|viewer_id| viewers.get(&viewer_id))
-                    .map(|viewer_fields| viewer(viewer_fields, view, false))
+                    .map(|viewer_fields| viewer(viewer_fields, view, false, None))
             })
             .and_then(|viewer| viewer.crop);
         let center = match (sheet_id, orientation, offset, scale, crop) {
@@ -450,18 +492,28 @@ pub fn read(file: &mut RevitFile) -> Result<ViewCatalog> {
     views.sort_by_key(|view| view.id);
     sheets.sort_by_key(|sheet| sheet.id);
     viewports.sort_by_key(|viewport| viewport.id);
-    Ok(ViewCatalog {
-        views,
-        sheets,
-        viewports,
-    })
+    Ok((
+        ViewCatalog {
+            views,
+            sheets,
+            viewports,
+        },
+        summary,
+    ))
 }
 
-fn view(id: u64, class: &str, fields: &Value, viewers: &BTreeMap<u64, Value>) -> Option<View> {
-    let viewer_id = id_of(fields, "m_viewerId");
-    let viewer = viewer_id
-        .and_then(|viewer_id| viewers.get(&viewer_id))
-        .map(|viewer_fields| viewer(viewer_fields, fields, class == "DBView3d"));
+fn view(
+    id: u64,
+    class: &str,
+    fields: &Value,
+    viewers: &BTreeMap<u64, Value>,
+    annotation_crops: &BTreeMap<u64, AnnotationCrop>,
+) -> Option<View> {
+    let viewer = id_of(fields, "m_viewerId").and_then(|viewer_id| {
+        let margins = annotation_crops.get(&viewer_id).copied();
+        let viewer_fields = viewers.get(&viewer_id)?;
+        Some(viewer(viewer_fields, fields, class == "DBView3d", margins))
+    });
     let sheet_number = string(fields, "m_sheetNumber");
     let kind = match class {
         "DBViewPlan" => ViewKind::Plan,
@@ -485,6 +537,11 @@ fn view(id: u64, class: &str, fields: &Value, viewers: &BTreeMap<u64, Value>) ->
         view_range: view_range(fields),
         template_id: id_of(fields, "m_viewTemplateId"),
         is_template: fields.get("m_isTemplate").and_then(Value::as_bool),
+        generated_level_id: if class == "DBViewPlan" {
+            id_of(fields, "m_genElemId").filter(|id| *id > 0)
+        } else {
+            None
+        },
         sheet_number,
     })
 }
@@ -569,7 +626,42 @@ fn sheet_parameters(
     out
 }
 
-fn viewer(fields: &Value, view: &Value, with_camera: bool) -> Viewer {
+/// Targeted native field decoding measured by #2502/#2503, upstream
+/// b65824cd954ae738a92f640b8fc1f71a67898a94. Refuse an ambiguous
+/// repeated offsets object or nonfinite/negative stored distances.
+fn annotation_crop(
+    graph: &crate::research::native_parameters::ObjectGraph,
+) -> Option<AnnotationCrop> {
+    let mut objects = graph
+        .objects
+        .iter()
+        .filter(|object| object.class_name == "AnnotationCropOffsets");
+    let offsets = objects.next()?.fields.to_json();
+    if objects.next().is_some() {
+        return None;
+    }
+    let values = offsets.get("m_leftRightTopBottomOffsets")?.as_array()?;
+    let [left, right, top, bottom] = values.as_slice() else {
+        return None;
+    };
+    let result = AnnotationCrop {
+        left: left.as_f64()?,
+        right: right.as_f64()?,
+        top: top.as_f64()?,
+        bottom: bottom.as_f64()?,
+    };
+    [result.left, result.right, result.top, result.bottom]
+        .iter()
+        .all(|v| v.is_finite() && *v >= 0.0)
+        .then_some(result)
+}
+
+fn viewer(
+    fields: &Value,
+    view: &Value,
+    with_camera: bool,
+    margins: Option<AnnotationCrop>,
+) -> Viewer {
     let bounded = fields.get("m_boundedSpace");
     let crop = bounded.and_then(|bounded| {
         let active = bounded.get("m_boundActive")?;
@@ -579,6 +671,15 @@ fn viewer(fields: &Value, view: &Value, with_camera: bool) -> Viewer {
     Viewer {
         crop_center: crop.map(|crop| crop.center()),
         crop,
+        annotation_crop_active: fields
+            .get("m_bAnnotationCropActive")
+            .and_then(Value::as_bool),
+        annotation_crop: margins.filter(|_| {
+            fields
+                .get("m_bAnnotationCropActive")
+                .and_then(Value::as_bool)
+                == Some(true)
+        }),
         reflected: fields.get("m_bReflected").and_then(Value::as_bool),
         camera: Camera::from(fields, view).filter(|_| with_camera),
         frame: bounded.and_then(|bounded| {

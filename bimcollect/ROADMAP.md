@@ -115,27 +115,28 @@ Initial target is high-confidence quantity extraction, not maximum coverage at a
 
 The fork was based on v0.31.0. Upstream is actively changing; re-check current issue status, relevant diffs, and release criteria before each milestone. Prefer small clean changes; integrate proven upstream fixes only after replaying fork regressions, rather than blind merges. Use [upstream issue tracker](https://github.com/DrunkOnJava/rvt-rs/issues), [upstream roadmap](https://github.com/DrunkOnJava/rvt-rs/blob/main/ROADMAP.md), and the checked-in clean-room evidence. Some issue bodies predate later fixes, so verify current behavior at the actual commit instead of treating old counts as current. Do not comment or assign work on upstream issues from this fork.
 
-**Next execution:** M8 adds independently measured opt-in 2024 native
-RoomElem closed-topology volumes, equal disjoint circular roofing profile
-areas, and Revit 2027 closed planar proxy surface areas across two pinned
-version controls. See [M8 results](benchmark-results/M8-RECOVERY-RESULTS.md)
-and [reproduction](benchmark-results/M8-REPRODUCE.md).
-Two trial producers for old wall rectangles and a compound cut floor are
-withheld: full physical native-shell witnesses exist but no new quantities
-were emitted in two actual integrated candidates. The exact refusal evidence
-is documented in [M8 deferred research](benchmark-results/M8-DEFERRED-RESEARCH.md).
-Investigate the old raw native mesh metadata and the three unbounded native
-cut-floor surfaces before another production recovery attempt.
+**Next execution:** M9 establishes a native versioned 2D view/sheet
+catalog and a conservative selected-plan section preview with linked
+element identities. See [M9 view results](benchmark-results/M9-VIEW-CATALOG-RESULTS.md),
+[reproduction](benchmark-results/M9-REPRODUCE.md) and
+[selected plan preview contract](SELECTED-PLAN-PREVIEW.md).
+Next, integrate the fork's pinned Linux converter as a separate test
+provider beside the existing BIMCollect RVT conversion workflow, once the
+test VPS is authorized and accessible. See
+[test VPS integration](TEST-VPS-INTEGRATION.md). No production switching
+or deployment before an independent test acceptance decision.
 
-Prioritize the separate native 2D view and sheet catalog milestone alongside
-remaining quantity gaps. Expose existing view metadata and sheet/viewport
-relationships through a stable versioned interface, then expand to actual
-selected-view geometry and annotations with independent Revit/PDF
-validation. Continue targeted wall location/gross/net semantics, shifted
-room topology, material-layer and door source selection evidence, supported
-version controls, and large-file performance independently. Preserve the
-user's local/private RVT data; private matched acceptance remains deferred.
-No bulk upstream merge: the [M6 comparison](benchmark-results/M6-UPSTREAM-PROBE-AGGREGATE.json)
-established regressions from blanket synchronization. Optional parallel
-partition scans, writer sharing, and per-face colors remain separate
-experiments.
+Maintain independent quantity research and source proof. M9 research
+identified the exact retired/unbounded native face metadata gates on
+2019/20 legacy walls and the layered housing floor. Scope any candidate
+exception to the measured native owner/class/release, exact graph
+provenance and complete native closed-shell proof; never silently discard
+unbounded/unsupported diagnostics. Potential 25 fields remain unpromoted
+until actual integrated CLI correctness and regression passes. Continue
+native per-view category/detail/template visibility and title-block
+metadata research, then accurate selected plans/sections/elevations and
+annotation drawing only with appropriate reference evidence. Actual printed
+sheet parity and full view-specific membership remain withheld.
+Optional parallel scans, writer sharing and per-face colors remain
+separate experiments. Private matched RVT/IFC acceptance is still
+deferred.
