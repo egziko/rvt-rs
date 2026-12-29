@@ -580,6 +580,27 @@ impl Fv {
         }
     }
 
+    /// Conservative cache weight, including shared names as if uniquely held.
+    /// This is a retention heuristic, not an allocator/RSS measurement.
+    pub(crate) fn retention_weight(&self) -> usize {
+        let base = 64usize;
+        match self {
+            Fv::Str(value) => base.saturating_add(value.len()),
+            Fv::Array(values) => values
+                .iter()
+                .fold(base, |n, v| n.saturating_add(v.retention_weight())),
+            Fv::Object(object) => object.iter().fold(base, |n, (name, v)| {
+                n.saturating_add(64)
+                    .saturating_add(name.len())
+                    .saturating_add(v.retention_weight())
+            }),
+            Fv::Pointer(values) => values
+                .iter()
+                .fold(base, |n, v| n.saturating_add(v.retention_weight())),
+            _ => base,
+        }
+    }
+
     /// How many values this holds, itself and everything inside it.
     pub fn node_count(&self) -> usize {
         1 + match self {

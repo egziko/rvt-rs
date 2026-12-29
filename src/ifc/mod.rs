@@ -80,6 +80,7 @@
 
 use crate::Result;
 
+pub mod bimcollect_takeoff;
 pub mod body_geometry;
 pub mod camera;
 pub mod category_map;
@@ -92,7 +93,6 @@ pub mod element_provenance;
 pub mod element_record_stages;
 pub mod entities;
 pub mod export_content;
-pub mod bimcollect_takeoff;
 pub mod export_decisions;
 mod export_pipeline;
 pub mod family_extrusions;
@@ -4058,13 +4058,11 @@ fn apply_partition_level_storeys(
     *building_storeys = storeys;
     // W7, RE-275: what each Level's own record gives its storey.
     *storey_properties = storey_properties::read(rf, &level_ids);
-    // The storeys' read is the export's last native extraction: a Revit 2015
-    // to 2023 file's named parameters made the first (#1237). The definition
-    // pass they shared is dropped so the rest of the export does not hold it.
-    // The project's display units come from that pass too, so they are read,
-    // and memoised, before it goes; read after, they walk the file again (#1816).
+    // The project's display units may come from the definition pass (#1816).
+    // Drop it here unless the scoped export experiment can reuse this exact
+    // registry during the later optional Revit property-set extraction.
     rf.project_units();
-    rf.forget_native_definitions();
+    rf.finish_storey_definitions();
     true
 }
 

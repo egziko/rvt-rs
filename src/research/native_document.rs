@@ -614,7 +614,36 @@ pub fn extract(
     options: &Options,
     emit: impl FnMut(Record) -> Result<()>,
 ) -> Result<Summary> {
-    let caller = std::panic::Location::caller();
+    extract_with_summary(file, options, true, std::panic::Location::caller(), emit)
+}
+
+/// Execute the same native record walk for callers that discard its Summary.
+/// The public extract API continues to materialize every definition field.
+#[track_caller]
+pub(crate) fn extract_without_summary(
+    file: &mut RevitFile,
+    options: &Options,
+    emit: impl FnMut(Record) -> Result<()>,
+) -> Result<()> {
+    let summarize_definitions =
+        !crate::perf_ablation::enabled(crate::perf_ablation::PARAMETER_CLONES);
+    extract_with_summary(
+        file,
+        options,
+        summarize_definitions,
+        std::panic::Location::caller(),
+        emit,
+    )
+    .map(drop)
+}
+
+fn extract_with_summary(
+    file: &mut RevitFile,
+    options: &Options,
+    summarize_definitions: bool,
+    caller: &'static std::panic::Location<'static>,
+    emit: impl FnMut(Record) -> Result<()>,
+) -> Result<Summary> {
     let pass = definition_pass(file, options, caller)?;
     // Started after the definitions, whose walk notes its own time when it
     // makes them: one walk is counted once.
@@ -661,15 +690,17 @@ pub fn extract(
         });
     let mut summary = extract_records(file, &nothing, false, definitions, needles.as_ref(), emit)?;
     note_walk("extract", caller, &nothing, &summary, started);
-    summary.parameter_binding_context = serde_json::json!({
-        "bindings": definitions.bindings,
-        "family_categories": definitions.family_categories,
-        "symbol_families": definitions.symbol_families,
-    });
-    summary.parameter_definitions = definitions.definitions.clone();
-    summary.unit_formats = definitions.unit_formats.clone();
-    summary.builtin_catalog_provenance = definitions.builtin_catalog_provenance.clone();
-    summary.definition_diagnostics = pass.diagnostics.clone();
+    if summarize_definitions {
+        summary.parameter_binding_context = serde_json::json!({
+            "bindings": definitions.bindings,
+            "family_categories": definitions.family_categories,
+            "symbol_families": definitions.symbol_families,
+        });
+        summary.parameter_definitions = definitions.definitions.clone();
+        summary.unit_formats = definitions.unit_formats.clone();
+        summary.builtin_catalog_provenance = definitions.builtin_catalog_provenance.clone();
+        summary.definition_diagnostics = pass.diagnostics.clone();
+    }
     Ok(summary)
 }
 
@@ -711,6 +742,32 @@ pub(crate) struct DefinitionPass {
     /// walk order ([`crate::native_project_units::units_of`]): the pass decodes
     /// every one a read of the units with the same budgets would (#1816).
     units: Vec<UnitsOutcome>,
+}
+
+impl DefinitionPass {
+    pub(crate) fn retention_weight(&self) -> usize {
+        let mut n = self.registry.retention_weight();
+        for diagnostic in self.diagnostics.values() {
+            n = n.saturating_add(256).saturating_add(diagnostic.capacity());
+        }
+        for outcome in &self.units {
+            n = n.saturating_add(256);
+            match outcome {
+                Err(message) => n = n.saturating_add(message.capacity()),
+                Ok((_, Some(units))) => {
+                    for (key, unit) in &units.specs {
+                        n = n
+                            .saturating_add(256)
+                            .saturating_add(key.capacity())
+                            .saturating_add(unit.unit.capacity())
+                            .saturating_add(unit.symbol.capacity());
+                    }
+                }
+                _ => {}
+            }
+        }
+        n
+    }
 }
 
 /// One `UnitsElem`'s [`crate::native_project_units::units_of`], its error

@@ -420,7 +420,7 @@ fn read_selected(
             );
             Ok(())
         };
-    native_document::extract(file, &options, |record| visit(&mut records, record))?;
+    native_document::extract_without_summary(file, &options, |record| visit(&mut records, record))?;
     if let Types::Values = types {
         // Only the types the elements name give them values: reading every
         // FamilySymbol and system type was most of this read on a Revit 2015
@@ -436,7 +436,9 @@ fn read_selected(
                 selected_ids: named,
                 ..options
             };
-            native_document::extract(file, &options, |record| visit(&mut records, record))?;
+            native_document::extract_without_summary(file, &options, |record| {
+                visit(&mut records, record)
+            })?;
         }
     }
     let mut result = ElementParameters::default();

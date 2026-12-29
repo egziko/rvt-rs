@@ -564,10 +564,18 @@ pub fn project_with_definitions(graph: &ObjectGraph, registry: &Registry) -> Res
         .iter()
         .filter_map(|id| registry.builtin_definitions.get(id).cloned())
         .collect();
-    result.parameter_definitions = ids
-        .iter()
-        .filter_map(|id| registry.definitions.get(id).cloned())
-        .collect();
+    // Family owners add definitions of declared custom parameters below.
+    // Do not deep-clone the local definitions twice when that final set
+    // has yet to be assembled. Keep the original path for ablation.
+    let defer_family_definitions =
+        crate::perf_ablation::enabled(crate::perf_ablation::PARAMETER_CLONES)
+            && matches!(root.class_name.as_str(), "FamilyInstance" | "FamilySymbol");
+    if !defer_family_definitions {
+        result.parameter_definitions = ids
+            .iter()
+            .filter_map(|id| registry.definitions.get(id).cloned())
+            .collect();
+    }
     let root = &graph.objects[0];
     let owner_field = match root.class_name.as_str() {
         "Family" => Some("m_familyParams"),
@@ -701,17 +709,26 @@ pub fn project_with_definitions(graph: &ObjectGraph, registry: &Registry) -> Res
             }
         }
         result.declared_custom_parameters = states.into_values().collect();
-        let ids: std::collections::BTreeSet<_> = result
-            .parameter_definitions
-            .iter()
-            .map(|definition| definition.parameter_id)
-            .chain(
-                result
-                    .declared_custom_parameters
-                    .iter()
-                    .map(|state| state.parameter_id),
-            )
-            .collect();
+        let mut ids: std::collections::BTreeSet<_> = if defer_family_definitions {
+            // Map to the definition's own ID, not the map key, just as
+            // the initial cloned Vec would have done.
+            ids.iter()
+                .filter_map(|id| registry.definitions.get(id))
+                .map(|definition| definition.parameter_id)
+                .collect()
+        } else {
+            result
+                .parameter_definitions
+                .iter()
+                .map(|definition| definition.parameter_id)
+                .collect()
+        };
+        ids.extend(
+            result
+                .declared_custom_parameters
+                .iter()
+                .map(|state| state.parameter_id),
+        );
         result.parameter_definitions = ids
             .iter()
             .filter_map(|id| registry.definitions.get(id).cloned())

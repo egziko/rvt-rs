@@ -817,11 +817,21 @@ pub fn run_export_with_limits_and_control(
     // file, and the diagnostics report every stop it holds (#1833): a step
     // that reads back what an earlier export memoised stops nowhere itself.
     let stops = crate::budget::Notes::open();
+    rf.begin_export_definition_retention(retain_export_definitions(options));
     let run = run_export_steps(rf, options, limits, control);
+    // In particular, release on cancellation and all ordinary error returns.
+    rf.end_export_definition_retention();
     rf.keep_budget_stops(stops.close());
     let mut run = run?;
     super::record_work_budget_stops(&mut run.diagnostics, rf.budget_stops());
     Ok(run)
+}
+
+fn retain_export_definitions(options: &ExportOptions) -> bool {
+    options.kind == ExportKind::Document
+        && options.revit_property_sets
+        && !options.element_provenance
+        && crate::perf_ablation::enabled(crate::perf_ablation::DEFINITIONS)
 }
 
 /// [`run_export_with_limits_and_control`]'s steps.
@@ -1206,6 +1216,11 @@ fn run_export_steps(
         }
     }
 
+    // Placement can request the same definition registry next. Otherwise
+    // release it now, before finishing the property-set timing stage.
+    if retain_export_definitions(options) && !options.revit_set_placement {
+        rf.forget_native_definitions();
+    }
     finish_stage("revit_parameter_sets");
     if options.revit_set_placement {
         match super::revit_set_placement::attach(rf, &mut model) {
@@ -1227,6 +1242,9 @@ fn run_export_steps(
                     error: format!("{error:#}"),
                 });
             }
+        }
+        if retain_export_definitions(options) {
+            rf.forget_native_definitions();
         }
     }
 

@@ -248,6 +248,92 @@ pub fn binding_context_fields(class: &str) -> Option<&'static [&'static str]> {
 }
 
 impl Registry {
+    /// Extra retention is limited by an intentionally pessimistic weight
+    /// of the registry's owned data. Include map nodes, string capacities,
+    /// nested values, and the sealed binding index.
+    pub(crate) fn retention_weight(&self) -> usize {
+        let mut n = 4096usize;
+        let mut charge = |amount: usize| n = n.saturating_add(amount);
+        for def in self.definitions.values() {
+            charge(1024);
+            for value in [
+                &def.definition_class,
+                &def.owner_class,
+                &def.caption,
+                &def.unit_resolution,
+            ] {
+                charge(value.capacity());
+            }
+            for value in [
+                &def.type_id,
+                &def.spec_type_id,
+                &def.group_type_id,
+                &def.unit_type_id,
+                &def.shared_guid,
+                &def.storage_type,
+            ]
+            .into_iter()
+            .flatten()
+            {
+                charge(value.capacity());
+            }
+            charge(def.definition_fields.retention_weight());
+            if let Some(value) = &def.unit_format_fields {
+                charge(value.retention_weight());
+            }
+            for (name, value) in &def.owner_fields {
+                charge(256);
+                charge(name.capacity());
+                charge(value.retention_weight());
+            }
+        }
+        for def in self.builtin_definitions.values() {
+            charge(1024);
+            for value in [
+                &def.caption,
+                &def.storage_type,
+                &def.spec_type_id,
+                &def.group_type_id,
+                &def.unit_resolution,
+                &def.definition_evidence,
+                &def.caption_locale,
+            ] {
+                charge(value.capacity());
+            }
+            if let Some(value) = &def.unit_type_id {
+                charge(value.capacity());
+            }
+            if let Some(value) = &def.unit_format_fields {
+                charge(value.retention_weight());
+            }
+        }
+        for (key, value) in &self.unit_formats {
+            charge(256);
+            charge(key.capacity());
+            charge(value.retention_weight());
+        }
+        if let Some(value) = &self.builtin_catalog_provenance {
+            charge(value.retention_weight());
+        }
+        for count in [
+            self.bindings.len(),
+            self.family_categories.len(),
+            self.symbol_families.len(),
+        ] {
+            charge(count.saturating_mul(256));
+        }
+        if let Some(sealed) = &self.sealed {
+            for entry in sealed.values() {
+                charge(256);
+                charge(match entry {
+                    Ok(ids) => ids.capacity().saturating_mul(size_of::<i64>()),
+                    Err(message) => message.capacity(),
+                });
+            }
+        }
+        n
+    }
+
     /// Retain only the native links needed to resolve category bindings. All IDs
     /// must come from the same current document namespace as the definitions.
     ///

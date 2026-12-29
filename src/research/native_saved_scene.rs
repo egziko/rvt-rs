@@ -706,6 +706,68 @@ fn batch_end(named: &[Named], start: usize, sizes: &BTreeMap<u64, usize>, budget
     }
     end
 }
+/// Bound the number of oversized singleton batches that can share one graph
+/// closure. Their meshes will still be built and delivered one at a time.
+const OVERWEIGHT_BATCH_OWNERS: usize = 32;
+
+/// Extend only an oversized singleton with adjacent owners having the exact
+/// same full reference vector. Comparing `Named::2` alone is insufficient:
+/// it excludes references to other owners, which can name further symbols.
+/// Identical full references make the shared closure identical, so the
+/// largest indivisible graph is held once rather than read for every owner.
+/// Exact vector equality is deliberately stricter than set equality and
+/// avoids allocating another potentially large reference set.
+fn extend_overweight_batch(
+    named: &[Named],
+    start: usize,
+    end: usize,
+    sizes: &BTreeMap<u64, usize>,
+    owner_references: &BTreeMap<u64, Vec<u64>>,
+    budget: usize,
+) -> usize {
+    if end != start.saturating_add(1) {
+        return end;
+    }
+    let Some((_, id, own)) = named.get(start) else {
+        return end;
+    };
+    let bytes = own.iter().fold(0usize, |bytes, symbol| {
+        bytes.saturating_add(sizes.get(symbol).copied().unwrap_or(0))
+    });
+    if bytes <= budget {
+        return end;
+    }
+    let Some(references) = owner_references.get(id) else {
+        return end;
+    };
+    let mut extended = end;
+    while extended.saturating_sub(start) < OVERWEIGHT_BATCH_OWNERS {
+        let Some((_, other_id, other_own)) = named.get(extended) else {
+            break;
+        };
+        if own != other_own || owner_references.get(other_id) != Some(references) {
+            break;
+        }
+        extended += 1;
+    }
+    extended
+}
+
+/// The public/default reader never consults this separate experiment switch.
+fn overweight_batches_enabled() -> bool {
+    #[cfg(feature = "unstable-research")]
+    {
+        matches!(
+            std::env::var("RVT_PERF_OVERWEIGHT_BATCHES").as_deref(),
+            Ok("1")
+        )
+    }
+    #[cfg(not(feature = "unstable-research"))]
+    {
+        false
+    }
+}
+
 /// Adds to `wanted` the shared symbols named by `ids` that no read has asked
 /// for yet. An id that is an owner is not read again: the references of its
 /// own graph (`owner_references`) are followed instead, once, and so on through
@@ -987,11 +1049,50 @@ pub(crate) fn extract_in_batches_with_recovery(
             .flat_map(|(_, _, own)| own.iter().copied())
             .collect(),
     )?;
+    // Keep only successful shared symbol graphs from the previous batch.
+    // Never reuse a graph across an extraction, file, or decode options.
+    // Value-source recording must still visit the original bytes.
+    let reuse_symbols = crate::perf_ablation::enabled(crate::perf_ablation::SYMBOLS)
+        && !file.recording_value_sources()
+        && opts.selected_classes.is_empty();
+    // The grouped path changes the number of native reads. Preserve the old
+    // provenance/class-selection paths, and enable only by explicit opt-in.
+    let merge_overweight = overweight_batches_enabled()
+        && !file.recording_value_sources()
+        && opts.selected_classes.is_empty();
+    let mut previous_shared = BTreeMap::<u64, Record>::new();
     let mut next = 0;
     let mut freeing: Option<std::thread::JoinHandle<()>> = None;
     while next < named.len() {
         control.check()?;
-        let end = batch_end(&named, next, &sizes, BATCH_BODY_BUDGET);
+        let original_end = batch_end(&named, next, &sizes, BATCH_BODY_BUDGET);
+        let end = if merge_overweight {
+            extend_overweight_batch(
+                &named,
+                next,
+                original_end,
+                &sizes,
+                &owner_references,
+                BATCH_BODY_BUDGET,
+            )
+        } else {
+            original_end
+        };
+        let combined_overweight = end > original_end;
+        if combined_overweight {
+            native_document::note_event(
+                "overweight graphics closures grouped",
+                std::panic::Location::caller(),
+            );
+            // Each extra owner would have formed a singleton batch. Counting
+            // these events in the ledger gives the exact number coalesced.
+            for _ in original_end..end {
+                native_document::note_event(
+                    "overweight singleton batch avoided",
+                    std::panic::Location::caller(),
+                );
+            }
+        }
         let ids: Vec<u64> = named[next..end].iter().map(|(_, id, _)| *id).collect();
         next = end;
         // The last batch's graphs are gone before these are read.
@@ -1040,14 +1141,39 @@ pub(crate) fn extract_in_batches_with_recovery(
             attempted.extend(&wanted);
             opts.selected_ids = std::mem::take(&mut wanted);
             let mut found = Vec::new();
-            native_document::extract_graphs(file, &opts, |r| {
-                found.extend(instance_symbols(&r));
-                ensure!(
-                    shared.insert(r.identity.element_id, r).is_none(),
-                    "duplicate shared graphics owner"
-                );
-                Ok(())
-            })?;
+            if reuse_symbols {
+                let before = opts.selected_ids.len();
+                opts.selected_ids.retain(|id| {
+                    if let Some(record) = previous_shared.remove(id) {
+                        found.extend(instance_symbols(&record));
+                        shared.insert(*id, record);
+                        false
+                    } else {
+                        true
+                    }
+                });
+                if opts.selected_ids.len() < before {
+                    native_document::note_event(
+                        if opts.selected_ids.is_empty() {
+                            "shared symbol walk avoided"
+                        } else {
+                            "shared symbols partially reused"
+                        },
+                        std::panic::Location::caller(),
+                    );
+                }
+            }
+            // An empty id selection would mean *all* records.
+            if !opts.selected_ids.is_empty() {
+                native_document::extract_graphs(file, &opts, |r| {
+                    found.extend(instance_symbols(&r));
+                    ensure!(
+                        shared.insert(r.identity.element_id, r).is_none(),
+                        "duplicate shared graphics owner"
+                    );
+                    Ok(())
+                })?;
+            }
             // A symbol that names an owner whose graph was freed with an
             // earlier batch (no owner names it, so it was not kept): the mesh
             // looks it up among the shared records, so it is read again.
@@ -1064,16 +1190,23 @@ pub(crate) fn extract_in_batches_with_recovery(
                 &mut wanted,
             );
         }
-        let elements = mesh_elements(
-            &ids,
-            Records {
-                owners: &owners,
-                shared: &shared,
-            },
-            &run,
-        )?;
-        for element in elements {
-            visit(element)?;
+        // Preserve singleton mesh/output staging and callback order for the
+        // combined oversized batches. Their owner graphs were already held
+        // before the batch; keep them until the closure is finished, since
+        // a shared symbol can name one of these owners in a cycle.
+        let mesh_chunk = if combined_overweight { 1 } else { ids.len() };
+        for chunk in ids.chunks(mesh_chunk) {
+            let elements = mesh_elements(
+                chunk,
+                Records {
+                    owners: &owners,
+                    shared: &shared,
+                },
+                &run,
+            )?;
+            for element in elements {
+                visit(element)?;
+            }
         }
         // The batch's owners are meshed: their graphs go with its symbols,
         // those another owner names excepted.
@@ -1082,11 +1215,57 @@ pub(crate) fn extract_in_batches_with_recovery(
             .filter(|id| !named_owners.contains(*id))
             .filter_map(|id| owners.remove(id))
             .collect();
+        // Charge graph fields and lookup tables, not only compressed body size.
+        // Old entries not used by this batch are discarded; cap the retained
+        // set even if one batch exceeds the original body-byte budget.
+        let unused = std::mem::take(&mut previous_shared);
+        if reuse_symbols && next < named.len() {
+            const RETAINED_WEIGHT_LIMIT: usize = 32 * 1024 * 1024;
+            let mut weight = 0usize;
+            let retain: Vec<_> = shared
+                .iter()
+                .filter_map(|(&id, record)| {
+                    if owner_references.contains_key(&id)
+                        || record.saved_metadata.is_some()
+                        || record.body.is_some()
+                        || record.status != "complete_bounded_graph"
+                    {
+                        return None;
+                    }
+                    let graph = record.graph.as_ref()?;
+                    let mut cost = 4096usize
+                        .saturating_add(record.identity.raw_fields.capacity().saturating_mul(4));
+                    // Include generous per-edge/object costs for lazy pointer indexes.
+                    cost = cost.saturating_add(graph.edges.capacity().saturating_mul(256));
+                    cost = cost.saturating_add(graph.objects.capacity().saturating_mul(256));
+                    for object in &graph.objects {
+                        cost = cost
+                            .saturating_add(object.class_name.capacity())
+                            .saturating_add(object.fields.retention_weight());
+                        if cost > RETAINED_WEIGHT_LIMIT {
+                            return None;
+                        }
+                    }
+                    let total = weight.saturating_add(cost);
+                    if total > RETAINED_WEIGHT_LIMIT {
+                        return None;
+                    }
+                    weight = total;
+                    Some(id)
+                })
+                .collect();
+            for id in retain {
+                if let Some(record) = shared.remove(&id) {
+                    previous_shared.insert(id, record);
+                }
+            }
+        }
         // Freeing the decoded graphs takes seconds on large models: do it
         // aside where there are threads.
         if workers() > 1 {
             freeing = Some(std::thread::spawn(move || {
                 drop(shared);
+                drop(unused);
                 drop(meshed);
             }));
         }
@@ -1117,6 +1296,56 @@ mod tests {
         let weights = sizes(&[(1, 5_000), (2, 5_000)]);
         assert_eq!(batch_end(&named, 0, &weights, 100), 1);
         assert_eq!(batch_end(&named, 1, &weights, 100), 2);
+    }
+
+    #[test]
+    fn oversized_adjacent_owners_share_only_identical_full_references() {
+        let named = [
+            owner(10, &[1]),
+            owner(11, &[1]),
+            owner(12, &[1]),
+            owner(13, &[2]),
+        ];
+        let weights = sizes(&[(1, 5_000), (2, 5_000)]);
+        // 99 and 98 are other owners' ids; they were excluded from Named's
+        // shared-symbol sets. Identical sets of direct symbols alone do not
+        // make owners 11 and 12's full reference closure identical.
+        let references = BTreeMap::from([
+            (10, vec![1, 99]),
+            (11, vec![1, 99]),
+            (12, vec![1, 98]),
+            (13, vec![2]),
+        ]);
+        let end = batch_end(&named, 0, &weights, 100);
+        assert_eq!(end, 1);
+        assert_eq!(
+            extend_overweight_batch(&named, 0, end, &weights, &references, 100),
+            2
+        );
+        assert_eq!(
+            extend_overweight_batch(&named, 2, 3, &weights, &references, 100),
+            3
+        );
+    }
+
+    #[test]
+    fn overweight_extension_is_bounded_and_leaves_normal_batches_alone() {
+        let named: Vec<_> = (100..100 + OVERWEIGHT_BATCH_OWNERS as u64 + 5)
+            .map(|id| owner(id, &[7]))
+            .collect();
+        let references = named.iter().map(|(_, id, _)| (*id, vec![7])).collect();
+        let weights = sizes(&[(7, 500)]);
+        let end = batch_end(&named, 0, &weights, 100);
+        assert_eq!(
+            extend_overweight_batch(&named, 0, end, &weights, &references, 100),
+            OVERWEIGHT_BATCH_OWNERS
+        );
+        let normal_end = batch_end(&named, 0, &weights, 500);
+        assert_eq!(normal_end, named.len());
+        assert_eq!(
+            extend_overweight_batch(&named, 0, normal_end, &weights, &references, 500),
+            named.len()
+        );
     }
 
     #[test]

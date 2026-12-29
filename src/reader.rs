@@ -290,6 +290,8 @@ pub struct RevitFile {
         crate::native_document::DefinitionKey,
         Arc<crate::native_document::DefinitionPass>,
     )>,
+    // Experimental: extend the single definition slot across the geometry stage.
+    retain_export_definitions: bool,
     /// Memoised index of every native record's partitions, one for each
     /// channel a pass reads alone (#1032): each native pass walked every
     /// partition again to find its records. 102 holds the elements' records,
@@ -621,6 +623,7 @@ impl RevitFile {
             native_preamble: None,
             native_preamble_deferred: 0,
             native_definitions: None,
+            retain_export_definitions: false,
             native_record_indexes: BTreeMap::new(),
             mullion_kept_ends: None,
             mullion_axes: None,
@@ -1280,6 +1283,43 @@ impl RevitFile {
                 std::panic::Location::caller(),
             );
         }
+    }
+
+    /// Scope the optional retention to one export, not the file lifetime.
+    /// Clear a stale scope if a prior export unwound instead of returning.
+    /// An ordinary export with retention off leaves the existing cache alone.
+    pub(crate) fn begin_export_definition_retention(&mut self, retain: bool) {
+        if self.retain_export_definitions {
+            self.forget_native_definitions();
+        }
+        self.retain_export_definitions = retain;
+    }
+
+    /// Release the scoped registry on any ordinary export return.
+    #[track_caller]
+    pub(crate) fn end_export_definition_retention(&mut self) {
+        if std::mem::take(&mut self.retain_export_definitions) {
+            self.forget_native_definitions();
+        }
+    }
+
+    /// Same-key reuse is still enforced by native_definitions(). Only retain
+    /// an already populated, conservatively weighted small registry.
+    pub(crate) fn finish_storey_definitions(&mut self) {
+        const MAX_RETAINED_WEIGHT: usize = 32 * 1024 * 1024;
+        if self.retain_export_definitions
+            && self
+                .native_definitions
+                .as_ref()
+                .is_some_and(|(_, pass)| pass.retention_weight() <= MAX_RETAINED_WEIGHT)
+        {
+            crate::native_document::note_event(
+                "definitions retained for properties",
+                std::panic::Location::caller(),
+            );
+            return;
+        }
+        self.forget_native_definitions();
     }
 
     /// Whether a parameter-definition pass is held, under any key.

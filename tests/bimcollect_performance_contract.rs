@@ -92,3 +92,52 @@ fn step_guard_still_refuses_nonfinite_numbers_but_not_strings() {
         assert!(write_step_to(&model, &options, Vec::new()).is_err());
     }
 }
+
+/// Exercise the actual export cancellation boundary after the storeys' pass
+/// retained a registry. Run with mask 32 or 96 and the public room/door
+/// fixture (or a model with a saved-graphics phase).
+#[cfg(feature = "unstable-research")]
+#[test]
+fn retained_definitions_are_dropped_on_cancelled_export() {
+    use rvt::control::{CancelToken, Stage, WalkerControl};
+    use rvt::ifc::{
+        ExportOptions, ExportQualityMode, SavedMeshChoice, run_export_with_limits_and_control,
+    };
+    use rvt::research::native_document::{record_passes, take_passes};
+    use rvt::walker::WalkerLimits;
+
+    let Ok(path) = std::env::var("RVT_PERF_CANCEL_FIXTURE") else {
+        eprintln!("provide RVT_PERF_CANCEL_FIXTURE to run the real-file test");
+        return;
+    };
+    let mut file = rvt::RevitFile::open(path).unwrap();
+    let options = ExportOptions::default()
+        .with_mode(ExportQualityMode::Geometry)
+        .with_revit_property_sets(true)
+        .with_saved_meshes(SavedMeshChoice::All);
+    let token = CancelToken::new();
+    let cancel = token.clone();
+    let control = WalkerControl::new()
+        .with_cancel(token)
+        .with_progress(move |event| {
+            if event.stage == Stage::SavedGraphics {
+                cancel.cancel();
+            }
+        });
+    record_passes();
+    let result =
+        run_export_with_limits_and_control(&mut file, &options, WalkerLimits::default(), &control);
+    let ledger = take_passes();
+    assert!(matches!(result, Err(rvt::Error::Cancelled)));
+    let retained = ledger
+        .iter()
+        .position(|pass| pass.kind == "definitions retained for properties")
+        .expect("fixture/mask must retain definitions before cancellation");
+    assert!(
+        ledger[retained + 1..].iter().any(|pass| {
+            pass.kind == "definitions dropped"
+                && pass.caller.file().ends_with("ifc/export_pipeline.rs")
+        }),
+        "cancelled export did not release the retained registry"
+    );
+}

@@ -5,6 +5,9 @@ pub(crate) const SLICE: u8 = 2;
 pub(crate) const TAGS: u8 = 4;
 pub(crate) const POST: u8 = 8;
 pub(crate) const INDEX: u8 = 16;
+pub(crate) const DEFINITIONS: u8 = 32;
+pub(crate) const SYMBOLS: u8 = 64;
+pub(crate) const PARAMETER_CLONES: u8 = 128;
 const DEFAULT_MASK: u8 = SCAN | SLICE | TAGS | POST;
 
 #[inline]
@@ -17,7 +20,6 @@ pub(crate) fn enabled(bit: u8) -> bool {
             std::env::var("RVT_PERF_ABLATION")
                 .ok()
                 .and_then(|value| value.parse::<u8>().ok())
-                .filter(|value| *value <= 31)
                 .unwrap_or(DEFAULT_MASK)
         }) & bit
             != 0

@@ -4,7 +4,9 @@
 Build one binary: cargo build --locked --profile ci --features unstable-research --bin rvt-ifc.
 Masks: 0 prior baseline, 1 vectorized gzip markers, 2 slice DEFLATE,
 4 dense tags, 8 deferred/guard/worker improvements, 16 indexed native selection
-and route caching. Sum bits to test combinations. Default research mask is 15.
+and route caching, 32 scoped definition retention, 64 adjacent shared-symbol cache.
+128 eliminates redundant parameter definition cloning. Sum bits to test combinations.
+Default research mask is 15.
 """
 import argparse
 import collections
@@ -20,14 +22,18 @@ def digest(path):
     with path.open('rb') as stream:
         return hashlib.file_digest(stream,'sha256').hexdigest()
 
-def run(binary, input_path, mask, out):
+def run(binary, input_path, mask, out, properties=True, provenance=False, placement=False, overweight=False):
     out.mkdir(parents=True, exist_ok=False)
     ifc = out / 'model.ifc'
     diag = out / 'diagnostics.json'
     takeoff = out / 'takeoff.json'
-    cmd = [str(binary), str(input_path), '-o', str(ifc), '--mode','geometry','--revit-property-sets',
+    cmd = [str(binary), str(input_path), '-o', str(ifc), '--mode','geometry',
            '--diagnostics',str(diag),'--takeoff-report',str(takeoff),'--profile-timings','--profile-native-passes']
-    env = dict(os.environ, SOURCE_DATE_EPOCH='946684800', RVT_PERF_ABLATION=str(mask))
+    if properties: cmd.append('--revit-property-sets')
+    if placement: cmd.append('--revit-set-placement')
+    if provenance: cmd.append('--element-provenance')
+    env = dict(os.environ, SOURCE_DATE_EPOCH='946684800', RVT_PERF_ABLATION=str(mask),
+               RVT_PERF_OVERWEIGHT_BATCHES='1' if overweight else '0')
     start=time.monotonic()
     with (out/'cli.log').open('wb') as log:
         with subprocess.Popen(cmd,stdout=log,stderr=subprocess.STDOUT,env=env) as p:
@@ -51,6 +57,7 @@ def run(binary, input_path, mask, out):
         if walk['kind']!='definitions made': repeated[walk['selection']].append(walk)
     return {'mask':mask,'seconds':seconds,'cpu_seconds':usage.ru_utime+usage.ru_stime,'peak_rss_kib':usage.ru_maxrss,
             'sha256':{x.name:digest(x) for x in (ifc,diag,takeoff)},'stages_ms':timings,
+            'native_events':dict(collections.Counter(x['kind'] for x in passes)),
             'native_walks':len(walks),'native_walk_ms':sum(x['ms'] for x in walks),
             'native_inflated_bytes':sum(x['inflated_bytes'] for x in walks),
             'native_top_sources': sorted(({'source':k,**v} for k,v in by_source.items()),key=lambda x:x['ms'],reverse=True),
@@ -63,21 +70,26 @@ def main():
     ap.add_argument('--binary',type=Path,required=True)
     ap.add_argument('--out-dir',type=Path,required=True)
     ap.add_argument('--masks',type=int,nargs='+',required=True)
+    ap.add_argument('--no-properties', action='store_true')
+    ap.add_argument('--provenance', action='store_true')
+    ap.add_argument('--revit-set-placement', action='store_true')
+    ap.add_argument('--overweight-batches', action='store_true')
     ap.add_argument('rvt',type=Path)
     args=ap.parse_args()
-    if any(not 0<=m<=31 for m in args.masks): ap.error('Masks must be 0..31')
+    if any(not 0<=m<=255 for m in args.masks): ap.error('Masks must be 0..255')
     out=args.out_dir.resolve()
     out.mkdir(parents=True,exist_ok=False)
     source=args.rvt.resolve(); binary=args.binary.resolve()
     samples=[]
     expected=None
     for i,mask in enumerate(args.masks):
-        row=run(binary,source,mask,out/f'{i:02}-{mask}')
+        row=run(binary,source,mask,out/f'{i:02}-{mask}', not args.no_properties,args.provenance,args.revit_set_placement,args.overweight_batches)
         if expected is None: expected=row['sha256']
         row['byte_identical']=row['sha256']==expected
         samples.append(row)
         (out/'summary.json').write_text(json.dumps({'fixture':source.name,'rvt_bytes':source.stat().st_size,
-            'rvt_sha256':digest(source),'samples':samples},indent=2)+'\n',encoding='utf8')
+            'rvt_sha256':digest(source),'options':{'properties':not args.no_properties,
+                'provenance':args.provenance,'placement':args.revit_set_placement,'overweight_batches':args.overweight_batches},'samples':samples},indent=2)+'\n',encoding='utf8')
         print(f'{source.name}: mask {mask}: {row["seconds"]:.3f}s, {row["native_walks"]} native walks, exact={row["byte_identical"]}',flush=True)
         if not row['byte_identical']: raise RuntimeError('Artifact mismatch')
 if __name__=='__main__': main()
