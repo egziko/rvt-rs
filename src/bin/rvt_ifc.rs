@@ -49,6 +49,7 @@ impl From<CliExportQualityMode> for ExportQualityMode {
     after_help = "Examples:\n  \
         rvt-ifc model.rvt                     writes model.ifc next to the input\n  \
         rvt-ifc model.rvt -o out.ifc --diagnostics out.diagnostics.json\n  \
+        rvt-ifc model.rvt -o out.ifc --color-report out.colors.json   native material and element color evidence\n  \
         rvt-ifc model.rvt --diagnostics out.diagnostics.json --anonymize   to post publicly\n  \
         rvt-ifc model.rvt --diagnostics out.diagnostics.json --element-provenance   list where each element was read from\n  \
         rvt-ifc model.rvt --diagnostics out.diagnostics.json --export-decisions   list why each element was left out\n  \
@@ -177,6 +178,11 @@ struct Args {
     /// Write a BIMCollect estimating evidence JSON sidecar; preserves IFC Qto.
     #[arg(long, value_name = "PATH", conflicts_with_all = ["placeholder", "diagnostic_proxies", "no_base_quantities", "anonymize"])]
     takeoff_report: Option<PathBuf>,
+    /// Write a BIMCollect native material/element color evidence JSON sidecar.
+    /// Includes project material names and IDs; not anonymized. Does not
+    /// alter IFC geometry, quantities, or material associations.
+    #[arg(long, value_name = "PATH", conflicts_with_all = ["placeholder", "diagnostic_proxies", "anonymize"])]
+    color_report: Option<PathBuf>,
     /// Leave out the reinforcing bars and the groups that hold them. A structural model can
     /// have more bars than everything else together, so without them the file is a good deal
     /// smaller, for a check that needs none. How many elements were left out is in the
@@ -354,6 +360,9 @@ fn run(args: Args) -> anyhow::Result<()> {
             }
         }
     }
+    if let Some(report) = &args.color_report {
+        check_color_paths(&args, &out_path, report)?;
+    }
     let profile_start = args.profile_timings.then(std::time::Instant::now);
     let mut rf = RevitFile::open_with_limits(
         &args.input,
@@ -425,6 +434,17 @@ fn run(args: Args) -> anyhow::Result<()> {
 
     warn_about_export_quality(&diagnostics);
 
+    // Only the opt-in sidecar consults native material/color evidence. Do so
+    // after the normal quality gate and before releasing the reader's caches.
+    let color_report = args.color_report.as_ref().map(|_| {
+        let start = args.profile_timings.then(std::time::Instant::now);
+        let report = rvt::ifc::bimcollect_colors::report(&mut rf, &model);
+        if let Some(start) = start {
+            profile.insert("color_report", start.elapsed().as_secs_f64() * 1000.0);
+        }
+        report
+    });
+
     let writer_start = args.profile_timings.then(std::time::Instant::now);
     let options = StepOptions { timestamp };
     // The witness observation reads the text back; otherwise it is written as
@@ -491,6 +511,15 @@ fn run(args: Args) -> anyhow::Result<()> {
             path.display()
         );
     }
+    if let (Some(path), Some(report)) = (&args.color_report, &color_report) {
+        let json = serde_json::to_vec_pretty(report)?;
+        write_whole(path, &json)?;
+        eprintln!(
+            "rvt-ifc: wrote color evidence {} bytes to {}",
+            json.len(),
+            path.display()
+        );
+    }
     if let (Some(observation_path), Some(step)) = (&args.observation, &observed_step) {
         write_observation(
             observation_path,
@@ -518,6 +547,80 @@ fn run(args: Args) -> anyhow::Result<()> {
         );
         profile.insert("total", total.elapsed().as_secs_f64() * 1000.0);
         eprintln!("rvt-ifc-profile: {}", serde_json::to_string(&profile)?);
+    }
+    Ok(())
+}
+
+/// With a color report every output must have its own destination, including
+/// the scratch files used by the atomic writers. Run before opening the input
+/// so even aliasing paths to a not-yet-created output cannot lead to writes.
+fn check_color_paths(
+    args: &Args,
+    out: &std::path::Path,
+    report: &std::path::Path,
+) -> anyhow::Result<()> {
+    let partial = |path: &std::path::Path| {
+        let mut name = path.as_os_str().to_owned();
+        name.push(".partial");
+        PathBuf::from(name)
+    };
+    let mut paths = vec![
+        ("input", args.input.clone()),
+        ("IFC", out.to_owned()),
+        ("IFC partial", partial(out)),
+        ("color report", report.to_owned()),
+        ("color report partial", partial(report)),
+    ];
+    if let Some(path) = &args.takeoff_report {
+        paths.push(("takeoff report", path.clone()));
+        paths.push(("takeoff report partial", partial(path)));
+    }
+    if let Some(path) = &args.diagnostics {
+        paths.push(("diagnostics", path.clone()));
+    }
+    if let Some(path) = &args.observation {
+        paths.push(("observation", path.clone()));
+    }
+    let normal = |p: &std::path::Path| {
+        p.parent()
+            .and_then(|parent| {
+                std::fs::canonicalize(if parent.as_os_str().is_empty() {
+                    std::path::Path::new(".")
+                } else {
+                    parent
+                })
+                .ok()
+            })
+            .and_then(|parent| p.file_name().map(|name| parent.join(name)))
+    };
+    for (i, (name, path)) in paths.iter().enumerate() {
+        // A pre-existing scratch path may be a symlink or hard link to an
+        // unrelated file. Do not truncate it; use another output destination.
+        if name.ends_with(" partial") && std::fs::symlink_metadata(path).is_ok() {
+            anyhow::bail!(
+                "{name} already exists; choose an unused output path when using --color-report"
+            );
+        }
+        if std::fs::symlink_metadata(path).is_ok_and(|info| info.file_type().is_symlink()) {
+            // Direct writers (diagnostics/observation) follow links, too. An
+            // unresolved link may alias an output that is created later in
+            // this run, so fail closed if its destination cannot be checked.
+            if std::fs::canonicalize(path).is_err() {
+                anyhow::bail!(
+                    "{name} must not be an unresolved symbolic link when using --color-report"
+                );
+            }
+        }
+        for (other_name, other) in &paths[..i] {
+            if path == other
+                || rvt::cli::same_file(path, other)
+                || normal(path).zip(normal(other)).is_some_and(|(a, b)| a == b)
+            {
+                anyhow::bail!(
+                    "--color-report requires distinct paths: {name} conflicts with {other_name}"
+                );
+            }
+        }
     }
     Ok(())
 }

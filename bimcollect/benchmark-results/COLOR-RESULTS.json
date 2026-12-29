@@ -1,0 +1,1113 @@
+{
+  "base_commit": "bc601055ec952a386a1b3ee225ae4585eb4c993c",
+  "compiler": "Rust 1.101.0 Linux x86_64 locked ci default features",
+  "ifcopenshell": "0.9.0.post1",
+  "source_date_epoch": 946684800,
+  "timings_and_hashes": [
+    {
+      "fixture": "01_Walls.rvt",
+      "rvt_sha256": "c2c8bfab7df21f36b775e0f91b462374583d84c0e23f87cf1a73d0edca5d175a",
+      "reference_sha256": "ccc171c97b1dc82492e44e7bd0cbdf021fe15e0d2a84c46fdb07262f275f9572",
+      "runs": [
+        {
+          "enabled": false,
+          "seconds": 0.17709768599991094,
+          "cpu_seconds": 0.177538,
+          "peak_rss_kib": 30268,
+          "sha256": {
+            "model.ifc": "4fd0871d004e8dc4fe95e76d27101d4f685978b405a84a1cad5a5ce945182577",
+            "diagnostics.json": "a3b2e2d7a3af10c3aea87b133494ed0fe0631c5e066fb0e6fea77b983733f5a7",
+            "takeoff.json": "31a99da4158de3fea7cd56fc87aad59369d411bbb30ea3b45d2c35efb96d986d"
+          },
+          "stages_ms": {
+            "build_takeoff_report": 0.023812,
+            "collect_takeoff": 0.019004,
+            "decode_and_build": 151.723715,
+            "element_provenance": 0.000241,
+            "export_total": 168.26586700000001,
+            "finalize_model": 0.002672,
+            "initialize_export": 0.001857,
+            "open": 1.095116,
+            "options_setup": 0.000891,
+            "post_mesh_geometry": 0.013379,
+            "pre_mesh_geometry": 0.014955,
+            "revit_parameter_sets": 10.185157,
+            "saved_meshes": 6.254146,
+            "sidecars_and_summary": 0.22987,
+            "step_writer": 3.52959,
+            "total": 173.19039899999999
+          }
+        },
+        {
+          "enabled": true,
+          "seconds": 0.21017248999999083,
+          "cpu_seconds": 0.213174,
+          "peak_rss_kib": 30060,
+          "sha256": {
+            "model.ifc": "4fd0871d004e8dc4fe95e76d27101d4f685978b405a84a1cad5a5ce945182577",
+            "diagnostics.json": "a3b2e2d7a3af10c3aea87b133494ed0fe0631c5e066fb0e6fea77b983733f5a7",
+            "takeoff.json": "31a99da4158de3fea7cd56fc87aad59369d411bbb30ea3b45d2c35efb96d986d"
+          },
+          "stages_ms": {
+            "build_takeoff_report": 0.024337,
+            "collect_takeoff": 0.020835999999999997,
+            "color_report": 0.037605000000000006,
+            "decode_and_build": 173.791052,
+            "element_provenance": 0.000206,
+            "export_total": 196.062995,
+            "finalize_model": 0.0030299999999999997,
+            "initialize_export": 0.0021119999999999997,
+            "open": 0.567021,
+            "options_setup": 0.000408,
+            "post_mesh_geometry": 0.013642000000000001,
+            "pre_mesh_geometry": 0.0037589999999999998,
+            "revit_parameter_sets": 13.274407,
+            "saved_meshes": 8.916242,
+            "sidecars_and_summary": 0.350194,
+            "step_writer": 5.261938,
+            "total": 202.34447799999998
+          },
+          "color_report_bytes": 32168,
+          "color_report_sha256": "76585dae0c41f6ce9b382ae141da0a6ac7baa0e9b294b13d17b8da2be662ccc6",
+          "coverage": {
+            "native_materials": 33,
+            "native_materials_with_color": 33,
+            "model_materials": 33,
+            "model_materials_with_color": 33,
+            "model_materials_with_native_match": 33,
+            "elements": 5,
+            "elements_with_color": 5,
+            "elements_with_native_match": 5,
+            "elements_with_saved_mesh_parts": 0,
+            "saved_mesh_parts": 0,
+            "saved_mesh_parts_with_color": 0
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "12_Rooms_Door_Windows.rvt",
+      "rvt_sha256": "24a0eabd4e91a7433a9760ad975f3ca1131fa29a4e2d721287541fee1dc7e3c7",
+      "reference_sha256": "49fb2554798ecbc93129f2e218e58846f938c4a815474d4ab25d463f846ca23d",
+      "runs": [
+        {
+          "enabled": false,
+          "seconds": 0.9310349099999939,
+          "cpu_seconds": 0.910752,
+          "peak_rss_kib": 65524,
+          "sha256": {
+            "model.ifc": "fdaf26c3a1713ccd7455c166a903e9062d86658b1219feb8ae677892e7d19cd7",
+            "diagnostics.json": "34b1635562cc7fd7a1b826143015aa13a2c0bce73fcdcaf924c5351bf3e7957b",
+            "takeoff.json": "153b1964af76c94bf0f9bd79afcbff050dd51ac0e886d24541e2b295a861086e"
+          },
+          "stages_ms": {
+            "build_takeoff_report": 0.047876,
+            "collect_takeoff": 0.042532,
+            "decode_and_build": 776.4912109999999,
+            "element_provenance": 0.000234,
+            "export_total": 894.4458149999999,
+            "finalize_model": 0.00462,
+            "initialize_export": 0.002177,
+            "open": 19.006949,
+            "options_setup": 0.004219,
+            "post_mesh_geometry": 0.042802,
+            "pre_mesh_geometry": 0.0037110000000000003,
+            "revit_parameter_sets": 86.604236,
+            "saved_meshes": 31.177139999999998,
+            "sidecars_and_summary": 0.42628,
+            "step_writer": 9.493217,
+            "total": 923.446953
+          }
+        },
+        {
+          "enabled": true,
+          "seconds": 0.9788884780000444,
+          "cpu_seconds": 0.8515189999999999,
+          "peak_rss_kib": 65244,
+          "sha256": {
+            "model.ifc": "fdaf26c3a1713ccd7455c166a903e9062d86658b1219feb8ae677892e7d19cd7",
+            "diagnostics.json": "34b1635562cc7fd7a1b826143015aa13a2c0bce73fcdcaf924c5351bf3e7957b",
+            "takeoff.json": "153b1964af76c94bf0f9bd79afcbff050dd51ac0e886d24541e2b295a861086e"
+          },
+          "stages_ms": {
+            "build_takeoff_report": 0.06429599999999999,
+            "collect_takeoff": 0.050421,
+            "color_report": 0.147481,
+            "decode_and_build": 690.927916,
+            "element_provenance": 0.000203,
+            "export_total": 862.0472120000001,
+            "finalize_model": 0.006681,
+            "initialize_export": 0.0019250000000000003,
+            "open": 2.844169,
+            "options_setup": 0.0005700000000000001,
+            "post_mesh_geometry": 0.054073,
+            "pre_mesh_geometry": 0.003381,
+            "revit_parameter_sets": 92.455194,
+            "saved_meshes": 78.46090699999999,
+            "sidecars_and_summary": 0.67043,
+            "step_writer": 15.119612,
+            "total": 881.010666
+          },
+          "color_report_bytes": 65853,
+          "color_report_sha256": "ad274b97b441c8a3e6eaa049caca616e18322a40e6d3a2dd105dc2bca72dcaba",
+          "coverage": {
+            "native_materials": 54,
+            "native_materials_with_color": 54,
+            "model_materials": 54,
+            "model_materials_with_color": 54,
+            "model_materials_with_native_match": 54,
+            "elements": 21,
+            "elements_with_color": 19,
+            "elements_with_native_match": 19,
+            "elements_with_saved_mesh_parts": 0,
+            "saved_mesh_parts": 0,
+            "saved_mesh_parts_with_color": 0
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "18_WallJoins.rvt",
+      "rvt_sha256": "e1a415e779f3f7bad21ba6ac7be9e1716ea6d2df1d130bfbea2247f031fba686",
+      "reference_sha256": "87f9564c593155206ff13cfcc71553e8243c6cdd6ee58e7446fb9c8f3f3f33a4",
+      "runs": [
+        {
+          "enabled": false,
+          "seconds": 0.21145215599995026,
+          "cpu_seconds": 0.21397,
+          "peak_rss_kib": 31584,
+          "sha256": {
+            "model.ifc": "0fcf51df6c488d8b8bbf6fc1b38288201c5eb352e743f24e1f3b711e6933d48d",
+            "diagnostics.json": "777b8e3dab44b205cc68a1b46e4aec4477f9aded4107fe27ee5748d4435b3fc8",
+            "takeoff.json": "546d702b997859ea9653a6f7214247790af83d1d7e457f04afd3aa06af1e265e"
+          },
+          "stages_ms": {
+            "build_takeoff_report": 0.029108,
+            "collect_takeoff": 0.021501999999999997,
+            "decode_and_build": 175.90698,
+            "element_provenance": 0.000222,
+            "export_total": 200.892144,
+            "finalize_model": 0.003389,
+            "initialize_export": 0.002148,
+            "open": 0.647184,
+            "options_setup": 0.000929,
+            "post_mesh_geometry": 0.018654,
+            "pre_mesh_geometry": 0.009835,
+            "revit_parameter_sets": 16.99798,
+            "saved_meshes": 7.878153,
+            "sidecars_and_summary": 0.45777399999999996,
+            "step_writer": 5.204791,
+            "total": 207.264388
+          }
+        },
+        {
+          "enabled": true,
+          "seconds": 0.2109993999999915,
+          "cpu_seconds": 0.175846,
+          "peak_rss_kib": 31264,
+          "sha256": {
+            "model.ifc": "0fcf51df6c488d8b8bbf6fc1b38288201c5eb352e743f24e1f3b711e6933d48d",
+            "diagnostics.json": "777b8e3dab44b205cc68a1b46e4aec4477f9aded4107fe27ee5748d4435b3fc8",
+            "takeoff.json": "546d702b997859ea9653a6f7214247790af83d1d7e457f04afd3aa06af1e265e"
+          },
+          "stages_ms": {
+            "build_takeoff_report": 0.029157,
+            "collect_takeoff": 0.021213,
+            "color_report": 0.043213,
+            "decode_and_build": 147.986641,
+            "element_provenance": 0.000314,
+            "export_total": 164.76654399999998,
+            "finalize_model": 0.0028020000000000002,
+            "initialize_export": 0.001601,
+            "open": 0.570275,
+            "options_setup": 0.004123,
+            "post_mesh_geometry": 0.016914000000000002,
+            "pre_mesh_geometry": 0.009177999999999999,
+            "revit_parameter_sets": 9.751201,
+            "saved_meshes": 6.928394,
+            "sidecars_and_summary": 0.465034,
+            "step_writer": 3.588145,
+            "total": 169.511899
+          },
+          "color_report_bytes": 38972,
+          "color_report_sha256": "1cd281cdd77a41134352d76eb34e9afc61d6aee9cca334c04e81149f89fbbdbf",
+          "coverage": {
+            "native_materials": 33,
+            "native_materials_with_color": 33,
+            "model_materials": 33,
+            "model_materials_with_color": 33,
+            "model_materials_with_native_match": 33,
+            "elements": 9,
+            "elements_with_color": 9,
+            "elements_with_native_match": 9,
+            "elements_with_saved_mesh_parts": 0,
+            "saved_mesh_parts": 0,
+            "saved_mesh_parts_with_color": 0
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "ARK_NordicLCA_Housing_Concrete_As-Built.rvt",
+      "rvt_sha256": "b0664857d29f1f1dd854b3170937f0f90b68d97c6c18b18d0ddcdc087d46421c",
+      "reference_sha256": "0b501ab5222724ebab7cad7b94ea132c07dc517588f946f77e51b6f43ec6a883",
+      "runs": [
+        {
+          "enabled": false,
+          "seconds": 40.03491268200003,
+          "cpu_seconds": 41.553549,
+          "peak_rss_kib": 1009868,
+          "sha256": {
+            "model.ifc": "b4444f1d5f3fd04d565a25d10daf4f8ad4dbf4c3f06a87708468df4bc350fa96",
+            "diagnostics.json": "04f4014348bc2d41aa3b8a00230d87b26fdee7db100a26b4d0a1ad20875d3f78",
+            "takeoff.json": "5f8083b4e2431ce73b7000f20f3f4e6819490c816222e220eaeaabbe9440f4a4"
+          },
+          "stages_ms": {
+            "build_takeoff_report": 5.5426709999999995,
+            "collect_takeoff": 3.18724,
+            "decode_and_build": 25933.514611,
+            "element_provenance": 0.00026,
+            "export_total": 39354.804784,
+            "finalize_model": 5.879398,
+            "initialize_export": 0.003208,
+            "open": 309.693004,
+            "options_setup": 0.0007840000000000001,
+            "post_mesh_geometry": 13.369666,
+            "pre_mesh_geometry": 22.80967,
+            "revit_parameter_sets": 3378.381755,
+            "saved_meshes": 9991.972574,
+            "sidecars_and_summary": 9.156445,
+            "step_writer": 321.187614,
+            "total": 39994.975041000005
+          }
+        },
+        {
+          "enabled": true,
+          "seconds": 39.134717885999976,
+          "cpu_seconds": 40.749769,
+          "peak_rss_kib": 1008160,
+          "sha256": {
+            "model.ifc": "b4444f1d5f3fd04d565a25d10daf4f8ad4dbf4c3f06a87708468df4bc350fa96",
+            "diagnostics.json": "04f4014348bc2d41aa3b8a00230d87b26fdee7db100a26b4d0a1ad20875d3f78",
+            "takeoff.json": "5f8083b4e2431ce73b7000f20f3f4e6819490c816222e220eaeaabbe9440f4a4"
+          },
+          "stages_ms": {
+            "build_takeoff_report": 4.8322460000000005,
+            "collect_takeoff": 1.770444,
+            "color_report": 6.6115,
+            "decode_and_build": 24840.80127,
+            "element_provenance": 0.00025100000000000003,
+            "export_total": 38278.360550000005,
+            "finalize_model": 9.571833,
+            "initialize_export": 0.0032830000000000003,
+            "open": 106.27323,
+            "options_setup": 0.00097,
+            "post_mesh_geometry": 17.04108,
+            "pre_mesh_geometry": 18.873445999999998,
+            "revit_parameter_sets": 3830.47877,
+            "saved_meshes": 9554.872142,
+            "sidecars_and_summary": 120.122878,
+            "step_writer": 541.215333,
+            "total": 39053.098722999996
+          },
+          "color_report_bytes": 8924848,
+          "color_report_sha256": "a64c02a67698c5a8d044c4b2b0d6164f58eae6c4a8590831c21e2c1950850211",
+          "coverage": {
+            "native_materials": 167,
+            "native_materials_with_color": 167,
+            "model_materials": 168,
+            "model_materials_with_color": 167,
+            "model_materials_with_native_match": 167,
+            "elements": 1583,
+            "elements_with_color": 1233,
+            "elements_with_native_match": 1233,
+            "elements_with_saved_mesh_parts": 74,
+            "saved_mesh_parts": 9089,
+            "saved_mesh_parts_with_color": 1198
+          }
+        }
+      ]
+    },
+    {
+      "fixture": "ARK_NordicLCA_Office_Concrete_As-Built.rvt",
+      "rvt_sha256": "747120005b4b35c7cb66ec61158aab50ded95e052e172cb387b86cd15b31d906",
+      "reference_sha256": "b2f530eba8b4424c4542b98e9a2c7bbcc726367f21b2740f3074e4a6ce917382",
+      "runs": [
+        {
+          "enabled": false,
+          "seconds": 45.448543483000094,
+          "cpu_seconds": 50.371691,
+          "peak_rss_kib": 1084908,
+          "sha256": {
+            "model.ifc": "2344baffc1d0df1e9f11b8466f622859176cd0db0a41eb003f2ff5393b3ddf0c",
+            "diagnostics.json": "7f83855b32d6e54691301101a055a4156fa521cc5341316eeb5cbd4ad47fb0cc",
+            "takeoff.json": "5d9e8ef88375bcf4c41be6b3c7792ddc620a48f515112bac781dedf0d05c0af2"
+          },
+          "stages_ms": {
+            "build_takeoff_report": 60.991284,
+            "collect_takeoff": 24.852619,
+            "decode_and_build": 31130.234847,
+            "element_provenance": 0.000304,
+            "export_total": 43735.624176000005,
+            "finalize_model": 77.798592,
+            "initialize_export": 0.034603,
+            "open": 100.837886,
+            "options_setup": 0.016503,
+            "post_mesh_geometry": 235.87864,
+            "pre_mesh_geometry": 81.426676,
+            "revit_parameter_sets": 5218.536439,
+            "saved_meshes": 6904.987464999999,
+            "sidecars_and_summary": 56.091069,
+            "step_writer": 1427.484096,
+            "total": 45320.282261
+          }
+        },
+        {
+          "enabled": true,
+          "seconds": 45.487111553999966,
+          "cpu_seconds": 50.149834000000006,
+          "peak_rss_kib": 1087664,
+          "sha256": {
+            "model.ifc": "2344baffc1d0df1e9f11b8466f622859176cd0db0a41eb003f2ff5393b3ddf0c",
+            "diagnostics.json": "7f83855b32d6e54691301101a055a4156fa521cc5341316eeb5cbd4ad47fb0cc",
+            "takeoff.json": "5d9e8ef88375bcf4c41be6b3c7792ddc620a48f515112bac781dedf0d05c0af2"
+          },
+          "stages_ms": {
+            "build_takeoff_report": 72.238731,
+            "collect_takeoff": 8.765468,
+            "color_report": 42.324968,
+            "decode_and_build": 30526.615604,
+            "element_provenance": 0.000248,
+            "export_total": 43515.729628,
+            "finalize_model": 77.383874,
+            "initialize_export": 0.0035540000000000003,
+            "open": 116.342883,
+            "options_setup": 0.000988,
+            "post_mesh_geometry": 273.87873,
+            "pre_mesh_geometry": 63.957322,
+            "revit_parameter_sets": 5965.774435,
+            "saved_meshes": 6526.264245,
+            "sidecars_and_summary": 212.64520100000001,
+            "step_writer": 1420.4953970000001,
+            "total": 45307.718335
+          },
+          "color_report_bytes": 38426698,
+          "color_report_sha256": "271546429cabc916973070c0a6760fb98320dd64417223d688803f0832f88f61",
+          "coverage": {
+            "native_materials": 814,
+            "native_materials_with_color": 814,
+            "model_materials": 815,
+            "model_materials_with_color": 814,
+            "model_materials_with_native_match": 814,
+            "elements": 12975,
+            "elements_with_color": 12049,
+            "elements_with_native_match": 12049,
+            "elements_with_saved_mesh_parts": 385,
+            "saved_mesh_parts": 33335,
+            "saved_mesh_parts_with_color": 9318
+          }
+        }
+      ]
+    }
+  ],
+  "independent_verification": {
+    "fixtures": {
+      "01_Walls": {
+        "assignment_roles": {
+          "display_layer": 5,
+          "layer": 5
+        },
+        "candidate_ifc_element_check": {
+          "ifc_material_assignment_present": 5,
+          "same_guid_class_and_tag": 5,
+          "same_material_name_set": 5
+        },
+        "duplicate_native_material_names": 0,
+        "elements": {
+          "elements": 5,
+          "with_assignments": 5,
+          "with_native_material_match": 5,
+          "with_srgb": 5
+        },
+        "material_assignments": {
+          "assignments": 10,
+          "unknown_rgb": 0,
+          "with_native_material_match": 10,
+          "with_srgb": 10
+        },
+        "model_material_matches": {
+          "unique_exact_name_rgb_and_transparency": 33
+        },
+        "model_materials": 33,
+        "native_materials": 33,
+        "native_materials_with_srgb": 33,
+        "native_materials_with_transparency": 33,
+        "reference_ifc_element_check": {
+          "ifc_material_assignment_present": 5,
+          "same_guid_class_and_tag": 5,
+          "same_material_name_set": 5
+        },
+        "reference_ifc_material_check": {
+          "explicit_relationship_matches": {
+            "explicit_material_style_missing": 1,
+            "native_names": 33,
+            "reference_material_entities": 1,
+            "reference_material_missing": 32,
+            "reference_material_names": 1,
+            "reference_material_names_missing_in_native": 0,
+            "unique_exact_name_pairs": 1
+          },
+          "linked_single_material_body_style_review_candidates": {
+            "rgb_and_transparency_comparable": 1,
+            "rgb_and_transparency_match": 1,
+            "rgb_comparable": 1,
+            "rgb_match": 1,
+            "transparency_comparable": 1,
+            "transparency_match": 1,
+            "unique_linked_body_style_candidates": 1
+          },
+          "name_only_review_candidates": {
+            "rgb_and_transparency_comparable": 1,
+            "rgb_and_transparency_match": 1,
+            "rgb_comparable": 1,
+            "rgb_match": 1,
+            "transparency_comparable": 1,
+            "transparency_match": 1,
+            "unique_named_style_candidates": 1
+          },
+          "rgb_tolerance_in_8bit_steps": 0.500001,
+          "transparency_absolute_tolerance": 0.0005
+        },
+        "unchanged_artifacts": [
+          {
+            "artifact": "model.ifc",
+            "byte_identical": true,
+            "sha256": "4fd0871d004e8dc4fe95e76d27101d4f685978b405a84a1cad5a5ce945182577"
+          },
+          {
+            "artifact": "diagnostics.json",
+            "byte_identical": true,
+            "sha256": "a3b2e2d7a3af10c3aea87b133494ed0fe0631c5e066fb0e6fea77b983733f5a7"
+          },
+          {
+            "artifact": "takeoff.json",
+            "byte_identical": true,
+            "sha256": "31a99da4158de3fea7cd56fc87aad59369d411bbb30ea3b45d2c35efb96d986d"
+          }
+        ]
+      },
+      "12_Rooms_Door_Windows": {
+        "assignment_roles": {
+          "constituent": 20,
+          "display_layer": 5,
+          "element": 1,
+          "layer": 5
+        },
+        "candidate_ifc_element_check": {
+          "ifc_material_assignment_present": 19,
+          "ifc_no_material_assignment": 2,
+          "same_guid_class_and_tag": 21,
+          "same_material_name_set": 19
+        },
+        "duplicate_native_material_names": 0,
+        "elements": {
+          "elements": 21,
+          "with_assignments": 19,
+          "with_native_material_match": 19,
+          "with_srgb": 19
+        },
+        "material_assignments": {
+          "assignments": 31,
+          "unknown_rgb": 0,
+          "with_native_material_match": 31,
+          "with_srgb": 31
+        },
+        "model_material_matches": {
+          "unique_exact_name_rgb_and_transparency": 54
+        },
+        "model_materials": 54,
+        "native_materials": 54,
+        "native_materials_with_srgb": 54,
+        "native_materials_with_transparency": 54,
+        "reference_ifc_element_check": {
+          "ifc_material_assignment_present": 18,
+          "ifc_no_material_assignment": 3,
+          "same_guid_class_and_tag": 21,
+          "same_material_name_set": 18
+        },
+        "reference_ifc_material_check": {
+          "explicit_relationship_matches": {
+            "explicit_material_style_missing": 6,
+            "native_names": 54,
+            "reference_material_entities": 6,
+            "reference_material_missing": 48,
+            "reference_material_names": 6,
+            "reference_material_names_missing_in_native": 0,
+            "unique_exact_name_pairs": 6
+          },
+          "linked_single_material_body_style_review_candidates": {
+            "linked_body_style_missing": 2,
+            "rgb_and_transparency_comparable": 4,
+            "rgb_and_transparency_match": 4,
+            "rgb_comparable": 4,
+            "rgb_match": 4,
+            "transparency_comparable": 4,
+            "transparency_match": 4,
+            "unique_linked_body_style_candidates": 4
+          },
+          "name_only_review_candidates": {
+            "rgb_and_transparency_comparable": 6,
+            "rgb_and_transparency_match": 6,
+            "rgb_comparable": 6,
+            "rgb_match": 6,
+            "transparency_comparable": 6,
+            "transparency_match": 6,
+            "unique_named_style_candidates": 6
+          },
+          "rgb_tolerance_in_8bit_steps": 0.500001,
+          "transparency_absolute_tolerance": 0.0005
+        },
+        "unchanged_artifacts": [
+          {
+            "artifact": "model.ifc",
+            "byte_identical": true,
+            "sha256": "fdaf26c3a1713ccd7455c166a903e9062d86658b1219feb8ae677892e7d19cd7"
+          },
+          {
+            "artifact": "diagnostics.json",
+            "byte_identical": true,
+            "sha256": "34b1635562cc7fd7a1b826143015aa13a2c0bce73fcdcaf924c5351bf3e7957b"
+          },
+          {
+            "artifact": "takeoff.json",
+            "byte_identical": true,
+            "sha256": "153b1964af76c94bf0f9bd79afcbff050dd51ac0e886d24541e2b295a861086e"
+          }
+        ]
+      },
+      "18_WallJoins": {
+        "assignment_roles": {
+          "display_layer": 9,
+          "layer": 9
+        },
+        "candidate_ifc_element_check": {
+          "ifc_material_assignment_present": 9,
+          "same_guid_class_and_tag": 9,
+          "same_material_name_set": 9
+        },
+        "duplicate_native_material_names": 0,
+        "elements": {
+          "elements": 9,
+          "with_assignments": 9,
+          "with_native_material_match": 9,
+          "with_srgb": 9
+        },
+        "material_assignments": {
+          "assignments": 18,
+          "unknown_rgb": 0,
+          "with_native_material_match": 18,
+          "with_srgb": 18
+        },
+        "model_material_matches": {
+          "unique_exact_name_rgb_and_transparency": 33
+        },
+        "model_materials": 33,
+        "native_materials": 33,
+        "native_materials_with_srgb": 33,
+        "native_materials_with_transparency": 33,
+        "reference_ifc_element_check": {
+          "ifc_material_assignment_present": 9,
+          "same_guid_class_and_tag": 9,
+          "same_material_name_set": 9
+        },
+        "reference_ifc_material_check": {
+          "explicit_relationship_matches": {
+            "explicit_material_style_missing": 1,
+            "native_names": 33,
+            "reference_material_entities": 1,
+            "reference_material_missing": 32,
+            "reference_material_names": 1,
+            "reference_material_names_missing_in_native": 0,
+            "unique_exact_name_pairs": 1
+          },
+          "linked_single_material_body_style_review_candidates": {
+            "rgb_and_transparency_comparable": 1,
+            "rgb_and_transparency_match": 1,
+            "rgb_comparable": 1,
+            "rgb_match": 1,
+            "transparency_comparable": 1,
+            "transparency_match": 1,
+            "unique_linked_body_style_candidates": 1
+          },
+          "name_only_review_candidates": {
+            "rgb_and_transparency_comparable": 1,
+            "rgb_and_transparency_match": 1,
+            "rgb_comparable": 1,
+            "rgb_match": 1,
+            "transparency_comparable": 1,
+            "transparency_match": 1,
+            "unique_named_style_candidates": 1
+          },
+          "rgb_tolerance_in_8bit_steps": 0.500001,
+          "transparency_absolute_tolerance": 0.0005
+        },
+        "unchanged_artifacts": [
+          {
+            "artifact": "model.ifc",
+            "byte_identical": true,
+            "sha256": "0fcf51df6c488d8b8bbf6fc1b38288201c5eb352e743f24e1f3b711e6933d48d"
+          },
+          {
+            "artifact": "diagnostics.json",
+            "byte_identical": true,
+            "sha256": "777b8e3dab44b205cc68a1b46e4aec4477f9aded4107fe27ee5748d4435b3fc8"
+          },
+          {
+            "artifact": "takeoff.json",
+            "byte_identical": true,
+            "sha256": "546d702b997859ea9653a6f7214247790af83d1d7e457f04afd3aa06af1e265e"
+          }
+        ]
+      },
+      "ARK_NordicLCA_Housing_Concrete_As-Built": {
+        "assignment_roles": {
+          "constituent": 1204,
+          "display_layer": 1024,
+          "element": 8,
+          "layer": 1024,
+          "saved_mesh_part": 9089
+        },
+        "candidate_ifc_element_check": {
+          "ifc_material_assignment_present": 1387,
+          "ifc_no_material_assignment": 196,
+          "same_guid_class_and_tag": 1583,
+          "same_material_name_set": 1387
+        },
+        "duplicate_native_material_names": 0,
+        "elements": {
+          "elements": 1583,
+          "with_assignments": 1430,
+          "with_native_material_match": 1233,
+          "with_srgb": 1233
+        },
+        "material_assignments": {
+          "assignments": 12349,
+          "unknown_rgb": 8130,
+          "with_native_material_match": 4219,
+          "with_srgb": 4219
+        },
+        "model_material_matches": {
+          "insufficient_evidence": 1,
+          "unique_exact_name_rgb_and_transparency": 167
+        },
+        "model_materials": 168,
+        "native_materials": 167,
+        "native_materials_with_srgb": 167,
+        "native_materials_with_transparency": 167,
+        "reference_ifc_element_check": {
+          "class_mismatch": 4,
+          "different_material_name_set": 2,
+          "guid_missing": 3,
+          "ifc_material_assignment_present": 1421,
+          "ifc_no_material_assignment": 155,
+          "same_guid_class_and_tag": 1576,
+          "same_material_name_set": 1419
+        },
+        "reference_ifc_material_check": {
+          "explicit_relationship_matches": {
+            "explicit_material_style_missing": 74,
+            "native_names": 167,
+            "reference_material_entities": 75,
+            "reference_material_missing": 93,
+            "reference_material_names": 75,
+            "reference_material_names_missing_in_native": 1,
+            "unique_exact_name_pairs": 74
+          },
+          "linked_single_material_body_style_review_candidates": {
+            "linked_body_style_missing": 50,
+            "rgb_and_transparency_comparable": 24,
+            "rgb_and_transparency_match": 24,
+            "rgb_comparable": 24,
+            "rgb_match": 24,
+            "transparency_comparable": 24,
+            "transparency_match": 24,
+            "unique_linked_body_style_candidates": 24
+          },
+          "name_only_review_candidates": {
+            "rgb_and_transparency_comparable": 74,
+            "rgb_and_transparency_match": 74,
+            "rgb_comparable": 74,
+            "rgb_match": 74,
+            "transparency_comparable": 74,
+            "transparency_match": 74,
+            "unique_named_style_candidates": 74
+          },
+          "rgb_tolerance_in_8bit_steps": 0.500001,
+          "transparency_absolute_tolerance": 0.0005
+        },
+        "unchanged_artifacts": [
+          {
+            "artifact": "model.ifc",
+            "byte_identical": true,
+            "sha256": "b4444f1d5f3fd04d565a25d10daf4f8ad4dbf4c3f06a87708468df4bc350fa96"
+          },
+          {
+            "artifact": "diagnostics.json",
+            "byte_identical": true,
+            "sha256": "04f4014348bc2d41aa3b8a00230d87b26fdee7db100a26b4d0a1ad20875d3f78"
+          },
+          {
+            "artifact": "takeoff.json",
+            "byte_identical": true,
+            "sha256": "5f8083b4e2431ce73b7000f20f3f4e6819490c816222e220eaeaabbe9440f4a4"
+          }
+        ]
+      },
+      "ARK_NordicLCA_Office_Concrete_As-Built": {
+        "assignment_roles": {
+          "constituent": 12583,
+          "display_layer": 1610,
+          "element": 5,
+          "layer": 1610,
+          "saved_mesh_part": 33335
+        },
+        "candidate_ifc_element_check": {
+          "ifc_material_assignment_present": 12398,
+          "ifc_no_material_assignment": 577,
+          "same_guid_class_and_tag": 12975,
+          "same_material_name_set": 12398
+        },
+        "duplicate_native_material_names": 0,
+        "elements": {
+          "elements": 12975,
+          "with_assignments": 12442,
+          "with_native_material_match": 12049,
+          "with_srgb": 12049
+        },
+        "material_assignments": {
+          "assignments": 49143,
+          "unknown_rgb": 24528,
+          "with_native_material_match": 24615,
+          "with_srgb": 24615
+        },
+        "model_material_matches": {
+          "insufficient_evidence": 1,
+          "unique_exact_name_rgb_and_transparency": 814
+        },
+        "model_materials": 815,
+        "native_materials": 814,
+        "native_materials_with_srgb": 814,
+        "native_materials_with_transparency": 814,
+        "reference_ifc_element_check": {
+          "different_material_name_set": 20,
+          "ifc_material_assignment_present": 12443,
+          "ifc_no_material_assignment": 532,
+          "report_assignment_missing": 1,
+          "same_guid_class_and_tag": 12975,
+          "same_material_name_set": 12422
+        },
+        "reference_ifc_material_check": {
+          "explicit_relationship_matches": {
+            "explicit_material_style_missing": 73,
+            "native_names": 814,
+            "reference_material_entities": 74,
+            "reference_material_missing": 741,
+            "reference_material_names": 74,
+            "reference_material_names_missing_in_native": 1,
+            "unique_exact_name_pairs": 73
+          },
+          "linked_single_material_body_style_review_candidates": {
+            "linked_body_style_missing": 52,
+            "rgb_and_transparency_comparable": 21,
+            "rgb_and_transparency_match": 21,
+            "rgb_comparable": 21,
+            "rgb_match": 21,
+            "transparency_comparable": 21,
+            "transparency_match": 21,
+            "unique_linked_body_style_candidates": 21
+          },
+          "name_only_review_candidates": {
+            "rgb_and_transparency_comparable": 73,
+            "rgb_and_transparency_match": 73,
+            "rgb_comparable": 73,
+            "rgb_match": 73,
+            "transparency_comparable": 73,
+            "transparency_match": 73,
+            "unique_named_style_candidates": 73
+          },
+          "rgb_tolerance_in_8bit_steps": 0.500001,
+          "transparency_absolute_tolerance": 0.0005
+        },
+        "unchanged_artifacts": [
+          {
+            "artifact": "model.ifc",
+            "byte_identical": true,
+            "sha256": "2344baffc1d0df1e9f11b8466f622859176cd0db0a41eb003f2ff5393b3ddf0c"
+          },
+          {
+            "artifact": "diagnostics.json",
+            "byte_identical": true,
+            "sha256": "7f83855b32d6e54691301101a055a4156fa521cc5341316eeb5cbd4ad47fb0cc"
+          },
+          {
+            "artifact": "takeoff.json",
+            "byte_identical": true,
+            "sha256": "5d9e8ef88375bcf4c41be6b3c7792ddc620a48f515112bac781dedf0d05c0af2"
+          }
+        ]
+      }
+    },
+    "totals": {
+      "artifact_hash_matches": 15,
+      "assignment_roles": {
+        "constituent": 13807,
+        "display_layer": 2653,
+        "element": 14,
+        "layer": 2653,
+        "saved_mesh_part": 42424
+      },
+      "candidate_ifc_element_check": {
+        "ifc_material_assignment_present": 13818,
+        "ifc_no_material_assignment": 775,
+        "same_guid_class_and_tag": 14593,
+        "same_material_name_set": 13818
+      },
+      "duplicate_native_material_names": 0,
+      "elements": {
+        "elements": 14593,
+        "with_assignments": 13905,
+        "with_native_material_match": 13315,
+        "with_srgb": 13315
+      },
+      "material_assignments": {
+        "assignments": 61551,
+        "unknown_rgb": 32658,
+        "with_native_material_match": 28893,
+        "with_srgb": 28893
+      },
+      "model_material_matches": {
+        "insufficient_evidence": 2,
+        "unique_exact_name_rgb_and_transparency": 1101
+      },
+      "model_materials": 1103,
+      "native_materials": 1101,
+      "native_materials_with_srgb": 1101,
+      "native_materials_with_transparency": 1101,
+      "reference_ifc_element_check": {
+        "class_mismatch": 4,
+        "different_material_name_set": 22,
+        "guid_missing": 3,
+        "ifc_material_assignment_present": 13896,
+        "ifc_no_material_assignment": 690,
+        "report_assignment_missing": 1,
+        "same_guid_class_and_tag": 14586,
+        "same_material_name_set": 13873
+      },
+      "reference_ifc_material_check": {
+        "explicit_relationship_matches": {
+          "explicit_material_style_missing": 155,
+          "native_names": 1101,
+          "reference_material_entities": 157,
+          "reference_material_missing": 946,
+          "reference_material_names": 157,
+          "reference_material_names_missing_in_native": 2,
+          "unique_exact_name_pairs": 155
+        },
+        "linked_single_material_body_style_review_candidates": {
+          "linked_body_style_missing": 104,
+          "rgb_and_transparency_comparable": 51,
+          "rgb_and_transparency_match": 51,
+          "rgb_comparable": 51,
+          "rgb_match": 51,
+          "transparency_comparable": 51,
+          "transparency_match": 51,
+          "unique_linked_body_style_candidates": 51
+        },
+        "name_only_review_candidates": {
+          "rgb_and_transparency_comparable": 155,
+          "rgb_and_transparency_match": 155,
+          "rgb_comparable": 155,
+          "rgb_match": 155,
+          "transparency_comparable": 155,
+          "transparency_match": 155,
+          "unique_named_style_candidates": 155
+        }
+      },
+      "report_coverage": {
+        "elements": 14593,
+        "elements_with_color": 13315,
+        "elements_with_native_match": 13315,
+        "elements_with_saved_mesh_parts": 459,
+        "model_materials": 1103,
+        "model_materials_with_color": 1101,
+        "model_materials_with_native_match": 1101,
+        "native_materials": 1101,
+        "native_materials_with_color": 1101,
+        "saved_mesh_parts": 42424,
+        "saved_mesh_parts_with_color": 10516
+      }
+    }
+  },
+  "repeat_and_collision_checks": {
+    "collision_guards": [
+      {
+        "case": "input",
+        "rejected_before_writes": true
+      },
+      {
+        "case": "output",
+        "rejected_before_writes": true
+      },
+      {
+        "case": "diagnostics",
+        "rejected_before_writes": true
+      },
+      {
+        "case": "takeoff",
+        "rejected_before_writes": true
+      },
+      {
+        "case": "observation",
+        "rejected_before_writes": true
+      },
+      {
+        "case": "partial",
+        "rejected_before_writes": true
+      },
+      {
+        "case": "input_alias",
+        "rejected_before_writes": true
+      },
+      {
+        "case": "anonymize",
+        "rejected_before_writes": true
+      },
+      {
+        "case": "placeholder",
+        "rejected_before_writes": true
+      },
+      {
+        "case": "diagnostic-proxies",
+        "rejected_before_writes": true
+      }
+    ],
+    "color_report_sha256": "ad274b97b441c8a3e6eaa049caca616e18322a40e6d3a2dd105dc2bca72dcaba",
+    "repeat_artifacts": [
+      {
+        "artifact": "model.ifc",
+        "byte_identical": true,
+        "sha256": "fdaf26c3a1713ccd7455c166a903e9062d86658b1219feb8ae677892e7d19cd7"
+      },
+      {
+        "artifact": "diagnostics.json",
+        "byte_identical": true,
+        "sha256": "34b1635562cc7fd7a1b826143015aa13a2c0bce73fcdcaf924c5351bf3e7957b"
+      },
+      {
+        "artifact": "takeoff.json",
+        "byte_identical": true,
+        "sha256": "153b1964af76c94bf0f9bd79afcbff050dd51ac0e886d24541e2b295a861086e"
+      },
+      {
+        "artifact": "colors.json",
+        "byte_identical": true,
+        "sha256": "ad274b97b441c8a3e6eaa049caca616e18322a40e6d3a2dd105dc2bca72dcaba"
+      }
+    ],
+    "seconds_repeat": 0.766710900000021,
+    "seconds_with_color": 0.9057593250000764,
+    "seconds_without_color": 0.8892858729999489,
+    "source_sha256": "24a0eabd4e91a7433a9760ad975f3ca1131fa29a4e2d721287541fee1dc7e3c7",
+    "validation": {
+      "assignment_roles": {
+        "constituent": 20,
+        "display_layer": 5,
+        "element": 1,
+        "layer": 5
+      },
+      "candidate_ifc_element_check": {
+        "ifc_material_assignment_present": 19,
+        "ifc_no_material_assignment": 2,
+        "same_guid_class_and_tag": 21,
+        "same_material_name_set": 19
+      },
+      "duplicate_native_material_names": 0,
+      "elements": {
+        "elements": 21,
+        "with_assignments": 19,
+        "with_native_material_match": 19,
+        "with_srgb": 19
+      },
+      "material_assignments": {
+        "assignments": 31,
+        "unknown_rgb": 0,
+        "with_native_material_match": 31,
+        "with_srgb": 31
+      },
+      "model_material_matches": {
+        "unique_exact_name_rgb_and_transparency": 54
+      },
+      "model_materials": 54,
+      "native_materials": 54,
+      "native_materials_with_srgb": 54,
+      "native_materials_with_transparency": 54,
+      "reference_ifc_element_check": {
+        "ifc_material_assignment_present": 18,
+        "ifc_no_material_assignment": 3,
+        "same_guid_class_and_tag": 21,
+        "same_material_name_set": 18
+      },
+      "reference_ifc_material_check": {
+        "explicit_relationship_matches": {
+          "explicit_material_style_missing": 6,
+          "native_names": 54,
+          "reference_material_entities": 6,
+          "reference_material_missing": 48,
+          "reference_material_names": 54,
+          "reference_material_names_missing_in_native": 0,
+          "unique_exact_name_pairs": 6
+        },
+        "linked_single_material_body_style_review_candidates": {
+          "linked_body_style_missing": 2,
+          "rgb_and_transparency_comparable": 4,
+          "rgb_and_transparency_match": 4,
+          "rgb_comparable": 4,
+          "rgb_match": 4,
+          "transparency_comparable": 4,
+          "transparency_match": 4,
+          "unique_linked_body_style_candidates": 4
+        },
+        "name_only_review_candidates": {
+          "rgb_and_transparency_comparable": 6,
+          "rgb_and_transparency_match": 6,
+          "rgb_comparable": 6,
+          "rgb_match": 6,
+          "transparency_comparable": 6,
+          "transparency_match": 6,
+          "unique_named_style_candidates": 6
+        },
+        "rgb_tolerance_in_8bit_steps": 0.500001,
+        "transparency_absolute_tolerance": 0.0005
+      },
+      "unchanged_artifacts": [
+        {
+          "artifact": "model.ifc",
+          "byte_identical": true,
+          "sha256": "fdaf26c3a1713ccd7455c166a903e9062d86658b1219feb8ae677892e7d19cd7"
+        },
+        {
+          "artifact": "diagnostics.json",
+          "byte_identical": true,
+          "sha256": "34b1635562cc7fd7a1b826143015aa13a2c0bce73fcdcaf924c5351bf3e7957b"
+        },
+        {
+          "artifact": "takeoff.json",
+          "byte_identical": true,
+          "sha256": "153b1964af76c94bf0f9bd79afcbff050dd51ac0e886d24541e2b295a861086e"
+        }
+      ]
+    }
+  },
+  "additional_unrelated_hardlinked_scratch_rejected": true,
+  "python_contract_tests_passed": 11
+}
