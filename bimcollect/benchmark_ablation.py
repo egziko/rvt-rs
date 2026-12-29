@@ -22,7 +22,7 @@ def digest(path):
     with path.open('rb') as stream:
         return hashlib.file_digest(stream,'sha256').hexdigest()
 
-def run(binary, input_path, mask, out, properties=True, provenance=False, placement=False, overweight=False):
+def run(binary, input_path, mask, out, properties=True, provenance=False, placement=False, overweight=False, workers=1):
     out.mkdir(parents=True, exist_ok=False)
     ifc = out / 'model.ifc'
     diag = out / 'diagnostics.json'
@@ -33,7 +33,8 @@ def run(binary, input_path, mask, out, properties=True, provenance=False, placem
     if placement: cmd.append('--revit-set-placement')
     if provenance: cmd.append('--element-provenance')
     env = dict(os.environ, SOURCE_DATE_EPOCH='946684800', RVT_PERF_ABLATION=str(mask),
-               RVT_PERF_OVERWEIGHT_BATCHES='1' if overweight else '0')
+               RVT_PERF_OVERWEIGHT_BATCHES='1' if overweight else '0',
+               RVT_PERF_NATIVE_WORKERS=str(workers), RVT_IFC_SHARE_ENTITIES='0')
     start=time.monotonic()
     with (out/'cli.log').open('wb') as log:
         with subprocess.Popen(cmd,stdout=log,stderr=subprocess.STDOUT,env=env) as p:
@@ -55,7 +56,7 @@ def run(binary, input_path, mask, out, properties=True, provenance=False, placem
     repeated=collections.defaultdict(list)
     for walk in walks:
         if walk['kind']!='definitions made': repeated[walk['selection']].append(walk)
-    return {'mask':mask,'seconds':seconds,'cpu_seconds':usage.ru_utime+usage.ru_stime,'peak_rss_kib':usage.ru_maxrss,
+    return {'mask':mask,'native_workers_requested':workers,'seconds':seconds,'cpu_seconds':usage.ru_utime+usage.ru_stime,'peak_rss_kib':usage.ru_maxrss,
             'sha256':{x.name:digest(x) for x in (ifc,diag,takeoff)},'stages_ms':timings,
             'native_events':dict(collections.Counter(x['kind'] for x in passes)),
             'native_walks':len(walks),'native_walk_ms':sum(x['ms'] for x in walks),
@@ -70,6 +71,10 @@ def main():
     ap.add_argument('--binary',type=Path,required=True)
     ap.add_argument('--out-dir',type=Path,required=True)
     ap.add_argument('--masks',type=int,nargs='+',required=True)
+    ap.add_argument('--workers',type=int,nargs='+',default=None,
+                    help='Explicit ordered worker counts; with one mask, run one sample per worker count.')
+    ap.add_argument('--historical-baseline',type=Path,
+                    help='Prior PERF-ABLATION-RESULTS.json, matched by exact RVT hash and filename.')
     ap.add_argument('--no-properties', action='store_true')
     ap.add_argument('--provenance', action='store_true')
     ap.add_argument('--revit-set-placement', action='store_true')
@@ -77,19 +82,33 @@ def main():
     ap.add_argument('rvt',type=Path)
     args=ap.parse_args()
     if any(not 0<=m<=255 for m in args.masks): ap.error('Masks must be 0..255')
+    if args.workers is not None and (len(args.masks)!=1 or any(w not in (1,2,4,8) for w in args.workers)):
+        ap.error('--workers requires exactly one mask and counts in {1,2,4,8}')
     out=args.out_dir.resolve()
     out.mkdir(parents=True,exist_ok=False)
     source=args.rvt.resolve(); binary=args.binary.resolve()
     samples=[]
     expected=None
-    for i,mask in enumerate(args.masks):
-        row=run(binary,source,mask,out/f'{i:02}-{mask}', not args.no_properties,args.provenance,args.revit_set_placement,args.overweight_batches)
+    source_digest=digest(source)
+    history=None
+    if args.historical_baseline:
+        if args.no_properties or args.provenance or args.revit_set_placement:
+            ap.error('Historical baseline only supports standard options')
+        fixtures=json.loads(args.historical_baseline.read_text())['fixtures']
+        matches=[v for v in fixtures.values()
+                 if v['fixture']==source.name and v['rvt_sha256']==source_digest]
+        if len(matches)!=1: ap.error('No unique historical source match')
+        history=next(s['sha256'] for s in matches[0]['samples'] if s['mask']==0)
+    sequence=[(args.masks[0],w) for w in args.workers] if args.workers else [(m,1) for m in args.masks]
+    for i,(mask,workers) in enumerate(sequence):
+        row=run(binary,source,mask,out/(f'{i:02}-{mask}-w{workers}' if args.workers is not None else f'{i:02}-{mask}'), not args.no_properties,args.provenance,args.revit_set_placement,args.overweight_batches,workers)
         if expected is None: expected=row['sha256']
         row['byte_identical']=row['sha256']==expected
+        row['historical_byte_identical']=None if history is None else row['sha256']==history
         samples.append(row)
         (out/'summary.json').write_text(json.dumps({'fixture':source.name,'rvt_bytes':source.stat().st_size,
-            'rvt_sha256':digest(source),'options':{'properties':not args.no_properties,
+            'rvt_sha256':source_digest,'available_affinity_cpus':len(os.sched_getaffinity(0)),'options':{'properties':not args.no_properties,
                 'provenance':args.provenance,'placement':args.revit_set_placement,'overweight_batches':args.overweight_batches},'samples':samples},indent=2)+'\n',encoding='utf8')
-        print(f'{source.name}: mask {mask}: {row["seconds"]:.3f}s, {row["native_walks"]} native walks, exact={row["byte_identical"]}',flush=True)
-        if not row['byte_identical']: raise RuntimeError('Artifact mismatch')
+        print(f'{source.name}: mask {mask}, workers {workers}: {row["seconds"]:.3f}s, {row["native_walks"]} native walks, exact={row["byte_identical"]}',flush=True)
+        if not row['byte_identical'] or row['historical_byte_identical'] is False: raise RuntimeError('Artifact mismatch')
 if __name__=='__main__': main()

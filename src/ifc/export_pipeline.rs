@@ -813,6 +813,7 @@ pub fn run_export_with_limits_and_control(
     limits: WalkerLimits,
     control: &WalkerControl,
 ) -> Result<ExportRun> {
+    let _native_control = crate::native_document::DecodeControlScope::open(control);
     // A reader that stops at its work budget in any step is kept with the
     // file, and the diagnostics report every stop it holds (#1833): a step
     // that reads back what an earlier export memoised stops nowhere itself.
@@ -823,6 +824,7 @@ pub fn run_export_with_limits_and_control(
     rf.end_export_definition_retention();
     rf.keep_budget_stops(stops.close());
     let mut run = run?;
+    control.check()?;
     super::record_work_budget_stops(&mut run.diagnostics, rf.budget_stops());
     Ok(run)
 }

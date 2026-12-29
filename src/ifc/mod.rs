@@ -1664,6 +1664,7 @@ fn export_rvt_doc(
     walker_limits: crate::walker::WalkerLimits,
     control: &crate::control::WalkerControl,
 ) -> Result<IfcModel> {
+    let _native_control = crate::native_document::DecodeControlScope::open(control);
     rf.report_partition_inflates_to(control);
     // A reader that stops at its work budget while the model is built is
     // kept with the file, where the diagnostics read it (#1833).
@@ -1671,6 +1672,7 @@ fn export_rvt_doc(
     let result = export_rvt_doc_reporting(rf, mode, quality_mode, walker_limits, control);
     rf.keep_budget_stops(stops.close());
     rf.stop_reporting_partition_inflates();
+    control.check()?;
     result
 }
 

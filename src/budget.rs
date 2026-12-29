@@ -39,6 +39,18 @@ pub(crate) fn stopped(what: &'static str) {
     });
 }
 
+/// Replay work-budget notes collected by a worker on the caller's thread.
+pub(crate) fn merge_stops(stops: Stops) {
+    OPEN.with(|open| {
+        if let Some(active) = open.borrow_mut().as_mut() {
+            for (what, count) in stops {
+                let total = active.entry(what).or_default();
+                *total = total.saturating_add(count);
+            }
+        }
+    });
+}
+
 /// The stops noted on this thread from [`Notes::open`] to [`Notes::close`].
 /// A [`Notes`] opened inside another takes what is noted while it is open,
 /// and the outer one does not see it again.
