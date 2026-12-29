@@ -80,6 +80,10 @@
 
 use crate::Result;
 
+pub mod bimcollect_colors;
+mod bimcollect_opening_slab_recovery;
+mod bimcollect_quantity_recovery;
+pub mod bimcollect_takeoff;
 pub mod body_geometry;
 pub mod camera;
 pub mod category_map;
@@ -92,8 +96,6 @@ pub mod element_provenance;
 pub mod element_record_stages;
 pub mod entities;
 pub mod export_content;
-pub mod bimcollect_colors;
-pub mod bimcollect_takeoff;
 pub mod export_decisions;
 mod export_pipeline;
 pub mod family_extrusions;

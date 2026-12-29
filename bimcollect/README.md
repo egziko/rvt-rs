@@ -87,3 +87,7 @@ RSS, input SHA-256 and per-stage measurements. Model artifacts remain
 in the supplied local directory. Do not publish reports with private
 model names or hashes. The timing profile is available on native targets;
 the optional takeoff remains a separate, review-only sidecar.
+
+## Opt-in measured missing quantity recovery
+
+Use [quantity recovery](QUANTITY-RECOVERY.md) to add only independently supported missing IFC quantities and preserve method-level provenance. The default M3 report is unchanged.

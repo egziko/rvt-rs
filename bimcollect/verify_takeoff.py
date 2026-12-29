@@ -30,6 +30,7 @@ def main():
     parser.add_argument('candidate')
     parser.add_argument('reference')
     parser.add_argument('sidecar')
+    parser.add_argument('--allow-recovered', action='store_true', help='Audit missing-only opt-in recovery and require explicit provenance.')
     args = parser.parse_args()
     import ifcopenshell
     models = [ifcopenshell.open(x) for x in (args.baseline,args.candidate,args.reference)]
@@ -40,12 +41,80 @@ def main():
         {guid: dimensional_qtos(entity, units[i], reference=(i == 2)) for guid, entity in elements_.items()}
         for i, elements_ in enumerate((base, cand, ref))
     ]
+    report = json.load(open(args.sidecar, encoding='utf8'))
+    report_by_guid = {x['ifc_global_id']: x for x in report['elements'] if x['ifc_global_id'] is not None}
+    recovered = report.get('recovered_quantities', [])
+    supplemental = report.get('supplemental_review_quantities', [])
+    if not args.allow_recovered:
+        assert not recovered and not supplemental, 'Recovery evidence requires explicit audit mode'
+    recovered_keys = {}
+    from member_section_oracle import is_documented_defective_mullion_qto, reference_member_profile_area, SECTION_KEY
+    from tessellated_member_oracle import reference_member_polygon_area
+    for row in recovered:
+        key = row['ifc_global_id'], (row['qto_set'], row['field'])
+        assert key not in recovered_keys and row['method'] and row['value'] > 0 and finite_number(row['value'])
+        recovered_keys[key] = row
+    new_keys = set()
     for guid in base:
         assert base[guid].is_a() == cand[guid].is_a(), f'Class change {guid}'
         left, lu, lbad = base_q[guid]
         right, ru, rbad = cand_q[guid]
-        assert left.keys() == right.keys() and lu == ru and lbad == rbad, f'Unexpected IFC quantity coverage/unit change {guid}'
+        assert left.keys() <= right.keys() and all(lu[k] == ru[k] for k in left) and lbad == rbad, f'Unexpected IFC quantity coverage/unit change {guid}'
         assert all(math.isclose(left[k], right[k], rel_tol=1e-7, abs_tol=1e-7) for k in left), f'Unexpected IFC Qto value change {guid}'
+        for k in right.keys() - left.keys():
+            new_keys.add((guid, k))
+            assert (guid,k) in recovered_keys and k not in lbad, f'Undeclared recovery {guid}:{k}'
+            row = recovered_keys[guid,k]
+            assert row['ifc_class'] == cand[guid].is_a().upper() and row['unit'] == ru[k], f'Recovery provenance mismatch {guid}:{k}'
+            assert row['element_id'] == str(cand[guid].Tag), f'Recovery identity mismatch {guid}:{k}'
+            assert math.isclose(row['value'],right[k],rel_tol=1e-12,abs_tol=5.1e-7), f'Recovery value mismatch {guid}:{k}'
+    assert new_keys == recovered_keys.keys(), 'Undeclared or missing recovery entries'
+    supplements = collections.Counter()
+    supplemental_keys = set()
+    for row in supplemental:
+        guid = row['ifc_global_id']; k = (row['qto_set'],row['field'])
+        assert (guid,k) not in supplemental_keys and guid in cand and k not in cand_q[guid][0] and k not in cand_q[guid][2]
+        supplemental_keys.add((guid,k))
+        assert row['ifc_class'] == cand[guid].is_a().upper()
+        expected_tag = getattr(cand[guid], 'Tag', None) or report_by_guid[guid]['element_id']
+        assert row['element_id'] == str(expected_tag)
+        assert row['method'].endswith('_review') and row['value'] > 0 and finite_number(row['value'])
+        method = row['method']; supplements[method,'count'] += 1
+        if guid in ref and cand[guid].is_a() == ref[guid].is_a() and k in ref_q[guid][0] and ref_q[guid][1][k] == row['unit']:
+            supplements[method,'comparable'] += 1
+            supplements[method,'within_1pct' if close(row['value'],ref_q[guid][0][k]) else 'outside_1pct'] += 1
+        else: supplements[method,'reference_unavailable'] += 1
+    recovered_checks = collections.defaultdict(collections.Counter)
+    recovered_failures = []
+    known_defects = collections.Counter()
+    for guid, entity in ref.items():
+        for k in ref_q[guid][0]:
+            if is_documented_defective_mullion_qto(models[2],entity,k):
+                known_defects['reference_values'] += 1
+                if guid in cand and k in cand_q[guid][0]: known_defects['corrected_values_present'] += 1
+    for (guid,k), row in recovered_keys.items():
+        metrics = recovered_checks[row['method']]
+        metrics['added'] += 1
+        reference = ref.get(guid)
+        if reference is None or reference.is_a() != cand[guid].is_a():
+            status = 'unmatched_reference'
+        elif k == SECTION_KEY and cand[guid].is_a() == 'IfcMember' and row['method'] == 'native_saved_mesh_projected_end_planes':
+            oracle = reference_member_profile_area(reference,units[2])
+            oracle_kind = 'profile'
+            if oracle is None:
+                oracle = reference_member_polygon_area(reference,units[2])
+                oracle_kind = 'polygon'
+            status = 'geometry_unavailable' if oracle is None else 'geometry_verified' if math.isclose(row['value'],oracle,rel_tol=0.01,abs_tol=5.1e-7) else 'geometry_mismatch'
+            if status == 'geometry_verified': metrics[f'geometry_{oracle_kind}_verified'] += 1
+        elif k not in ref_q[guid][0]:
+            status = 'reference_unavailable'
+        elif row['unit'] != ref_q[guid][1][k]:
+            status = 'unit_mismatch'
+        else:
+            status = 'reference_verified' if close(row['value'],ref_q[guid][0][k]) else 'reference_mismatch'
+        metrics[status] += 1
+        if status not in ('geometry_verified','reference_verified'):
+            recovered_failures.append({'guid':guid,'field':k[1],'method':row['method'],'status':status})
     # Audit all explicit instance dimensional Qto, not just report-profile
     # classes or fields appearing in the sidecar. Denominators include
     # omitted native quantities; unsupported units are not successes.
@@ -65,6 +134,11 @@ def main():
         else:
             identities['matched_elements'] += 1
             candidate, reference = cand_q[guid], ref_q[guid]
+            if args.allow_recovered:
+                defective = {k for k in reference[0] if is_documented_defective_mullion_qto(models[2],entity,k)}
+                # This exporter's length-dependent mullion value is not a true section-area oracle.
+                candidate = tuple({k:v for k,v in mapping.items() if k not in defective} for mapping in candidate)
+                reference = tuple({k:v for k,v in mapping.items() if k not in defective} for mapping in reference)
             authority[klass].update(quantity_relation(candidate, reference, close))
             keys = set().union(*(mapping.keys() for mapping in (*candidate, *reference)))
             for key in keys:
@@ -76,7 +150,6 @@ def main():
             identities['candidate_only_elements'] += 1
             authority[entity.is_a().upper()]['unmatched_candidate_values'] += len(cand_q[guid][0])
             authority[entity.is_a().upper()]['unmatched_candidate_unresolved'] += len(cand_q[guid][2])
-    report = json.load(open(args.sidecar, encoding='utf8'))
     assert report['schema_version'] in (1, 2, 3)
     if report['schema_version'] >= 3:
         assert report['native_dimension_parameter_read'] in ('read_attempted','read_failed','not_applicable')
@@ -218,7 +291,11 @@ def main():
         'native_dimension_parameters_vs_reference':[{'class':k[0],'field':k[1],'level':k[2],**v} for k,v in sorted(native_dimensions.items())],
         'review_alternatives_vs_reference':[{'class':k[0],'alternative':k[1],**v} for k,v in sorted(summaries.items())],
         'review_coverage_vs_reference':[{'class':k[0],'field':k[1],**v} for k,v in sorted(union.items())],
-        'report_checks':dict(warnings)},indent=2))
+        'report_checks':dict(warnings),
+        'documented_defective_reference_quantities':dict(known_defects),
+        'recovery_methods':{k:dict(v) for k,v in sorted(recovered_checks.items())},
+        'recovery_nonverified':recovered_failures,
+        'supplemental_review_methods':[{'method':k,'status':s,'count':v} for (k,s),v in sorted(supplements.items())]},indent=2))
 
 if __name__ == '__main__':
     main()

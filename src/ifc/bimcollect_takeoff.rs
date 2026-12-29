@@ -530,6 +530,11 @@ pub struct TakeoffReport {
     pub coverage_by_class: BTreeMap<String, Coverage>,
     pub native_dimension_parameter_read: &'static str,
     pub elements: Vec<ElementTakeoff>,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub recovered_quantities: Vec<super::bimcollect_quantity_recovery::RecoveryEntry>,
+    /// Native physical measurements kept apart from exporter-specific Qto.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub supplemental_review_quantities: Vec<super::bimcollect_quantity_recovery::RecoveryEntry>,
 }
 
 fn profile(class: &str) -> Option<(&'static str, &'static [&'static str])> {
@@ -656,6 +661,8 @@ pub(crate) fn report(
         quantity_source: "exported IFC Qto; alternatives are separate and never automatically substituted",
         coverage_by_class: BTreeMap::new(),
         elements: Vec::new(),
+        recovered_quantities: Vec::new(),
+        supplemental_review_quantities: Vec::new(),
     };
     for (index, entity) in model.entities.iter().enumerate() {
         let IfcEntity::BuildingElement {

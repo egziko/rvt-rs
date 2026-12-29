@@ -121,6 +121,8 @@ pub struct ExportOptions {
     pub no_base_quantities: bool,
     /// Collect a separate estimate-readiness report without changing IFC quantities.
     pub bimcollect_takeoff: bool,
+    /// Opt in to rigorously measured missing-only quantity recovery.
+    pub recover_quantities: bool,
     /// Collect elapsed wall-clock times of native export stages (native only).
     pub profile_timings: bool,
     /// Leave out the reinforcing bars and the groups of them (`--no-reinforcement`, #1829),
@@ -183,6 +185,7 @@ impl Default for ExportOptions {
             revit_set_placement: false,
             no_base_quantities: false,
             bimcollect_takeoff: false,
+            recover_quantities: false,
             profile_timings: false,
             no_reinforcement: false,
             phase: None,
@@ -276,6 +279,13 @@ impl ExportOptions {
     #[must_use]
     pub fn with_bimcollect_takeoff(mut self, enabled: bool) -> Self {
         self.bimcollect_takeoff = enabled;
+        self
+    }
+
+    /// Add measured missing quantities and record their source in the takeoff report.
+    #[must_use]
+    pub fn with_recover_quantities(mut self, enabled: bool) -> Self {
+        self.recover_quantities = enabled;
         self
     }
 
@@ -816,6 +826,13 @@ pub fn run_export_with_limits_and_control(
     // A reader that stops at its work budget in any step is kept with the
     // file, and the diagnostics report every stop it holds (#1833): a step
     // that reads back what an earlier export memoised stops nowhere itself.
+    if options.recover_quantities
+        && (!options.bimcollect_takeoff
+            || options.no_base_quantities
+            || options.kind != ExportKind::Document)
+    {
+        return Err(crate::Error::InvalidInput("quantity recovery requires document export and takeoff evidence, with base quantities enabled".into()));
+    }
     let stops = crate::budget::Notes::open();
     let run = run_export_steps(rf, options, limits, control);
     rf.keep_budget_stops(stops.close());
@@ -1285,9 +1302,30 @@ fn run_export_steps(
             Err(_) => control.check()?,
         }
     }
-    let takeoff_report = takeoff_evidence
-        .as_ref()
-        .map(|e| super::bimcollect_takeoff::report(&model, e, &native_dimensions));
+    let recovered = if options.recover_quantities {
+        control.check()?;
+        let entries = takeoff_evidence
+            .as_ref()
+            .map(|e| {
+                super::bimcollect_quantity_recovery::recover(rf, &mut model, e, &native_dimensions)
+            })
+            .unwrap_or_default();
+        if !entries.is_empty() {
+            recount_exported(&mut diagnostics, &model);
+        }
+        entries
+    } else {
+        Vec::new()
+    };
+    let takeoff_report = takeoff_evidence.as_ref().map(|e| {
+        let mut report = super::bimcollect_takeoff::report(&model, e, &native_dimensions);
+        report.recovered_quantities = recovered;
+        if options.recover_quantities {
+            report.supplemental_review_quantities =
+                super::bimcollect_quantity_recovery::supplemental(&model);
+        }
+        report
+    });
     finish_stage("build_takeoff_report");
     Ok(ExportRun {
         model,

@@ -406,6 +406,9 @@ pub(super) struct PrismEnd {
     pub square: bool,
     /// The area of the mesh's triangles on the plane, square feet.
     pub area: f64,
+    /// The end plane area projected perpendicular to the native prism axis.
+    /// This is the section area even for a mitred end, in square feet.
+    pub projected_area: f64,
     /// The centroid of the plane's triangles, in the mesh's frame, feet.
     pub centre: [f64; 3],
 }
@@ -505,6 +508,7 @@ pub(super) fn prism_along(
             ends.push(PrismEnd {
                 square: cosine > SQUARE_COSINE,
                 area: *area,
+                projected_area: *area * cosine,
                 centre: moment.map(|sum| sum / area),
             });
         } else {
@@ -517,6 +521,47 @@ pub(super) fn prism_along(
         lateral,
         ends,
     })
+}
+
+/// The true section area of one closed, connected prism on its native axis.
+/// Both end planes must project to the same perpendicular section. This is
+/// not the IFC exporter's known-wrong mullion CrossSectionArea (RE-235 §5),
+/// nor a volume/length estimate. The volume is used only as a second check
+/// on the end-plane measurement. Return square feet.
+pub(super) fn native_prism_section_area(
+    vertices: &[[f64; 3]],
+    triangles: &[BrepTriangle],
+    axis: [f64; 3],
+) -> Option<f64> {
+    let closed = closed_mesh(vertices, triangles)?;
+    if closed.components != 1 {
+        return None;
+    }
+    let prism = prism_along(vertices, triangles, axis)?;
+    let [a, b] = prism.ends;
+    let (a_area, b_area) = (a.projected_area, b.projected_area);
+    if ![a_area, b_area]
+        .iter()
+        .all(|area| area.is_finite() && *area > 0.0)
+        || (a_area - b_area).abs() > END_AREA_TOLERANCE * a_area.max(b_area)
+    {
+        return None;
+    }
+    let norm = dot(axis, axis).sqrt();
+    if !norm.is_finite() || norm <= 0.0 {
+        return None;
+    }
+    let axis = axis.map(|component| component / norm);
+    // Even for mitred ends, the average length of a prism is the distance
+    // along its axis between the centroids of its two end faces. This checks
+    // that the measured section describes the body's closed volume.
+    let length = dot(sub(a.centre, b.centre), axis).abs();
+    let area = (a_area + b_area) / 2.0;
+    let expected = area * length;
+    (expected.is_finite()
+        && expected > 0.0
+        && (expected - closed.volume).abs() <= END_AREA_TOLERANCE * closed.volume)
+        .then_some(area)
 }
 
 /// How far, as a fraction of a mullion's written `Length`, the extent of its
@@ -1302,6 +1347,54 @@ mod tests {
         assert_close(mitre[0].area, 2.0 * 2.0_f64.sqrt());
     }
 
+    #[test]
+    fn native_section_is_the_projected_area_not_a_mitred_end_or_volume_over_extent() {
+        let (vertices, triangles) = box_mesh([0.0, 0.0, 0.0], [1.0, 2.0, 10.0]);
+        assert_close(
+            native_prism_section_area(&vertices, &triangles, [0.0, 0.0, 1.0]).unwrap(),
+            2.0,
+        );
+        assert_close(
+            native_prism_section_area(&vertices, &triangles, [0.0, 0.0, -2.0]).unwrap(),
+            2.0,
+        );
+        let (mut vertices, triangles) = mitred_prism();
+        assert_close(
+            native_prism_section_area(&vertices, &triangles, [0.0, 0.0, 1.0]).unwrap(),
+            2.0,
+        );
+        vertices[0][2] = -1.0;
+        vertices[3][2] = -1.0;
+        assert_close(
+            native_prism_section_area(&vertices, &triangles, [0.0, 0.0, 1.0]).unwrap(),
+            2.0,
+        );
+    }
+
+    #[test]
+    fn native_section_refuses_open_tapered_or_axisless_geometry() {
+        let (mut vertices, triangles) = box_mesh([0.0, 0.0, 0.0], [1.0, 2.0, 10.0]);
+        let axis = [0.0, 0.0, 1.0];
+        assert!(native_prism_section_area(&vertices, &triangles[..11], axis).is_none());
+        assert!(native_prism_section_area(&vertices, &triangles, [0.0; 3]).is_none());
+        vertices[5][0] = 0.8;
+        vertices[6][0] = 0.8;
+        assert!(native_prism_section_area(&vertices, &triangles, axis).is_none());
+    }
+
+    #[test]
+    fn native_section_refuses_multiple_connected_components() {
+        let (mut vertices, mut triangles) = box_mesh([0.0, 0.0, 0.0], [1.0, 2.0, 10.0]);
+        let (second, faces) = box_mesh([3.0, 0.0, 0.0], [1.0, 2.0, 10.0]);
+        vertices.extend(second);
+        triangles.extend(
+            faces
+                .into_iter()
+                .map(|BrepTriangle(a, b, c)| BrepTriangle(a + 8, b + 8, c + 8)),
+        );
+        assert!(native_prism_section_area(&vertices, &triangles, [0.0, 0.0, 1.0]).is_none());
+    }
+
     fn prism(lateral: f64, ends: [(bool, f64); 2]) -> Prism {
         Prism {
             extent: 1.0,
@@ -1309,6 +1402,7 @@ mod tests {
             ends: ends.map(|(square, area)| PrismEnd {
                 square,
                 area,
+                projected_area: area,
                 centre: [0.0; 3],
             }),
         }

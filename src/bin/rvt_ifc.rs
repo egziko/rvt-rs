@@ -178,6 +178,9 @@ struct Args {
     /// Write a BIMCollect estimating evidence JSON sidecar; preserves IFC Qto.
     #[arg(long, value_name = "PATH", conflicts_with_all = ["placeholder", "diagnostic_proxies", "no_base_quantities", "anonymize"])]
     takeoff_report: Option<PathBuf>,
+    /// Fill only measured missing quantities, with provenance in the takeoff report.
+    #[arg(long, requires = "takeoff_report", conflicts_with_all = ["placeholder", "diagnostic_proxies", "no_base_quantities", "anonymize"])]
+    recover_quantities: bool,
     /// Write a BIMCollect native material/element color evidence JSON sidecar.
     /// Includes project material names and IDs; not anonymized. Does not
     /// alter IFC geometry, quantities, or material associations.
@@ -626,6 +629,7 @@ fn export_options(args: &Args) -> ExportOptions {
         .with_nested_parts(args.nested_parts)
         .with_no_base_quantities(args.no_base_quantities)
         .with_bimcollect_takeoff(args.takeoff_report.is_some())
+        .with_recover_quantities(args.recover_quantities)
         .with_profile_timings(args.profile_timings)
         .with_no_reinforcement(args.no_reinforcement)
         .with_phase(args.phase.clone())

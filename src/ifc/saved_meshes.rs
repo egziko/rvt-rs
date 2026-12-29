@@ -2481,6 +2481,82 @@ struct MemberMesh {
     placed: Placed,
 }
 
+/// Native saved-graphics cross-section recovery candidates. A CurtainWallMullion
+/// must have its own native axis, one unambiguous ElementId, and a full body
+/// actually replaced by its saved mesh; no bounding-box sections are inferred.
+/// Values are square feet, and are *not* installed here: the opt-in recovery
+/// stage decides missing-only application and records its provenance.
+pub(super) fn native_mullion_section_proposals(
+    rf: &crate::RevitFile,
+    model: &IfcModel,
+) -> Vec<(usize, f64)> {
+    let Some(axes) = rf.mullion_axes() else {
+        return Vec::new();
+    };
+    let mut seen = BTreeSet::new();
+    let mut duplicated = BTreeSet::new();
+    for entity in &model.entities {
+        if let IfcEntity::BuildingElement {
+            type_guid: Some(tag),
+            ..
+        } = entity
+            && let Ok(id) = tag.parse::<u32>()
+            && !seen.insert(id)
+        {
+            duplicated.insert(id);
+        }
+    }
+    model
+        .entities
+        .iter()
+        .enumerate()
+        .filter_map(|(index, entity)| {
+            let IfcEntity::BuildingElement {
+                ifc_type,
+                predefined_type: Some(predefined),
+                type_guid: Some(tag),
+                property_set: Some(set),
+                rotation_radians,
+                solid_shape:
+                    Some(SolidShape::TriangulatedFaceSet {
+                        vertices_feet,
+                        triangles,
+                    }),
+                representation_map_index: None,
+                ..
+            } = entity
+            else {
+                return None;
+            };
+            if !ifc_type.eq_ignore_ascii_case("IFCMEMBER")
+                || predefined != "MULLION"
+                || !set.properties.iter().any(|property| {
+                    property.name == "BodySource"
+                        && matches!(&property.value, PropertyValue::Text(source)
+                        if source == SAVED_MESH_BODY_SOURCE)
+                })
+            {
+                return None;
+            }
+            let id = tag.parse::<u32>().ok()?;
+            if duplicated.contains(&id) || model.framing_members.contains(&id) {
+                return None;
+            }
+            let axis = *axes.get(&id)?;
+            let turn = rotation_radians.unwrap_or(0.0);
+            let (sin, cos) = (-turn).sin_cos();
+            let local = [
+                axis[0] * cos - axis[1] * sin,
+                axis[0] * sin + axis[1] * cos,
+                axis[2],
+            ];
+            let area =
+                super::mesh_volume::native_prism_section_area(vertices_feet, triangles, local)?;
+            Some((index, area))
+        })
+        .collect()
+}
+
 /// Give each curtain mullion of `members` that holds no `NetSurfaceArea` the one
 /// Revit's export writes, from its mesh (RE-404): the area of its faces along
 /// its own axis and of the end faces its solid keeps
@@ -3826,4 +3902,137 @@ fn raise_embed_host(
             });
         }
     }
+}
+
+/// Optional missing-only wall height from corroborated, closed native mesh.
+pub(crate) fn propose_wall_quantities(
+    model: &IfcModel,
+) -> Vec<super::bimcollect_quantity_recovery::Proposal> {
+    use super::bimcollect_quantity_recovery::Proposal;
+    use super::step_writer::{Placement, placements};
+    const QTO: &str = "Qto_WallBaseQuantities";
+    const FT: f64 = 0.3048;
+    let placement = placements(model);
+    let opened = opened_hosts(&model.entities);
+    let mut sets = BTreeMap::<usize, Vec<&PropertySet>>::new();
+    let mut tags = BTreeMap::<&str, usize>::new();
+    for entity in &model.entities {
+        match entity {
+            IfcEntity::ElementPropertySet { element, set } if set.name == QTO => {
+                sets.entry(*element).or_default().push(set);
+            }
+            IfcEntity::BuildingElement {
+                type_guid: Some(tag),
+                ..
+            } => {
+                *tags.entry(tag).or_default() += 1;
+            }
+            _ => {}
+        }
+    }
+    let mut out = Vec::new();
+    for (index, entity) in model.entities.iter().enumerate() {
+        let IfcEntity::BuildingElement {
+            ifc_type,
+            type_guid: Some(tag),
+            property_set: Some(source),
+            representation_map_index: None,
+            solid_shape: Some(shape),
+            ..
+        } = entity
+        else {
+            continue;
+        };
+        if !matches!(ifc_type.as_str(), "IFCWALL" | "IFCWALLSTANDARDCASE")
+            || tag.parse::<u32>().ok().filter(|id| *id > 0).is_none()
+            || tags.get(tag.as_str()) != Some(&1)
+            || matches!(
+                placement.get(index),
+                Some(Some(Placement::Folded | Placement::Opening { .. }))
+            )
+            || model.body_pieces.contains_key(&index)
+            || opened.contains(&index)
+            || !has_text_property(source, "BodySource", SAVED_MESH_BODY_SOURCE)
+        {
+            continue;
+        }
+        let Some([set]) = sets.get(&index).map(Vec::as_slice) else {
+            continue;
+        };
+        if has_property(set, "Height") {
+            continue;
+        }
+        let positive = |v: f64| v.is_finite() && v > 0.0;
+        let area = |name: &str| {
+            set.properties.iter().any(|p| {
+                p.name == name
+                    && matches!(&p.value, PropertyValue::AreaSquareFeet(v) if positive(*v))
+            })
+        };
+        let volume = |name: &str| {
+            set.properties.iter().find_map(|p| match &p.value {
+                PropertyValue::VolumeCubicFeet(v) if p.name == name && positive(*v) => Some(*v),
+                _ => None,
+            })
+        };
+        if !(area("GrossSideArea") && area("NetSideArea") && volume("GrossVolume").is_some()) {
+            continue;
+        }
+        let Some(net) = volume("NetVolume") else {
+            continue;
+        };
+        let (vertices, triangles) = match shape {
+            SolidShape::TriangulatedFaceSet {
+                vertices_feet,
+                triangles,
+            }
+            | SolidShape::FacetedBrep {
+                vertices_feet,
+                triangles,
+            } => (vertices_feet, triangles),
+            _ => continue,
+        };
+        if triangles.is_empty() || triangles.len() > 250_000 {
+            continue;
+        }
+        let tris = triangles
+            .iter()
+            .map(|BrepTriangle(a, b, c)| {
+                let a = *vertices.get(*a as usize)?;
+                let b = *vertices.get(*b as usize)?;
+                let c = *vertices.get(*c as usize)?;
+                if !a.iter().chain(&b).chain(&c).all(|x| x.is_finite()) {
+                    return None;
+                }
+                use crate::vector_math::{cross, dot, sub};
+                let n = cross(sub(b, a), sub(c, a));
+                (dot(n, n).is_finite() && dot(n, n) > 1e-24).then_some((a, b, c))
+            })
+            .collect::<Option<Vec<_>>>();
+        let Some(tris) = tris else { continue };
+        let Some(mesh_volume) = super::mesh_wall_quantities::one_piece_volume(&tris) else {
+            continue;
+        };
+        if (mesh_volume - net).abs() > 0.001 * net.min(mesh_volume) {
+            continue;
+        }
+        let (lo, hi) = tris
+            .iter()
+            .flat_map(|(a, b, c)| [a[2], b[2], c[2]])
+            .fold((f64::INFINITY, f64::NEG_INFINITY), |(lo, hi), z| {
+                (lo.min(z), hi.max(z))
+            });
+        let height = (hi - lo) * FT;
+        if positive(height) {
+            out.push(Proposal {
+                element: index,
+                qto_set: QTO,
+                field: "Height",
+                value: height,
+                unit: "m",
+                method: "closed_saved_wall_mesh_height_volume_confirmed",
+            });
+        }
+    }
+    out
 }
