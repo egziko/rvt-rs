@@ -18,7 +18,9 @@ mod entities {
 #[path = "../src/ifc/mesh_volume.rs"]
 mod mesh_volume;
 use entities::BrepTriangle as T;
-use mesh_volume::native_prism_section_area as section;
+use mesh_volume::{
+    native_prism_section_area as section, native_stringer_prism_quantities as stringer,
+};
 fn box_mesh() -> (Vec<[f64; 3]>, Vec<T>) {
     let v = vec![
         [0., 0., 0.],
@@ -68,7 +70,17 @@ fn main() {
     v.extend(v2.into_iter().map(|p| [p[0] + 3., p[1], p[2]]));
     t.extend(t2.into_iter().map(|T(a, b, c)| T(a + 8, b + 8, c + 8)));
     assert!(section(&v, &t, z).is_none());
-    println!(
-        "8 contracts passed: flat, reverse/scaled axis, one/two mitres, open, bad axis, taper, disconnected"
-    );
+    let (mut v, t) = box_mesh();
+    let measured = stringer(&v, &t, z).unwrap();
+    assert!((measured.cross_section_area - 2.).abs() < 1e-10);
+    assert!((measured.outer_surface_area - 60.).abs() < 1e-10);
+    assert!((measured.surface_area - 64.).abs() < 1e-10);
+    assert!((measured.volume - 20.).abs() < 1e-10);
+    assert!(stringer(&v, &t[..11], z).is_none());
+    v[5][2] = 11.;
+    v[6][2] = 11.;
+    // A mitre can supply a perpendicular section but not the right-prism quantities.
+    assert!(section(&v, &t, z).is_some());
+    assert!(stringer(&v, &t, z).is_none());
+    println!("11 contracts passed: 8 member sections and 3 stringer right-prism cases");
 }

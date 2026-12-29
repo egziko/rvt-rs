@@ -305,6 +305,9 @@ pub struct RevitFile {
     /// ElementId, set when the partition's mullions are read, for the pass that
     /// draws them from saved meshes (RE-418).
     mullion_axes: Option<Arc<BTreeMap<u32, [f64; 3]>>>,
+    /// Native transform axes of mullions whose oriented box did not resolve.
+    /// Kept separately to preserve the default geometry and quantity path.
+    mullion_recovery_axes: Option<Arc<BTreeMap<u32, [f64; 3]>>>,
     /// The columns each wall gives way to (RE-522).
     wall_columns: Option<Arc<BTreeMap<u32, Vec<u32>>>>,
     /// The solid each door's or window's family cuts out of its wall, where it
@@ -624,6 +627,7 @@ impl RevitFile {
             native_record_indexes: BTreeMap::new(),
             mullion_kept_ends: None,
             mullion_axes: None,
+            mullion_recovery_axes: None,
             wall_columns: None,
             opening_solids: None,
             wall_layer_counts: None,
@@ -1338,6 +1342,14 @@ impl RevitFile {
     /// or none where the partition's mullions were not read.
     pub(crate) fn mullion_axes(&self) -> Option<Arc<BTreeMap<u32, [f64; 3]>>> {
         self.mullion_axes.clone()
+    }
+
+    pub(crate) fn remember_mullion_recovery_axes(&mut self, axes: BTreeMap<u32, [f64; 3]>) {
+        self.mullion_recovery_axes = Some(Arc::new(axes));
+    }
+
+    pub(crate) fn mullion_recovery_axes(&self) -> Option<Arc<BTreeMap<u32, [f64; 3]>>> {
+        self.mullion_recovery_axes.clone()
     }
 
     /// Keep the columns each wall gives way to, by ElementId (RE-522).

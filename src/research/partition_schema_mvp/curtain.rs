@@ -192,6 +192,23 @@ pub(super) fn attach_mullion_plain_hosts(rf: &mut RevitFile, products: &mut [Dec
             Some((mullion.id, mullion.axes[mullion.along?]))
         })
         .collect();
+    // RE-226: native transform Z still identifies a mullion's physical axis
+    // when a near-45° turn makes the oriented bounding box unsolvable.
+    // Preserve the default axis memo unchanged; these additional raw
+    // directions are for opt-in closed-mesh recovery only.
+    let recovery_axes = products
+        .iter()
+        .filter(|element| element.class == "CurtainWallMullion")
+        .filter_map(|element| {
+            let id = element.id?;
+            if axes.contains_key(&id) {
+                return None;
+            }
+            let own = curtain_axes_from_fields(&element.fields)?;
+            Some((id, own[2]))
+        })
+        .collect();
+    rf.remember_mullion_recovery_axes(recovery_axes);
     rf.remember_mullion_axes(axes);
     let Ok(found) = crate::native_mullion_hosts::mullion_hosts(rf, &mullions) else {
         return;

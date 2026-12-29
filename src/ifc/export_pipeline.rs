@@ -886,6 +886,9 @@ fn run_export_steps(
     };
     finish_stage("decode_and_build");
     let mut model = result.model;
+    if options.recover_quantities {
+        model.native_wall_quantity_evidence = Some(Default::default());
+    }
     let mut diagnostics = result.diagnostics;
     let mut decisions = result.decisions;
     let mut notes = Vec::new();

@@ -298,6 +298,415 @@ fn compound_floor(
     }
 }
 
+/// Native sketch polygons are chordal for arcs; accept only straight,
+/// rectilinear simple loops. This measures the physical outer perimeter, not
+/// the raw Revit IFC floor perimeter that some exporters write in feet.
+fn rectilinear_perimeter(points: &[(f64, f64)]) -> Option<(f64, f64, usize)> {
+    if !(4..=1024).contains(&points.len())
+        || !points.iter().all(|(x, y)| x.is_finite() && y.is_finite())
+    {
+        return None;
+    }
+    let points = if points.first() == points.last() {
+        &points[..points.len() - 1]
+    } else {
+        points
+    };
+    let n = points.len();
+    let corners = super::export_content::square_corner_count(points)?;
+    if corners < 4 {
+        return None;
+    }
+    let cross = |a: (f64, f64), b: (f64, f64), c: (f64, f64)| {
+        (b.0 - a.0) * (c.1 - a.1) - (b.1 - a.1) * (c.0 - a.0)
+    };
+    let on_segment = |a: (f64, f64), b: (f64, f64), c: (f64, f64)| {
+        c.0 >= a.0.min(b.0) && c.0 <= a.0.max(b.0) && c.1 >= a.1.min(b.1) && c.1 <= a.1.max(b.1)
+    };
+    let mut perimeter = 0.;
+    for i in 0..n {
+        let (a, b) = (points[i], points[(i + 1) % n]);
+        let length = (b.0 - a.0).hypot(b.1 - a.1);
+        if length <= 1e-6 {
+            return None;
+        }
+        perimeter += length;
+        for j in i + 2..n {
+            if i == 0 && j == n - 1 {
+                continue;
+            }
+            let (c, d) = (points[j], points[(j + 1) % n]);
+            let (u, v, w, z) = (
+                cross(a, b, c),
+                cross(a, b, d),
+                cross(c, d, a),
+                cross(c, d, b),
+            );
+            if ![u, v, w, z].iter().all(|v| v.is_finite())
+                || (u == 0. && on_segment(a, b, c))
+                || (v == 0. && on_segment(a, b, d))
+                || (w == 0. && on_segment(c, d, a))
+                || (z == 0. && on_segment(c, d, b))
+                || ((u > 0.) != (v > 0.) && (w > 0.) != (z > 0.))
+            {
+                return None;
+            }
+        }
+    }
+    let area = super::from_decoded::polygon_area_sqft(points);
+    (positive(area).is_some() && positive(perimeter).is_some())
+        .then_some((area, perimeter, corners))
+}
+
+/// Match the native flat uncut floor sketch area/volume, a single exact
+/// sketch extrusion's outline and the existing Qto area/volume. No bounding
+/// box perimeter, sloped surface, internal cuts, piece or mapped estimates.
+/// IFC defines this as the physical outer boundary of a prismatic slab.
+/// IFC4 Qto_SlabBaseQuantities; RE-235 §5 reports Revit's feet-as-mm defect.
+fn level_floor_perimeter(
+    model: &IfcModel,
+    element: usize,
+    id: u32,
+    predefined_type: Option<&str>,
+    body_source: Option<&str>,
+    profile_source: Option<&str>,
+    extrusion: Option<&super::entities::Extrusion>,
+    qto: Option<&PropertySet>,
+    native: &NativeEvidence,
+    out: &mut Vec<Proposal>,
+) {
+    if !matches!(predefined_type, Some("FLOOR" | "BASESLAB" | "LANDING"))
+        || profile_source != Some(crate::element_record_plan_profiles::PLAN_PROFILE_SOURCE)
+        || body_source != Some(super::export_content::RECORD_BBOX_BODY_SOURCE)
+    {
+        return;
+    }
+    let Some(body) = extrusion else {
+        return;
+    };
+    let Some(ProfileDef::ArbitraryClosed { points }) = &body.profile_override else {
+        return;
+    };
+    let Some((area, perimeter, corners)) = rectilinear_perimeter(points) else {
+        return;
+    };
+    let Some(layers) = model.element_layers.get(&id).filter(|l| {
+        l.stacked
+            && !l.layers.is_empty()
+            && l.layers
+                .iter()
+                .all(|layer| positive(layer.width_feet).is_some())
+    }) else {
+        return;
+    };
+    let thickness: f64 = layers.layers.iter().map(|l| l.width_feet).sum();
+    if positive(thickness).is_none()
+        || !body.height_feet.is_finite()
+        || (body.height_feet - thickness).abs() > 1e-3
+    {
+        return;
+    }
+    let Some(alts) = native.get(&id) else {
+        return;
+    };
+    let agrees = |a: f64, b: f64| {
+        positive(a).is_some()
+            && positive(b).is_some()
+            && (a - b).abs() <= (1e-6 * a.min(b)).max(1e-8)
+    };
+    let unique_alt = |name, field, unit, expected| {
+        let mut rows = alts
+            .iter()
+            .filter(|a| a.name == name && a.candidate_for == field && a.quantity.unit == unit);
+        rows.next()
+            .is_some_and(|a| agrees(a.quantity.value, expected))
+            && rows.next().is_none()
+    };
+    if !unique_alt(
+        "flat_sketch_area_less_holes",
+        "GrossArea",
+        "m2",
+        area * FT * FT,
+    ) || !unique_alt(
+        "uncut_flat_sketch_net_volume",
+        "NetVolume",
+        "m3",
+        area * thickness * FT * FT * FT,
+    ) {
+        return;
+    }
+    let held = |field| {
+        let mut rows = qto?.properties.iter().filter(|p| p.name == field);
+        let p = rows.next()?;
+        rows.next().is_none().then_some(&p.value)
+    };
+    if !matches!(held("GrossArea"),Some(PropertyValue::AreaSquareFeet(v)) if agrees(*v,area))
+        || !matches!(held("NetVolume"),Some(PropertyValue::VolumeCubicFeet(v)) if agrees(*v,area*thickness))
+    {
+        return;
+    }
+    if missing(qto, "Perimeter") {
+        out.push(Proposal {
+            element,
+            qto_set: SLAB_SET,
+            field: "Perimeter",
+            value: perimeter * FT,
+            unit: "m",
+            method: "native_level_uncut_floor_outer_perimeter",
+        });
+    }
+    // A true square has an orientation-independent side length; do not assign
+    // an arbitrary native sketch axis as the reference's Length or Width.
+    // For a non-square rectangle the reference's local X axis can be either
+    // edge; for nonrectangular outlines the dimension is not defined.
+    if layers.layers.len() == 1
+        && corners == 4
+        && (area - (perimeter / 4.).powi(2)).abs() <= 1e-12 * area
+        && missing(qto, "Length")
+    {
+        out.push(Proposal {
+            element,
+            qto_set: SLAB_SET,
+            field: "Length",
+            value: (perimeter / 4.) * FT,
+            unit: "m",
+            method: "native_level_uncut_square_floor_side_length",
+        });
+    }
+}
+
+/// Native landing outline and geometry provide these measurements only when
+/// the source is a vertical, unvoided constant-depth extrusion/closed prism.
+/// Never use a box as a fallback: the saved native mesh's entire surface,
+/// cap areas and closed volume must prove that it is exactly this box.
+#[derive(Clone, Copy, Debug)]
+struct LandingPrism {
+    area: f64,
+    depth: f64,
+    perimeter: f64,
+    volume: f64,
+}
+
+fn rectilinear_tread(
+    points: &[(f64, f64)],
+    segments: &[super::entities::CurveSegment],
+    depth: f64,
+) -> Option<LandingPrism> {
+    use super::entities::CurveSegment;
+    positive(depth)?;
+    if !(4..=1024).contains(&segments.len()) {
+        return None;
+    }
+    let mut ring = Vec::with_capacity(segments.len());
+    let first = match segments[0] {
+        CurveSegment::Line([a, _]) => a,
+        _ => return None,
+    };
+    let mut tail = first;
+    for segment in segments {
+        let CurveSegment::Line([a, b]) = *segment else {
+            return None;
+        };
+        if a != tail {
+            return None;
+        }
+        ring.push(*points.get(a)?);
+        points.get(b)?;
+        tail = b;
+    }
+    if tail != first {
+        return None;
+    }
+    let (area, perimeter, _) = rectilinear_perimeter(&ring)?;
+    let volume = positive(area * depth)?;
+    let curve = IndexedCurve {
+        points: points.to_vec(),
+        segments: segments.to_vec(),
+    };
+    let (a, p) = super::export_content::curve_area_length(&curve)?;
+    if (area - a.abs()).abs() > 1e-6 * area || (perimeter - p).abs() > 1e-6 * perimeter {
+        return None;
+    }
+    Some(LandingPrism {
+        area,
+        depth,
+        perimeter,
+        volume,
+    })
+}
+
+fn exact_saved_landing_box(
+    vertices: &[[f64; 3]],
+    triangles: &[super::entities::BrepTriangle],
+) -> Option<LandingPrism> {
+    if !(8..=2048).contains(&vertices.len()) || !(12..=4096).contains(&triangles.len()) {
+        return None;
+    }
+    let mut lo = [f64::INFINITY; 3];
+    let mut hi = [f64::NEG_INFINITY; 3];
+    for p in vertices {
+        if !p.iter().all(|v| v.is_finite()) {
+            return None;
+        }
+        for k in 0..3 {
+            lo[k] = lo[k].min(p[k]);
+            hi[k] = hi[k].max(p[k]);
+        }
+    }
+    let [dx, dy, dz] = std::array::from_fn(|k| hi[k] - lo[k]);
+    if [dx, dy, dz].iter().any(|v| !v.is_finite() || *v <= 1e-3) || dz >= dx.min(dy) {
+        return None;
+    }
+    // Face plane membership: every triangle must lie on an actual face of
+    // this box. No chamfer, taper, internal cut, recess or sloped soffit.
+    let near = |a: f64, b: f64| (a - b).abs() <= 1e-5;
+    for &super::entities::BrepTriangle(a, b, c) in triangles {
+        let ps = [
+            vertices.get(a as usize)?,
+            vertices.get(b as usize)?,
+            vertices.get(c as usize)?,
+        ];
+        if !(0..3).any(|k| {
+            [lo[k], hi[k]]
+                .iter()
+                .any(|v| ps.iter().all(|p| near(p[k], *v)))
+        }) {
+            return None;
+        }
+    }
+    let volume = super::mesh_volume::closed_mesh_volume(vertices, triangles)?;
+    let area = dx * dy;
+    let perimeter = 2. * (dx + dy);
+    let same = |a: f64, b: f64| {
+        positive(a).is_some() && positive(b).is_some() && (a - b).abs() <= 1e-4 * a.min(b)
+    };
+    // Require a single closed connected prism, two equal caps, full body
+    // volume and all lateral area; topology guard lives in the shared helper.
+    let section = super::mesh_volume::native_prism_section_area(vertices, triangles, [0., 0., 1.])?;
+    let prism = super::mesh_volume::prism_along(vertices, triangles, [0., 0., 1.])?;
+    if !prism
+        .ends
+        .iter()
+        .all(|e| e.square && same(e.projected_area, area))
+        || !same(section, area)
+        || !same(prism.extent, dz)
+        || !same(prism.lateral, perimeter * dz)
+        || !same(volume, area * dz)
+    {
+        return None;
+    }
+    Some(LandingPrism {
+        area,
+        depth: dz,
+        perimeter,
+        volume,
+    })
+}
+
+fn landing_dimensions(
+    element: usize,
+    predefined_type: Option<&str>,
+    source: Option<&str>,
+    solid_shape: Option<&SolidShape>,
+    qto: Option<&PropertySet>,
+    out: &mut Vec<Proposal>,
+) {
+    if predefined_type != Some("LANDING") {
+        return;
+    }
+    let (prism, methods) = match (source, solid_shape) {
+        (
+            Some(super::export_content::LANDING_TREAD_BODY_SOURCE),
+            Some(SolidShape::PlacedExtrusion {
+                profile: ProfileDef::IndexedPolyCurve { points, segments },
+                axis,
+                depth_feet,
+                ..
+            }),
+        ) if axis.iter().all(|v| v.is_finite())
+            && axis[0].abs() < 1e-9
+            && axis[1].abs() < 1e-9
+            && (axis[2].abs() - 1.).abs() < 1e-9 =>
+        {
+            (
+                rectilinear_tread(points, segments, *depth_feet),
+                [
+                    "native_rectilinear_tread_profile_perimeter",
+                    "native_rectilinear_tread_depth",
+                    "native_rectilinear_tread_gross_area",
+                    "native_rectilinear_tread_gross_volume",
+                ],
+            )
+        }
+        (
+            Some(super::saved_meshes::SAVED_MESH_BODY_SOURCE),
+            Some(
+                SolidShape::TriangulatedFaceSet {
+                    vertices_feet,
+                    triangles,
+                }
+                | SolidShape::FacetedBrep {
+                    vertices_feet,
+                    triangles,
+                },
+            ),
+        ) => (
+            exact_saved_landing_box(vertices_feet, triangles),
+            [
+                "native_closed_landing_box_perimeter",
+                "native_closed_landing_box_depth",
+                "native_closed_landing_box_gross_area",
+                "native_closed_landing_box_gross_volume",
+            ],
+        ),
+        _ => return,
+    };
+    let Some(p) = prism else {
+        return;
+    };
+    let measurements = [
+        ("Perimeter", p.perimeter, "m", FT),
+        ("Depth", p.depth, "m", FT),
+        ("GrossArea", p.area, "m2", FT * FT),
+        ("GrossVolume", p.volume, "m3", FT * FT * FT),
+        ("NetVolume", p.volume, "m3", FT * FT * FT),
+    ];
+    // If one prior dimension/quantity contradicts the measured same body,
+    // withhold all new values; nothing is overwritten.
+    for (field, wanted, unit, _) in measurements {
+        let mut held = qto
+            .into_iter()
+            .flat_map(|q| q.properties.iter())
+            .filter(|v| v.name == field);
+        if let Some(v) = held.next() {
+            let old = match (&v.value, unit) {
+                (PropertyValue::LengthFeet(v) | PropertyValue::PositiveLengthFeet(v), "m") => *v,
+                (PropertyValue::AreaSquareFeet(v), "m2") => *v,
+                (PropertyValue::VolumeCubicFeet(v), "m3") => *v,
+                _ => return,
+            };
+            if held.next().is_some()
+                || positive(old).is_none()
+                || (old - wanted).abs() > 1e-4 * wanted
+            {
+                return;
+            }
+        }
+    }
+    for ((field, value, unit, scale), method) in measurements.into_iter().take(4).zip(methods) {
+        if missing(qto, field) {
+            out.push(Proposal {
+                element,
+                qto_set: SLAB_SET,
+                field,
+                value: value * scale,
+                unit,
+                method,
+            });
+        }
+    }
+}
+
 fn source_property<'a>(set: Option<&'a PropertySet>, name: &str) -> Option<&'a str> {
     set?.properties.iter().find_map(|p| match &p.value {
         PropertyValue::Text(t) if p.name == name => Some(t.as_str()),
@@ -309,12 +718,12 @@ fn source_property<'a>(set: Option<&'a PropertySet>, name: &str) -> Option<&'a s
 /// releases measured by M2/M3. Slab NetVolume comes from a closed source
 /// boundary or a native analytic extrusion, not a nominal gross estimate.
 /// Do not infer slab Width/Length from an arbitrary plan axis or Perimeter
-/// from Revit exports that are known to write unscaled feet in millimetre
-/// projects (RE-235/294/298).
+/// from reference Qto values; the physical outline can be measured from a
+/// corroborated native level uncut floor sketch (RE-235/294/298).
 pub(crate) fn propose(
     model: &IfcModel,
     native_dimensions: &NativeDimensionRead,
-    _native: &NativeEvidence,
+    native: &NativeEvidence,
     revit_version: u32,
 ) -> Vec<Proposal> {
     if !matches!(revit_version, 2024 | 2025) {
@@ -428,9 +837,29 @@ pub(crate) fn propose(
                     });
                 }
             }
+            landing_dimensions(
+                element,
+                predefined_type.as_deref(),
+                source,
+                solid_shape.as_ref(),
+                qto,
+                &mut out,
+            );
             // Compound floor quantities are limited to the native level
             // extrusion path; richer solid bodies are not assumed level.
             if solid_shape.is_none() {
+                level_floor_perimeter(
+                    model,
+                    element,
+                    id,
+                    predefined_type.as_deref(),
+                    source,
+                    profile,
+                    extrusion.as_ref(),
+                    qto,
+                    native,
+                    &mut out,
+                );
                 compound_floor(
                     model,
                     element,

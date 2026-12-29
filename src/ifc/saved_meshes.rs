@@ -2493,6 +2493,17 @@ pub(super) fn native_mullion_section_proposals(
     let Some(axes) = rf.mullion_axes() else {
         return Vec::new();
     };
+    let recovery_axes = rf.mullion_recovery_axes();
+    let mut volume_sets = BTreeMap::<usize, Vec<&PropertySet>>::new();
+    if recovery_axes.as_ref().is_some_and(|axes| !axes.is_empty()) {
+        for entity in &model.entities {
+            if let IfcEntity::ElementPropertySet { element, set } = entity
+                && set.name == "Qto_MemberBaseQuantities"
+            {
+                volume_sets.entry(*element).or_default().push(set);
+            }
+        }
+    }
     let mut seen = BTreeSet::new();
     let mut duplicated = BTreeSet::new();
     for entity in &model.entities {
@@ -2542,7 +2553,29 @@ pub(super) fn native_mullion_section_proposals(
             if duplicated.contains(&id) || model.framing_members.contains(&id) {
                 return None;
             }
-            let axis = *axes.get(&id)?;
+            let axis = if let Some(axis) = axes.get(&id) {
+                *axis
+            } else {
+                // The unsolved oriented box cannot corroborate the section,
+                // so require a unique held independently decoded NetVolume
+                // that agrees with the actual closed saved mesh.
+                let [set] = volume_sets.get(&index)?.as_slice() else {
+                    return None;
+                };
+                let mut rows = set.properties.iter().filter(|p| p.name == "NetVolume");
+                let PropertyValue::VolumeCubicFeet(held) = rows.next()?.value else {
+                    return None;
+                };
+                let measured = closed_mesh_volume(vertices_feet, triangles)?;
+                if rows.next().is_some()
+                    || !held.is_finite()
+                    || held <= 0.0
+                    || (held - measured).abs() > 0.005 * held.min(measured)
+                {
+                    return None;
+                }
+                *recovery_axes.as_ref()?.get(&id)?
+            };
             let turn = rotation_radians.unwrap_or(0.0);
             let (sin, cos) = (-turn).sin_cos();
             let local = [
@@ -2553,6 +2586,134 @@ pub(super) fn native_mullion_section_proposals(
             let area =
                 super::mesh_volume::native_prism_section_area(vertices_feet, triangles, local)?;
             Some((index, area))
+        })
+        .collect()
+}
+
+/// The section of a straight-run stair stringer's native body is a profile
+/// extruded across its host run. Use only an unambiguous native support
+/// identity, the support's own linked host direction, and the same closed
+/// prism predicate used for the native mullion section. Return square feet.
+pub(super) fn native_stringer_section_proposals(
+    rf: &mut crate::RevitFile,
+    model: &IfcModel,
+) -> Vec<(usize, f64, Option<BeamQuantities>)> {
+    let mut counts = BTreeMap::<u32, usize>::new();
+    let mut voided = BTreeSet::new();
+    let mut quantity_sets = BTreeMap::<usize, Vec<&PropertySet>>::new();
+    for entity in &model.entities {
+        match entity {
+            IfcEntity::BuildingElement {
+                host_element_index: Some(host),
+                ..
+            }
+            | IfcEntity::VoidOpening { host, .. }
+            | IfcEntity::WallProfileOpening { host, .. }
+            | IfcEntity::HostedCutOpening { host, .. }
+            | IfcEntity::WallCutOpening { host, .. }
+            | IfcEntity::WallProfilePocket { host, .. } => {
+                voided.insert(*host);
+            }
+            IfcEntity::ElementPropertySet { element, set }
+                if set.name == "Qto_MemberBaseQuantities" =>
+            {
+                quantity_sets.entry(*element).or_default().push(set);
+            }
+            _ => {}
+        }
+        if let IfcEntity::BuildingElement {
+            type_guid: Some(tag),
+            ..
+        } = entity
+            && let Ok(id) = tag.parse::<u32>()
+        {
+            *counts.entry(id).or_default() += 1;
+        }
+    }
+    let candidates: Vec<_> = model
+        .entities
+        .iter()
+        .enumerate()
+        .filter_map(|(index, entity)| {
+            let IfcEntity::BuildingElement {
+                ifc_type,
+                predefined_type: Some(predefined),
+                type_guid: Some(tag),
+                property_set: Some(set),
+                rotation_radians,
+                solid_shape:
+                    Some(SolidShape::TriangulatedFaceSet {
+                        vertices_feet,
+                        triangles,
+                    }),
+                representation_map_index: None,
+                ..
+            } = entity
+            else {
+                return None;
+            };
+            if !ifc_type.eq_ignore_ascii_case("IFCMEMBER")
+                || predefined != "STRINGER"
+                || !set.properties.iter().any(|property| {
+                    property.name == "BodySource"
+                        && matches!(&property.value, PropertyValue::Text(source)
+                        if source == SAVED_MESH_BODY_SOURCE)
+                })
+            {
+                return None;
+            }
+            let id = tag.parse::<u32>().ok()?;
+            if counts.get(&id) != Some(&1) || model.framing_members.contains(&id) {
+                return None;
+            }
+            Some((
+                index,
+                id,
+                rotation_radians.unwrap_or(0.0),
+                vertices_feet,
+                triangles,
+            ))
+        })
+        .collect();
+    let support_ids: BTreeSet<u64> = candidates
+        .iter()
+        .map(|(_, id, ..)| u64::from(*id))
+        .collect();
+    let Ok(axes) = crate::native_stairs::native_stringer_axes(rf, &support_ids) else {
+        // Unsupported native record versions or unreadable graphs are not evidence.
+        return Vec::new();
+    };
+    candidates
+        .into_iter()
+        .filter_map(|(index, id, turn, vertices, triangles)| {
+            let axis = *axes.get(&id)?;
+            let (sin, cos) = (-turn).sin_cos();
+            let local = [
+                axis[0] * cos - axis[1] * sin,
+                axis[0] * sin + axis[1] * cos,
+                axis[2],
+            ];
+            let area = super::mesh_volume::native_prism_section_area(vertices, triangles, local)?;
+            let extra = (|| {
+                if voided.contains(&index) {
+                    return None;
+                }
+                let [set] = quantity_sets.get(&index)?.as_slice() else {
+                    return None;
+                };
+                let mut volumes = set.properties.iter().filter(|p| p.name == "NetVolume");
+                let PropertyValue::VolumeCubicFeet(held) = volumes.next()?.value else {
+                    return None;
+                };
+                if !held.is_finite() || held <= 0.0 || volumes.next().is_some() {
+                    return None;
+                }
+                let q = super::mesh_volume::native_stringer_prism_quantities(
+                    vertices, triangles, local,
+                )?;
+                ((q.volume - held).abs() <= 0.005 * held.min(q.volume)).then_some(q)
+            })();
+            Some((index, area, extra))
         })
         .collect()
 }
@@ -3152,6 +3313,32 @@ fn add_wall_quantities(
         } else {
             None
         };
+        // Keep a native mesh witness independently of whichever representation the
+        // writer will emit. RE-388 measures this exact closed-mesh height. Only
+        // retain the full side-area gate on the measured Revit 2024/2025 formats.
+        if matches!(model.global_ids.revit_version, Some(2024 | 2025))
+            && let Some(sides) = sides
+            && let Some(gross) = sides.gross
+            && let Some(IfcEntity::BuildingElement {
+                type_guid: Some(tag),
+                ..
+            }) = model.entities.get(*index)
+            && let Ok(id) = tag.parse::<u32>()
+            && let Some(evidence) = model.native_wall_quantity_evidence.as_mut()
+        {
+            evidence.insert(
+                id,
+                [
+                    quantities.height_feet,
+                    quantities.net_volume,
+                    sides.net,
+                    gross,
+                    quantities.plan_feet[0],
+                    quantities.plan_feet[1],
+                    quantities.plan_area,
+                ],
+            );
+        }
         let body_height = box_heights
             .get(index)
             .copied()

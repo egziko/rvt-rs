@@ -1,0 +1,471 @@
+{
+  "scope": "Additional pinned public model checks, summary counts only. Not part of conventional 11-fixture score. Reference schemas and release support differ; no model data or individual identities redistributed.",
+  "candidate_binary_sha256": "2595506e1c172731f043eb393107c784a98ca21d094b06dcf5d912f6db97b439",
+  "all_five_default_artifacts_identical": true,
+  "all_five_geometry_graph_invariants_pass": true,
+  "all_five_recovery_extensions_pass": true,
+  "new_recoveries_total": 20,
+  "new_verified_total": 20,
+  "new_unverified_total": 0,
+  "new_methods": {
+    "native_stair_support_closed_right_prism_volume_confirmed": {
+      "added": 16,
+      "reference_verified": 16
+    },
+    "native_stair_support_host_run_projected_end_planes": {
+      "added": 4,
+      "geometry_profile_verified": 4,
+      "geometry_verified": 4
+    }
+  },
+  "pairs": {
+    "02_BIMcollab_Example_STR": {
+      "old_opt_in": {
+        "oracle": {
+          "schema": "IFC2X3",
+          "available_values": 1077,
+          "unresolved_values": 0,
+          "status": "available"
+        },
+        "dimensional_qto_counts": {
+          "unmatched_reference_values": 1077,
+          "unmatched_reference_unresolved": 0,
+          "unmatched_candidate_values": 828,
+          "unmatched_candidate_unresolved": 0
+        },
+        "recoveries": 0,
+        "unverified_recoveries": 0,
+        "identity": {
+          "reference_only_elements": 241,
+          "candidate_only_elements": 241
+        },
+        "documented_reference_defects": {}
+      },
+      "new_opt_in": {
+        "oracle": {
+          "schema": "IFC2X3",
+          "available_values": 1077,
+          "unresolved_values": 0,
+          "status": "available"
+        },
+        "dimensional_qto_counts": {
+          "unmatched_reference_values": 1077,
+          "unmatched_reference_unresolved": 0,
+          "unmatched_candidate_values": 828,
+          "unmatched_candidate_unresolved": 0
+        },
+        "recoveries": 0,
+        "unverified_recoveries": 0,
+        "identity": {
+          "reference_only_elements": 241,
+          "candidate_only_elements": 241
+        },
+        "documented_reference_defects": {}
+      },
+      "new_recoveries_only_by_method": {},
+      "new_recoveries": 0,
+      "new_verified": 0,
+      "new_unverified": 0,
+      "prior_recoveries_preserved": 0,
+      "all_three_default_artifacts_identical": true,
+      "non_qto_geometry_invariants_pass": true
+    },
+    "bimspeed-frigento-2020": {
+      "old_opt_in": {
+        "oracle": {
+          "schema": "IFC4",
+          "available_values": 0,
+          "unresolved_values": 0,
+          "status": "no_verifiable_dimensional_qto"
+        },
+        "dimensional_qto_counts": {
+          "unmatched_candidate_values": 6,
+          "unmatched_candidate_unresolved": 0,
+          "candidate_values": 104,
+          "reference_values": 0,
+          "comparable_values": 0,
+          "missing_reference": 104,
+          "unmatched_reference_values": 0,
+          "unmatched_reference_unresolved": 0
+        },
+        "recoveries": 0,
+        "unverified_recoveries": 0,
+        "identity": {
+          "matched_elements": 145,
+          "reference_only_elements": 26,
+          "candidate_only_elements": 22
+        },
+        "documented_reference_defects": {}
+      },
+      "new_opt_in": {
+        "oracle": {
+          "schema": "IFC4",
+          "available_values": 0,
+          "unresolved_values": 0,
+          "status": "no_verifiable_dimensional_qto"
+        },
+        "dimensional_qto_counts": {
+          "unmatched_candidate_values": 6,
+          "unmatched_candidate_unresolved": 0,
+          "candidate_values": 104,
+          "reference_values": 0,
+          "comparable_values": 0,
+          "missing_reference": 104,
+          "unmatched_reference_values": 0,
+          "unmatched_reference_unresolved": 0
+        },
+        "recoveries": 0,
+        "unverified_recoveries": 0,
+        "identity": {
+          "matched_elements": 145,
+          "reference_only_elements": 26,
+          "candidate_only_elements": 22
+        },
+        "documented_reference_defects": {}
+      },
+      "new_recoveries_only_by_method": {},
+      "new_recoveries": 0,
+      "new_verified": 0,
+      "new_unverified": 0,
+      "prior_recoveries_preserved": 0,
+      "all_three_default_artifacts_identical": true,
+      "non_qto_geometry_invariants_pass": true
+    },
+    "rvt-holdout-2022": {
+      "old_opt_in": {
+        "oracle": {
+          "schema": "IFC4",
+          "available_values": 188,
+          "unresolved_values": 0,
+          "status": "available"
+        },
+        "dimensional_qto_counts": {
+          "missing_candidate": 169,
+          "candidate_values": 18,
+          "reference_values": 187,
+          "comparable_values": 18,
+          "within_1pct": 18,
+          "unmatched_reference_values": 1,
+          "unmatched_reference_unresolved": 0
+        },
+        "recoveries": 0,
+        "unverified_recoveries": 0,
+        "identity": {
+          "matched_elements": 41,
+          "reference_only_elements": 1
+        },
+        "documented_reference_defects": {}
+      },
+      "new_opt_in": {
+        "oracle": {
+          "schema": "IFC4",
+          "available_values": 188,
+          "unresolved_values": 0,
+          "status": "available"
+        },
+        "dimensional_qto_counts": {
+          "missing_candidate": 159,
+          "candidate_values": 28,
+          "reference_values": 187,
+          "comparable_values": 28,
+          "within_1pct": 28,
+          "unmatched_reference_values": 1,
+          "unmatched_reference_unresolved": 0
+        },
+        "recoveries": 10,
+        "unverified_recoveries": 0,
+        "identity": {
+          "matched_elements": 41,
+          "reference_only_elements": 1
+        },
+        "documented_reference_defects": {}
+      },
+      "new_recoveries_only_by_method": {
+        "native_stair_support_closed_right_prism_volume_confirmed": {
+          "added": 8,
+          "reference_verified": 8
+        },
+        "native_stair_support_host_run_projected_end_planes": {
+          "added": 2,
+          "geometry_profile_verified": 2,
+          "geometry_verified": 2
+        }
+      },
+      "new_recoveries": 10,
+      "new_verified": 10,
+      "new_unverified": 0,
+      "prior_recoveries_preserved": 0,
+      "all_three_default_artifacts_identical": true,
+      "non_qto_geometry_invariants_pass": true
+    },
+    "rvt-holdout-2027": {
+      "old_opt_in": {
+        "oracle": {
+          "schema": "IFC4",
+          "available_values": 311,
+          "unresolved_values": 0,
+          "status": "available"
+        },
+        "dimensional_qto_counts": {
+          "missing_candidate": 137,
+          "within_1pct": 159,
+          "candidate_values": 160,
+          "reference_values": 297,
+          "comparable_values": 160,
+          "outside_1pct": 1,
+          "unmatched_reference_values": 14,
+          "unmatched_reference_unresolved": 0
+        },
+        "recoveries": 0,
+        "unverified_recoveries": 0,
+        "identity": {
+          "matched_elements": 90,
+          "reference_only_elements": 2
+        },
+        "documented_reference_defects": {}
+      },
+      "new_opt_in": {
+        "oracle": {
+          "schema": "IFC4",
+          "available_values": 311,
+          "unresolved_values": 0,
+          "status": "available"
+        },
+        "dimensional_qto_counts": {
+          "missing_candidate": 127,
+          "within_1pct": 169,
+          "candidate_values": 170,
+          "reference_values": 297,
+          "comparable_values": 170,
+          "outside_1pct": 1,
+          "unmatched_reference_values": 14,
+          "unmatched_reference_unresolved": 0
+        },
+        "recoveries": 10,
+        "unverified_recoveries": 0,
+        "identity": {
+          "matched_elements": 90,
+          "reference_only_elements": 2
+        },
+        "documented_reference_defects": {}
+      },
+      "new_recoveries_only_by_method": {
+        "native_stair_support_closed_right_prism_volume_confirmed": {
+          "added": 8,
+          "reference_verified": 8
+        },
+        "native_stair_support_host_run_projected_end_planes": {
+          "added": 2,
+          "geometry_profile_verified": 2,
+          "geometry_verified": 2
+        }
+      },
+      "new_recoveries": 10,
+      "new_verified": 10,
+      "new_unverified": 0,
+      "prior_recoveries_preserved": 0,
+      "all_three_default_artifacts_identical": true,
+      "non_qto_geometry_invariants_pass": true
+    },
+    "rvt-holdout-office-2024": {
+      "old_opt_in": {
+        "oracle": {
+          "schema": "IFC4",
+          "available_values": 234,
+          "unresolved_values": 0,
+          "status": "available"
+        },
+        "dimensional_qto_counts": {
+          "missing_candidate": 80,
+          "within_1pct": 145,
+          "candidate_values": 148,
+          "reference_values": 228,
+          "comparable_values": 148,
+          "outside_1pct": 3,
+          "unmatched_reference_values": 6,
+          "unmatched_reference_unresolved": 0
+        },
+        "recoveries": 0,
+        "unverified_recoveries": 0,
+        "identity": {
+          "matched_elements": 77,
+          "reference_only_elements": 1
+        },
+        "documented_reference_defects": {}
+      },
+      "new_opt_in": {
+        "oracle": {
+          "schema": "IFC4",
+          "available_values": 234,
+          "unresolved_values": 0,
+          "status": "available"
+        },
+        "dimensional_qto_counts": {
+          "missing_candidate": 80,
+          "within_1pct": 145,
+          "candidate_values": 148,
+          "reference_values": 228,
+          "comparable_values": 148,
+          "outside_1pct": 3,
+          "unmatched_reference_values": 6,
+          "unmatched_reference_unresolved": 0
+        },
+        "recoveries": 0,
+        "unverified_recoveries": 0,
+        "identity": {
+          "matched_elements": 77,
+          "reference_only_elements": 1
+        },
+        "documented_reference_defects": {}
+      },
+      "new_recoveries_only_by_method": {},
+      "new_recoveries": 0,
+      "new_verified": 0,
+      "new_unverified": 0,
+      "prior_recoveries_preserved": 0,
+      "all_three_default_artifacts_identical": true,
+      "non_qto_geometry_invariants_pass": true
+    }
+  },
+  "sources": {
+    "rvt-holdout-2022": "hemanth1986/rvt-holdout-models at pinned b9499a43; house, Revit 2022 native IFC4 Reference View with Qto; CC BY 4.0 modelling, Autodesk template families excluded; local only.",
+    "rvt-holdout-office-2024": "same pinned source; office, Revit 2024 IFC4 Reference View with Qto; local only.",
+    "rvt-holdout-2027": "same pinned source; house, Revit 2027 IFC4 Reference View with Qto; local only.",
+    "bimspeed-frigento-2020": "BIM-Speed demonstration Frigento, DOI 10.14279/depositonce-16441, CC BY 4.0, no explicit reference dimensional Qto in native 2020 IFC4 export; local only.",
+    "02_BIMcollab_Example_STR": "BIMcollab example structural 2015 (KUBUS BV), pinned optimized IFC2X3 reference via Solibri, local only; no GUID matches; separate tag compatibility audit below."
+  },
+  "2015_separate_tag_compatibility_audit": {
+    "scope": "Separate tag identity compatibility census; not a strict GUID acceptance score.",
+    "fixture": "BIMcollab example structural 2015 (KUBUS BV), locally fetched under upstream research/bimcollab-models.tsv pins; no redistribution license stated.",
+    "reference_notes": "Revit Architecture 2015 IFC2X3 Coordination View 2.0 export made before the later RVT save, processed by Solibri IFC Optimizer. No pre-optimizer reference exists. Upstream RE-198 and RE-208 document changed names and unrecoverable first character of stored IfcGUID. Differences must not all be attributed to parser. Element IDs are unique numeric tags; only IfcWallStandardCase to IfcWall normalized, no footing-to-slab conflation.",
+    "stable_default": {
+      "candidate_elements": 241,
+      "reference_elements": 241,
+      "candidate_invalid_tags": 0,
+      "reference_invalid_tags": 0,
+      "candidate_duplicate_tags": 0,
+      "reference_duplicate_tags": 0,
+      "candidate_only_tags": 0,
+      "reference_only_tags": 0,
+      "shared_numeric_tags": 241,
+      "guid_counts": {
+        "full_match": 0,
+        "suffix_match": 0
+      },
+      "class_counts": {
+        "exact_class": 111,
+        "equivalent_wall_class": 114,
+        "other_class_mismatch": 16
+      },
+      "incompatible_class_mismatches": {
+        "IfcSlab vs IfcFooting": 16
+      },
+      "quantity_counts": {
+        "exact_class": {
+          "outside_1pct": 249,
+          "missing_reference": 333,
+          "missing_candidate": 100,
+          "candidate_values": 626,
+          "reference_values": 393,
+          "comparable_values": 293,
+          "within_1pct": 44
+        },
+        "schema_equivalent_wall_class_only": {
+          "outside_1pct": 252,
+          "missing_reference": 333,
+          "missing_candidate": 582,
+          "candidate_values": 828,
+          "reference_values": 1077,
+          "comparable_values": 495,
+          "within_1pct": 243
+        }
+      }
+    },
+    "candidate_default": {
+      "candidate_elements": 241,
+      "reference_elements": 241,
+      "candidate_invalid_tags": 0,
+      "reference_invalid_tags": 0,
+      "candidate_duplicate_tags": 0,
+      "reference_duplicate_tags": 0,
+      "candidate_only_tags": 0,
+      "reference_only_tags": 0,
+      "shared_numeric_tags": 241,
+      "guid_counts": {
+        "full_match": 0,
+        "suffix_match": 0
+      },
+      "class_counts": {
+        "exact_class": 111,
+        "equivalent_wall_class": 114,
+        "other_class_mismatch": 16
+      },
+      "incompatible_class_mismatches": {
+        "IfcSlab vs IfcFooting": 16
+      },
+      "quantity_counts": {
+        "exact_class": {
+          "outside_1pct": 249,
+          "missing_reference": 333,
+          "missing_candidate": 100,
+          "candidate_values": 626,
+          "reference_values": 393,
+          "comparable_values": 293,
+          "within_1pct": 44
+        },
+        "schema_equivalent_wall_class_only": {
+          "outside_1pct": 252,
+          "missing_reference": 333,
+          "missing_candidate": 582,
+          "candidate_values": 828,
+          "reference_values": 1077,
+          "comparable_values": 495,
+          "within_1pct": 243
+        }
+      }
+    },
+    "candidate_recovery": {
+      "candidate_elements": 241,
+      "reference_elements": 241,
+      "candidate_invalid_tags": 0,
+      "reference_invalid_tags": 0,
+      "candidate_duplicate_tags": 0,
+      "reference_duplicate_tags": 0,
+      "candidate_only_tags": 0,
+      "reference_only_tags": 0,
+      "shared_numeric_tags": 241,
+      "guid_counts": {
+        "full_match": 0,
+        "suffix_match": 0
+      },
+      "class_counts": {
+        "exact_class": 111,
+        "equivalent_wall_class": 114,
+        "other_class_mismatch": 16
+      },
+      "incompatible_class_mismatches": {
+        "IfcSlab vs IfcFooting": 16
+      },
+      "quantity_counts": {
+        "exact_class": {
+          "outside_1pct": 249,
+          "missing_reference": 333,
+          "missing_candidate": 100,
+          "candidate_values": 626,
+          "reference_values": 393,
+          "comparable_values": 293,
+          "within_1pct": 44
+        },
+        "schema_equivalent_wall_class_only": {
+          "outside_1pct": 252,
+          "missing_reference": 333,
+          "missing_candidate": 582,
+          "candidate_values": 828,
+          "reference_values": 1077,
+          "comparable_values": 495,
+          "within_1pct": 243
+        }
+      }
+    }
+  }
+}

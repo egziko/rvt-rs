@@ -82,7 +82,11 @@ use crate::Result;
 
 pub mod bimcollect_colors;
 mod bimcollect_opening_slab_recovery;
+mod bimcollect_panel_door_recovery;
 mod bimcollect_quantity_recovery;
+mod bimcollect_railing_recovery;
+mod bimcollect_rebated_frame_recovery;
+mod bimcollect_space_recovery;
 pub mod bimcollect_takeoff;
 pub mod body_geometry;
 pub mod camera;
@@ -291,6 +295,11 @@ pub struct IfcModel {
     /// (#1473, RE-358). Counted in `exported.wall_profile_height_checks`.
     #[serde(default, skip_serializing_if = "std::collections::BTreeMap::is_empty")]
     pub wall_profile_height_checks: std::collections::BTreeMap<String, usize>,
+    /// Transient native wall mesh evidence for opt-in missing-only recovery:
+    /// height, net volume, net/gross side areas, plan length/width/area (feet).
+    /// Not serialized or written into the normal IFC or diagnostics.
+    #[serde(skip)]
+    pub native_wall_quantity_evidence: Option<std::collections::BTreeMap<u32, [f64; 7]>>,
     /// The joins between two connectors that the writer leaves out because a
     /// connector of either end is named with two partners that the two sides'
     /// lists do not settle, by why (RE-371, #1524): the partner both sides
@@ -1413,6 +1422,7 @@ impl Exporter for PlaceholderExporter {
             wall_cut_openings_left_out: Default::default(),
             wall_end_reads_unmarked: Default::default(),
             wall_profile_height_checks: Default::default(),
+            native_wall_quantity_evidence: Default::default(),
             port_joins_left_out: Default::default(),
             container_ramps: Default::default(),
             ramp_flight_widths: Default::default(),
@@ -2012,6 +2022,7 @@ fn export_rvt_doc_reporting(
         wall_cut_openings_left_out,
         wall_end_reads_unmarked,
         wall_profile_height_checks,
+        native_wall_quantity_evidence: Default::default(),
         port_joins_left_out,
         container_ramps,
         ramp_flight_widths,

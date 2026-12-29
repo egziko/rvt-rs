@@ -634,6 +634,40 @@ pub(super) struct BeamQuantities {
     pub volume: f64,
 }
 
+/// All surface and volume measurements of a stringer's single closed,
+/// hole-free, right transverse extrusion (RE-65, RE-217). The caller must
+/// separately establish its native support/run association, no explicit
+/// openings, and agreement with the independently held NetVolume.
+pub(super) fn native_stringer_prism_quantities(
+    vertices: &[[f64; 3]],
+    triangles: &[BrepTriangle],
+    axis: [f64; 3],
+) -> Option<BeamQuantities> {
+    let section = native_prism_section_area(vertices, triangles, axis)?;
+    let closed = closed_mesh(vertices, triangles)?;
+    if closed.components != 1 || 2 * closed.vertices as i64 - closed.triangles as i64 != 4 {
+        return None;
+    }
+    let prism = prism_along(vertices, triangles, axis)?;
+    let [a, b] = prism.ends;
+    if !a.square || !b.square || (a.area - b.area).abs() > END_AREA_TOLERANCE * a.area.max(b.area) {
+        return None;
+    }
+    let surface = a.area + b.area + prism.lateral;
+    if ![surface, prism.lateral, closed.volume]
+        .iter()
+        .all(|v| v.is_finite() && *v > 0.0)
+    {
+        return None;
+    }
+    Some(BeamQuantities {
+        cross_section_area: section,
+        outer_surface_area: prism.lateral,
+        surface_area: surface,
+        volume: closed.volume,
+    })
+}
+
 /// The base quantities of a column read from the mesh of its body (RE-424),
 /// feet, square and cubic feet.
 #[derive(Debug, Clone, Copy, PartialEq)]

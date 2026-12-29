@@ -129,8 +129,249 @@ fn wall_length_proposals(model: &IfcModel, native: &NativeEvidence) -> Vec<Propo
     proposals
 }
 
+/// RE-388: derive a missing height from the original, closed, planar
+/// native wall mesh, rather than a potentially uncut emitted box. Confirm the
+/// full held set of measured side areas and volumes before admitting height.
+/// Length remains ambiguous (RE-252); only a held rectangular footprint
+/// verified by the mesh's own plan and type width can settle that ambiguity.
+fn native_wall_mesh_proposals(model: &IfcModel) -> Vec<Proposal> {
+    const QTO: &str = "Qto_WallBaseQuantities";
+    let mut sets = BTreeMap::<usize, Vec<&PropertySet>>::new();
+    for e in &model.entities {
+        if let IfcEntity::ElementPropertySet { element, set } = e
+            && set.name == QTO
+        {
+            sets.entry(*element).or_default().push(set);
+        }
+    }
+    let positive = |v: f64| v.is_finite() && v > 0.;
+    let agrees = |a: f64, b: f64| positive(a) && positive(b) && (a - b).abs() <= 0.001 * a.min(b);
+    let mut proposals = Vec::new();
+    for (element, e) in model.entities.iter().enumerate() {
+        let IfcEntity::BuildingElement {
+            ifc_type,
+            type_guid: Some(tag),
+            representation_map_index: None,
+            ..
+        } = e
+        else {
+            continue;
+        };
+        if !matches!(ifc_type.as_str(), "IFCWALL" | "IFCWALLSTANDARDCASE")
+            || model.body_pieces.contains_key(&element)
+        {
+            continue;
+        }
+        let Ok(id) = tag.parse::<u32>() else { continue };
+        let Some([h, net, s_net, s_gross, plan_len, plan_width, plan_area]) = model
+            .native_wall_quantity_evidence
+            .as_ref()
+            .and_then(|e| e.get(&id))
+            .copied()
+        else {
+            continue;
+        };
+        let Some([set]) = sets.get(&element).map(Vec::as_slice) else {
+            continue;
+        };
+        let one = |name: &str| {
+            let mut rows = set.properties.iter().filter(|p| p.name == name);
+            let row = rows.next()?;
+            rows.next().is_none().then_some(&row.value)
+        };
+        let volume = |name: &str| match one(name) {
+            Some(PropertyValue::VolumeCubicFeet(v)) if positive(*v) => Some(*v),
+            _ => None,
+        };
+        let area = |name: &str| match one(name) {
+            Some(PropertyValue::AreaSquareFeet(v)) if positive(*v) => Some(*v),
+            _ => None,
+        };
+        let width = match one("Width") {
+            Some(PropertyValue::PositiveLengthFeet(v) | PropertyValue::LengthFeet(v))
+                if positive(*v) =>
+            {
+                *v
+            }
+            _ => continue,
+        };
+        if !(volume("NetVolume").is_some_and(|v| agrees(v, net))
+            && volume("GrossVolume").is_some_and(|v| agrees(v, s_gross * width))
+            && area("NetSideArea").is_some_and(|v| agrees(v, s_net))
+            && area("GrossSideArea").is_some_and(|v| agrees(v, s_gross)))
+        {
+            continue;
+        }
+        let missing = |name: &str| !set.properties.iter().any(|p| p.name == name);
+        if missing("Height") && positive(h) {
+            proposals.push(Proposal {
+                element,
+                qto_set: QTO,
+                field: "Height",
+                value: h * FT,
+                unit: "m",
+                method: "native_closed_wall_mesh_full_qto_agreement",
+            });
+        }
+        if missing("Length")
+            && let Some(footprint) = area("GrossFootprintArea")
+            && agrees(plan_width, width)
+            && agrees(plan_len * plan_width, plan_area)
+            && agrees(footprint, plan_area)
+            && agrees(footprint / width, plan_len)
+        {
+            proposals.push(Proposal {
+                element,
+                qto_set: QTO,
+                field: "Length",
+                value: footprint / width * FT,
+                unit: "m",
+                method: "native_wall_rectangular_plan_footprint_width_agreement",
+            });
+        }
+    }
+    proposals
+}
+
+/// RE-292/569: a held GrossFootprintArea on a one-layer rectangular native
+/// wall body is its plan area, not a generic box estimate. Width and footprint
+/// require a matching direct extrusion; a joined wall without that evidence
+/// keeps both candidate lengths as review alternatives (RE-252).
+fn native_wall_rectangle_proposals(model: &IfcModel) -> Vec<Proposal> {
+    const QTO: &str = "Qto_WallBaseQuantities";
+    if !matches!(model.global_ids.revit_version, Some(2024 | 2025)) {
+        return Vec::new();
+    }
+    let opened = super::saved_meshes::opened_hosts(&model.entities);
+    let mut sets = BTreeMap::<usize, Vec<&PropertySet>>::new();
+    for e in &model.entities {
+        if let IfcEntity::ElementPropertySet { element, set } = e
+            && set.name == QTO
+        {
+            sets.entry(*element).or_default().push(set);
+        }
+    }
+    let positive = |v: f64| v.is_finite() && v > 0.;
+    let agrees = |a: f64, b: f64| positive(a) && positive(b) && (a - b).abs() <= 0.001 * a.min(b);
+    let mut out = Vec::new();
+    for (element, e) in model.entities.iter().enumerate() {
+        let IfcEntity::BuildingElement {
+            ifc_type,
+            type_guid: Some(tag),
+            property_set: Some(source),
+            extrusion: Some(body),
+            solid_shape: None,
+            representation_map_index: None,
+            ..
+        } = e
+        else {
+            continue;
+        };
+        if !matches!(ifc_type.as_str(), "IFCWALL" | "IFCWALLSTANDARDCASE")
+            || model.body_pieces.contains_key(&element)
+            || body.profile_override.is_some()
+        {
+            continue;
+        }
+        let Ok(id) = tag.parse::<u32>() else {
+            continue;
+        };
+        if !model
+            .element_layers
+            .get(&id)
+            .is_some_and(|layers| !layers.stacked && layers.layers.len() == 1)
+        {
+            continue;
+        }
+        let mut sources = source.properties.iter().filter(|p| p.name == "BodySource");
+        let Some(Property {
+            value: PropertyValue::Text(body_source),
+            ..
+        }) = sources.next()
+        else {
+            continue;
+        };
+        if sources.next().is_some()
+            || !matches!(
+                body_source.as_str(),
+                crate::element_record_wall_joins::WALL_BODY_JOIN_TRIMMED
+                    | super::export_content::WALL_CENTRELINE_BODY_SOURCE
+            )
+        {
+            continue;
+        }
+        let Some([set]) = sets.get(&element).map(Vec::as_slice) else {
+            continue;
+        };
+        let one = |name: &str| {
+            let mut p = set.properties.iter().filter(|p| p.name == name);
+            let value = &p.next()?.value;
+            p.next().is_none().then_some(value)
+        };
+        let area = |name: &str| match one(name) {
+            Some(PropertyValue::AreaSquareFeet(v)) if positive(*v) => Some(*v),
+            _ => None,
+        };
+        let volume = |name: &str| match one(name) {
+            Some(PropertyValue::VolumeCubicFeet(v)) if positive(*v) => Some(*v),
+            _ => None,
+        };
+        let width = match one("Width") {
+            Some(PropertyValue::LengthFeet(v) | PropertyValue::PositiveLengthFeet(v))
+                if positive(*v) =>
+            {
+                *v
+            }
+            _ => continue,
+        };
+        let Some(footprint) = area("GrossFootprintArea") else {
+            continue;
+        };
+        let (a, b, h) = (body.width_feet, body.depth_feet, body.height_feet);
+        let length = if agrees(a, width) {
+            b
+        } else if agrees(b, width) {
+            a
+        } else {
+            continue;
+        };
+        if !agrees(a * b, footprint) || !agrees(length, footprint / width) {
+            continue;
+        }
+        let missing = |name: &str| !set.properties.iter().any(|p| p.name == name);
+        if missing("Length") {
+            out.push(Proposal {
+                element,
+                qto_set: QTO,
+                field: "Length",
+                value: footprint / width * FT,
+                unit: "m",
+                method: "native_direct_rectangle_held_footprint_width_consensus",
+            });
+        }
+        // RE-257: an extrusion depth alone can be wrong. Require both existing
+        // gross/net volumes to agree with the entire rectangle, both held
+        // side areas to agree as well, and no explicit cut opening.
+        if missing("Height")
+            && !opened.contains(&element)
+            && matches!((volume("GrossVolume"),volume("NetVolume")), (Some(gv),Some(nv)) if agrees(gv,footprint*h) && agrees(nv,footprint*h))
+            && matches!((area("GrossSideArea"),area("NetSideArea")), (Some(ga),Some(na)) if agrees(ga,length*h) && agrees(na,length*h))
+        {
+            out.push(Proposal {
+                element,
+                qto_set: QTO,
+                field: "Height",
+                value: h * FT,
+                unit: "m",
+                method: "native_direct_rectangle_held_volume_side_consensus",
+            });
+        }
+    }
+    out
+}
+
 pub(crate) fn recover(
-    rf: &crate::RevitFile,
+    rf: &mut crate::RevitFile,
     model: &mut IfcModel,
     native: &NativeEvidence,
     dimensions: &NativeDimensionRead,
@@ -148,13 +389,63 @@ pub(crate) fn recover(
                 method: "native_saved_mesh_projected_end_planes",
             }),
     );
+    for (element, area, extra) in super::saved_meshes::native_stringer_section_proposals(rf, model)
+    {
+        proposals.push(Proposal {
+            element,
+            qto_set: "Qto_MemberBaseQuantities",
+            field: "CrossSectionArea",
+            value: area * FT * FT,
+            unit: "m2",
+            method: "native_stair_support_host_run_projected_end_planes",
+        });
+        if let Some(prism) = extra {
+            for (field, value, unit) in [
+                ("OuterSurfaceArea", prism.outer_surface_area * FT * FT, "m2"),
+                ("GrossSurfaceArea", prism.surface_area * FT * FT, "m2"),
+                ("NetSurfaceArea", prism.surface_area * FT * FT, "m2"),
+                ("GrossVolume", prism.volume * FT * FT * FT, "m3"),
+            ] {
+                proposals.push(Proposal {
+                    element,
+                    qto_set: "Qto_MemberBaseQuantities",
+                    field,
+                    value,
+                    unit,
+                    method: "native_stair_support_closed_right_prism_volume_confirmed",
+                });
+            }
+        }
+    }
     proposals.extend(super::saved_meshes::propose_wall_quantities(model));
+    let existing: std::collections::BTreeSet<_> =
+        proposals.iter().map(|p| (p.element, p.field)).collect();
+    proposals.extend(
+        native_wall_mesh_proposals(model)
+            .into_iter()
+            .filter(|p| !existing.contains(&(p.element, p.field))),
+    );
+    let existing: std::collections::BTreeSet<_> =
+        proposals.iter().map(|p| (p.element, p.field)).collect();
+    proposals.extend(
+        native_wall_rectangle_proposals(model)
+            .into_iter()
+            .filter(|p| !existing.contains(&(p.element, p.field))),
+    );
     // Additional proposal producers are independent and do not write IFC.
     proposals.extend(super::bimcollect_opening_slab_recovery::propose(
         model,
         dimensions,
         native,
         model.global_ids.revit_version.unwrap_or(0),
+    ));
+    proposals.extend(super::bimcollect_space_recovery::propose(rf, model));
+    proposals.extend(super::bimcollect_railing_recovery::propose(rf, model));
+    proposals.extend(super::bimcollect_rebated_frame_recovery::propose(
+        model, dimensions,
+    ));
+    proposals.extend(super::bimcollect_panel_door_recovery::propose(
+        rf, model, dimensions,
     ));
     apply(model, proposals)
 }
@@ -181,13 +472,31 @@ fn allowed(class: &str, p: &Proposal) -> bool {
         ("IFCWALL" | "IFCWALLSTANDARDCASE", "Qto_WallBaseQuantities", "Length" | "Height", "m") => {
             true
         }
-        ("IFCMEMBER", "Qto_MemberBaseQuantities", "CrossSectionArea", "m2") => true,
+        (
+            "IFCMEMBER",
+            "Qto_MemberBaseQuantities",
+            "CrossSectionArea" | "OuterSurfaceArea" | "GrossSurfaceArea" | "NetSurfaceArea",
+            "m2",
+        )
+        | ("IFCMEMBER", "Qto_MemberBaseQuantities", "GrossVolume", "m3") => true,
         ("IFCDOOR", "Qto_DoorBaseQuantities", "Width" | "Height", "m")
         | ("IFCWINDOW", "Qto_WindowBaseQuantities", "Width" | "Height", "m")
         | ("IFCDOOR", "Qto_DoorBaseQuantities", "Area", "m2")
         | ("IFCWINDOW", "Qto_WindowBaseQuantities", "Area", "m2") => true,
         ("IFCSLAB", "Qto_SlabBaseQuantities", "NetVolume" | "GrossVolume", "m3")
-        | ("IFCSLAB", "Qto_SlabBaseQuantities", "Width" | "Depth", "m") => true,
+        | ("IFCSLAB", "Qto_SlabBaseQuantities", "Width" | "Depth" | "Perimeter" | "Length", "m") => {
+            true
+        }
+        ("IFCSLAB", "Qto_SlabBaseQuantities", "GrossArea", "m2") => true,
+        ("IFCCOVERING", "Qto_CoveringBaseQuantities", "Width", "m")
+        | ("IFCSPACE", "Qto_SpaceBaseQuantities", "NetVolume", "m3")
+        | (
+            "IFCSPACE",
+            "Qto_SpaceBaseQuantities",
+            "GrossFloorArea" | "NetFloorArea" | "GrossCeilingArea",
+            "m2",
+        )
+        | ("IFCRAILING", "Qto_RailingBaseQuantities", "Length", "m") => true,
         _ => false,
     }
 }

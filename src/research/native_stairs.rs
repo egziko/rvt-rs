@@ -1435,6 +1435,132 @@ fn element_id(v: &Fv, name: &str) -> Option<u64> {
     identifier_u64(v.get(name)?)
 }
 
+/// The native transverse extrusion axis of a straight run's support, read
+/// only through the support's own host component identity (RE-65, RE-217,
+/// RE-534). A landing is not a run; a sibling run is not its host. All
+/// treads must agree on their plan climb and orthogonal riser direction.
+pub(crate) fn native_stringer_axes(
+    rf: &mut RevitFile,
+    supports: &BTreeSet<u64>,
+) -> anyhow::Result<BTreeMap<u32, [f64; 3]>> {
+    if supports.is_empty() {
+        return Ok(BTreeMap::new());
+    }
+    let mut hosts = BTreeMap::<u64, Option<u64>>::new();
+    let options = Options {
+        selected_ids: supports.clone(),
+        releases: NATIVE_RELEASES,
+        ..Options::default()
+    };
+    extract_graphs(rf, &options, |record| {
+        let id = record.identity.element_id;
+        if !supports.contains(&id) {
+            return Ok(());
+        }
+        let host = (record.class_name.as_deref() == Some("StairsSupport"))
+            .then(|| record.graph.as_ref()?.objects.first())
+            .flatten()
+            .filter(|root| root.class_name == "StairsSupport")
+            .and_then(|root| element_id(&root.fields, "m_hostCompId"))
+            .filter(|host| *host > 0);
+        hosts
+            .entry(id)
+            .and_modify(|held| *held = None)
+            .or_insert(host);
+        Ok(())
+    })?;
+    let runs: BTreeSet<u64> = hosts.values().filter_map(|host| *host).collect();
+    if runs.is_empty() {
+        return Ok(BTreeMap::new());
+    }
+    let mut axes = BTreeMap::<u64, Option<[f64; 3]>>::new();
+    let options = Options {
+        selected_ids: runs.clone(),
+        releases: NATIVE_RELEASES,
+        ..Options::default()
+    };
+    extract_graphs(rf, &options, |record| {
+        let id = record.identity.element_id;
+        if !runs.contains(&id) {
+            return Ok(());
+        }
+        let axis = (|| {
+            if record.class_name.as_deref()? != "StairsRun" {
+                return None;
+            }
+            let graph = record.graph.as_ref()?;
+            let treads: Vec<&Fv> = graph
+                .objects
+                .iter()
+                .filter(|object| object.class_name == "StairsTreadInfo")
+                .map(|object| &object.fields)
+                .collect();
+            stringer_axis(&treads)
+        })();
+        axes.entry(id)
+            .and_modify(|held| *held = None)
+            .or_insert(axis);
+        Ok(())
+    })?;
+    Ok(hosts
+        .into_iter()
+        .filter_map(|(id, host)| Some((u32::try_from(id).ok()?, (*axes.get(&host?)?)?)))
+        .collect())
+}
+
+fn stringer_axis(treads: &[&Fv]) -> Option<[f64; 3]> {
+    let directions = |tread: &Fv| {
+        if tread.get("m_runType")?.as_i64()? != 0 {
+            return None;
+        }
+        let climb = unit_plan(point(tread, "m_runDirProj")?)?;
+        let across = unit_plan(point(tread, "m_riserDir")?)?;
+        (dot_plan(climb, across).abs() <= NATIVE_RUN_TOLERANCE_FEET).then_some((climb, across))
+    };
+    let (climb, across) = directions(treads.first()?)?;
+    for tread in treads {
+        let (other_climb, other_across) = directions(tread)?;
+        if (0..2).any(|i| {
+            (climb[i] - other_climb[i]).abs() > NATIVE_RUN_TOLERANCE_FEET
+                || (across[i] - other_across[i]).abs() > NATIVE_RUN_TOLERANCE_FEET
+        }) {
+            return None;
+        }
+    }
+    Some([across[0], across[1], 0.0])
+}
+
+fn dot_plan(a: [f64; 2], b: [f64; 2]) -> f64 {
+    a[0] * b[0] + a[1] * b[1]
+}
+
+#[cfg(test)]
+mod stringer_axis_tests {
+    use super::*;
+    fn tread(kind: i64, climb: [f64; 3], across: [f64; 3]) -> Fv {
+        Fv::from_value(&serde_json::json!({
+            "m_runType": kind, "m_runDirProj": climb, "m_riserDir": across,
+        }))
+    }
+    #[test]
+    fn straight_run_transverse_direction() {
+        let t = tread(0, [0.0, 1.0, 0.0], [-1.0, 0.0, 0.0]);
+        assert_eq!(stringer_axis(&[&t, &t]), Some([-1.0, 0.0, 0.0]));
+    }
+    #[test]
+    fn refuses_ambiguous_or_non_straight_tread_directions() {
+        let t = tread(0, [0.0, 1.0, 0.0], [-1.0, 0.0, 0.0]);
+        let turned = tread(0, [1.0, 0.0, 0.0], [0.0, 1.0, 0.0]);
+        let spiral = tread(2, [0.0, 1.0, 0.0], [-1.0, 0.0, 0.0]);
+        let tilted = tread(0, [0.0, 1.0, 0.0], [-1.0, 0.0, 0.1]);
+        let non_orthogonal = tread(0, [0.0, 1.0, 0.0], [0.5, 0.5, 0.0]);
+        for invalid in [&turned, &spiral, &tilted, &non_orthogonal] {
+            assert_eq!(stringer_axis(&[&t, invalid]), None);
+        }
+        assert_eq!(stringer_axis(&[]), None);
+    }
+}
+
 /// The fields of a record's graph [`stair_members`] reads, by the class of the
 /// record.
 fn stair_member_fields(class: &str) -> Option<&'static [&'static str]> {
