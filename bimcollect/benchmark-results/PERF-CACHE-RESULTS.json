@@ -1,0 +1,2684 @@
+{
+  "first_build": {
+    "experiment_base_commit": "826c909c862b6cc030440375f13d2848cd0660f3",
+    "compiler": "Rust 1.101.0, locked ci profile, unstable-research, Linux x86_64",
+    "source_date_epoch": 946684800,
+    "masks": {
+      "0": "reference behavior",
+      "32": "scoped definition retention",
+      "64": "adjacent shared-symbol retention",
+      "96": "both caches"
+    },
+    "status": "historical first-build evidence only; not the corrected/expanded implementation",
+    "run_count": 26,
+    "standard_option_runs_matching_prior_research_and_stable_sha256": 22,
+    "option_specific_runs_matching_fresh_mask0_sha256": 4,
+    "artifact_types": [
+      "model.ifc",
+      "diagnostics.json",
+      "takeoff.json"
+    ],
+    "correctness_tests": {
+      "focused_contract_passes": 12,
+      "real_file_cancel_passes": 1,
+      "cancel_fixture": "12_Rooms_Door_Windows.rvt",
+      "cancel_mask": 32,
+      "evidence": "passed during root first-build test execution; retained registry dropped after SavedGraphics cancellation"
+    },
+    "fixtures": [
+      {
+        "fixture": "01_Walls.rvt",
+        "rvt_bytes": 462848,
+        "rvt_sha256": "c2c8bfab7df21f36b775e0f91b462374583d84c0e23f87cf1a73d0edca5d175a",
+        "label": "01_Walls",
+        "option_set": {
+          "revit_property_sets": true,
+          "element_provenance": false
+        },
+        "historical_input_sha256_match": true,
+        "runs": [
+          {
+            "mask": 0,
+            "seconds": 0.262315699999931,
+            "cpu_seconds": 0.260632,
+            "peak_rss_kib": 30828,
+            "sha256": {
+              "model.ifc": "4fd0871d004e8dc4fe95e76d27101d4f685978b405a84a1cad5a5ce945182577",
+              "diagnostics.json": "a3b2e2d7a3af10c3aea87b133494ed0fe0631c5e066fb0e6fea77b983733f5a7",
+              "takeoff.json": "31a99da4158de3fea7cd56fc87aad59369d411bbb30ea3b45d2c35efb96d986d"
+            },
+            "native_walks": 20,
+            "native_walk_ms": 80.169,
+            "native_inflated_bytes": 28677354,
+            "native_events": {
+              "extract_graphs": 16,
+              "definitions made": 2,
+              "extract": 2,
+              "definitions dropped": 1
+            },
+            "stages_ms": {
+              "decode_and_build": 218.422386,
+              "revit_parameter_sets": 12.766086,
+              "saved_meshes": 11.505306,
+              "step_writer": 3.7718209999999996,
+              "total": 254.13270300000002
+            },
+            "run_order": 0,
+            "byte_identical_to_same_options_mask0": true,
+            "sha256_matches_prior_research_and_stable": true,
+            "last_definition_build": {
+              "kind": "definitions made",
+              "caller": "src/research/native_element_parameters.rs:423",
+              "ms": 8.186
+            }
+          },
+          {
+            "mask": 32,
+            "seconds": 0.22516774899997927,
+            "cpu_seconds": 0.227645,
+            "peak_rss_kib": 31072,
+            "sha256": {
+              "model.ifc": "4fd0871d004e8dc4fe95e76d27101d4f685978b405a84a1cad5a5ce945182577",
+              "diagnostics.json": "a3b2e2d7a3af10c3aea87b133494ed0fe0631c5e066fb0e6fea77b983733f5a7",
+              "takeoff.json": "31a99da4158de3fea7cd56fc87aad59369d411bbb30ea3b45d2c35efb96d986d"
+            },
+            "native_walks": 19,
+            "native_walk_ms": 67.395,
+            "native_inflated_bytes": 26898204,
+            "native_events": {
+              "extract_graphs": 16,
+              "definitions made": 1,
+              "extract": 2,
+              "definitions retained for properties": 1,
+              "definitions held": 1,
+              "definitions dropped": 1
+            },
+            "stages_ms": {
+              "decode_and_build": 195.003551,
+              "revit_parameter_sets": 9.825553000000001,
+              "saved_meshes": 7.729418,
+              "step_writer": 6.5482439999999995,
+              "total": 221.134424
+            },
+            "run_order": 1,
+            "byte_identical_to_same_options_mask0": true,
+            "sha256_matches_prior_research_and_stable": true,
+            "last_definition_build": {
+              "kind": "definitions made",
+              "caller": "src/research/native_element_parameters.rs:423",
+              "ms": 4.436
+            },
+            "retention_event_sequence": [
+              {
+                "kind": "definitions retained for properties",
+                "caller": "src/reader.rs:1305",
+                "ms": 0.0
+              },
+              {
+                "kind": "definitions held",
+                "caller": "src/research/native_element_parameters.rs:423",
+                "ms": 0.0
+              },
+              {
+                "kind": "definitions dropped",
+                "caller": "src/ifc/export_pipeline.rs:1226",
+                "ms": 0.0
+              }
+            ]
+          },
+          {
+            "mask": 64,
+            "seconds": 0.33495364099997005,
+            "cpu_seconds": 0.335543,
+            "peak_rss_kib": 30728,
+            "sha256": {
+              "model.ifc": "4fd0871d004e8dc4fe95e76d27101d4f685978b405a84a1cad5a5ce945182577",
+              "diagnostics.json": "a3b2e2d7a3af10c3aea87b133494ed0fe0631c5e066fb0e6fea77b983733f5a7",
+              "takeoff.json": "31a99da4158de3fea7cd56fc87aad59369d411bbb30ea3b45d2c35efb96d986d"
+            },
+            "native_walks": 20,
+            "native_walk_ms": 131.722,
+            "native_inflated_bytes": 28677354,
+            "native_events": {
+              "extract_graphs": 16,
+              "definitions made": 2,
+              "extract": 2,
+              "definitions dropped": 1
+            },
+            "stages_ms": {
+              "decode_and_build": 283.318916,
+              "revit_parameter_sets": 14.808779,
+              "saved_meshes": 23.983366,
+              "step_writer": 5.987007,
+              "total": 329.22478
+            },
+            "run_order": 2,
+            "byte_identical_to_same_options_mask0": true,
+            "sha256_matches_prior_research_and_stable": true,
+            "last_definition_build": {
+              "kind": "definitions made",
+              "caller": "src/research/native_element_parameters.rs:423",
+              "ms": 7.861
+            }
+          },
+          {
+            "mask": 96,
+            "seconds": 0.2602995039999314,
+            "cpu_seconds": 0.26227,
+            "peak_rss_kib": 30980,
+            "sha256": {
+              "model.ifc": "4fd0871d004e8dc4fe95e76d27101d4f685978b405a84a1cad5a5ce945182577",
+              "diagnostics.json": "a3b2e2d7a3af10c3aea87b133494ed0fe0631c5e066fb0e6fea77b983733f5a7",
+              "takeoff.json": "31a99da4158de3fea7cd56fc87aad59369d411bbb30ea3b45d2c35efb96d986d"
+            },
+            "native_walks": 19,
+            "native_walk_ms": 89.038,
+            "native_inflated_bytes": 26898204,
+            "native_events": {
+              "extract_graphs": 16,
+              "definitions made": 1,
+              "extract": 2,
+              "definitions retained for properties": 1,
+              "definitions held": 1,
+              "definitions dropped": 1
+            },
+            "stages_ms": {
+              "decode_and_build": 225.410728,
+              "revit_parameter_sets": 10.251276,
+              "saved_meshes": 10.401193,
+              "step_writer": 7.097239,
+              "total": 255.67797
+            },
+            "run_order": 3,
+            "byte_identical_to_same_options_mask0": true,
+            "sha256_matches_prior_research_and_stable": true,
+            "last_definition_build": {
+              "kind": "definitions made",
+              "caller": "src/research/native_element_parameters.rs:423",
+              "ms": 4.919
+            },
+            "retention_event_sequence": [
+              {
+                "kind": "definitions retained for properties",
+                "caller": "src/reader.rs:1305",
+                "ms": 0.0
+              },
+              {
+                "kind": "definitions held",
+                "caller": "src/research/native_element_parameters.rs:423",
+                "ms": 0.0
+              },
+              {
+                "kind": "definitions dropped",
+                "caller": "src/ifc/export_pipeline.rs:1226",
+                "ms": 0.0
+              }
+            ]
+          }
+        ],
+        "historical_reference_sha256": {
+          "model.ifc": "4fd0871d004e8dc4fe95e76d27101d4f685978b405a84a1cad5a5ce945182577",
+          "diagnostics.json": "a3b2e2d7a3af10c3aea87b133494ed0fe0631c5e066fb0e6fea77b983733f5a7",
+          "takeoff.json": "31a99da4158de3fea7cd56fc87aad59369d411bbb30ea3b45d2c35efb96d986d"
+        }
+      },
+      {
+        "fixture": "12_Rooms_Door_Windows.rvt",
+        "rvt_bytes": 2961408,
+        "rvt_sha256": "24a0eabd4e91a7433a9760ad975f3ca1131fa29a4e2d721287541fee1dc7e3c7",
+        "label": "12_Rooms_Door_Windows",
+        "option_set": {
+          "revit_property_sets": true,
+          "element_provenance": false
+        },
+        "historical_input_sha256_match": true,
+        "runs": [
+          {
+            "mask": 0,
+            "seconds": 0.9240943700000344,
+            "cpu_seconds": 0.9211949999999999,
+            "peak_rss_kib": 65692,
+            "sha256": {
+              "model.ifc": "fdaf26c3a1713ccd7455c166a903e9062d86658b1219feb8ae677892e7d19cd7",
+              "diagnostics.json": "34b1635562cc7fd7a1b826143015aa13a2c0bce73fcdcaf924c5351bf3e7957b",
+              "takeoff.json": "153b1964af76c94bf0f9bd79afcbff050dd51ac0e886d24541e2b295a861086e"
+            },
+            "native_walks": 48,
+            "native_walk_ms": 302.30400000000003,
+            "native_inflated_bytes": 496865141,
+            "native_events": {
+              "extract_graphs": 41,
+              "definitions made": 3,
+              "definitions replaced": 1,
+              "extract": 4,
+              "definitions held": 2,
+              "definitions dropped": 1
+            },
+            "stages_ms": {
+              "decode_and_build": 753.372112,
+              "revit_parameter_sets": 100.780208,
+              "saved_meshes": 44.756456,
+              "step_writer": 13.261444000000001,
+              "total": 916.6611340000001
+            },
+            "run_order": 0,
+            "byte_identical_to_same_options_mask0": true,
+            "sha256_matches_prior_research_and_stable": true,
+            "last_definition_build": {
+              "kind": "definitions made",
+              "caller": "src/research/native_element_parameters.rs:423",
+              "ms": 75.372
+            }
+          },
+          {
+            "mask": 32,
+            "seconds": 0.8840679480000517,
+            "cpu_seconds": 0.8986029999999999,
+            "peak_rss_kib": 66184,
+            "sha256": {
+              "model.ifc": "fdaf26c3a1713ccd7455c166a903e9062d86658b1219feb8ae677892e7d19cd7",
+              "diagnostics.json": "34b1635562cc7fd7a1b826143015aa13a2c0bce73fcdcaf924c5351bf3e7957b",
+              "takeoff.json": "153b1964af76c94bf0f9bd79afcbff050dd51ac0e886d24541e2b295a861086e"
+            },
+            "native_walks": 47,
+            "native_walk_ms": 295.942,
+            "native_inflated_bytes": 484776214,
+            "native_events": {
+              "extract_graphs": 41,
+              "definitions made": 2,
+              "definitions replaced": 1,
+              "extract": 4,
+              "definitions held": 3,
+              "definitions retained for properties": 1,
+              "definitions dropped": 1
+            },
+            "stages_ms": {
+              "decode_and_build": 710.035047,
+              "revit_parameter_sets": 94.491558,
+              "saved_meshes": 57.807896,
+              "step_writer": 11.356515,
+              "total": 878.4236239999999
+            },
+            "run_order": 1,
+            "byte_identical_to_same_options_mask0": true,
+            "sha256_matches_prior_research_and_stable": true,
+            "last_definition_build": {
+              "kind": "definitions made",
+              "caller": "src/research/native_element_parameters.rs:423",
+              "ms": 8.061
+            },
+            "retention_event_sequence": [
+              {
+                "kind": "definitions retained for properties",
+                "caller": "src/reader.rs:1305",
+                "ms": 0.0
+              },
+              {
+                "kind": "definitions held",
+                "caller": "src/research/native_element_parameters.rs:423",
+                "ms": 0.0
+              },
+              {
+                "kind": "definitions dropped",
+                "caller": "src/ifc/export_pipeline.rs:1226",
+                "ms": 0.0
+              }
+            ]
+          },
+          {
+            "mask": 64,
+            "seconds": 1.0102739910000764,
+            "cpu_seconds": 1.014495,
+            "peak_rss_kib": 65896,
+            "sha256": {
+              "model.ifc": "fdaf26c3a1713ccd7455c166a903e9062d86658b1219feb8ae677892e7d19cd7",
+              "diagnostics.json": "34b1635562cc7fd7a1b826143015aa13a2c0bce73fcdcaf924c5351bf3e7957b",
+              "takeoff.json": "153b1964af76c94bf0f9bd79afcbff050dd51ac0e886d24541e2b295a861086e"
+            },
+            "native_walks": 48,
+            "native_walk_ms": 367.83099999999996,
+            "native_inflated_bytes": 496865141,
+            "native_events": {
+              "extract_graphs": 41,
+              "definitions made": 3,
+              "definitions replaced": 1,
+              "extract": 4,
+              "definitions held": 2,
+              "definitions dropped": 1
+            },
+            "stages_ms": {
+              "decode_and_build": 784.3638990000001,
+              "revit_parameter_sets": 133.06195000000002,
+              "saved_meshes": 46.795964000000005,
+              "step_writer": 15.564929999999999,
+              "total": 998.64539
+            },
+            "run_order": 2,
+            "byte_identical_to_same_options_mask0": true,
+            "sha256_matches_prior_research_and_stable": true,
+            "last_definition_build": {
+              "kind": "definitions made",
+              "caller": "src/research/native_element_parameters.rs:423",
+              "ms": 97.46
+            }
+          },
+          {
+            "mask": 96,
+            "seconds": 0.9223412579999604,
+            "cpu_seconds": 0.936396,
+            "peak_rss_kib": 66108,
+            "sha256": {
+              "model.ifc": "fdaf26c3a1713ccd7455c166a903e9062d86658b1219feb8ae677892e7d19cd7",
+              "diagnostics.json": "34b1635562cc7fd7a1b826143015aa13a2c0bce73fcdcaf924c5351bf3e7957b",
+              "takeoff.json": "153b1964af76c94bf0f9bd79afcbff050dd51ac0e886d24541e2b295a861086e"
+            },
+            "native_walks": 47,
+            "native_walk_ms": 313.322,
+            "native_inflated_bytes": 484776214,
+            "native_events": {
+              "extract_graphs": 41,
+              "definitions made": 2,
+              "definitions replaced": 1,
+              "extract": 4,
+              "definitions held": 3,
+              "definitions retained for properties": 1,
+              "definitions dropped": 1
+            },
+            "stages_ms": {
+              "decode_and_build": 749.9357679999999,
+              "revit_parameter_sets": 105.81808099999999,
+              "saved_meshes": 36.026112,
+              "step_writer": 12.867545,
+              "total": 909.551851
+            },
+            "run_order": 3,
+            "byte_identical_to_same_options_mask0": true,
+            "sha256_matches_prior_research_and_stable": true,
+            "last_definition_build": {
+              "kind": "definitions made",
+              "caller": "src/research/native_element_parameters.rs:423",
+              "ms": 7.428
+            },
+            "retention_event_sequence": [
+              {
+                "kind": "definitions retained for properties",
+                "caller": "src/reader.rs:1305",
+                "ms": 0.0
+              },
+              {
+                "kind": "definitions held",
+                "caller": "src/research/native_element_parameters.rs:423",
+                "ms": 0.0
+              },
+              {
+                "kind": "definitions dropped",
+                "caller": "src/ifc/export_pipeline.rs:1226",
+                "ms": 0.0
+              }
+            ]
+          }
+        ],
+        "historical_reference_sha256": {
+          "model.ifc": "fdaf26c3a1713ccd7455c166a903e9062d86658b1219feb8ae677892e7d19cd7",
+          "diagnostics.json": "34b1635562cc7fd7a1b826143015aa13a2c0bce73fcdcaf924c5351bf3e7957b",
+          "takeoff.json": "153b1964af76c94bf0f9bd79afcbff050dd51ac0e886d24541e2b295a861086e"
+        }
+      },
+      {
+        "fixture": "18_WallJoins.rvt",
+        "rvt_bytes": 483328,
+        "rvt_sha256": "e1a415e779f3f7bad21ba6ac7be9e1716ea6d2df1d130bfbea2247f031fba686",
+        "label": "18_WallJoins",
+        "option_set": {
+          "revit_property_sets": true,
+          "element_provenance": false
+        },
+        "historical_input_sha256_match": true,
+        "runs": [
+          {
+            "mask": 0,
+            "seconds": 0.36841363600001387,
+            "cpu_seconds": 0.368674,
+            "peak_rss_kib": 31484,
+            "sha256": {
+              "model.ifc": "0fcf51df6c488d8b8bbf6fc1b38288201c5eb352e743f24e1f3b711e6933d48d",
+              "diagnostics.json": "777b8e3dab44b205cc68a1b46e4aec4477f9aded4107fe27ee5748d4435b3fc8",
+              "takeoff.json": "546d702b997859ea9653a6f7214247790af83d1d7e457f04afd3aa06af1e265e"
+            },
+            "native_walks": 20,
+            "native_walk_ms": 136.802,
+            "native_inflated_bytes": 29635470,
+            "native_events": {
+              "extract_graphs": 16,
+              "definitions made": 2,
+              "extract": 2,
+              "definitions dropped": 1
+            },
+            "stages_ms": {
+              "decode_and_build": 314.17163999999997,
+              "revit_parameter_sets": 18.082552,
+              "saved_meshes": 17.070169,
+              "step_writer": 6.4091260000000005,
+              "total": 362.315189
+            },
+            "run_order": 0,
+            "byte_identical_to_same_options_mask0": true,
+            "sha256_matches_prior_research_and_stable": true,
+            "last_definition_build": {
+              "kind": "definitions made",
+              "caller": "src/research/native_element_parameters.rs:423",
+              "ms": 10.566
+            }
+          },
+          {
+            "mask": 32,
+            "seconds": 0.31512008900006094,
+            "cpu_seconds": 0.30698,
+            "peak_rss_kib": 31944,
+            "sha256": {
+              "model.ifc": "0fcf51df6c488d8b8bbf6fc1b38288201c5eb352e743f24e1f3b711e6933d48d",
+              "diagnostics.json": "777b8e3dab44b205cc68a1b46e4aec4477f9aded4107fe27ee5748d4435b3fc8",
+              "takeoff.json": "546d702b997859ea9653a6f7214247790af83d1d7e457f04afd3aa06af1e265e"
+            },
+            "native_walks": 19,
+            "native_walk_ms": 90.309,
+            "native_inflated_bytes": 27799247,
+            "native_events": {
+              "extract_graphs": 16,
+              "definitions made": 1,
+              "extract": 2,
+              "definitions retained for properties": 1,
+              "definitions held": 1,
+              "definitions dropped": 1
+            },
+            "stages_ms": {
+              "decode_and_build": 223.430525,
+              "revit_parameter_sets": 18.963273,
+              "saved_meshes": 11.978197,
+              "step_writer": 37.282626,
+              "total": 298.21567500000003
+            },
+            "run_order": 1,
+            "byte_identical_to_same_options_mask0": true,
+            "sha256_matches_prior_research_and_stable": true,
+            "last_definition_build": {
+              "kind": "definitions made",
+              "caller": "src/research/native_element_parameters.rs:423",
+              "ms": 5.685
+            },
+            "retention_event_sequence": [
+              {
+                "kind": "definitions retained for properties",
+                "caller": "src/reader.rs:1305",
+                "ms": 0.0
+              },
+              {
+                "kind": "definitions held",
+                "caller": "src/research/native_element_parameters.rs:423",
+                "ms": 0.0
+              },
+              {
+                "kind": "definitions dropped",
+                "caller": "src/ifc/export_pipeline.rs:1226",
+                "ms": 0.0
+              }
+            ]
+          },
+          {
+            "mask": 64,
+            "seconds": 0.3204903349999313,
+            "cpu_seconds": 0.32761299999999993,
+            "peak_rss_kib": 31624,
+            "sha256": {
+              "model.ifc": "0fcf51df6c488d8b8bbf6fc1b38288201c5eb352e743f24e1f3b711e6933d48d",
+              "diagnostics.json": "777b8e3dab44b205cc68a1b46e4aec4477f9aded4107fe27ee5748d4435b3fc8",
+              "takeoff.json": "546d702b997859ea9653a6f7214247790af83d1d7e457f04afd3aa06af1e265e"
+            },
+            "native_walks": 20,
+            "native_walk_ms": 108.693,
+            "native_inflated_bytes": 29635470,
+            "native_events": {
+              "extract_graphs": 16,
+              "definitions made": 2,
+              "extract": 2,
+              "definitions dropped": 1
+            },
+            "stages_ms": {
+              "decode_and_build": 265.24113900000003,
+              "revit_parameter_sets": 18.173695,
+              "saved_meshes": 19.815126,
+              "step_writer": 6.809756999999999,
+              "total": 312.847015
+            },
+            "run_order": 2,
+            "byte_identical_to_same_options_mask0": true,
+            "sha256_matches_prior_research_and_stable": true,
+            "last_definition_build": {
+              "kind": "definitions made",
+              "caller": "src/research/native_element_parameters.rs:423",
+              "ms": 11.078
+            }
+          },
+          {
+            "mask": 96,
+            "seconds": 0.2831253890000198,
+            "cpu_seconds": 0.281707,
+            "peak_rss_kib": 32012,
+            "sha256": {
+              "model.ifc": "0fcf51df6c488d8b8bbf6fc1b38288201c5eb352e743f24e1f3b711e6933d48d",
+              "diagnostics.json": "777b8e3dab44b205cc68a1b46e4aec4477f9aded4107fe27ee5748d4435b3fc8",
+              "takeoff.json": "546d702b997859ea9653a6f7214247790af83d1d7e457f04afd3aa06af1e265e"
+            },
+            "native_walks": 19,
+            "native_walk_ms": 94.43299999999999,
+            "native_inflated_bytes": 27799247,
+            "native_events": {
+              "extract_graphs": 16,
+              "definitions made": 1,
+              "extract": 2,
+              "definitions retained for properties": 1,
+              "definitions held": 1,
+              "definitions dropped": 1
+            },
+            "stages_ms": {
+              "decode_and_build": 241.619258,
+              "revit_parameter_sets": 11.468153,
+              "saved_meshes": 14.055323999999999,
+              "step_writer": 5.93668,
+              "total": 274.344139
+            },
+            "run_order": 3,
+            "byte_identical_to_same_options_mask0": true,
+            "sha256_matches_prior_research_and_stable": true,
+            "last_definition_build": {
+              "kind": "definitions made",
+              "caller": "src/research/native_element_parameters.rs:423",
+              "ms": 5.018
+            },
+            "retention_event_sequence": [
+              {
+                "kind": "definitions retained for properties",
+                "caller": "src/reader.rs:1305",
+                "ms": 0.0
+              },
+              {
+                "kind": "definitions held",
+                "caller": "src/research/native_element_parameters.rs:423",
+                "ms": 0.0
+              },
+              {
+                "kind": "definitions dropped",
+                "caller": "src/ifc/export_pipeline.rs:1226",
+                "ms": 0.0
+              }
+            ]
+          }
+        ],
+        "historical_reference_sha256": {
+          "model.ifc": "0fcf51df6c488d8b8bbf6fc1b38288201c5eb352e743f24e1f3b711e6933d48d",
+          "diagnostics.json": "777b8e3dab44b205cc68a1b46e4aec4477f9aded4107fe27ee5748d4435b3fc8",
+          "takeoff.json": "546d702b997859ea9653a6f7214247790af83d1d7e457f04afd3aa06af1e265e"
+        }
+      },
+      {
+        "fixture": "ARK_NordicLCA_Housing_Concrete_As-Built.rvt",
+        "rvt_bytes": 99500032,
+        "rvt_sha256": "b0664857d29f1f1dd854b3170937f0f90b68d97c6c18b18d0ddcdc087d46421c",
+        "label": "housing",
+        "option_set": {
+          "revit_property_sets": true,
+          "element_provenance": false
+        },
+        "historical_input_sha256_match": true,
+        "runs": [
+          {
+            "mask": 0,
+            "seconds": 54.52052732900006,
+            "cpu_seconds": 60.6307,
+            "peak_rss_kib": 1020620,
+            "sha256": {
+              "model.ifc": "b4444f1d5f3fd04d565a25d10daf4f8ad4dbf4c3f06a87708468df4bc350fa96",
+              "diagnostics.json": "04f4014348bc2d41aa3b8a00230d87b26fdee7db100a26b4d0a1ad20875d3f78",
+              "takeoff.json": "5f8083b4e2431ce73b7000f20f3f4e6819490c816222e220eaeaabbe9440f4a4"
+            },
+            "native_walks": 139,
+            "native_walk_ms": 23313.385,
+            "native_inflated_bytes": 33912560239,
+            "native_events": {
+              "extract_graphs": 132,
+              "definitions made": 3,
+              "definitions replaced": 1,
+              "extract": 4,
+              "definitions held": 2,
+              "definitions dropped": 1
+            },
+            "stages_ms": {
+              "decode_and_build": 33501.136823,
+              "revit_parameter_sets": 4992.143343000001,
+              "saved_meshes": 14391.541802000002,
+              "step_writer": 532.230394,
+              "total": 54274.005041000004
+            },
+            "run_order": 0,
+            "byte_identical_to_same_options_mask0": true,
+            "sha256_matches_prior_research_and_stable": true,
+            "last_definition_build": {
+              "kind": "definitions made",
+              "caller": "src/research/native_element_parameters.rs:423",
+              "ms": 3598.357
+            }
+          },
+          {
+            "mask": 32,
+            "seconds": 50.008147108,
+            "cpu_seconds": 55.016405,
+            "peak_rss_kib": 1007856,
+            "sha256": {
+              "model.ifc": "b4444f1d5f3fd04d565a25d10daf4f8ad4dbf4c3f06a87708468df4bc350fa96",
+              "diagnostics.json": "04f4014348bc2d41aa3b8a00230d87b26fdee7db100a26b4d0a1ad20875d3f78",
+              "takeoff.json": "5f8083b4e2431ce73b7000f20f3f4e6819490c816222e220eaeaabbe9440f4a4"
+            },
+            "native_walks": 138,
+            "native_walk_ms": 21419.85,
+            "native_inflated_bytes": 33485353552,
+            "native_events": {
+              "extract_graphs": 132,
+              "definitions made": 2,
+              "definitions replaced": 1,
+              "extract": 4,
+              "definitions held": 3,
+              "definitions retained for properties": 1,
+              "definitions dropped": 1
+            },
+            "stages_ms": {
+              "decode_and_build": 30946.858409,
+              "revit_parameter_sets": 4716.894746999999,
+              "saved_meshes": 13604.943097,
+              "step_writer": 451.800544,
+              "total": 49957.541249
+            },
+            "run_order": 1,
+            "byte_identical_to_same_options_mask0": true,
+            "sha256_matches_prior_research_and_stable": true,
+            "last_definition_build": {
+              "kind": "definitions made",
+              "caller": "src/research/native_element_parameters.rs:423",
+              "ms": 161.035
+            },
+            "retention_event_sequence": [
+              {
+                "kind": "definitions retained for properties",
+                "caller": "src/reader.rs:1305",
+                "ms": 0.0
+              },
+              {
+                "kind": "definitions held",
+                "caller": "src/research/native_element_parameters.rs:423",
+                "ms": 0.0
+              },
+              {
+                "kind": "definitions dropped",
+                "caller": "src/ifc/export_pipeline.rs:1226",
+                "ms": 0.0
+              }
+            ]
+          },
+          {
+            "mask": 64,
+            "seconds": 50.39269106699999,
+            "cpu_seconds": 55.556352000000004,
+            "peak_rss_kib": 1015476,
+            "sha256": {
+              "model.ifc": "b4444f1d5f3fd04d565a25d10daf4f8ad4dbf4c3f06a87708468df4bc350fa96",
+              "diagnostics.json": "04f4014348bc2d41aa3b8a00230d87b26fdee7db100a26b4d0a1ad20875d3f78",
+              "takeoff.json": "5f8083b4e2431ce73b7000f20f3f4e6819490c816222e220eaeaabbe9440f4a4"
+            },
+            "native_walks": 139,
+            "native_walk_ms": 21197.649,
+            "native_inflated_bytes": 33912560239,
+            "native_events": {
+              "extract_graphs": 132,
+              "definitions made": 3,
+              "definitions replaced": 1,
+              "extract": 4,
+              "definitions held": 2,
+              "definitions dropped": 1
+            },
+            "stages_ms": {
+              "decode_and_build": 30284.692507,
+              "revit_parameter_sets": 5256.561445,
+              "saved_meshes": 13571.114524,
+              "step_writer": 713.826789,
+              "total": 50344.297292
+            },
+            "run_order": 2,
+            "byte_identical_to_same_options_mask0": true,
+            "sha256_matches_prior_research_and_stable": true,
+            "last_definition_build": {
+              "kind": "definitions made",
+              "caller": "src/research/native_element_parameters.rs:423",
+              "ms": 3525.22
+            }
+          },
+          {
+            "mask": 96,
+            "seconds": 53.37616875499998,
+            "cpu_seconds": 58.298692,
+            "peak_rss_kib": 1017360,
+            "sha256": {
+              "model.ifc": "b4444f1d5f3fd04d565a25d10daf4f8ad4dbf4c3f06a87708468df4bc350fa96",
+              "diagnostics.json": "04f4014348bc2d41aa3b8a00230d87b26fdee7db100a26b4d0a1ad20875d3f78",
+              "takeoff.json": "5f8083b4e2431ce73b7000f20f3f4e6819490c816222e220eaeaabbe9440f4a4"
+            },
+            "native_walks": 138,
+            "native_walk_ms": 23043.331,
+            "native_inflated_bytes": 33485353552,
+            "native_events": {
+              "extract_graphs": 132,
+              "definitions made": 2,
+              "definitions replaced": 1,
+              "extract": 4,
+              "definitions held": 3,
+              "definitions retained for properties": 1,
+              "definitions dropped": 1
+            },
+            "stages_ms": {
+              "decode_and_build": 33368.395268,
+              "revit_parameter_sets": 4851.3134359999995,
+              "saved_meshes": 14472.182448,
+              "step_writer": 453.30627499999997,
+              "total": 53326.248548
+            },
+            "run_order": 3,
+            "byte_identical_to_same_options_mask0": true,
+            "sha256_matches_prior_research_and_stable": true,
+            "last_definition_build": {
+              "kind": "definitions made",
+              "caller": "src/research/native_element_parameters.rs:423",
+              "ms": 280.294
+            },
+            "retention_event_sequence": [
+              {
+                "kind": "definitions retained for properties",
+                "caller": "src/reader.rs:1305",
+                "ms": 0.0
+              },
+              {
+                "kind": "definitions held",
+                "caller": "src/research/native_element_parameters.rs:423",
+                "ms": 0.0
+              },
+              {
+                "kind": "definitions dropped",
+                "caller": "src/ifc/export_pipeline.rs:1226",
+                "ms": 0.0
+              }
+            ]
+          },
+          {
+            "mask": 0,
+            "seconds": 50.39678875100003,
+            "cpu_seconds": 55.376819,
+            "peak_rss_kib": 995788,
+            "sha256": {
+              "model.ifc": "b4444f1d5f3fd04d565a25d10daf4f8ad4dbf4c3f06a87708468df4bc350fa96",
+              "diagnostics.json": "04f4014348bc2d41aa3b8a00230d87b26fdee7db100a26b4d0a1ad20875d3f78",
+              "takeoff.json": "5f8083b4e2431ce73b7000f20f3f4e6819490c816222e220eaeaabbe9440f4a4"
+            },
+            "native_walks": 139,
+            "native_walk_ms": 22786.613,
+            "native_inflated_bytes": 33912560239,
+            "native_events": {
+              "extract_graphs": 132,
+              "definitions made": 3,
+              "definitions replaced": 1,
+              "extract": 4,
+              "definitions held": 2,
+              "definitions dropped": 1
+            },
+            "stages_ms": {
+              "decode_and_build": 29146.074628000002,
+              "revit_parameter_sets": 6522.377445,
+              "saved_meshes": 13816.289204,
+              "step_writer": 590.276962,
+              "total": 50331.958096
+            },
+            "run_order": 4,
+            "byte_identical_to_same_options_mask0": true,
+            "sha256_matches_prior_research_and_stable": true,
+            "last_definition_build": {
+              "kind": "definitions made",
+              "caller": "src/research/native_element_parameters.rs:423",
+              "ms": 4754.068
+            }
+          }
+        ],
+        "historical_reference_sha256": {
+          "model.ifc": "b4444f1d5f3fd04d565a25d10daf4f8ad4dbf4c3f06a87708468df4bc350fa96",
+          "diagnostics.json": "04f4014348bc2d41aa3b8a00230d87b26fdee7db100a26b4d0a1ad20875d3f78",
+          "takeoff.json": "5f8083b4e2431ce73b7000f20f3f4e6819490c816222e220eaeaabbe9440f4a4"
+        },
+        "baseline_bracket_median": {
+          "seconds": 52.458658040000046,
+          "cpu_seconds": 58.0037595,
+          "peak_rss_kib": 1008204.0
+        },
+        "candidate_change_vs_bracket_median_percent": {
+          "32": {
+            "seconds": -4.671318374426416,
+            "cpu_seconds": -5.150277371245225,
+            "peak_rss_kib": -0.03451682397610008
+          },
+          "64": {
+            "seconds": -3.938276445090811,
+            "cpu_seconds": -4.219394606654759,
+            "peak_rss_kib": 0.7212825975695395
+          },
+          "96": {
+            "seconds": 1.7490167481987957,
+            "cpu_seconds": 0.5084713517578142,
+            "peak_rss_kib": 0.9081495411642881
+          }
+        }
+      },
+      {
+        "fixture": "ARK_NordicLCA_Office_Concrete_As-Built.rvt",
+        "rvt_bytes": 64622592,
+        "rvt_sha256": "747120005b4b35c7cb66ec61158aab50ded95e052e172cb387b86cd15b31d906",
+        "label": "office",
+        "option_set": {
+          "revit_property_sets": true,
+          "element_provenance": false
+        },
+        "historical_input_sha256_match": true,
+        "runs": [
+          {
+            "mask": 0,
+            "seconds": 63.77397722899991,
+            "cpu_seconds": 78.53967800000001,
+            "peak_rss_kib": 1084284,
+            "sha256": {
+              "model.ifc": "2344baffc1d0df1e9f11b8466f622859176cd0db0a41eb003f2ff5393b3ddf0c",
+              "diagnostics.json": "7f83855b32d6e54691301101a055a4156fa521cc5341316eeb5cbd4ad47fb0cc",
+              "takeoff.json": "5d9e8ef88375bcf4c41be6b3c7792ddc620a48f515112bac781dedf0d05c0af2"
+            },
+            "native_walks": 125,
+            "native_walk_ms": 28376.264,
+            "native_inflated_bytes": 36032768885,
+            "native_events": {
+              "extract_graphs": 118,
+              "definitions made": 3,
+              "definitions replaced": 1,
+              "extract": 4,
+              "definitions held": 2,
+              "definitions dropped": 1
+            },
+            "stages_ms": {
+              "decode_and_build": 39912.020004,
+              "revit_parameter_sets": 7755.425663000001,
+              "saved_meshes": 12686.964296,
+              "step_writer": 1996.493467,
+              "total": 63607.898554
+            },
+            "run_order": 0,
+            "byte_identical_to_same_options_mask0": true,
+            "sha256_matches_prior_research_and_stable": true,
+            "last_definition_build": {
+              "kind": "definitions made",
+              "caller": "src/research/native_element_parameters.rs:423",
+              "ms": 3622.228
+            }
+          },
+          {
+            "mask": 64,
+            "seconds": 62.01138699199987,
+            "cpu_seconds": 77.13916,
+            "peak_rss_kib": 1086140,
+            "sha256": {
+              "model.ifc": "2344baffc1d0df1e9f11b8466f622859176cd0db0a41eb003f2ff5393b3ddf0c",
+              "diagnostics.json": "7f83855b32d6e54691301101a055a4156fa521cc5341316eeb5cbd4ad47fb0cc",
+              "takeoff.json": "5d9e8ef88375bcf4c41be6b3c7792ddc620a48f515112bac781dedf0d05c0af2"
+            },
+            "native_walks": 121,
+            "native_walk_ms": 27256.856,
+            "native_inflated_bytes": 36031868690,
+            "native_events": {
+              "extract_graphs": 114,
+              "definitions made": 3,
+              "definitions replaced": 1,
+              "extract": 4,
+              "definitions held": 2,
+              "definitions dropped": 1,
+              "shared symbol walk avoided": 4,
+              "shared symbols partially reused": 1
+            },
+            "stages_ms": {
+              "decode_and_build": 39208.002472,
+              "revit_parameter_sets": 7786.734992,
+              "saved_meshes": 12012.087491,
+              "step_writer": 2011.995095,
+              "total": 61846.603626
+            },
+            "run_order": 1,
+            "byte_identical_to_same_options_mask0": true,
+            "sha256_matches_prior_research_and_stable": true,
+            "last_definition_build": {
+              "kind": "definitions made",
+              "caller": "src/research/native_element_parameters.rs:423",
+              "ms": 3159.555
+            },
+            "symbol_reuse_callsite": "src/research/native_saved_scene.rs:1068"
+          },
+          {
+            "mask": 32,
+            "seconds": 59.63251533499988,
+            "cpu_seconds": 75.50069699999999,
+            "peak_rss_kib": 1089132,
+            "sha256": {
+              "model.ifc": "2344baffc1d0df1e9f11b8466f622859176cd0db0a41eb003f2ff5393b3ddf0c",
+              "diagnostics.json": "7f83855b32d6e54691301101a055a4156fa521cc5341316eeb5cbd4ad47fb0cc",
+              "takeoff.json": "5d9e8ef88375bcf4c41be6b3c7792ddc620a48f515112bac781dedf0d05c0af2"
+            },
+            "native_walks": 124,
+            "native_walk_ms": 25746.821,
+            "native_inflated_bytes": 35654762535,
+            "native_events": {
+              "extract_graphs": 118,
+              "definitions made": 2,
+              "definitions replaced": 1,
+              "extract": 4,
+              "definitions held": 3,
+              "definitions retained for properties": 1,
+              "definitions dropped": 1
+            },
+            "stages_ms": {
+              "decode_and_build": 37622.876119,
+              "revit_parameter_sets": 6881.446788,
+              "saved_meshes": 11802.955393999999,
+              "step_writer": 2201.526563,
+              "total": 59445.726621
+            },
+            "run_order": 2,
+            "byte_identical_to_same_options_mask0": true,
+            "sha256_matches_prior_research_and_stable": true,
+            "last_definition_build": {
+              "kind": "definitions made",
+              "caller": "src/research/native_element_parameters.rs:423",
+              "ms": 264.822
+            },
+            "retention_event_sequence": [
+              {
+                "kind": "definitions retained for properties",
+                "caller": "src/reader.rs:1305",
+                "ms": 0.0
+              },
+              {
+                "kind": "definitions held",
+                "caller": "src/research/native_element_parameters.rs:423",
+                "ms": 0.0
+              },
+              {
+                "kind": "definitions dropped",
+                "caller": "src/ifc/export_pipeline.rs:1226",
+                "ms": 0.0
+              }
+            ]
+          },
+          {
+            "mask": 96,
+            "seconds": 58.07360232100018,
+            "cpu_seconds": 70.777729,
+            "peak_rss_kib": 1088984,
+            "sha256": {
+              "model.ifc": "2344baffc1d0df1e9f11b8466f622859176cd0db0a41eb003f2ff5393b3ddf0c",
+              "diagnostics.json": "7f83855b32d6e54691301101a055a4156fa521cc5341316eeb5cbd4ad47fb0cc",
+              "takeoff.json": "5d9e8ef88375bcf4c41be6b3c7792ddc620a48f515112bac781dedf0d05c0af2"
+            },
+            "native_walks": 120,
+            "native_walk_ms": 24876.317,
+            "native_inflated_bytes": 35653862340,
+            "native_events": {
+              "extract_graphs": 114,
+              "definitions made": 2,
+              "definitions replaced": 1,
+              "extract": 4,
+              "definitions held": 3,
+              "definitions retained for properties": 1,
+              "shared symbol walk avoided": 4,
+              "shared symbols partially reused": 1,
+              "definitions dropped": 1
+            },
+            "stages_ms": {
+              "decode_and_build": 37832.183595,
+              "revit_parameter_sets": 7208.7243149999995,
+              "saved_meshes": 10171.09882,
+              "step_writer": 1912.148611,
+              "total": 57901.003865
+            },
+            "run_order": 3,
+            "byte_identical_to_same_options_mask0": true,
+            "sha256_matches_prior_research_and_stable": true,
+            "last_definition_build": {
+              "kind": "definitions made",
+              "caller": "src/research/native_element_parameters.rs:423",
+              "ms": 286.231
+            },
+            "retention_event_sequence": [
+              {
+                "kind": "definitions retained for properties",
+                "caller": "src/reader.rs:1305",
+                "ms": 0.0
+              },
+              {
+                "kind": "definitions held",
+                "caller": "src/research/native_element_parameters.rs:423",
+                "ms": 0.0
+              },
+              {
+                "kind": "definitions dropped",
+                "caller": "src/ifc/export_pipeline.rs:1226",
+                "ms": 0.0
+              }
+            ],
+            "symbol_reuse_callsite": "src/research/native_saved_scene.rs:1068"
+          },
+          {
+            "mask": 0,
+            "seconds": 58.34701281599996,
+            "cpu_seconds": 71.40959099999999,
+            "peak_rss_kib": 1085196,
+            "sha256": {
+              "model.ifc": "2344baffc1d0df1e9f11b8466f622859176cd0db0a41eb003f2ff5393b3ddf0c",
+              "diagnostics.json": "7f83855b32d6e54691301101a055a4156fa521cc5341316eeb5cbd4ad47fb0cc",
+              "takeoff.json": "5d9e8ef88375bcf4c41be6b3c7792ddc620a48f515112bac781dedf0d05c0af2"
+            },
+            "native_walks": 125,
+            "native_walk_ms": 25400.783,
+            "native_inflated_bytes": 36032768885,
+            "native_events": {
+              "extract_graphs": 118,
+              "definitions made": 3,
+              "definitions replaced": 1,
+              "extract": 4,
+              "definitions held": 2,
+              "definitions dropped": 1
+            },
+            "stages_ms": {
+              "decode_and_build": 37496.024128000005,
+              "revit_parameter_sets": 6929.136516,
+              "saved_meshes": 10754.3438,
+              "step_writer": 2120.33046,
+              "total": 58152.128584000006
+            },
+            "run_order": 4,
+            "byte_identical_to_same_options_mask0": true,
+            "sha256_matches_prior_research_and_stable": true,
+            "last_definition_build": {
+              "kind": "definitions made",
+              "caller": "src/research/native_element_parameters.rs:423",
+              "ms": 2926.937
+            }
+          }
+        ],
+        "historical_reference_sha256": {
+          "model.ifc": "2344baffc1d0df1e9f11b8466f622859176cd0db0a41eb003f2ff5393b3ddf0c",
+          "diagnostics.json": "7f83855b32d6e54691301101a055a4156fa521cc5341316eeb5cbd4ad47fb0cc",
+          "takeoff.json": "5d9e8ef88375bcf4c41be6b3c7792ddc620a48f515112bac781dedf0d05c0af2"
+        },
+        "baseline_bracket_median": {
+          "seconds": 61.060495022499936,
+          "cpu_seconds": 74.97463450000001,
+          "peak_rss_kib": 1084740.0
+        },
+        "candidate_change_vs_bracket_median_percent": {
+          "64": {
+            "seconds": 1.5572948911559668,
+            "cpu_seconds": 2.8870104061660964,
+            "peak_rss_kib": 0.12906318564817376
+          },
+          "32": {
+            "seconds": -2.33863103627618,
+            "cpu_seconds": 0.7016539707172303,
+            "peak_rss_kib": 0.40488965097627083
+          },
+          "96": {
+            "seconds": -4.89169421309003,
+            "cpu_seconds": -5.597767202186246,
+            "peak_rss_kib": 0.3912458284934639
+          }
+        }
+      },
+      {
+        "fixture": "12_Rooms_Door_Windows.rvt",
+        "rvt_bytes": 2961408,
+        "rvt_sha256": "24a0eabd4e91a7433a9760ad975f3ca1131fa29a4e2d721287541fee1dc7e3c7",
+        "label": "no-properties",
+        "option_set": {
+          "revit_property_sets": false,
+          "element_provenance": false
+        },
+        "historical_input_sha256_match": true,
+        "runs": [
+          {
+            "mask": 0,
+            "seconds": 0.8435751199999686,
+            "cpu_seconds": 0.8634499999999999,
+            "peak_rss_kib": 57720,
+            "sha256": {
+              "model.ifc": "d037ed914b2f6e4da92c21f8a4b1194af1ffc7378d1d3038b967ad918f595a9e",
+              "diagnostics.json": "fd0c65fa6954e80bcbf34b4f72800070c169c3049112e05c2168a8a3623b4c89",
+              "takeoff.json": "153b1964af76c94bf0f9bd79afcbff050dd51ac0e886d24541e2b295a861086e"
+            },
+            "native_walks": 46,
+            "native_walk_ms": 212.899,
+            "native_inflated_bytes": 472687287,
+            "native_events": {
+              "extract_graphs": 41,
+              "definitions made": 2,
+              "definitions replaced": 1,
+              "extract": 3,
+              "definitions held": 2,
+              "definitions dropped": 1
+            },
+            "stages_ms": {
+              "decode_and_build": 746.960821,
+              "revit_parameter_sets": 0.000312,
+              "saved_meshes": 60.594069,
+              "step_writer": 17.272735,
+              "total": 829.509375
+            },
+            "run_order": 0,
+            "byte_identical_to_same_options_mask0": true,
+            "sha256_matches_prior_research_and_stable": null,
+            "last_definition_build": {
+              "kind": "definitions made",
+              "caller": "src/research/native_element_parameters.rs:423",
+              "ms": 10.86
+            }
+          },
+          {
+            "mask": 96,
+            "seconds": 1.0546073020000222,
+            "cpu_seconds": 1.063295,
+            "peak_rss_kib": 57708,
+            "sha256": {
+              "model.ifc": "d037ed914b2f6e4da92c21f8a4b1194af1ffc7378d1d3038b967ad918f595a9e",
+              "diagnostics.json": "fd0c65fa6954e80bcbf34b4f72800070c169c3049112e05c2168a8a3623b4c89",
+              "takeoff.json": "153b1964af76c94bf0f9bd79afcbff050dd51ac0e886d24541e2b295a861086e"
+            },
+            "native_walks": 46,
+            "native_walk_ms": 296.201,
+            "native_inflated_bytes": 472687287,
+            "native_events": {
+              "extract_graphs": 41,
+              "definitions made": 2,
+              "definitions replaced": 1,
+              "extract": 3,
+              "definitions held": 2,
+              "definitions dropped": 1
+            },
+            "stages_ms": {
+              "decode_and_build": 975.9955689999999,
+              "revit_parameter_sets": 0.000336,
+              "saved_meshes": 47.865851,
+              "step_writer": 17.073670999999997,
+              "total": 1045.894124
+            },
+            "run_order": 1,
+            "byte_identical_to_same_options_mask0": true,
+            "sha256_matches_prior_research_and_stable": null,
+            "last_definition_build": {
+              "kind": "definitions made",
+              "caller": "src/research/native_element_parameters.rs:423",
+              "ms": 14.598
+            }
+          }
+        ]
+      },
+      {
+        "fixture": "12_Rooms_Door_Windows.rvt",
+        "rvt_bytes": 2961408,
+        "rvt_sha256": "24a0eabd4e91a7433a9760ad975f3ca1131fa29a4e2d721287541fee1dc7e3c7",
+        "label": "provenance",
+        "option_set": {
+          "revit_property_sets": true,
+          "element_provenance": true
+        },
+        "historical_input_sha256_match": true,
+        "runs": [
+          {
+            "mask": 0,
+            "seconds": 0.8397917720000123,
+            "cpu_seconds": 0.8581,
+            "peak_rss_kib": 58460,
+            "sha256": {
+              "model.ifc": "fdaf26c3a1713ccd7455c166a903e9062d86658b1219feb8ae677892e7d19cd7",
+              "diagnostics.json": "3f20a3d316942c6acc96070d5006109fa58fbc6f29d5291db869184153fd66ec",
+              "takeoff.json": "153b1964af76c94bf0f9bd79afcbff050dd51ac0e886d24541e2b295a861086e"
+            },
+            "native_walks": 47,
+            "native_walk_ms": 237.261,
+            "native_inflated_bytes": 544001715,
+            "native_events": {
+              "extract_graphs": 40,
+              "definitions made": 3,
+              "definitions replaced": 1,
+              "extract": 4,
+              "definitions held": 2,
+              "definitions dropped": 1
+            },
+            "stages_ms": {
+              "decode_and_build": 711.8583000000001,
+              "revit_parameter_sets": 45.073688000000004,
+              "saved_meshes": 44.124142,
+              "step_writer": 17.364454000000002,
+              "total": 828.733384
+            },
+            "run_order": 0,
+            "byte_identical_to_same_options_mask0": true,
+            "sha256_matches_prior_research_and_stable": null,
+            "last_definition_build": {
+              "kind": "definitions made",
+              "caller": "src/research/native_element_parameters.rs:423",
+              "ms": 16.473
+            }
+          },
+          {
+            "mask": 96,
+            "seconds": 0.82405074899998,
+            "cpu_seconds": 0.8384109999999999,
+            "peak_rss_kib": 58428,
+            "sha256": {
+              "model.ifc": "fdaf26c3a1713ccd7455c166a903e9062d86658b1219feb8ae677892e7d19cd7",
+              "diagnostics.json": "3f20a3d316942c6acc96070d5006109fa58fbc6f29d5291db869184153fd66ec",
+              "takeoff.json": "153b1964af76c94bf0f9bd79afcbff050dd51ac0e886d24541e2b295a861086e"
+            },
+            "native_walks": 47,
+            "native_walk_ms": 235.3,
+            "native_inflated_bytes": 544001715,
+            "native_events": {
+              "extract_graphs": 40,
+              "definitions made": 3,
+              "definitions replaced": 1,
+              "extract": 4,
+              "definitions held": 2,
+              "definitions dropped": 1
+            },
+            "stages_ms": {
+              "decode_and_build": 712.478923,
+              "revit_parameter_sets": 50.579265,
+              "saved_meshes": 31.293295,
+              "step_writer": 13.835698,
+              "total": 813.6019239999999
+            },
+            "run_order": 1,
+            "byte_identical_to_same_options_mask0": true,
+            "sha256_matches_prior_research_and_stable": null,
+            "last_definition_build": {
+              "kind": "definitions made",
+              "caller": "src/research/native_element_parameters.rs:423",
+              "ms": 16.033
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "corrected_build": {
+    "status": "tested corrected and expanded research implementation; no production promotion",
+    "compiler": "Rust 1.101.0, locked ci profile, unstable-research, Linux x86_64",
+    "source_date_epoch": 946684800,
+    "masks": {
+      "0": "reference",
+      "32": "scoped definition retention through placement",
+      "64": "bounded adjacent shared-symbol retention",
+      "128": "eliminate redundant parameter-definition clones and discarded summary copies",
+      "160": "32+128",
+      "224": "32+64+128"
+    },
+    "independent_overweight_switch": "RVT_PERF_OVERWEIGHT_BATCHES=1 (not represented in mask; group only adjacent overweight singleton owners with identical full references, cap 32 owners, still mesh and deliver individually)",
+    "run_count": 30,
+    "standard_option_runs_matching_historical_sha256": 22,
+    "alternate_option_runs_matching_first_build_sha256": 4,
+    "combined_property_placement_runs_matching_same_option_reference": 4,
+    "correctness_tests": {
+      "focused_tests_passed": 18,
+      "real_file_cancellation_passed": 1,
+      "public_summary_and_parameter_contract": {
+        "fixture": "12_Rooms_Door_Windows.rvt",
+        "masks": [
+          0,
+          128
+        ],
+        "byte_identical": true,
+        "sha256": "6fd5a1b8863585c9ec5ad3172fa84502c9cbff44f7926de8f7d4a245011bf432",
+        "bytes": 1441548
+      }
+    },
+    "fixtures": [
+      {
+        "fixture": "01_Walls.rvt",
+        "rvt_bytes": 462848,
+        "rvt_sha256": "c2c8bfab7df21f36b775e0f91b462374583d84c0e23f87cf1a73d0edca5d175a",
+        "options": {
+          "properties": true,
+          "provenance": false,
+          "placement": false,
+          "overweight_batches": false
+        },
+        "label": "01_Walls",
+        "artifact_sha256": {
+          "model.ifc": "4fd0871d004e8dc4fe95e76d27101d4f685978b405a84a1cad5a5ce945182577",
+          "diagnostics.json": "a3b2e2d7a3af10c3aea87b133494ed0fe0631c5e066fb0e6fea77b983733f5a7",
+          "takeoff.json": "31a99da4158de3fea7cd56fc87aad59369d411bbb30ea3b45d2c35efb96d986d"
+        },
+        "reference_comparison": "historical stable + research",
+        "runs": [
+          {
+            "mask": 0,
+            "seconds": 0.3741756649999388,
+            "cpu_seconds": 0.371973,
+            "peak_rss_kib": 30624,
+            "native_walks": 20,
+            "native_walk_ms": 110.634,
+            "native_events": {
+              "extract_graphs": 16,
+              "definitions made": 2,
+              "extract": 2,
+              "definitions dropped": 1
+            },
+            "run_order": 0,
+            "stages_ms": {
+              "decode_and_build": 327.181395,
+              "revit_parameter_sets": 12.527824,
+              "saved_meshes": 18.603085,
+              "step_writer": 4.686420999999999,
+              "total": 366.261033
+            },
+            "all_three_artifacts_match_reference": true,
+            "last_definition_build": {
+              "kind": "definitions made",
+              "caller": "src/research/native_element_parameters.rs:423",
+              "ms": 6.442
+            }
+          },
+          {
+            "mask": 128,
+            "seconds": 0.2862312109998584,
+            "cpu_seconds": 0.286905,
+            "peak_rss_kib": 30660,
+            "native_walks": 20,
+            "native_walk_ms": 84.583,
+            "native_events": {
+              "extract_graphs": 16,
+              "definitions made": 2,
+              "extract": 2,
+              "definitions dropped": 1
+            },
+            "run_order": 1,
+            "stages_ms": {
+              "decode_and_build": 243.33774,
+              "revit_parameter_sets": 14.525768999999999,
+              "saved_meshes": 8.016307000000001,
+              "step_writer": 6.52321,
+              "total": 276.80995
+            },
+            "all_three_artifacts_match_reference": true,
+            "last_definition_build": {
+              "kind": "definitions made",
+              "caller": "src/research/native_element_parameters.rs:423",
+              "ms": 10.235
+            }
+          },
+          {
+            "mask": 160,
+            "seconds": 0.333625980999841,
+            "cpu_seconds": 0.362417,
+            "peak_rss_kib": 30864,
+            "native_walks": 19,
+            "native_walk_ms": 109.157,
+            "native_events": {
+              "extract_graphs": 16,
+              "definitions made": 1,
+              "extract": 2,
+              "definitions retained for properties": 1,
+              "definitions held": 1,
+              "definitions dropped": 1
+            },
+            "run_order": 2,
+            "stages_ms": {
+              "decode_and_build": 283.557447,
+              "revit_parameter_sets": 14.053134,
+              "saved_meshes": 20.647889,
+              "step_writer": 10.564829,
+              "total": 329.933248
+            },
+            "all_three_artifacts_match_reference": true,
+            "last_definition_build": {
+              "kind": "definitions made",
+              "caller": "src/research/native_element_parameters.rs:423",
+              "ms": 5.657
+            },
+            "retention_event_sequence": [
+              {
+                "kind": "definitions retained for properties",
+                "caller": "src/reader.rs:1318",
+                "ms": 0.0
+              },
+              {
+                "kind": "definitions held",
+                "caller": "src/research/native_element_parameters.rs:423",
+                "ms": 0.0
+              },
+              {
+                "kind": "definitions dropped",
+                "caller": "src/ifc/export_pipeline.rs:1222",
+                "ms": 0.0
+              }
+            ]
+          },
+          {
+            "mask": 224,
+            "seconds": 0.24071696200007864,
+            "cpu_seconds": 0.24389199999999997,
+            "peak_rss_kib": 31044,
+            "native_walks": 19,
+            "native_walk_ms": 83.972,
+            "native_events": {
+              "extract_graphs": 16,
+              "definitions made": 1,
+              "extract": 2,
+              "definitions retained for properties": 1,
+              "definitions held": 1,
+              "definitions dropped": 1
+            },
+            "run_order": 3,
+            "stages_ms": {
+              "decode_and_build": 212.631712,
+              "revit_parameter_sets": 6.55546,
+              "saved_meshes": 9.127784,
+              "step_writer": 6.251652,
+              "total": 236.663747
+            },
+            "all_three_artifacts_match_reference": true,
+            "last_definition_build": {
+              "kind": "definitions made",
+              "caller": "src/research/native_element_parameters.rs:423",
+              "ms": 5.685
+            },
+            "retention_event_sequence": [
+              {
+                "kind": "definitions retained for properties",
+                "caller": "src/reader.rs:1318",
+                "ms": 0.0
+              },
+              {
+                "kind": "definitions held",
+                "caller": "src/research/native_element_parameters.rs:423",
+                "ms": 0.0
+              },
+              {
+                "kind": "definitions dropped",
+                "caller": "src/ifc/export_pipeline.rs:1222",
+                "ms": 0.0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "fixture": "12_Rooms_Door_Windows.rvt",
+        "rvt_bytes": 2961408,
+        "rvt_sha256": "24a0eabd4e91a7433a9760ad975f3ca1131fa29a4e2d721287541fee1dc7e3c7",
+        "options": {
+          "properties": true,
+          "provenance": false,
+          "placement": false,
+          "overweight_batches": false
+        },
+        "label": "12_Rooms_Door_Windows",
+        "artifact_sha256": {
+          "model.ifc": "fdaf26c3a1713ccd7455c166a903e9062d86658b1219feb8ae677892e7d19cd7",
+          "diagnostics.json": "34b1635562cc7fd7a1b826143015aa13a2c0bce73fcdcaf924c5351bf3e7957b",
+          "takeoff.json": "153b1964af76c94bf0f9bd79afcbff050dd51ac0e886d24541e2b295a861086e"
+        },
+        "reference_comparison": "historical stable + research",
+        "runs": [
+          {
+            "mask": 0,
+            "seconds": 1.1590874050000366,
+            "cpu_seconds": 1.1662549999999998,
+            "peak_rss_kib": 65724,
+            "native_walks": 48,
+            "native_walk_ms": 377.402,
+            "native_events": {
+              "extract_graphs": 41,
+              "definitions made": 3,
+              "definitions replaced": 1,
+              "extract": 4,
+              "definitions held": 2,
+              "definitions dropped": 1
+            },
+            "run_order": 0,
+            "stages_ms": {
+              "decode_and_build": 949.285078,
+              "revit_parameter_sets": 128.99360000000001,
+              "saved_meshes": 47.767193,
+              "step_writer": 11.001311999999999,
+              "total": 1146.386452
+            },
+            "all_three_artifacts_match_reference": true,
+            "last_definition_build": {
+              "kind": "definitions made",
+              "caller": "src/research/native_element_parameters.rs:423",
+              "ms": 98.149
+            }
+          },
+          {
+            "mask": 128,
+            "seconds": 1.1688925850000942,
+            "cpu_seconds": 1.183854,
+            "peak_rss_kib": 65936,
+            "native_walks": 48,
+            "native_walk_ms": 428.268,
+            "native_events": {
+              "extract_graphs": 41,
+              "definitions made": 3,
+              "definitions replaced": 1,
+              "extract": 4,
+              "definitions held": 2,
+              "definitions dropped": 1
+            },
+            "run_order": 1,
+            "stages_ms": {
+              "decode_and_build": 920.078976,
+              "revit_parameter_sets": 151.297498,
+              "saved_meshes": 56.912465000000005,
+              "step_writer": 15.708635,
+              "total": 1158.376326
+            },
+            "all_three_artifacts_match_reference": true,
+            "last_definition_build": {
+              "kind": "definitions made",
+              "caller": "src/research/native_element_parameters.rs:423",
+              "ms": 118.607
+            }
+          },
+          {
+            "mask": 160,
+            "seconds": 1.0217209500001445,
+            "cpu_seconds": 1.029331,
+            "peak_rss_kib": 65900,
+            "native_walks": 47,
+            "native_walk_ms": 323.367,
+            "native_events": {
+              "extract_graphs": 41,
+              "definitions made": 2,
+              "definitions replaced": 1,
+              "extract": 4,
+              "definitions held": 3,
+              "definitions retained for properties": 1,
+              "definitions dropped": 1
+            },
+            "run_order": 2,
+            "stages_ms": {
+              "decode_and_build": 830.936604,
+              "revit_parameter_sets": 108.58272500000001,
+              "saved_meshes": 44.493405,
+              "step_writer": 13.378836,
+              "total": 1008.84691
+            },
+            "all_three_artifacts_match_reference": true,
+            "last_definition_build": {
+              "kind": "definitions made",
+              "caller": "src/research/native_element_parameters.rs:423",
+              "ms": 5.975
+            },
+            "retention_event_sequence": [
+              {
+                "kind": "definitions retained for properties",
+                "caller": "src/reader.rs:1318",
+                "ms": 0.0
+              },
+              {
+                "kind": "definitions held",
+                "caller": "src/research/native_element_parameters.rs:423",
+                "ms": 0.0
+              },
+              {
+                "kind": "definitions dropped",
+                "caller": "src/ifc/export_pipeline.rs:1222",
+                "ms": 0.0
+              }
+            ]
+          },
+          {
+            "mask": 224,
+            "seconds": 1.1059391579999556,
+            "cpu_seconds": 1.113029,
+            "peak_rss_kib": 65712,
+            "native_walks": 47,
+            "native_walk_ms": 369.74,
+            "native_events": {
+              "extract_graphs": 41,
+              "definitions made": 2,
+              "definitions replaced": 1,
+              "extract": 4,
+              "definitions held": 3,
+              "definitions retained for properties": 1,
+              "definitions dropped": 1
+            },
+            "run_order": 3,
+            "stages_ms": {
+              "decode_and_build": 902.798757,
+              "revit_parameter_sets": 121.370521,
+              "saved_meshes": 47.688483,
+              "step_writer": 14.982247000000001,
+              "total": 1094.718637
+            },
+            "all_three_artifacts_match_reference": true,
+            "last_definition_build": {
+              "kind": "definitions made",
+              "caller": "src/research/native_element_parameters.rs:423",
+              "ms": 13.052
+            },
+            "retention_event_sequence": [
+              {
+                "kind": "definitions retained for properties",
+                "caller": "src/reader.rs:1318",
+                "ms": 0.0
+              },
+              {
+                "kind": "definitions held",
+                "caller": "src/research/native_element_parameters.rs:423",
+                "ms": 0.0
+              },
+              {
+                "kind": "definitions dropped",
+                "caller": "src/ifc/export_pipeline.rs:1222",
+                "ms": 0.0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "fixture": "18_WallJoins.rvt",
+        "rvt_bytes": 483328,
+        "rvt_sha256": "e1a415e779f3f7bad21ba6ac7be9e1716ea6d2df1d130bfbea2247f031fba686",
+        "options": {
+          "properties": true,
+          "provenance": false,
+          "placement": false,
+          "overweight_batches": false
+        },
+        "label": "18_WallJoins",
+        "artifact_sha256": {
+          "model.ifc": "0fcf51df6c488d8b8bbf6fc1b38288201c5eb352e743f24e1f3b711e6933d48d",
+          "diagnostics.json": "777b8e3dab44b205cc68a1b46e4aec4477f9aded4107fe27ee5748d4435b3fc8",
+          "takeoff.json": "546d702b997859ea9653a6f7214247790af83d1d7e457f04afd3aa06af1e265e"
+        },
+        "reference_comparison": "historical stable + research",
+        "runs": [
+          {
+            "mask": 0,
+            "seconds": 0.33853912799986574,
+            "cpu_seconds": 0.339223,
+            "peak_rss_kib": 31808,
+            "native_walks": 20,
+            "native_walk_ms": 109.685,
+            "native_events": {
+              "extract_graphs": 16,
+              "definitions made": 2,
+              "extract": 2,
+              "definitions dropped": 1
+            },
+            "run_order": 0,
+            "stages_ms": {
+              "decode_and_build": 292.152097,
+              "revit_parameter_sets": 18.589472999999998,
+              "saved_meshes": 11.101712999999998,
+              "step_writer": 4.889718,
+              "total": 335.101461
+            },
+            "all_three_artifacts_match_reference": true,
+            "last_definition_build": {
+              "kind": "definitions made",
+              "caller": "src/research/native_element_parameters.rs:423",
+              "ms": 11.427
+            }
+          },
+          {
+            "mask": 128,
+            "seconds": 0.28609577099996386,
+            "cpu_seconds": 0.28041699999999997,
+            "peak_rss_kib": 31760,
+            "native_walks": 20,
+            "native_walk_ms": 90.592,
+            "native_events": {
+              "extract_graphs": 16,
+              "definitions made": 2,
+              "extract": 2,
+              "definitions dropped": 1
+            },
+            "run_order": 1,
+            "stages_ms": {
+              "decode_and_build": 239.228885,
+              "revit_parameter_sets": 17.492081,
+              "saved_meshes": 13.26254,
+              "step_writer": 5.669017,
+              "total": 277.83879299999995
+            },
+            "all_three_artifacts_match_reference": true,
+            "last_definition_build": {
+              "kind": "definitions made",
+              "caller": "src/research/native_element_parameters.rs:423",
+              "ms": 8.96
+            }
+          },
+          {
+            "mask": 160,
+            "seconds": 0.3776267190000908,
+            "cpu_seconds": 0.374998,
+            "peak_rss_kib": 32152,
+            "native_walks": 19,
+            "native_walk_ms": 114.479,
+            "native_events": {
+              "extract_graphs": 16,
+              "definitions made": 1,
+              "extract": 2,
+              "definitions retained for properties": 1,
+              "definitions held": 1,
+              "definitions dropped": 1
+            },
+            "run_order": 2,
+            "stages_ms": {
+              "decode_and_build": 328.284986,
+              "revit_parameter_sets": 14.128694000000001,
+              "saved_meshes": 20.235934,
+              "step_writer": 7.0823659999999995,
+              "total": 371.01234500000004
+            },
+            "all_three_artifacts_match_reference": true,
+            "last_definition_build": {
+              "kind": "definitions made",
+              "caller": "src/research/native_element_parameters.rs:423",
+              "ms": 5.656
+            },
+            "retention_event_sequence": [
+              {
+                "kind": "definitions retained for properties",
+                "caller": "src/reader.rs:1318",
+                "ms": 0.0
+              },
+              {
+                "kind": "definitions held",
+                "caller": "src/research/native_element_parameters.rs:423",
+                "ms": 0.0
+              },
+              {
+                "kind": "definitions dropped",
+                "caller": "src/ifc/export_pipeline.rs:1222",
+                "ms": 0.0
+              }
+            ]
+          },
+          {
+            "mask": 224,
+            "seconds": 0.31654418499988424,
+            "cpu_seconds": 0.315973,
+            "peak_rss_kib": 32092,
+            "native_walks": 19,
+            "native_walk_ms": 95.745,
+            "native_events": {
+              "extract_graphs": 16,
+              "definitions made": 1,
+              "extract": 2,
+              "definitions retained for properties": 1,
+              "definitions held": 1,
+              "definitions dropped": 1
+            },
+            "run_order": 3,
+            "stages_ms": {
+              "decode_and_build": 282.167199,
+              "revit_parameter_sets": 10.054026,
+              "saved_meshes": 13.400741,
+              "step_writer": 3.710527,
+              "total": 313.41729200000003
+            },
+            "all_three_artifacts_match_reference": true,
+            "last_definition_build": {
+              "kind": "definitions made",
+              "caller": "src/research/native_element_parameters.rs:423",
+              "ms": 3.929
+            },
+            "retention_event_sequence": [
+              {
+                "kind": "definitions retained for properties",
+                "caller": "src/reader.rs:1318",
+                "ms": 0.0
+              },
+              {
+                "kind": "definitions held",
+                "caller": "src/research/native_element_parameters.rs:423",
+                "ms": 0.0
+              },
+              {
+                "kind": "definitions dropped",
+                "caller": "src/ifc/export_pipeline.rs:1222",
+                "ms": 0.0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "fixture": "ARK_NordicLCA_Housing_Concrete_As-Built.rvt",
+        "rvt_bytes": 99500032,
+        "rvt_sha256": "b0664857d29f1f1dd854b3170937f0f90b68d97c6c18b18d0ddcdc087d46421c",
+        "options": {
+          "properties": true,
+          "provenance": false,
+          "placement": false,
+          "overweight_batches": false
+        },
+        "label": "housing",
+        "artifact_sha256": {
+          "model.ifc": "b4444f1d5f3fd04d565a25d10daf4f8ad4dbf4c3f06a87708468df4bc350fa96",
+          "diagnostics.json": "04f4014348bc2d41aa3b8a00230d87b26fdee7db100a26b4d0a1ad20875d3f78",
+          "takeoff.json": "5f8083b4e2431ce73b7000f20f3f4e6819490c816222e220eaeaabbe9440f4a4"
+        },
+        "reference_comparison": "historical stable + research",
+        "runs": [
+          {
+            "mask": 0,
+            "seconds": 53.98225844700005,
+            "cpu_seconds": 60.386312,
+            "peak_rss_kib": 980124,
+            "native_walks": 139,
+            "native_walk_ms": 23086.787,
+            "native_events": {
+              "extract_graphs": 132,
+              "definitions made": 3,
+              "definitions replaced": 1,
+              "extract": 4,
+              "definitions held": 2,
+              "definitions dropped": 1
+            },
+            "run_order": 0,
+            "stages_ms": {
+              "decode_and_build": 32807.385445,
+              "revit_parameter_sets": 4922.760410999999,
+              "saved_meshes": 14846.66251,
+              "step_writer": 661.650983,
+              "total": 53925.433709000004
+            },
+            "all_three_artifacts_match_reference": true,
+            "last_definition_build": {
+              "kind": "definitions made",
+              "caller": "src/research/native_element_parameters.rs:423",
+              "ms": 3514.36
+            }
+          },
+          {
+            "mask": 128,
+            "seconds": 52.58192522100012,
+            "cpu_seconds": 58.054463000000005,
+            "peak_rss_kib": 1009236,
+            "native_walks": 139,
+            "native_walk_ms": 22862.526,
+            "native_events": {
+              "extract_graphs": 132,
+              "definitions made": 3,
+              "definitions replaced": 1,
+              "extract": 4,
+              "definitions held": 2,
+              "definitions dropped": 1
+            },
+            "run_order": 1,
+            "stages_ms": {
+              "decode_and_build": 32247.919803,
+              "revit_parameter_sets": 4469.171214,
+              "saved_meshes": 15186.486944,
+              "step_writer": 449.862351,
+              "total": 52525.786278
+            },
+            "all_three_artifacts_match_reference": true,
+            "last_definition_build": {
+              "kind": "definitions made",
+              "caller": "src/research/native_element_parameters.rs:423",
+              "ms": 3205.141
+            }
+          },
+          {
+            "mask": 160,
+            "seconds": 48.63037449900003,
+            "cpu_seconds": 53.568171,
+            "peak_rss_kib": 1021712,
+            "native_walks": 138,
+            "native_walk_ms": 21784.817,
+            "native_events": {
+              "extract_graphs": 132,
+              "definitions made": 2,
+              "definitions replaced": 1,
+              "extract": 4,
+              "definitions held": 3,
+              "definitions retained for properties": 1,
+              "definitions dropped": 1
+            },
+            "run_order": 2,
+            "stages_ms": {
+              "decode_and_build": 28987.23987,
+              "revit_parameter_sets": 5126.1882749999995,
+              "saved_meshes": 13703.756872,
+              "step_writer": 525.883668,
+              "total": 48557.677661
+            },
+            "all_three_artifacts_match_reference": true,
+            "last_definition_build": {
+              "kind": "definitions made",
+              "caller": "src/research/native_element_parameters.rs:423",
+              "ms": 266.484
+            },
+            "retention_event_sequence": [
+              {
+                "kind": "definitions retained for properties",
+                "caller": "src/reader.rs:1318",
+                "ms": 0.0
+              },
+              {
+                "kind": "definitions held",
+                "caller": "src/research/native_element_parameters.rs:423",
+                "ms": 0.0
+              },
+              {
+                "kind": "definitions dropped",
+                "caller": "src/ifc/export_pipeline.rs:1222",
+                "ms": 0.0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "fixture": "ARK_NordicLCA_Office_Concrete_As-Built.rvt",
+        "rvt_bytes": 64622592,
+        "rvt_sha256": "747120005b4b35c7cb66ec61158aab50ded95e052e172cb387b86cd15b31d906",
+        "options": {
+          "properties": true,
+          "provenance": false,
+          "placement": false,
+          "overweight_batches": false
+        },
+        "label": "office",
+        "artifact_sha256": {
+          "model.ifc": "2344baffc1d0df1e9f11b8466f622859176cd0db0a41eb003f2ff5393b3ddf0c",
+          "diagnostics.json": "7f83855b32d6e54691301101a055a4156fa521cc5341316eeb5cbd4ad47fb0cc",
+          "takeoff.json": "5d9e8ef88375bcf4c41be6b3c7792ddc620a48f515112bac781dedf0d05c0af2"
+        },
+        "reference_comparison": "historical stable + research",
+        "runs": [
+          {
+            "mask": 0,
+            "seconds": 61.066860704999726,
+            "cpu_seconds": 73.83107299999999,
+            "peak_rss_kib": 1081316,
+            "native_walks": 125,
+            "native_walk_ms": 27301.881,
+            "native_events": {
+              "extract_graphs": 118,
+              "definitions made": 3,
+              "definitions replaced": 1,
+              "extract": 4,
+              "definitions held": 2,
+              "definitions dropped": 1
+            },
+            "run_order": 0,
+            "stages_ms": {
+              "decode_and_build": 38244.365211000004,
+              "revit_parameter_sets": 7543.80144,
+              "saved_meshes": 11971.301913,
+              "step_writer": 2137.574823,
+              "total": 60897.964776
+            },
+            "all_three_artifacts_match_reference": true,
+            "last_definition_build": {
+              "kind": "definitions made",
+              "caller": "src/research/native_element_parameters.rs:423",
+              "ms": 2987.513
+            }
+          },
+          {
+            "mask": 128,
+            "seconds": 61.34359678999999,
+            "cpu_seconds": 74.721327,
+            "peak_rss_kib": 1093900,
+            "native_walks": 125,
+            "native_walk_ms": 26994.260000000002,
+            "native_events": {
+              "extract_graphs": 118,
+              "definitions made": 3,
+              "definitions replaced": 1,
+              "extract": 4,
+              "definitions held": 2,
+              "definitions dropped": 1
+            },
+            "run_order": 1,
+            "stages_ms": {
+              "decode_and_build": 39675.514429,
+              "revit_parameter_sets": 7076.135098,
+              "saved_meshes": 11458.806386999999,
+              "step_writer": 2055.681145,
+              "total": 61165.065545
+            },
+            "all_three_artifacts_match_reference": true,
+            "last_definition_build": {
+              "kind": "definitions made",
+              "caller": "src/research/native_element_parameters.rs:423",
+              "ms": 2953.601
+            }
+          },
+          {
+            "mask": 160,
+            "seconds": 62.57350908400031,
+            "cpu_seconds": 75.889573,
+            "peak_rss_kib": 1087364,
+            "native_walks": 124,
+            "native_walk_ms": 27932.327,
+            "native_events": {
+              "extract_graphs": 118,
+              "definitions made": 2,
+              "definitions replaced": 1,
+              "extract": 4,
+              "definitions held": 3,
+              "definitions retained for properties": 1,
+              "definitions dropped": 1
+            },
+            "run_order": 2,
+            "stages_ms": {
+              "decode_and_build": 39735.884487999996,
+              "revit_parameter_sets": 7746.300251,
+              "saved_meshes": 11966.426647,
+              "step_writer": 1851.65884,
+              "total": 62236.258076
+            },
+            "all_three_artifacts_match_reference": true,
+            "last_definition_build": {
+              "kind": "definitions made",
+              "caller": "src/research/native_element_parameters.rs:423",
+              "ms": 266.838
+            },
+            "retention_event_sequence": [
+              {
+                "kind": "definitions retained for properties",
+                "caller": "src/reader.rs:1318",
+                "ms": 0.0
+              },
+              {
+                "kind": "definitions held",
+                "caller": "src/research/native_element_parameters.rs:423",
+                "ms": 0.0
+              },
+              {
+                "kind": "definitions dropped",
+                "caller": "src/ifc/export_pipeline.rs:1222",
+                "ms": 0.0
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "fixture": "ARK_NordicLCA_Housing_Concrete_As-Built.rvt",
+        "rvt_bytes": 99500032,
+        "rvt_sha256": "b0664857d29f1f1dd854b3170937f0f90b68d97c6c18b18d0ddcdc087d46421c",
+        "options": {
+          "properties": true,
+          "provenance": false,
+          "placement": false,
+          "overweight_batches": true
+        },
+        "label": "housing-overweight",
+        "artifact_sha256": {
+          "model.ifc": "b4444f1d5f3fd04d565a25d10daf4f8ad4dbf4c3f06a87708468df4bc350fa96",
+          "diagnostics.json": "04f4014348bc2d41aa3b8a00230d87b26fdee7db100a26b4d0a1ad20875d3f78",
+          "takeoff.json": "5f8083b4e2431ce73b7000f20f3f4e6819490c816222e220eaeaabbe9440f4a4"
+        },
+        "reference_comparison": "historical stable + research",
+        "runs": [
+          {
+            "mask": 0,
+            "seconds": 45.20711249399983,
+            "cpu_seconds": 50.354144,
+            "peak_rss_kib": 1006240,
+            "native_walks": 131,
+            "native_walk_ms": 19542.912,
+            "native_events": {
+              "extract_graphs": 124,
+              "definitions made": 3,
+              "definitions replaced": 1,
+              "extract": 4,
+              "definitions held": 2,
+              "definitions dropped": 1,
+              "overweight graphics closures grouped": 3,
+              "overweight singleton batch avoided": 8
+            },
+            "run_order": 0,
+            "stages_ms": {
+              "decode_and_build": 29172.333409,
+              "revit_parameter_sets": 4814.457335,
+              "saved_meshes": 10482.217143,
+              "step_writer": 460.376619,
+              "total": 45151.470331
+            },
+            "all_three_artifacts_match_reference": true,
+            "last_definition_build": {
+              "kind": "definitions made",
+              "caller": "src/research/native_element_parameters.rs:423",
+              "ms": 3338.105
+            }
+          }
+        ]
+      },
+      {
+        "fixture": "ARK_NordicLCA_Office_Concrete_As-Built.rvt",
+        "rvt_bytes": 64622592,
+        "rvt_sha256": "747120005b4b35c7cb66ec61158aab50ded95e052e172cb387b86cd15b31d906",
+        "options": {
+          "properties": true,
+          "provenance": false,
+          "placement": false,
+          "overweight_batches": true
+        },
+        "label": "office-overweight",
+        "artifact_sha256": {
+          "model.ifc": "2344baffc1d0df1e9f11b8466f622859176cd0db0a41eb003f2ff5393b3ddf0c",
+          "diagnostics.json": "7f83855b32d6e54691301101a055a4156fa521cc5341316eeb5cbd4ad47fb0cc",
+          "takeoff.json": "5d9e8ef88375bcf4c41be6b3c7792ddc620a48f515112bac781dedf0d05c0af2"
+        },
+        "reference_comparison": "historical stable + research",
+        "runs": [
+          {
+            "mask": 0,
+            "seconds": 59.50788068999964,
+            "cpu_seconds": 74.126923,
+            "peak_rss_kib": 1083784,
+            "native_walks": 125,
+            "native_walk_ms": 25778.387,
+            "native_events": {
+              "extract_graphs": 118,
+              "definitions made": 3,
+              "definitions replaced": 1,
+              "extract": 4,
+              "definitions held": 2,
+              "definitions dropped": 1
+            },
+            "run_order": 0,
+            "stages_ms": {
+              "decode_and_build": 38727.198528,
+              "revit_parameter_sets": 7095.101506,
+              "saved_meshes": 10638.5629,
+              "step_writer": 2082.032755,
+              "total": 59307.725148000005
+            },
+            "all_three_artifacts_match_reference": true,
+            "last_definition_build": {
+              "kind": "definitions made",
+              "caller": "src/research/native_element_parameters.rs:423",
+              "ms": 2858.149
+            }
+          }
+        ]
+      },
+      {
+        "fixture": "ARK_NordicLCA_Housing_Concrete_As-Built.rvt",
+        "rvt_bytes": 99500032,
+        "rvt_sha256": "b0664857d29f1f1dd854b3170937f0f90b68d97c6c18b18d0ddcdc087d46421c",
+        "options": {
+          "properties": true,
+          "provenance": false,
+          "placement": false,
+          "overweight_batches": true
+        },
+        "label": "housing-overweight-repeat",
+        "artifact_sha256": {
+          "model.ifc": "b4444f1d5f3fd04d565a25d10daf4f8ad4dbf4c3f06a87708468df4bc350fa96",
+          "diagnostics.json": "04f4014348bc2d41aa3b8a00230d87b26fdee7db100a26b4d0a1ad20875d3f78",
+          "takeoff.json": "5f8083b4e2431ce73b7000f20f3f4e6819490c816222e220eaeaabbe9440f4a4"
+        },
+        "reference_comparison": "historical stable + research",
+        "runs": [
+          {
+            "mask": 0,
+            "seconds": 49.92203502999973,
+            "cpu_seconds": 55.518462,
+            "peak_rss_kib": 981044,
+            "native_walks": 131,
+            "native_walk_ms": 21351.485,
+            "native_events": {
+              "extract_graphs": 124,
+              "definitions made": 3,
+              "definitions replaced": 1,
+              "extract": 4,
+              "definitions held": 2,
+              "definitions dropped": 1,
+              "overweight graphics closures grouped": 3,
+              "overweight singleton batch avoided": 8
+            },
+            "run_order": 0,
+            "stages_ms": {
+              "decode_and_build": 32280.429368,
+              "revit_parameter_sets": 4579.401561,
+              "saved_meshes": 11895.494776,
+              "step_writer": 454.334696,
+              "total": 49843.897999
+            },
+            "all_three_artifacts_match_reference": true,
+            "last_definition_build": {
+              "kind": "definitions made",
+              "caller": "src/research/native_element_parameters.rs:423",
+              "ms": 3283.309
+            }
+          }
+        ]
+      },
+      {
+        "fixture": "ARK_NordicLCA_Housing_Concrete_As-Built.rvt",
+        "rvt_bytes": 99500032,
+        "rvt_sha256": "b0664857d29f1f1dd854b3170937f0f90b68d97c6c18b18d0ddcdc087d46421c",
+        "options": {
+          "properties": true,
+          "provenance": false,
+          "placement": false,
+          "overweight_batches": false
+        },
+        "label": "housing-reference-repeat",
+        "artifact_sha256": {
+          "model.ifc": "b4444f1d5f3fd04d565a25d10daf4f8ad4dbf4c3f06a87708468df4bc350fa96",
+          "diagnostics.json": "04f4014348bc2d41aa3b8a00230d87b26fdee7db100a26b4d0a1ad20875d3f78",
+          "takeoff.json": "5f8083b4e2431ce73b7000f20f3f4e6819490c816222e220eaeaabbe9440f4a4"
+        },
+        "reference_comparison": "historical stable + research",
+        "runs": [
+          {
+            "mask": 0,
+            "seconds": 49.693982081000286,
+            "cpu_seconds": 54.689564999999995,
+            "peak_rss_kib": 988208,
+            "native_walks": 139,
+            "native_walk_ms": 22744.884000000002,
+            "native_events": {
+              "extract_graphs": 132,
+              "definitions made": 3,
+              "definitions replaced": 1,
+              "extract": 4,
+              "definitions held": 2,
+              "definitions dropped": 1
+            },
+            "run_order": 0,
+            "stages_ms": {
+              "decode_and_build": 28920.421831,
+              "revit_parameter_sets": 5264.147999000001,
+              "saved_meshes": 14791.30947,
+              "step_writer": 459.949881,
+              "total": 49643.988315
+            },
+            "all_three_artifacts_match_reference": true,
+            "last_definition_build": {
+              "kind": "definitions made",
+              "caller": "src/research/native_element_parameters.rs:423",
+              "ms": 3818.244
+            }
+          }
+        ]
+      },
+      {
+        "fixture": "12_Rooms_Door_Windows.rvt",
+        "rvt_bytes": 2961408,
+        "rvt_sha256": "24a0eabd4e91a7433a9760ad975f3ca1131fa29a4e2d721287541fee1dc7e3c7",
+        "options": {
+          "properties": false,
+          "provenance": false,
+          "placement": false,
+          "overweight_batches": false
+        },
+        "label": "no-properties",
+        "artifact_sha256": {
+          "model.ifc": "d037ed914b2f6e4da92c21f8a4b1194af1ffc7378d1d3038b967ad918f595a9e",
+          "diagnostics.json": "fd0c65fa6954e80bcbf34b4f72800070c169c3049112e05c2168a8a3623b4c89",
+          "takeoff.json": "153b1964af76c94bf0f9bd79afcbff050dd51ac0e886d24541e2b295a861086e"
+        },
+        "reference_comparison": "first build, same output options",
+        "runs": [
+          {
+            "mask": 0,
+            "seconds": 0.744185188000074,
+            "cpu_seconds": 0.764461,
+            "peak_rss_kib": 57788,
+            "native_walks": 46,
+            "native_walk_ms": 185.93800000000002,
+            "native_events": {
+              "extract_graphs": 41,
+              "definitions made": 2,
+              "definitions replaced": 1,
+              "extract": 3,
+              "definitions held": 2,
+              "definitions dropped": 1
+            },
+            "run_order": 0,
+            "stages_ms": {
+              "decode_and_build": 673.336825,
+              "revit_parameter_sets": 0.0005549999999999999,
+              "saved_meshes": 42.237534000000004,
+              "step_writer": 14.720136,
+              "total": 737.070734
+            },
+            "all_three_artifacts_match_reference": true,
+            "last_definition_build": {
+              "kind": "definitions made",
+              "caller": "src/research/native_element_parameters.rs:423",
+              "ms": 11.537
+            }
+          },
+          {
+            "mask": 224,
+            "seconds": 0.9443549879999864,
+            "cpu_seconds": 0.9385459999999999,
+            "peak_rss_kib": 57348,
+            "native_walks": 46,
+            "native_walk_ms": 233.531,
+            "native_events": {
+              "extract_graphs": 41,
+              "definitions made": 2,
+              "definitions replaced": 1,
+              "extract": 3,
+              "definitions held": 2,
+              "definitions dropped": 1
+            },
+            "run_order": 1,
+            "stages_ms": {
+              "decode_and_build": 860.7487299999999,
+              "revit_parameter_sets": 0.000437,
+              "saved_meshes": 48.990522,
+              "step_writer": 14.954888,
+              "total": 934.235957
+            },
+            "all_three_artifacts_match_reference": true,
+            "last_definition_build": {
+              "kind": "definitions made",
+              "caller": "src/research/native_element_parameters.rs:423",
+              "ms": 11.723
+            }
+          }
+        ]
+      },
+      {
+        "fixture": "12_Rooms_Door_Windows.rvt",
+        "rvt_bytes": 2961408,
+        "rvt_sha256": "24a0eabd4e91a7433a9760ad975f3ca1131fa29a4e2d721287541fee1dc7e3c7",
+        "options": {
+          "properties": true,
+          "provenance": true,
+          "placement": false,
+          "overweight_batches": true
+        },
+        "label": "provenance",
+        "artifact_sha256": {
+          "model.ifc": "fdaf26c3a1713ccd7455c166a903e9062d86658b1219feb8ae677892e7d19cd7",
+          "diagnostics.json": "3f20a3d316942c6acc96070d5006109fa58fbc6f29d5291db869184153fd66ec",
+          "takeoff.json": "153b1964af76c94bf0f9bd79afcbff050dd51ac0e886d24541e2b295a861086e"
+        },
+        "reference_comparison": "first build, same output options",
+        "runs": [
+          {
+            "mask": 0,
+            "seconds": 0.8556050940001114,
+            "cpu_seconds": 0.860425,
+            "peak_rss_kib": 58348,
+            "native_walks": 47,
+            "native_walk_ms": 250.802,
+            "native_events": {
+              "extract_graphs": 40,
+              "definitions made": 3,
+              "definitions replaced": 1,
+              "extract": 4,
+              "definitions held": 2,
+              "definitions dropped": 1
+            },
+            "run_order": 0,
+            "stages_ms": {
+              "decode_and_build": 743.941434,
+              "revit_parameter_sets": 48.366042,
+              "saved_meshes": 31.547775,
+              "step_writer": 16.249059,
+              "total": 847.162712
+            },
+            "all_three_artifacts_match_reference": true,
+            "last_definition_build": {
+              "kind": "definitions made",
+              "caller": "src/research/native_element_parameters.rs:423",
+              "ms": 14.77
+            }
+          },
+          {
+            "mask": 224,
+            "seconds": 1.0683809649999603,
+            "cpu_seconds": 1.076216,
+            "peak_rss_kib": 58348,
+            "native_walks": 47,
+            "native_walk_ms": 290.965,
+            "native_events": {
+              "extract_graphs": 40,
+              "definitions made": 3,
+              "definitions replaced": 1,
+              "extract": 4,
+              "definitions held": 2,
+              "definitions dropped": 1
+            },
+            "run_order": 1,
+            "stages_ms": {
+              "decode_and_build": 948.111037,
+              "revit_parameter_sets": 51.610535,
+              "saved_meshes": 38.182795999999996,
+              "step_writer": 16.408561,
+              "total": 1059.415223
+            },
+            "all_three_artifacts_match_reference": true,
+            "last_definition_build": {
+              "kind": "definitions made",
+              "caller": "src/research/native_element_parameters.rs:423",
+              "ms": 14.824
+            }
+          }
+        ]
+      },
+      {
+        "fixture": "12_Rooms_Door_Windows.rvt",
+        "rvt_bytes": 2961408,
+        "rvt_sha256": "24a0eabd4e91a7433a9760ad975f3ca1131fa29a4e2d721287541fee1dc7e3c7",
+        "options": {
+          "properties": true,
+          "provenance": false,
+          "placement": true,
+          "overweight_batches": false
+        },
+        "label": "placement",
+        "artifact_sha256": {
+          "model.ifc": "a75d88883bf342142790e8e42fc56567958a6dc2ac049b252e6d19f2de3119ea",
+          "diagnostics.json": "fc912a9b4571d82b67078ff02cd354631973d7da028d90d9afb1985ce74c815b",
+          "takeoff.json": "153b1964af76c94bf0f9bd79afcbff050dd51ac0e886d24541e2b295a861086e"
+        },
+        "reference_comparison": "corrected build, same output options",
+        "runs": [
+          {
+            "mask": 0,
+            "seconds": 1.134009148000132,
+            "cpu_seconds": 1.147406,
+            "peak_rss_kib": 66132,
+            "native_walks": 49,
+            "native_walk_ms": 407.702,
+            "native_events": {
+              "extract_graphs": 41,
+              "definitions made": 3,
+              "definitions replaced": 1,
+              "extract": 5,
+              "definitions held": 3,
+              "definitions dropped": 1
+            },
+            "run_order": 0,
+            "stages_ms": {
+              "decode_and_build": 895.2800319999999,
+              "revit_parameter_sets": 130.299515,
+              "saved_meshes": 46.469181999999996,
+              "step_writer": 11.051611,
+              "total": 1123.098657
+            },
+            "all_three_artifacts_match_reference": true,
+            "last_definition_build": {
+              "kind": "definitions made",
+              "caller": "src/research/native_element_parameters.rs:423",
+              "ms": 103.127
+            }
+          },
+          {
+            "mask": 32,
+            "seconds": 0.8424858270000186,
+            "cpu_seconds": 0.8564769999999999,
+            "peak_rss_kib": 65844,
+            "native_walks": 48,
+            "native_walk_ms": 301.999,
+            "native_events": {
+              "extract_graphs": 41,
+              "definitions made": 2,
+              "definitions replaced": 1,
+              "extract": 5,
+              "definitions held": 4,
+              "definitions retained for properties": 1,
+              "definitions dropped": 1
+            },
+            "run_order": 1,
+            "stages_ms": {
+              "decode_and_build": 646.417325,
+              "revit_parameter_sets": 96.290235,
+              "saved_meshes": 40.49062,
+              "step_writer": 10.945916,
+              "total": 835.0188710000001
+            },
+            "all_three_artifacts_match_reference": true,
+            "last_definition_build": {
+              "kind": "definitions made",
+              "caller": "src/research/native_element_parameters.rs:423",
+              "ms": 8.498
+            },
+            "retention_event_sequence": [
+              {
+                "kind": "definitions retained for properties",
+                "caller": "src/reader.rs:1318",
+                "ms": 0.0
+              },
+              {
+                "kind": "definitions held",
+                "caller": "src/research/native_element_parameters.rs:423",
+                "ms": 0.0
+              },
+              {
+                "kind": "definitions held",
+                "caller": "src/research/native_element_parameters.rs:423",
+                "ms": 0.0
+              },
+              {
+                "kind": "definitions dropped",
+                "caller": "src/ifc/export_pipeline.rs:1247",
+                "ms": 0.0
+              }
+            ]
+          },
+          {
+            "mask": 128,
+            "seconds": 0.9425345090000974,
+            "cpu_seconds": 0.955753,
+            "peak_rss_kib": 65948,
+            "native_walks": 49,
+            "native_walk_ms": 379.896,
+            "native_events": {
+              "extract_graphs": 41,
+              "definitions made": 3,
+              "definitions replaced": 1,
+              "extract": 5,
+              "definitions held": 3,
+              "definitions dropped": 1
+            },
+            "run_order": 2,
+            "stages_ms": {
+              "decode_and_build": 650.507435,
+              "revit_parameter_sets": 165.688623,
+              "saved_meshes": 52.496842,
+              "step_writer": 17.26826,
+              "total": 934.164813
+            },
+            "all_three_artifacts_match_reference": true,
+            "last_definition_build": {
+              "kind": "definitions made",
+              "caller": "src/research/native_element_parameters.rs:423",
+              "ms": 98.889
+            }
+          },
+          {
+            "mask": 160,
+            "seconds": 0.979943067000022,
+            "cpu_seconds": 1.026506,
+            "peak_rss_kib": 65836,
+            "native_walks": 48,
+            "native_walk_ms": 358.552,
+            "native_events": {
+              "extract_graphs": 41,
+              "definitions made": 2,
+              "definitions replaced": 1,
+              "extract": 5,
+              "definitions held": 4,
+              "definitions retained for properties": 1,
+              "definitions dropped": 1
+            },
+            "run_order": 3,
+            "stages_ms": {
+              "decode_and_build": 756.18716,
+              "revit_parameter_sets": 102.420075,
+              "saved_meshes": 59.077296000000004,
+              "step_writer": 14.668502,
+              "total": 970.4136960000001
+            },
+            "all_three_artifacts_match_reference": true,
+            "last_definition_build": {
+              "kind": "definitions made",
+              "caller": "src/research/native_element_parameters.rs:423",
+              "ms": 12.983
+            },
+            "retention_event_sequence": [
+              {
+                "kind": "definitions retained for properties",
+                "caller": "src/reader.rs:1318",
+                "ms": 0.0
+              },
+              {
+                "kind": "definitions held",
+                "caller": "src/research/native_element_parameters.rs:423",
+                "ms": 0.0
+              },
+              {
+                "kind": "definitions held",
+                "caller": "src/research/native_element_parameters.rs:423",
+                "ms": 0.0
+              },
+              {
+                "kind": "definitions dropped",
+                "caller": "src/ifc/export_pipeline.rs:1247",
+                "ms": 0.0
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "promotion_status": "experimental branch only. Strongest new measured candidate is overweight same-closure grouping on housing; no universal speed claim or stable merge. Repeat and broader corpus validation required."
+}
