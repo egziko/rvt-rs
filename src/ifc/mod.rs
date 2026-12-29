@@ -84,6 +84,7 @@ pub mod bimcollect_colors;
 mod bimcollect_covering_recovery;
 mod bimcollect_opening_slab_recovery;
 mod bimcollect_panel_door_recovery;
+mod bimcollect_proxy_recovery;
 mod bimcollect_quantity_recovery;
 mod bimcollect_railing_recovery;
 mod bimcollect_rebated_frame_recovery;

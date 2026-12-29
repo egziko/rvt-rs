@@ -1,7 +1,11 @@
+import json
 import math
+from pathlib import Path
+import tempfile
 import unittest
+import ifcopenshell
 
-from circular_space_oracle import reference_circular_space_prism_volume
+from circular_space_oracle import GROSS_METHOD, METHOD, audit, reference_circular_space_prism_volume
 from test_room_prism_oracle import model_and_room
 
 
@@ -46,6 +50,47 @@ class CircularSpaceOracleTest(unittest.TestCase):
     def test_open_curve_refused(self):
         f,e,u = with_arcs(arcs=[(1,2,3),(3,4,2)])
         self.assertIsNone(reference_circular_space_prism_volume(e,u))
+
+    def test_gross_oracle_requires_explicit_reference_and_independent_geometry(self):
+        def check(held):
+            f, e, u = with_arcs(mapped=True)
+            volume_unit = f.create_entity("IfcSIUnit", UnitType="VOLUMEUNIT", Name="CUBIC_METRE")
+            f.create_entity(
+                "IfcProject", GlobalId=ifcopenshell.guid.new(),
+                UnitsInContext=f.create_entity("IfcUnitAssignment", Units=[u["LENGTHUNIT"], volume_unit]),
+            )
+            exact = math.pi * .75**2
+            if held is not None:
+                quantity = f.create_entity("IfcQuantityVolume", Name="GrossVolume", VolumeValue=held)
+                qset = f.create_entity(
+                    "IfcElementQuantity", GlobalId=ifcopenshell.guid.new(),
+                    Name="Qto_SpaceBaseQuantities", Quantities=[quantity],
+                )
+                f.create_entity(
+                    "IfcRelDefinesByProperties", GlobalId=ifcopenshell.guid.new(),
+                    RelatedObjects=[e], RelatingPropertyDefinition=qset,
+                )
+            rows = [
+                {"ifc_global_id": e.GlobalId, "method": METHOD, "field": "NetVolume",
+                 "unit": "m3", "value": exact * .9998},
+                {"ifc_global_id": e.GlobalId, "method": GROSS_METHOD, "field": "GrossVolume",
+                 "unit": "m3", "value": exact},
+            ]
+            with tempfile.TemporaryDirectory() as tmp:
+                ref = Path(tmp) / "ref.ifc"
+                report = Path(tmp) / "report.json"
+                f.write(str(ref))
+                report.write_text(json.dumps({"recovered_quantities": rows}))
+                return audit(str(ref), str(report))
+        result = check(math.pi * .75**2)
+        self.assertEqual(result["geometry_verified"], 2)
+        self.assertEqual(result["gross_geometry_and_reference_verified"], 1)
+        self.assertFalse(result["failures"])
+        for held in (None, 5.):
+            result = check(held)
+            self.assertEqual(result["net_geometry_verified"], 1)
+            self.assertEqual(result["gross_geometry_and_reference_verified"], 0)
+            self.assertEqual(result["failures"][0]["status"], "gross_reference_unproven")
 
     def test_direct_circle(self):
         f,e,u = model_and_room()

@@ -40,7 +40,9 @@ Methods enabled in this opt-in recovery path:
   and type width. Confirmed one-layer lengths and complete planar shells
   with mathematically bounded tiny mesh-gap volume are admitted separately.
   No arbitrary choice
-  between location and join trimmed length.
+  between location and join trimmed length. A caller can explicitly select
+  one native review basis without changing the IFC or source report; see
+  [wall length semantics](WALL-LENGTH-SEMANTICS.md).
 - Native stair support-to-host-run direction and closed saved right-prism
   section, exterior/full surface and volume; explicit host direction, not
   an arbitrarily chosen mesh axis. A separate opt-in native mullion
@@ -60,7 +62,9 @@ Methods enabled in this opt-in recovery path:
   SI, not copied from the documented unscaled reference. A square plan
   has an orientation-independent side length. Exact native rectangular
   landing profiles and closed prisms can yield perimeter, depth, gross area
-  and gross volume without assuming arbitrary plan axis orientation. Exact
+  and gross volume without assuming arbitrary plan axis orientation. Native
+  tread profiles with one validated analytic arc and simple closed indexed
+  boundary are measured exactly, with existing volume corroboration. Exact
   native arc-length sketch memo is corroborated against the body, including
   a closed native constant-depth roof mesh. Interior holes must have
   one-to-one explicit through-depth openings and stay interior; measure
@@ -73,10 +77,19 @@ Methods enabled in this opt-in recovery path:
   from corroborated unvoided prisms; independently closed native room
   solid net volume when available. Native floor outline and bounded tiny-gap
   saved body corroborate complex room volumes. Closed circular family-space
-  volumes are measured tessellated solids with independently corroborated
-  analytic circular section error within 0.1%. Legacy stored room prism
+  net volumes are measured tessellated solids with independently corroborated
+  analytic circular section error within 0.1%. On Revit 2024 only, the same
+  verified family-instance cylinders also yield gross volume from a fitted
+  outer circle and depth, not by copying NetVolume. The matching references
+  contain single mapped unvoided extrusions with explicit GrossVolume.
+  Legacy stored room prism
   height and volume are recovered only from matching actual native graph
   and body evidence. Gross room volume remains review-only.
+- Revit 2024/25 proxy NetSurfaceArea from actual planar native saved-mesh
+  geometry and its independently held NetVolume. The mesh must be closed
+  and edge-connected, or consist solely of provably separated closed
+  components with non-overlapping bounding intervals. No nested, touching,
+  overlapping or ambiguous shells are summed.
 - Single straight native level railing sketch corroborated by a full-length
   closed horizontal saved body prism, not a sloping stair path or a box.
   Contiguous exact collinear sketch lines may be joined only under the

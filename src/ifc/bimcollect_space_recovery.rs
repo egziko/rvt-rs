@@ -202,8 +202,13 @@ fn z_bounds(vertices: &[[f64; 3]], triangles: &[BrepTriangle]) -> Option<[f64; 2
 /// inferred box or a circle snapped to a family name. Every nonhorizontal
 /// triangle lies on one fitted ring, caps only at the two vertical extremes,
 /// and the already measured closed volume has at most 0.1% circular
-/// tessellation deficit. The actual mesh volume, not pi*r^2*h, is retained.
-fn circular_space_mesh_volume(vertices: &[[f64; 3]], triangles: &[BrepTriangle]) -> Option<f64> {
+/// tessellation deficit. The actual mesh volume remains NetVolume.
+/// The radius and depth define a separate unvoided analytic profile for
+/// GrossVolume, which still requires all the same mesh evidence gates.
+fn circular_space_mesh_volume(
+    vertices: &[[f64; 3]],
+    triangles: &[BrepTriangle],
+) -> Option<(f64, f64)> {
     connected_body(vertices, triangles)?;
     let volume = mesh_volume::closed_mesh_volume(vertices, triangles)?;
     let bounds = z_bounds(vertices, triangles)?;
@@ -268,7 +273,7 @@ fn circular_space_mesh_volume(vertices: &[[f64; 3]], triangles: &[BrepTriangle])
     }
     let analytic = std::f64::consts::PI * radius * radius * height;
     (positive(analytic) && volume <= analytic * 1.00001 && analytic - volume <= analytic * 0.001)
-        .then_some(volume)
+        .then_some((volume, analytic))
 }
 
 fn text_property<'a>(set: &'a PropertySet, name: &str) -> Option<&'a str> {
@@ -545,8 +550,33 @@ fn saved_space_body_proposals(model: &IfcModel, prior: &[Proposal]) -> Vec<Propo
             Some("family_instance")
                 if text_property(set, "RevitClass") == Some("FamilyInstance") =>
             {
-                circular_space_mesh_volume(vertices_feet, triangles)
-                    .map(|v| (v, "native_family_space_closed_circular_prism_mesh_volume"))
+                let Some((mesh, analytic)) = circular_space_mesh_volume(vertices_feet, triangles)
+                else {
+                    continue;
+                };
+                // RE-296/417: the 2024 exporter writes GrossVolume for
+                // circular family-instance spaces as mapped extrusions.
+                // The largest outer loop of this independently measured
+                // cylinder is its only loop. Do not infer the gross value
+                // from NetVolume, and do not extend to room prisms or
+                // unmeasured releases. The existing M6 NetVolume gates
+                // admit exactly the same bodies as before.
+                if model.global_ids.revit_version == Some(2024)
+                    && missing_field(&qtos, element, "GrossVolume")
+                {
+                    out.push(Proposal {
+                        element,
+                        qto_set: SPACE,
+                        field: "GrossVolume",
+                        value: analytic * FT * FT * FT,
+                        unit: "m3",
+                        method: "revit_2024_native_family_space_unvoided_circular_profile_gross_volume",
+                    });
+                }
+                Some((
+                    mesh,
+                    "native_family_space_closed_circular_prism_mesh_volume",
+                ))
             }
             _ => None,
         };
@@ -820,4 +850,75 @@ pub(super) fn propose(rf: &mut RevitFile, model: &IfcModel) -> Vec<Proposal> {
     let extra = saved_space_body_proposals(model, &out);
     out.extend(extra);
     out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn cylinder(segments: u32, radius: f64, depth: f64) -> (Vec<[f64; 3]>, Vec<BrepTriangle>) {
+        let mut vertices = Vec::new();
+        for z in [0.0, depth] {
+            vertices.extend((0..segments).map(|i| {
+                let theta = std::f64::consts::TAU * f64::from(i) / f64::from(segments);
+                [radius * theta.cos(), radius * theta.sin(), z]
+            }));
+        }
+        let bottom = 2 * segments;
+        let top = bottom + 1;
+        vertices.push([0.0, 0.0, 0.0]);
+        vertices.push([0.0, 0.0, depth]);
+        let mut triangles = Vec::new();
+        for i in 0..segments {
+            let j = (i + 1) % segments;
+            triangles.push(BrepTriangle(i, j, i + segments));
+            triangles.push(BrepTriangle(j, j + segments, i + segments));
+            triangles.push(BrepTriangle(bottom, j, i));
+            triangles.push(BrepTriangle(top, i + segments, j + segments));
+        }
+        (vertices, triangles)
+    }
+
+    #[test]
+    fn circular_space_gross_is_analytic_not_tessellated_net() {
+        let (vertices, triangles) = cylinder(128, 2.0, 3.0);
+        let (net, gross) = circular_space_mesh_volume(&vertices, &triangles).unwrap();
+        let expected = 12.0 * std::f64::consts::PI;
+        assert!((gross - expected).abs() < 1e-9);
+        assert!(net < gross);
+        assert!((gross - net) / gross < 0.001);
+    }
+
+    #[test]
+    fn circular_space_gross_rejects_coarse_or_radially_distorted_body() {
+        let (vertices, triangles) = cylinder(32, 2.0, 3.0);
+        assert!(circular_space_mesh_volume(&vertices, &triangles).is_none());
+        let (mut vertices, triangles) = cylinder(128, 2.0, 3.0);
+        vertices[0][0] += 0.01;
+        assert!(circular_space_mesh_volume(&vertices, &triangles).is_none());
+    }
+
+    #[test]
+    fn circular_space_gross_rejects_open_or_non_horizontal_caps() {
+        let (mut vertices, mut triangles) = cylinder(128, 2.0, 3.0);
+        let missing = triangles.pop().unwrap();
+        assert!(circular_space_mesh_volume(&vertices, &triangles).is_none());
+        triangles.push(missing);
+        vertices[128][2] -= 0.01;
+        assert!(circular_space_mesh_volume(&vertices, &triangles).is_none());
+    }
+
+    #[test]
+    fn circular_space_gross_rejects_disconnected_bodies() {
+        let (mut vertices, mut triangles) = cylinder(128, 2.0, 3.0);
+        let (other_vertices, other_triangles) = cylinder(128, 2.0, 3.0);
+        let base = vertices.len() as u32;
+        vertices.extend(other_vertices.into_iter().map(|[x, y, z]| [x + 5.0, y, z]));
+        triangles.extend(
+            other_triangles
+                .into_iter()
+                .map(|BrepTriangle(a, b, c)| BrepTriangle(base + a, base + b, base + c)),
+        );
+        assert!(circular_space_mesh_volume(&vertices, &triangles).is_none());
+    }
 }

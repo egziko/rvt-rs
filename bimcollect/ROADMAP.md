@@ -93,4 +93,27 @@ Initial target is high-confidence quantity extraction, not maximum coverage at a
 
 The fork was based on v0.31.0. Upstream is actively changing; re-check current issue status, relevant diffs, and release criteria before each milestone. Prefer small clean changes; integrate proven upstream fixes only after replaying fork regressions, rather than blind merges. Use [upstream issue tracker](https://github.com/DrunkOnJava/rvt-rs/issues), [upstream roadmap](https://github.com/DrunkOnJava/rvt-rs/blob/main/ROADMAP.md), and the checked-in clean-room evidence. Some issue bodies predate later fixes, so verify current behavior at the actual commit instead of treating old counts as current. Do not comment or assign work on upstream issues from this fork.
 
-**Next execution:** M6 is verified and extends takeoff to closed native circular family spaces, legacy stored room heights/volumes, bounded room/wall shells, join-aware mullion surfaces, folded covering and square roofing widths, and measured native cut/arc perimeters. See [M6 results](benchmark-results/M6-RECOVERY-RESULTS.md). Current 11-model core has 2,157 legitimate explicit reference gaps. Prioritize (1) explicit semantic policy for joined/layered wall length (full location line, trimmed Axis, exporter-view compatibility); (2) the remaining complex room geometry and GrossVolume as distinct physical vs exporter quantity; (3) remaining mullion joins and cap-retention inference; (4) exact native extrusion-profile orientation for nonsquare roofing and other slab dimensions, curved stair landings and complex railing paths; (5) legacy structural identity and room/wall quantity support. The [pinned upstream comparison](benchmark-results/M6-UPSTREAM-PROBE-AGGREGATE.json) proves that a bulk merge would change correct existing quantities and output semantics. Use targeted adaptations and independent regression rather than blanket sync. Optional parallel scans and writer-only sharing remain experimental; per-face colors remain an independent semantic/geometry milestone. M8 private matched RVT/IFC acceptance tests are deferred until the user provides files.
+**Next execution:** M7 adds independently measured opt-in quantities for
+unvoided circular family-space GrossVolume, native exact curved stair
+landing tread profiles, and single or provably separated closed planar
+proxy bodies. Explicit native whole-location versus trimmed-length
+semantics are now available as a read-only downstream review choice.
+See [M7 results](benchmark-results/M7-RECOVERY-RESULTS.md) and
+[reproduction](benchmark-results/M7-REPRODUCE.md); independently measured
+deferred leads are documented separately in [M7 deferred research](benchmark-results/M7-DEFERRED-RESEARCH.md).
+Prioritize (1) exact native legacy-wall source acceptance (eight measured
+one-layer rectangular walls across three public 2019/2020 controls,
+potential 16 fields but not yet integrated); (2) the additional narrowly
+observed shifted planar RoomElem face layout and bounded closed topology
+for three independently measured rooms; (3) verified proxy support for
+other RVT versions (the 2027 holdout indicates 36 eligible single/disjoint
+bodies, but the release gate remains unchanged); (4) native material-family
+extrusion orientation and the actual door exporter profile-selection
+semantics, not arbitrary last-record ordering; (5) remaining mullion join
+and cap-retention roles. Continue legacy identity and unsupported
+geometry work before a private pilot. The prior
+[pinned upstream comparison](benchmark-results/M6-UPSTREAM-PROBE-AGGREGATE.json)
+rules out a bulk upstream merge: prefer small targeted adaptations and
+independent regression. Optional parallel scans, writer-only sharing and
+per-face colors remain separate experiments. M8 private matched RVT/IFC
+acceptance testing is deferred until the user supplies files.

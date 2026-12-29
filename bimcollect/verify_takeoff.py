@@ -54,6 +54,8 @@ def main():
     from room_prism_oracle import ROOM_AREA_METHOD, ROOM_AREA_KEYS, reference_room_prism_area, reference_room_prism_depth, reference_room_prism_volume
     from curved_slab_perimeter_oracle import reference_slab_analytic_outer_perimeter, is_additional_floor_perimeter_unit_defect, reference_cut_floor_outer_perimeter
     from room_volume_defect_oracle import is_documented_defective_room_gross_volume
+    from proxy_surface_oracle import geometry_only_proxy_status, KEY as PROXY_SURFACE_KEY, METHODS as PROXY_SURFACE_METHODS
+    no_reference_dimensional_qto = not any(values or unresolved for values, _, unresolved in ref_q.values())
     for row in recovered:
         key = row['ifc_global_id'], (row['qto_set'], row['field'])
         assert key not in recovered_keys and row['method'] and row['value'] > 0 and finite_number(row['value'])
@@ -142,6 +144,14 @@ def main():
         elif k == ('Qto_SpaceBaseQuantities','Height') and row['method'] == 'legacy_native_room_height_prism_confirmed' and k not in ref_q[guid][0] and row['unit'] == 'm':
             oracle = reference_room_prism_depth(reference, units[2])
             status = 'geometry_unavailable' if oracle is None else 'geometry_verified' if close(row['value'],oracle) else 'geometry_mismatch'
+        elif (k == PROXY_SURFACE_KEY and row['method'] in PROXY_SURFACE_METHODS
+              and k not in ref_q[guid][0] and k not in ref_q[guid][2]):
+            status = geometry_only_proxy_status(models[2], reference, k, row, ref_q[guid][0],
+                                                ref_q[guid][2], no_reference_dimensional_qto)
+            if status is None:
+                status = 'reference_unavailable'
+            elif status == 'geometry_verified':
+                metrics['geometry_proxy_surface_verified'] += 1
         elif k not in ref_q[guid][0]:
             status = 'reference_unavailable'
         elif row['unit'] != ref_q[guid][1][k]:

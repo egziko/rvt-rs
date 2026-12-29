@@ -570,6 +570,7 @@ pub(crate) fn recover(
     proposals.extend(super::bimcollect_panel_door_recovery::propose(
         rf, model, dimensions,
     ));
+    proposals.extend(super::bimcollect_proxy_recovery::propose(model));
     apply(model, proposals)
 }
 
@@ -613,7 +614,7 @@ fn allowed(class: &str, p: &Proposal) -> bool {
         }
         ("IFCSLAB", "Qto_SlabBaseQuantities", "GrossArea", "m2") => true,
         ("IFCCOVERING", "Qto_CoveringBaseQuantities", "Width", "m")
-        | ("IFCSPACE", "Qto_SpaceBaseQuantities", "NetVolume", "m3")
+        | ("IFCSPACE", "Qto_SpaceBaseQuantities", "NetVolume" | "GrossVolume", "m3")
         | ("IFCSPACE", "Qto_SpaceBaseQuantities", "Height", "m")
         | (
             "IFCSPACE",
@@ -621,7 +622,13 @@ fn allowed(class: &str, p: &Proposal) -> bool {
             "GrossFloorArea" | "NetFloorArea" | "GrossCeilingArea",
             "m2",
         )
-        | ("IFCRAILING", "Qto_RailingBaseQuantities", "Length", "m") => true,
+        | ("IFCRAILING", "Qto_RailingBaseQuantities", "Length", "m")
+        | (
+            "IFCBUILDINGELEMENTPROXY",
+            "Qto_BuildingElementProxyQuantities",
+            "NetSurfaceArea",
+            "m2",
+        ) => true,
         _ => false,
     }
 }

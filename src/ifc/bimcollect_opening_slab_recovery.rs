@@ -935,6 +935,192 @@ fn rectilinear_tread(
     })
 }
 
+/// Accept a simple closed, one-arc native tread profile. Explicit indexed
+/// segments establish the same vertical solid whose depth is measured by the
+/// extrusion, rather than a chord approximation or inferred bounding box.
+/// Reject all non-adjacent line contacts, any line/arc intersection except
+/// the shared endpoints, retraces, and numerically ambiguous curves.
+fn curved_tread(
+    points: &[(f64, f64)],
+    segments: &[super::entities::CurveSegment],
+    depth: f64,
+) -> Option<LandingPrism> {
+    use super::entities::CurveSegment;
+    use std::f64::consts::TAU;
+    positive(depth)?;
+    if !(3..=1024).contains(&segments.len())
+        || points.len() != segments.len() + 1
+        || !points.iter().all(|(x, y)| x.is_finite() && y.is_finite())
+    {
+        return None;
+    }
+    let ends = |segment: &CurveSegment| match *segment {
+        CurveSegment::Line([a, b]) | CurveSegment::Arc([a, _, b]) => (a, b),
+    };
+    let arcs: Vec<_> = segments
+        .iter()
+        .enumerate()
+        .filter_map(|(i, s)| match *s {
+            CurveSegment::Arc(indices) => Some((i, indices)),
+            _ => None,
+        })
+        .collect();
+    let [(arc_index, [a, m, b])] = arcs.as_slice() else {
+        return None;
+    };
+    let n = segments.len();
+    let first = ends(&segments[0]).0;
+    let mut visited = BTreeSet::new();
+    let mut tail = first;
+    for segment in segments {
+        let (start, end) = ends(segment);
+        if start != tail || !visited.insert(start) || start == end {
+            return None;
+        }
+        points.get(start)?;
+        points.get(end)?;
+        tail = end;
+    }
+    if tail != first || visited.contains(m) || points.get(*m).is_none() {
+        return None;
+    }
+    let sub = |p: (f64, f64), q: (f64, f64)| (p.0 - q.0, p.1 - q.1);
+    let dot = |p: (f64, f64), q: (f64, f64)| p.0 * q.0 + p.1 * q.1;
+    let cross = |p: (f64, f64), q: (f64, f64)| p.0 * q.1 - p.1 * q.0;
+    let norm = |p: (f64, f64)| p.0.hypot(p.1);
+
+    // Translate and normalize for orientation and circle-intersection tests.
+    // Limit near-zero edges and near-collinear arcs relative to this profile.
+    let origin = *points.get(*a)?;
+    let local: Vec<_> = points.iter().map(|p| sub(*p, origin)).collect();
+    let scale = positive(local.iter().copied().map(norm).fold(0.0, f64::max))?;
+    let local: Vec<_> = local.iter().map(|(x, y)| (x / scale, y / scale)).collect();
+    const EPS: f64 = 1e-9;
+    for i in 0..local.len() {
+        for j in 0..i {
+            if norm(sub(local[i], local[j])) <= EPS {
+                return None;
+            }
+        }
+    }
+    let (p, q) = (local[*m], local[*b]);
+    let denom = 2. * cross(p, q);
+    if denom.abs() <= 1e-6 {
+        return None;
+    }
+    let centre = (
+        (dot(p, p) * q.1 - dot(q, q) * p.1) / denom,
+        (p.0 * dot(q, q) - q.0 * dot(p, p)) / denom,
+    );
+    let radius = positive(norm(centre))?;
+    if radius > 100. {
+        return None;
+    }
+    let angle = |v: (f64, f64)| (v.1 - centre.1).atan2(v.0 - centre.0);
+    let theta = angle(local[*a]);
+    let end = (angle(q) - theta).rem_euclid(TAU);
+    let mid = (angle(p) - theta).rem_euclid(TAU);
+    let sweep = if mid < end { end } else { end - TAU };
+    if sweep.abs() <= EPS || sweep.abs() >= TAU - EPS {
+        return None;
+    }
+    let on_arc = |v: (f64, f64)| {
+        let t = ((angle(v) - theta) * sweep.signum()).rem_euclid(TAU);
+        t <= sweep.abs() + EPS || t >= TAU - EPS
+    };
+
+    // A shared vertex is admissible only between consecutive segments.
+    // Other line intersections (including collinear overlap/touch) fail.
+    let separated = |p, q, r, s| {
+        let v = sub(q, p);
+        let (l, h) = (cross(v, sub(r, p)) / norm(v), cross(v, sub(s, p)) / norm(v));
+        l > EPS && h > EPS || l < -EPS && h < -EPS
+    };
+    for i in 0..n {
+        let CurveSegment::Line([u, v]) = segments[i] else {
+            continue;
+        };
+        let (p0, p1) = (local[u], local[v]);
+        let d = sub(p1, p0);
+        let len = norm(d);
+        let dir = (d.0 / len, d.1 / len);
+
+        // Intersect the infinite line with the actual circle, then test
+        // both roots against the finite segment and directed arc sweep.
+        let relative = sub(centre, p0);
+        let projected = dot(relative, dir);
+        let perpendicular = cross(dir, relative).abs();
+        let discriminant = radius * radius - perpendicular * perpendicular;
+        let preceding = (i + 1) % n == *arc_index && v == *a;
+        let following = (*arc_index + 1) % n == i && u == *b;
+        if discriminant >= -EPS {
+            let offset = discriminant.max(0.).sqrt();
+            // For adjacent lines the common endpoint is a known root.
+            // Using the sum of the roots avoids cancellation near tangency.
+            let roots = if preceding {
+                [len, 2. * projected - len]
+            } else if following {
+                [0., 2. * projected]
+            } else {
+                [projected - offset, projected + offset]
+            };
+            for distance in roots {
+                if distance < -EPS || distance > len + EPS {
+                    continue;
+                }
+                let hit = (p0.0 + distance * dir.0, p0.1 + distance * dir.1);
+                if !on_arc(hit) {
+                    continue;
+                }
+                if !(preceding && norm(sub(hit, local[*a])) <= EPS
+                    || following && norm(sub(hit, local[*b])) <= EPS)
+                {
+                    return None;
+                }
+            }
+        }
+        for j in i + 1..n {
+            let CurveSegment::Line([x, y]) = segments[j] else {
+                continue;
+            };
+            let (q0, q1) = (local[x], local[y]);
+            let e = sub(q1, q0);
+            if j == i + 1 || (i == 0 && j == n - 1) {
+                if cross(d, e).abs() <= EPS * len * norm(e) && dot(d, e) < 0. {
+                    return None;
+                }
+                continue;
+            }
+            // Bounding intervals and signed distances establish a
+            // separation. Ambiguous near contacts are refused.
+            let boxes_disjoint = p0.0.max(p1.0) + EPS < q0.0.min(q1.0)
+                || q0.0.max(q1.0) + EPS < p0.0.min(p1.0)
+                || p0.1.max(p1.1) + EPS < q0.1.min(q1.1)
+                || q0.1.max(q1.1) + EPS < p0.1.min(p1.1);
+            if !boxes_disjoint && !separated(p0, p1, q0, q1) && !separated(q0, q1, p0, p1) {
+                return None;
+            }
+        }
+    }
+
+    // Green's theorem on normalized native coordinates counts the arc as
+    // an analytic arc; scale back to stored feet before calculating volume.
+    let curve = IndexedCurve {
+        points: local,
+        segments: segments.to_vec(),
+    };
+    let (area, perimeter) = super::export_content::curve_area_length(&curve)?;
+    let area = positive(area.abs() * scale * scale)?;
+    let perimeter = positive(perimeter * scale)?;
+    let volume = positive(area * depth)?;
+    Some(LandingPrism {
+        area,
+        depth,
+        perimeter,
+        volume,
+    })
+}
+
 fn exact_saved_landing_box(
     vertices: &[[f64; 3]],
     triangles: &[super::entities::BrepTriangle],
@@ -1028,15 +1214,30 @@ fn landing_dimensions(
             && axis[1].abs() < 1e-9
             && (axis[2].abs() - 1.).abs() < 1e-9 =>
         {
-            (
-                rectilinear_tread(points, segments, *depth_feet),
-                [
-                    "native_rectilinear_tread_profile_perimeter",
-                    "native_rectilinear_tread_depth",
-                    "native_rectilinear_tread_gross_area",
-                    "native_rectilinear_tread_gross_volume",
-                ],
-            )
+            if segments
+                .iter()
+                .any(|s| matches!(s, super::entities::CurveSegment::Arc(_)))
+            {
+                (
+                    curved_tread(points, segments, *depth_feet),
+                    [
+                        "native_curved_tread_profile_perimeter",
+                        "native_curved_tread_depth",
+                        "native_curved_tread_gross_area",
+                        "native_curved_tread_gross_volume",
+                    ],
+                )
+            } else {
+                (
+                    rectilinear_tread(points, segments, *depth_feet),
+                    [
+                        "native_rectilinear_tread_profile_perimeter",
+                        "native_rectilinear_tread_depth",
+                        "native_rectilinear_tread_gross_area",
+                        "native_rectilinear_tread_gross_volume",
+                    ],
+                )
+            }
         }
         (
             Some(super::saved_meshes::SAVED_MESH_BODY_SOURCE),
@@ -1326,6 +1527,71 @@ mod tests {
     use super::*;
     use crate::ifc::{bimcollect_takeoff::Quantity, entities::Property};
     use crate::research::native_element_parameters::ParameterLevel;
+
+    fn curved_sample() -> (Vec<(f64, f64)>, Vec<super::super::entities::CurveSegment>) {
+        use super::super::entities::CurveSegment::{Arc, Line};
+        (
+            vec![(0., 0.), (4., 0.), (5., 1.), (4., 2.), (0., 2.)],
+            vec![Line([0, 1]), Arc([1, 2, 3]), Line([3, 4]), Line([4, 0])],
+        )
+    }
+
+    #[test]
+    fn curved_tread_exact_analytic_area_length_and_volume() {
+        let (points, segments) = curved_sample();
+        let p = curved_tread(&points, &segments, 0.25).unwrap();
+        let expected_area = 8. + std::f64::consts::PI / 2.;
+        assert!((p.area - expected_area).abs() < 1e-10);
+        assert!((p.perimeter - (10. + std::f64::consts::PI)).abs() < 1e-10);
+        assert!((p.volume - expected_area * 0.25).abs() < 1e-10);
+        assert_eq!(p.depth, 0.25);
+        use super::super::entities::CurveSegment::{Arc, Line};
+        let reversed = vec![Line([0, 4]), Line([4, 3]), Arc([3, 2, 1]), Line([1, 0])];
+        let q = curved_tread(&points, &reversed, 0.25).unwrap();
+        assert!((q.area - p.area).abs() < 1e-10);
+        assert!((q.perimeter - p.perimeter).abs() < 1e-10);
+        let translated: Vec<_> = points.iter().map(|(x, y)| (x + 1e9, y - 1e9)).collect();
+        let r = curved_tread(&translated, &segments, 0.25).unwrap();
+        assert!((r.area - p.area).abs() < 1e-10);
+        assert!((r.perimeter - p.perimeter).abs() < 1e-10);
+    }
+
+    #[test]
+    fn curved_tread_rejects_invalid_profiles() {
+        use super::super::entities::CurveSegment::{Arc, Line};
+        let (mut points, mut segments) = curved_sample();
+        assert!(curved_tread(&points, &segments, -0.25).is_none());
+        assert!(curved_tread(&points, &segments, f64::NAN).is_none());
+        // Arc control point collinear with its endpoints.
+        points[2] = (4., 1.);
+        assert!(curved_tread(&points, &segments, 0.25).is_none());
+        points[2] = (5., 1.);
+        // Adjacent edge crosses the arc again at an interior point.
+        points[4] = (6., 0.);
+        assert!(curved_tread(&points, &segments, 0.25).is_none());
+        points[4] = (0., 2.);
+        // Bad index, broken connectivity, duplicate vertex, open loop.
+        segments[1] = Arc([1, 99, 3]);
+        assert!(curved_tread(&points, &segments, 0.25).is_none());
+        segments[1] = Arc([0, 2, 3]);
+        assert!(curved_tread(&points, &segments, 0.25).is_none());
+        segments[1] = Arc([1, 2, 3]);
+        segments[3] = Line([4, 1]);
+        assert!(curved_tread(&points, &segments, 0.25).is_none());
+        segments[3] = Line([4, 0]);
+        points[4] = points[0];
+        assert!(curved_tread(&points, &segments, 0.25).is_none());
+        points[4] = (2., -1.);
+        assert!(curved_tread(&points, &segments, 0.25).is_none());
+    }
+
+    #[test]
+    fn curved_tread_rejects_second_arc_not_proven_by_single_arc_rule() {
+        use super::super::entities::CurveSegment::{Arc, Line};
+        let points = vec![(0., 0.), (4., 0.), (5., 1.), (4., 2.), (0., 2.), (-1., 1.)];
+        let segments = [Line([0, 1]), Arc([1, 2, 3]), Line([3, 4]), Arc([4, 5, 0])];
+        assert!(curved_tread(&points, &segments, 0.25).is_none());
+    }
 
     fn dim(field: &'static str, feet: f64, id: i64, instance: bool) -> NativeDimensionParameter {
         NativeDimensionParameter {

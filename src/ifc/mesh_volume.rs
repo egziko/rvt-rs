@@ -49,6 +49,177 @@ pub(super) fn closed_mesh_volume(vertices: &[[f64; 3]], triangles: &[BrepTriangl
     closed_mesh(vertices, triangles).map(|mesh| mesh.volume)
 }
 
+/// Area and volume of one closed, connected saved mesh, in square and cubic
+/// feet. The caller must independently establish that all native faces are
+/// planar before using this as an exact solid surface measurement. Connected
+/// topology rules out summing overlapping independent shells or nested voids.
+/// Native region seams can have repeated/degenerate vertices; their triangles
+/// carry no area within the same weld tolerance used by `closed_mesh`.
+pub(super) fn closed_connected_mesh_surface(
+    vertices: &[[f64; 3]],
+    triangles: &[BrepTriangle],
+) -> Option<(f64, f64)> {
+    // A finite practical coordinate bound also keeps the welded integer keys
+    // from saturating in the common closed-mesh validator.
+    if vertices.len() > 100_000
+        || triangles.len() > 200_000
+        || vertices
+            .iter()
+            .flatten()
+            .any(|x| !x.is_finite() || x.abs() > 1.0e7)
+    {
+        return None;
+    }
+    let mesh = closed_mesh(vertices, triangles)?;
+    if mesh.components != 1 {
+        return None;
+    }
+    let mut area = 0.0;
+    let mut parent: Vec<_> = (0..triangles.len() as u32).collect();
+    let mut edges = HashMap::new();
+    let mut valid = Vec::new();
+    for (index, &BrepTriangle(a, b, c)) in triangles.iter().enumerate() {
+        let [a, b, c] = [a, b, c].map(|i| vertices[i as usize]);
+        let [ka, kb, kc] = [a, b, c].map(|p| p.map(|x| (x / WELD_FEET).round() as i64));
+        if ka == kb || kb == kc || kc == ka {
+            continue;
+        }
+        let index = index as u32;
+        for (a, b) in [(ka, kb), (kb, kc), (kc, ka)] {
+            if let Some(previous) = edges.insert((a.min(b), a.max(b)), index) {
+                join_roots(&mut parent, previous, index);
+            }
+        }
+        valid.push(index);
+        let n = cross(sub(b, a), sub(c, a));
+        area += dot(n, n).sqrt() / 2.0;
+    }
+    // Vertex-connected bodies can still be two shells touching at a point.
+    // Require all counted triangles to connect through complete welded edges.
+    let root = find_root(&mut parent, *valid.first()?);
+    if valid.into_iter().any(|i| find_root(&mut parent, i) != root) {
+        return None;
+    }
+    (area.is_finite() && area > 0.0).then_some((area, mesh.volume))
+}
+
+/// Separate closed planar shells whose native AABBs are strictly disjoint.
+/// Each component must independently pass the closed mesh test and share
+/// orientation. Overlapping, coincident, nested or touching bounds do not
+/// prove separated solids and are withheld. The caller establishes native
+/// planarity (as for `closed_connected_mesh_surface`).
+pub(super) fn closed_disjoint_mesh_surface(
+    vertices: &[[f64; 3]],
+    triangles: &[BrepTriangle],
+) -> Option<(f64, f64)> {
+    if vertices.len() > 100_000
+        || triangles.len() > 200_000
+        || vertices
+            .iter()
+            .flatten()
+            .any(|x| !x.is_finite() || x.abs() > 1.0e7)
+    {
+        return None;
+    }
+    let whole = closed_mesh(vertices, triangles)?;
+    if !(2..=64).contains(&whole.components) {
+        return None;
+    }
+    let mut welded = HashMap::<[i64; 3], u32>::new();
+    let ids: Vec<_> = vertices
+        .iter()
+        .map(|p| {
+            let next = welded.len() as u32;
+            *welded
+                .entry(p.map(|x| (x / WELD_FEET).round() as i64))
+                .or_insert(next)
+        })
+        .collect();
+    // Connect faces through a shared EDGE, not merely a welded vertex.
+    // Two shells touching at one vertex are not one ordinary solid, even if
+    // the vertex-based whole-mesh connected component count merges them.
+    let mut parent: Vec<_> = (0..triangles.len() as u32).collect();
+    let mut edges = HashMap::<(u32, u32), u32>::new();
+    let mut valid = Vec::new();
+    for (index, &BrepTriangle(a, b, c)) in triangles.iter().enumerate() {
+        let index = index as u32;
+        let [ia, ib, ic] = [a, b, c].map(|i| ids[i as usize]);
+        if ia == ib || ib == ic || ic == ia {
+            continue;
+        }
+        for (a, b) in [(ia, ib), (ib, ic), (ic, ia)] {
+            if let Some(previous) = edges.insert((a.min(b), a.max(b)), index) {
+                join_roots(&mut parent, previous, index);
+            }
+        }
+        valid.push((index, BrepTriangle(a, b, c)));
+    }
+    let mut groups = std::collections::BTreeMap::<u32, Vec<BrepTriangle>>::new();
+    for (index, tri) in valid {
+        let root = find_root(&mut parent, index);
+        groups.entry(root).or_default().push(tri);
+    }
+    if groups.len() != whole.components {
+        return None;
+    }
+    let mut boxes = Vec::<([f64; 3], [f64; 3])>::new();
+    let mut orientation = None;
+    let (mut area, mut volume) = (0.0, 0.0);
+    for triangles in groups.into_values() {
+        let mut indices = HashMap::<u32, u32>::new();
+        let mut points = Vec::new();
+        let mut local = Vec::with_capacity(triangles.len());
+        let mut lo = [f64::INFINITY; 3];
+        let mut hi = [f64::NEG_INFINITY; 3];
+        for BrepTriangle(a, b, c) in triangles {
+            let [a, b, c] = [a, b, c].map(|i| {
+                let next = points.len() as u32;
+                *indices.entry(i).or_insert_with(|| {
+                    let p = vertices[i as usize];
+                    points.push(p);
+                    for j in 0..3 {
+                        lo[j] = lo[j].min(p[j]);
+                        hi[j] = hi[j].max(p[j]);
+                    }
+                    next
+                })
+            });
+            local.push(BrepTriangle(a, b, c));
+        }
+        if boxes.iter().any(|(min, max)| {
+            !(0..3).any(|j| hi[j] + WELD_FEET < min[j] || max[j] + WELD_FEET < lo[j])
+        }) {
+            return None;
+        }
+        boxes.push((lo, hi));
+        // Require a uniform exterior orientation. The absolute volume of
+        // oppositely wound shells must not be added to counterfeit a solid or
+        // to conceal cancellation in the held whole-volume witness.
+        let centre = std::array::from_fn(|j| lo[j] + (hi[j] - lo[j]) * 0.5);
+        let signed: f64 = local
+            .iter()
+            .map(|&BrepTriangle(a, b, c)| {
+                let [a, b, c] = [a, b, c].map(|i| sub(points[i as usize], centre));
+                dot(a, cross(b, c))
+            })
+            .sum();
+        if !signed.is_finite() || signed == 0.0 || orientation.is_some_and(|s| s != signed.signum())
+        {
+            return None;
+        }
+        orientation = Some(signed.signum());
+        let (a, v) = closed_connected_mesh_surface(&points, &local)?;
+        area += a;
+        volume += v;
+    }
+    (area.is_finite()
+        && area > 0.0
+        && volume.is_finite()
+        && volume > 0.0
+        && (volume - whole.volume).abs() <= 1e-6 * volume.min(whole.volume))
+    .then_some((area, volume))
+}
+
 /// A closed surface a mesh makes (RE-423): its volume, cubic feet, how many
 /// vertices and triangles it has once welded, which give its Euler characteristic,
 /// and how many separate pieces it is in (the characteristic of several is the sum

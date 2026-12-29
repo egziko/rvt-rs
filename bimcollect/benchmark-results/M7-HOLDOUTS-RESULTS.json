@@ -1,0 +1,2786 @@
+{
+  "scope": "Seven holdouts from M6, separately counted; 2019 extension reported separately.",
+  "sources": {
+    "rvt-holdout-2022": "hemanth1986/rvt-holdout-models at pinned b9499a43; house, Revit 2022 native IFC4 Reference View with Qto; CC BY 4.0 modelling, Autodesk template families excluded; local only.",
+    "rvt-holdout-office-2024": "same pinned source; office, Revit 2024 IFC4 Reference View with Qto; local only.",
+    "rvt-holdout-2027": "same pinned source; house, Revit 2027 IFC4 Reference View with Qto; local only.",
+    "bimspeed-frigento-2020": "BIM-Speed demonstration Frigento, DOI 10.14279/depositonce-16441, CC BY 4.0, no explicit reference dimensional Qto in native 2020 IFC4 export; local only.",
+    "02_BIMcollab_Example_STR": "BIMcollab example structural 2015 (KUBUS BV), pinned optimized IFC2X3 reference via Solibri, local only; no GUID matches; separate tag compatibility audit below.",
+    "timber": "Upstream BIM4LCA as-built timber office pair, fetched with research/bim4lca-measure.tsv pins; RVT SHA 7c82e16e973b9751333a69d589b0378f60cf19193d7072c1d424a04a3c1290ce; reference SHA f99b62ccadd9d625c64c4b68f89eda544ea8cac5986970d0a21473d9fcb3fd76; local only.",
+    "rooms-lshape-2020": "Upstream original-rooms-2020 at 1778255e; Apache-2.0, same native Revit save/export, hashes in M6-UPSTREAM-PROBE-AGGREGATE.json. Reference GrossVolume proven 1000x too large; NetVolume checked using geometry."
+  },
+  "tested_binary_sha256": "b1ab100355536c16e88a2d440f4eec87843ecc7beef13574edca9c079f67092a",
+  "all_default_artifacts_identical": true,
+  "all_non_qto_geometry_graphs_equivalent": true,
+  "all_prior_recoveries_preserved": true,
+  "all_new_independently_verified": true,
+  "pairs": {
+    "02_BIMcollab_Example_STR": {
+      "specialized_geometry": {},
+      "artifact_sha256": {
+        "off": {
+          "model.ifc": "9a77e504e26e8fe5f217ffb7c14de3fc598103164fe50b38389842c2e4c11ca4",
+          "diagnostics.json": "2cf39b4ed6076fd87d1d36d2449109bdba97a9e838bb5bbb8df9059b373c63be",
+          "takeoff.json": "336db8f398693f08e5012bde30dfc53d69846c1e1c32f9e18952fbf88bbcedc0"
+        },
+        "on": {
+          "model.ifc": "9a77e504e26e8fe5f217ffb7c14de3fc598103164fe50b38389842c2e4c11ca4",
+          "diagnostics.json": "2cf39b4ed6076fd87d1d36d2449109bdba97a9e838bb5bbb8df9059b373c63be",
+          "takeoff.json": "336db8f398693f08e5012bde30dfc53d69846c1e1c32f9e18952fbf88bbcedc0"
+        }
+      },
+      "geometry_graph_counts": {
+        "IfcProduct": 271,
+        "IfcTypeProduct": 75,
+        "IfcRelAssociatesMaterial": 127,
+        "IfcRelDefinesByType": 75,
+        "IfcRelContainedInSpatialStructure": 5,
+        "IfcRelAggregates": 3,
+        "IfcRelVoidsElement": 18,
+        "IfcRelFillsElement": 0,
+        "IfcRelDefinesByProperties": 1698
+      },
+      "previous_recoveries_preserved": 0,
+      "new_recoveries": 0,
+      "new_verified": 0,
+      "new_methods": {},
+      "recovery_methods": {},
+      "historical_default_identical": true,
+      "conventional_qto_counts": {
+        "unmatched_reference_values": 1077,
+        "unmatched_reference_unresolved": 0,
+        "unmatched_candidate_values": 828,
+        "unmatched_candidate_unresolved": 0
+      },
+      "prior_conventional_qto_counts": {
+        "unmatched_reference_values": 1077,
+        "unmatched_reference_unresolved": 0,
+        "unmatched_candidate_values": 828,
+        "unmatched_candidate_unresolved": 0
+      },
+      "documented_reference_defects": {},
+      "reference_dimensional_qto_oracle": {
+        "schema": "IFC2X3",
+        "available_values": 1077,
+        "unresolved_values": 0,
+        "status": "available"
+      },
+      "conventional_qto_by_field": [],
+      "supplemental_review_methods": [],
+      "new_verification_by_method": {},
+      "fixture_pin": {
+        "rvt_sha256": "8cd1f122e751c33ea69e6f16c23ed4cd572ded3d0d04dfab50aaf0973e38e193",
+        "rvt_bytes": 13979648,
+        "ifc_sha256": "1d0d047a5519a2ea143b9d07625dcc94bd3a1c3b01cb86607b16d850f0a5081d",
+        "ifc_bytes": 455050
+      }
+    },
+    "bimspeed-frigento-2020": {
+      "specialized_geometry": {},
+      "artifact_sha256": {
+        "off": {
+          "model.ifc": "fb05aade37ff247aeb175daf383ebf45fee6643fa52de06e8613c7d54ebb20bb",
+          "diagnostics.json": "3d0551dd9c0ff719c3c885a6eb4aa55a4687aedfde1e7b2a5cb23b18f67d2f59",
+          "takeoff.json": "877dc4c2078b946b934986e85002c5b34c8f9cfe6e70324518d5132cdc556290"
+        },
+        "on": {
+          "model.ifc": "fb05aade37ff247aeb175daf383ebf45fee6643fa52de06e8613c7d54ebb20bb",
+          "diagnostics.json": "3d0551dd9c0ff719c3c885a6eb4aa55a4687aedfde1e7b2a5cb23b18f67d2f59",
+          "takeoff.json": "877dc4c2078b946b934986e85002c5b34c8f9cfe6e70324518d5132cdc556290"
+        }
+      },
+      "geometry_graph_counts": {
+        "IfcProduct": 229,
+        "IfcTypeProduct": 74,
+        "IfcRelAssociatesMaterial": 32,
+        "IfcRelDefinesByType": 74,
+        "IfcRelContainedInSpatialStructure": 4,
+        "IfcRelAggregates": 6,
+        "IfcRelVoidsElement": 56,
+        "IfcRelFillsElement": 56,
+        "IfcRelDefinesByProperties": 1130
+      },
+      "previous_recoveries_preserved": 0,
+      "new_recoveries": 0,
+      "new_verified": 0,
+      "new_methods": {},
+      "recovery_methods": {},
+      "historical_default_identical": true,
+      "conventional_qto_counts": {
+        "unmatched_candidate_values": 6,
+        "unmatched_candidate_unresolved": 0,
+        "candidate_values": 104,
+        "reference_values": 0,
+        "comparable_values": 0,
+        "missing_reference": 104,
+        "unmatched_reference_values": 0,
+        "unmatched_reference_unresolved": 0
+      },
+      "prior_conventional_qto_counts": {
+        "unmatched_candidate_values": 6,
+        "unmatched_candidate_unresolved": 0,
+        "candidate_values": 104,
+        "reference_values": 0,
+        "comparable_values": 0,
+        "missing_reference": 104,
+        "unmatched_reference_values": 0,
+        "unmatched_reference_unresolved": 0
+      },
+      "documented_reference_defects": {},
+      "reference_dimensional_qto_oracle": {
+        "schema": "IFC4",
+        "available_values": 0,
+        "unresolved_values": 0,
+        "status": "no_verifiable_dimensional_qto"
+      },
+      "conventional_qto_by_field": [
+        {
+          "class": "IFCSLAB",
+          "qto_set": "Qto_SlabBaseQuantities",
+          "field": "Depth",
+          "missing_reference": 6,
+          "candidate_values": 6,
+          "reference_values": 0,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCSLAB",
+          "qto_set": "Qto_SlabBaseQuantities",
+          "field": "GrossArea",
+          "missing_reference": 16,
+          "candidate_values": 16,
+          "reference_values": 0,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCSLAB",
+          "qto_set": "Qto_SlabBaseQuantities",
+          "field": "GrossVolume",
+          "missing_reference": 6,
+          "candidate_values": 6,
+          "reference_values": 0,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCWALL",
+          "qto_set": "Qto_WallBaseQuantities",
+          "field": "Height",
+          "missing_reference": 5,
+          "candidate_values": 5,
+          "reference_values": 0,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCWALL",
+          "qto_set": "Qto_WallBaseQuantities",
+          "field": "Width",
+          "missing_reference": 71,
+          "candidate_values": 71,
+          "reference_values": 0,
+          "comparable_values": 0
+        }
+      ],
+      "supplemental_review_methods": [],
+      "new_verification_by_method": {},
+      "fixture_pin": {
+        "rvt_sha256": "e5b53d3d2832f0d6f3f63d54c84d406997b60ef340e0343689e488e2419069d9",
+        "rvt_bytes": 10780672,
+        "ifc_sha256": "f40710decb2cb893f5ffac5366863124a08eba1d6f55eab1b2e2384691624845",
+        "ifc_bytes": 2244047
+      }
+    },
+    "rooms-lshape-2020": {
+      "specialized_geometry": {},
+      "artifact_sha256": {
+        "off": {
+          "model.ifc": "a63c53dd11700af11698ce36350c7b044f91771f8848ee89dc680dbd25af346b",
+          "diagnostics.json": "ec28915b2f80c29c42bc9270c3897e547fda3b577f53b14cfbfd47026fa94ddf",
+          "takeoff.json": "91063552520144744a9a4680f4c5457bffbb3fb0e4ccda65ab43cbb17f50cab1"
+        },
+        "on": {
+          "model.ifc": "6179c9e357526ab6bdce087886e712e99a814863171c4b9e583cfa2ea28e2cfe",
+          "diagnostics.json": "d9e8749e2520842243b48eee6c1fa66142502207aa8e94a104ec4963cf231107",
+          "takeoff.json": "5dc960a94fb91316db54ecd578925a704462ba81508ef6bf939008cb238417f9"
+        }
+      },
+      "geometry_graph_counts": {
+        "IfcProduct": 11,
+        "IfcTypeProduct": 3,
+        "IfcRelAssociatesMaterial": 6,
+        "IfcRelDefinesByType": 3,
+        "IfcRelContainedInSpatialStructure": 1,
+        "IfcRelAggregates": 4,
+        "IfcRelVoidsElement": 0,
+        "IfcRelFillsElement": 0,
+        "IfcRelDefinesByProperties": 48
+      },
+      "previous_recoveries_preserved": 4,
+      "new_recoveries": 0,
+      "new_verified": 0,
+      "new_methods": {},
+      "recovery_methods": {
+        "legacy_native_room_height_prism_confirmed": {
+          "added": 2,
+          "reference_verified": 2
+        },
+        "legacy_native_room_stored_prism_volume": {
+          "added": 2,
+          "geometry_verified": 2
+        }
+      },
+      "historical_default_identical": true,
+      "conventional_qto_counts": {
+        "within_1pct": 14,
+        "missing_candidate": 18,
+        "missing_reference": 2,
+        "candidate_values": 16,
+        "reference_values": 32,
+        "comparable_values": 14,
+        "reference_unresolved": 12
+      },
+      "prior_conventional_qto_counts": {
+        "missing_reference": 2,
+        "missing_candidate": 18,
+        "within_1pct": 14,
+        "candidate_values": 16,
+        "reference_values": 32,
+        "comparable_values": 14,
+        "reference_unresolved": 12
+      },
+      "documented_reference_defects": {
+        "room_gross_volume_reference_values": 2
+      },
+      "reference_dimensional_qto_oracle": {
+        "schema": "IFC4",
+        "available_values": 34,
+        "unresolved_values": 12,
+        "status": "available"
+      },
+      "conventional_qto_by_field": [
+        {
+          "class": "IFCSPACE",
+          "qto_set": "Qto_SpaceBaseQuantities",
+          "field": "GrossFloorArea",
+          "missing_candidate": 2,
+          "candidate_values": 0,
+          "reference_values": 2,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCSPACE",
+          "qto_set": "Qto_SpaceBaseQuantities",
+          "field": "GrossPerimeter",
+          "missing_candidate": 2,
+          "candidate_values": 0,
+          "reference_values": 2,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCSPACE",
+          "qto_set": "Qto_SpaceBaseQuantities",
+          "field": "Height",
+          "within_1pct": 2,
+          "candidate_values": 2,
+          "reference_values": 2,
+          "comparable_values": 2
+        },
+        {
+          "class": "IFCSPACE",
+          "qto_set": "Qto_SpaceBaseQuantities",
+          "field": "NetFloorArea",
+          "missing_candidate": 2,
+          "candidate_values": 0,
+          "reference_values": 2,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCSPACE",
+          "qto_set": "Qto_SpaceBaseQuantities",
+          "field": "NetVolume",
+          "missing_reference": 2,
+          "candidate_values": 2,
+          "reference_values": 0,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCWALL",
+          "qto_set": "Qto_WallBaseQuantities",
+          "field": "GrossFootprintArea",
+          "missing_candidate": 6,
+          "candidate_values": 0,
+          "reference_values": 6,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCWALL",
+          "qto_set": "Qto_WallBaseQuantities",
+          "field": "Height",
+          "within_1pct": 6,
+          "candidate_values": 6,
+          "reference_values": 6,
+          "comparable_values": 6
+        },
+        {
+          "class": "IFCWALL",
+          "qto_set": "Qto_WallBaseQuantities",
+          "field": "Length",
+          "missing_candidate": 6,
+          "candidate_values": 0,
+          "reference_values": 6,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCWALL",
+          "qto_set": "Qto_WallBaseQuantities",
+          "field": "NetSideArea",
+          "reference_unresolved": 6,
+          "candidate_values": 0,
+          "reference_values": 0,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCWALL",
+          "qto_set": "Qto_WallBaseQuantities",
+          "field": "NetVolume",
+          "reference_unresolved": 6,
+          "candidate_values": 0,
+          "reference_values": 0,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCWALL",
+          "qto_set": "Qto_WallBaseQuantities",
+          "field": "Width",
+          "within_1pct": 6,
+          "candidate_values": 6,
+          "reference_values": 6,
+          "comparable_values": 6
+        }
+      ],
+      "supplemental_review_methods": [
+        {
+          "method": "unvoided_native_room_prism_net_volume_consensus_review",
+          "status": "count",
+          "count": 2
+        },
+        {
+          "method": "unvoided_native_room_prism_net_volume_consensus_review",
+          "status": "documented_reference_defect",
+          "count": 2
+        },
+        {
+          "method": "unvoided_native_room_prism_outline_area_review",
+          "status": "comparable",
+          "count": 4
+        },
+        {
+          "method": "unvoided_native_room_prism_outline_area_review",
+          "status": "count",
+          "count": 6
+        },
+        {
+          "method": "unvoided_native_room_prism_outline_area_review",
+          "status": "reference_unavailable",
+          "count": 2
+        },
+        {
+          "method": "unvoided_native_room_prism_outline_area_review",
+          "status": "within_1pct",
+          "count": 4
+        }
+      ],
+      "new_verification_by_method": {},
+      "fixture_pin": {
+        "rvt_sha256": "5273fe08428e3ff6836768bae71ead06679181658c4521cfed03ee2b706635fd",
+        "rvt_bytes": 368640,
+        "ifc_sha256": "47cc9ac69f265ef7a4f169950c0f103197fc8df79eadadddb8510f5f939148d9",
+        "ifc_bytes": 54059
+      }
+    },
+    "rvt-holdout-2022": {
+      "specialized_geometry": {},
+      "artifact_sha256": {
+        "off": {
+          "model.ifc": "cf9ebaecad23401d82579c4671621a16b68c998ce8bd341fbb62c9a8abf1fec0",
+          "diagnostics.json": "6a7eefcdd484080f395c8d9f254892b0528e4cd081f9d3f0ef7dab4e16039b9c",
+          "takeoff.json": "0e87222f1c72adf64750d56771eeced3018f181b247cc0b54437109bcffa8b93"
+        },
+        "on": {
+          "model.ifc": "6323a10d665cb7a4a2852bf17d902a1a1dcf42725e9b67c161c9335bd4fcfa24",
+          "diagnostics.json": "eef1c7f812cce9bcef0ef11662217a8b6df729ca4d56487915505acd1fbf6543",
+          "takeoff.json": "e4d6ec934479e450e6fb46bd12dbd44735ea465bee2eb87e20eee54c5a265d66"
+        }
+      },
+      "geometry_graph_counts": {
+        "IfcProduct": 66,
+        "IfcTypeProduct": 16,
+        "IfcRelAssociatesMaterial": 18,
+        "IfcRelDefinesByType": 16,
+        "IfcRelContainedInSpatialStructure": 4,
+        "IfcRelAggregates": 6,
+        "IfcRelVoidsElement": 15,
+        "IfcRelFillsElement": 15,
+        "IfcRelDefinesByProperties": 258
+      },
+      "previous_recoveries_preserved": 18,
+      "new_recoveries": 0,
+      "new_verified": 0,
+      "new_methods": {},
+      "recovery_methods": {
+        "legacy_native_room_height_prism_confirmed": {
+          "added": 4,
+          "reference_verified": 4
+        },
+        "legacy_native_room_stored_prism_volume": {
+          "added": 4,
+          "reference_verified": 4
+        },
+        "native_stair_support_closed_right_prism_volume_confirmed": {
+          "added": 8,
+          "reference_verified": 8
+        },
+        "native_stair_support_host_run_projected_end_planes": {
+          "added": 2,
+          "geometry_profile_verified": 2,
+          "geometry_verified": 2
+        }
+      },
+      "historical_default_identical": true,
+      "conventional_qto_counts": {
+        "missing_candidate": 151,
+        "candidate_values": 36,
+        "reference_values": 187,
+        "comparable_values": 36,
+        "within_1pct": 36,
+        "unmatched_reference_values": 1,
+        "unmatched_reference_unresolved": 0
+      },
+      "prior_conventional_qto_counts": {
+        "missing_candidate": 151,
+        "candidate_values": 36,
+        "reference_values": 187,
+        "comparable_values": 36,
+        "within_1pct": 36,
+        "unmatched_reference_values": 1,
+        "unmatched_reference_unresolved": 0
+      },
+      "documented_reference_defects": {},
+      "reference_dimensional_qto_oracle": {
+        "schema": "IFC4",
+        "available_values": 188,
+        "unresolved_values": 0,
+        "status": "available"
+      },
+      "conventional_qto_by_field": [
+        {
+          "class": "IFCDOOR",
+          "qto_set": "Qto_DoorBaseQuantities",
+          "field": "Area",
+          "missing_candidate": 3,
+          "candidate_values": 0,
+          "reference_values": 3,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCDOOR",
+          "qto_set": "Qto_DoorBaseQuantities",
+          "field": "Height",
+          "missing_candidate": 3,
+          "candidate_values": 0,
+          "reference_values": 3,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCDOOR",
+          "qto_set": "Qto_DoorBaseQuantities",
+          "field": "Perimeter",
+          "missing_candidate": 3,
+          "candidate_values": 0,
+          "reference_values": 3,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCDOOR",
+          "qto_set": "Qto_DoorBaseQuantities",
+          "field": "Width",
+          "missing_candidate": 3,
+          "candidate_values": 0,
+          "reference_values": 3,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCMEMBER",
+          "qto_set": "Qto_MemberBaseQuantities",
+          "field": "CrossSectionArea",
+          "within_1pct": 2,
+          "candidate_values": 2,
+          "reference_values": 2,
+          "comparable_values": 2
+        },
+        {
+          "class": "IFCMEMBER",
+          "qto_set": "Qto_MemberBaseQuantities",
+          "field": "GrossSurfaceArea",
+          "within_1pct": 2,
+          "candidate_values": 2,
+          "reference_values": 2,
+          "comparable_values": 2
+        },
+        {
+          "class": "IFCMEMBER",
+          "qto_set": "Qto_MemberBaseQuantities",
+          "field": "GrossVolume",
+          "within_1pct": 2,
+          "candidate_values": 2,
+          "reference_values": 2,
+          "comparable_values": 2
+        },
+        {
+          "class": "IFCMEMBER",
+          "qto_set": "Qto_MemberBaseQuantities",
+          "field": "NetSurfaceArea",
+          "within_1pct": 2,
+          "candidate_values": 2,
+          "reference_values": 2,
+          "comparable_values": 2
+        },
+        {
+          "class": "IFCMEMBER",
+          "qto_set": "Qto_MemberBaseQuantities",
+          "field": "NetVolume",
+          "within_1pct": 2,
+          "candidate_values": 2,
+          "reference_values": 2,
+          "comparable_values": 2
+        },
+        {
+          "class": "IFCMEMBER",
+          "qto_set": "Qto_MemberBaseQuantities",
+          "field": "OuterSurfaceArea",
+          "within_1pct": 2,
+          "candidate_values": 2,
+          "reference_values": 2,
+          "comparable_values": 2
+        },
+        {
+          "class": "IFCRAILING",
+          "qto_set": "Qto_RailingBaseQuantities",
+          "field": "Length",
+          "missing_candidate": 2,
+          "candidate_values": 0,
+          "reference_values": 2,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCSLAB",
+          "qto_set": "Qto_SlabBaseQuantities",
+          "field": "Depth",
+          "within_1pct": 2,
+          "candidate_values": 2,
+          "reference_values": 2,
+          "comparable_values": 2
+        },
+        {
+          "class": "IFCSLAB",
+          "qto_set": "Qto_SlabBaseQuantities",
+          "field": "GrossArea",
+          "within_1pct": 2,
+          "candidate_values": 2,
+          "reference_values": 2,
+          "comparable_values": 2
+        },
+        {
+          "class": "IFCSLAB",
+          "qto_set": "Qto_SlabBaseQuantities",
+          "field": "GrossVolume",
+          "within_1pct": 2,
+          "candidate_values": 2,
+          "reference_values": 2,
+          "comparable_values": 2
+        },
+        {
+          "class": "IFCSLAB",
+          "qto_set": "Qto_SlabBaseQuantities",
+          "field": "Length",
+          "missing_candidate": 2,
+          "candidate_values": 0,
+          "reference_values": 2,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCSLAB",
+          "qto_set": "Qto_SlabBaseQuantities",
+          "field": "NetArea",
+          "missing_candidate": 2,
+          "candidate_values": 0,
+          "reference_values": 2,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCSLAB",
+          "qto_set": "Qto_SlabBaseQuantities",
+          "field": "NetVolume",
+          "missing_candidate": 2,
+          "candidate_values": 0,
+          "reference_values": 2,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCSLAB",
+          "qto_set": "Qto_SlabBaseQuantities",
+          "field": "Perimeter",
+          "missing_candidate": 2,
+          "candidate_values": 0,
+          "reference_values": 2,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCSLAB",
+          "qto_set": "Qto_SlabBaseQuantities",
+          "field": "Width",
+          "missing_candidate": 2,
+          "candidate_values": 0,
+          "reference_values": 2,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCSPACE",
+          "qto_set": "Qto_SpaceBaseQuantities",
+          "field": "GrossCeilingArea",
+          "missing_candidate": 4,
+          "candidate_values": 0,
+          "reference_values": 4,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCSPACE",
+          "qto_set": "Qto_SpaceBaseQuantities",
+          "field": "GrossFloorArea",
+          "missing_candidate": 4,
+          "candidate_values": 0,
+          "reference_values": 4,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCSPACE",
+          "qto_set": "Qto_SpaceBaseQuantities",
+          "field": "GrossVolume",
+          "missing_candidate": 4,
+          "candidate_values": 0,
+          "reference_values": 4,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCSPACE",
+          "qto_set": "Qto_SpaceBaseQuantities",
+          "field": "Height",
+          "within_1pct": 4,
+          "candidate_values": 4,
+          "reference_values": 4,
+          "comparable_values": 4
+        },
+        {
+          "class": "IFCSPACE",
+          "qto_set": "Qto_SpaceBaseQuantities",
+          "field": "NetFloorArea",
+          "missing_candidate": 4,
+          "candidate_values": 0,
+          "reference_values": 4,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCSPACE",
+          "qto_set": "Qto_SpaceBaseQuantities",
+          "field": "NetVolume",
+          "within_1pct": 4,
+          "candidate_values": 4,
+          "reference_values": 4,
+          "comparable_values": 4
+        },
+        {
+          "class": "IFCSTAIRFLIGHT",
+          "qto_set": "Qto_StairFlightBaseQuantities",
+          "field": "GrossVolume",
+          "missing_candidate": 1,
+          "candidate_values": 0,
+          "reference_values": 1,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCSTAIRFLIGHT",
+          "qto_set": "Qto_StairFlightBaseQuantities",
+          "field": "Length",
+          "missing_candidate": 1,
+          "candidate_values": 0,
+          "reference_values": 1,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCSTAIRFLIGHT",
+          "qto_set": "Qto_StairFlightBaseQuantities",
+          "field": "NetVolume",
+          "missing_candidate": 1,
+          "candidate_values": 0,
+          "reference_values": 1,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCWALL",
+          "qto_set": "Qto_WallBaseQuantities",
+          "field": "GrossSideArea",
+          "missing_candidate": 10,
+          "candidate_values": 0,
+          "reference_values": 10,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCWALL",
+          "qto_set": "Qto_WallBaseQuantities",
+          "field": "GrossVolume",
+          "missing_candidate": 10,
+          "candidate_values": 0,
+          "reference_values": 10,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCWALL",
+          "qto_set": "Qto_WallBaseQuantities",
+          "field": "Height",
+          "missing_candidate": 10,
+          "candidate_values": 0,
+          "reference_values": 10,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCWALL",
+          "qto_set": "Qto_WallBaseQuantities",
+          "field": "Length",
+          "missing_candidate": 10,
+          "candidate_values": 0,
+          "reference_values": 10,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCWALL",
+          "qto_set": "Qto_WallBaseQuantities",
+          "field": "NetSideArea",
+          "missing_candidate": 10,
+          "candidate_values": 0,
+          "reference_values": 10,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCWALL",
+          "qto_set": "Qto_WallBaseQuantities",
+          "field": "NetVolume",
+          "missing_candidate": 10,
+          "candidate_values": 0,
+          "reference_values": 10,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCWALL",
+          "qto_set": "Qto_WallBaseQuantities",
+          "field": "Width",
+          "within_1pct": 10,
+          "candidate_values": 10,
+          "reference_values": 10,
+          "comparable_values": 10
+        },
+        {
+          "class": "IFCWINDOW",
+          "qto_set": "Qto_WindowBaseQuantities",
+          "field": "Area",
+          "missing_candidate": 12,
+          "candidate_values": 0,
+          "reference_values": 12,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCWINDOW",
+          "qto_set": "Qto_WindowBaseQuantities",
+          "field": "Height",
+          "missing_candidate": 12,
+          "candidate_values": 0,
+          "reference_values": 12,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCWINDOW",
+          "qto_set": "Qto_WindowBaseQuantities",
+          "field": "Perimeter",
+          "missing_candidate": 12,
+          "candidate_values": 0,
+          "reference_values": 12,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCWINDOW",
+          "qto_set": "Qto_WindowBaseQuantities",
+          "field": "Width",
+          "missing_candidate": 12,
+          "candidate_values": 0,
+          "reference_values": 12,
+          "comparable_values": 0
+        }
+      ],
+      "supplemental_review_methods": [
+        {
+          "method": "unvoided_native_room_prism_net_volume_consensus_review",
+          "status": "comparable",
+          "count": 4
+        },
+        {
+          "method": "unvoided_native_room_prism_net_volume_consensus_review",
+          "status": "count",
+          "count": 4
+        },
+        {
+          "method": "unvoided_native_room_prism_net_volume_consensus_review",
+          "status": "within_1pct",
+          "count": 4
+        },
+        {
+          "method": "unvoided_native_room_prism_outline_area_review",
+          "status": "comparable",
+          "count": 12
+        },
+        {
+          "method": "unvoided_native_room_prism_outline_area_review",
+          "status": "count",
+          "count": 12
+        },
+        {
+          "method": "unvoided_native_room_prism_outline_area_review",
+          "status": "within_1pct",
+          "count": 12
+        }
+      ],
+      "new_verification_by_method": {},
+      "fixture_pin": {
+        "rvt_sha256": "59216547964bf69855fb14260cd52fa41c2d0e2ffba63c96ec4ca33d2307788f",
+        "rvt_bytes": 9846784,
+        "ifc_sha256": "7d0a01d7258256977aa95726a07b48c971ff4d0fc01d2049e6e9129e5ba33be5",
+        "ifc_bytes": 435863
+      }
+    },
+    "rvt-holdout-2027": {
+      "specialized_geometry": {},
+      "artifact_sha256": {
+        "off": {
+          "model.ifc": "9adde1a790c4e79ab3cf5ac29c65dff5e36a6e807eb4fb39ab97d616676f74fc",
+          "diagnostics.json": "4caf2b7cc6c35dbf38deecd217ec2988f49b8e621d282ee909b374659f5edbb0",
+          "takeoff.json": "a9dcea5e25e5fdca40a7f3cac964131e39b98e7cb6c3a0e0bf783e1d35732703"
+        },
+        "on": {
+          "model.ifc": "a116b35143a6e91cb28bafe585f936f51db5835c269f5190294cb6a2b10d6676",
+          "diagnostics.json": "4caf2b7cc6c35dbf38deecd217ec2988f49b8e621d282ee909b374659f5edbb0",
+          "takeoff.json": "bec9fcb1ef7127647f3a9ac58a95361742798385f8a8843569d334431b7da289"
+        }
+      },
+      "geometry_graph_counts": {
+        "IfcProduct": 110,
+        "IfcTypeProduct": 20,
+        "IfcRelAssociatesMaterial": 22,
+        "IfcRelDefinesByType": 20,
+        "IfcRelContainedInSpatialStructure": 7,
+        "IfcRelAggregates": 6,
+        "IfcRelVoidsElement": 15,
+        "IfcRelFillsElement": 15,
+        "IfcRelDefinesByProperties": 606
+      },
+      "previous_recoveries_preserved": 10,
+      "new_recoveries": 0,
+      "new_verified": 0,
+      "new_methods": {},
+      "recovery_methods": {
+        "native_stair_support_closed_right_prism_volume_confirmed": {
+          "added": 8,
+          "reference_verified": 8
+        },
+        "native_stair_support_host_run_projected_end_planes": {
+          "added": 2,
+          "geometry_profile_verified": 2,
+          "geometry_verified": 2
+        }
+      },
+      "historical_default_identical": true,
+      "conventional_qto_counts": {
+        "within_1pct": 169,
+        "missing_candidate": 127,
+        "candidate_values": 170,
+        "reference_values": 297,
+        "comparable_values": 170,
+        "outside_1pct": 1,
+        "unmatched_reference_values": 14,
+        "unmatched_reference_unresolved": 0
+      },
+      "prior_conventional_qto_counts": {
+        "within_1pct": 169,
+        "missing_candidate": 127,
+        "candidate_values": 170,
+        "reference_values": 297,
+        "comparable_values": 170,
+        "outside_1pct": 1,
+        "unmatched_reference_values": 14,
+        "unmatched_reference_unresolved": 0
+      },
+      "documented_reference_defects": {},
+      "reference_dimensional_qto_oracle": {
+        "schema": "IFC4",
+        "available_values": 311,
+        "unresolved_values": 0,
+        "status": "available"
+      },
+      "conventional_qto_by_field": [
+        {
+          "class": "IFCBUILDINGELEMENTPROXY",
+          "qto_set": "Qto_BuildingElementProxyQuantities",
+          "field": "NetSurfaceArea",
+          "missing_candidate": 48,
+          "candidate_values": 0,
+          "reference_values": 48,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCBUILDINGELEMENTPROXY",
+          "qto_set": "Qto_BuildingElementProxyQuantities",
+          "field": "NetVolume",
+          "within_1pct": 48,
+          "candidate_values": 48,
+          "reference_values": 48,
+          "comparable_values": 48
+        },
+        {
+          "class": "IFCDOOR",
+          "qto_set": "Qto_DoorBaseQuantities",
+          "field": "Area",
+          "missing_candidate": 3,
+          "candidate_values": 0,
+          "reference_values": 3,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCDOOR",
+          "qto_set": "Qto_DoorBaseQuantities",
+          "field": "Height",
+          "within_1pct": 3,
+          "candidate_values": 3,
+          "reference_values": 3,
+          "comparable_values": 3
+        },
+        {
+          "class": "IFCDOOR",
+          "qto_set": "Qto_DoorBaseQuantities",
+          "field": "Width",
+          "within_1pct": 3,
+          "candidate_values": 3,
+          "reference_values": 3,
+          "comparable_values": 3
+        },
+        {
+          "class": "IFCMEMBER",
+          "qto_set": "Qto_MemberBaseQuantities",
+          "field": "CrossSectionArea",
+          "within_1pct": 2,
+          "candidate_values": 2,
+          "reference_values": 2,
+          "comparable_values": 2
+        },
+        {
+          "class": "IFCMEMBER",
+          "qto_set": "Qto_MemberBaseQuantities",
+          "field": "GrossSurfaceArea",
+          "within_1pct": 2,
+          "candidate_values": 2,
+          "reference_values": 2,
+          "comparable_values": 2
+        },
+        {
+          "class": "IFCMEMBER",
+          "qto_set": "Qto_MemberBaseQuantities",
+          "field": "GrossVolume",
+          "within_1pct": 2,
+          "candidate_values": 2,
+          "reference_values": 2,
+          "comparable_values": 2
+        },
+        {
+          "class": "IFCMEMBER",
+          "qto_set": "Qto_MemberBaseQuantities",
+          "field": "NetSurfaceArea",
+          "within_1pct": 2,
+          "candidate_values": 2,
+          "reference_values": 2,
+          "comparable_values": 2
+        },
+        {
+          "class": "IFCMEMBER",
+          "qto_set": "Qto_MemberBaseQuantities",
+          "field": "NetVolume",
+          "within_1pct": 2,
+          "candidate_values": 2,
+          "reference_values": 2,
+          "comparable_values": 2
+        },
+        {
+          "class": "IFCMEMBER",
+          "qto_set": "Qto_MemberBaseQuantities",
+          "field": "OuterSurfaceArea",
+          "within_1pct": 2,
+          "candidate_values": 2,
+          "reference_values": 2,
+          "comparable_values": 2
+        },
+        {
+          "class": "IFCRAILING",
+          "qto_set": "Qto_RailingBaseQuantities",
+          "field": "Length",
+          "within_1pct": 2,
+          "candidate_values": 2,
+          "reference_values": 2,
+          "comparable_values": 2
+        },
+        {
+          "class": "IFCROOF",
+          "qto_set": "Qto_RoofBaseQuantities",
+          "field": "GrossArea",
+          "missing_candidate": 1,
+          "candidate_values": 0,
+          "reference_values": 1,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCROOF",
+          "qto_set": "Qto_RoofBaseQuantities",
+          "field": "NetArea",
+          "missing_candidate": 1,
+          "candidate_values": 0,
+          "reference_values": 1,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCROOF",
+          "qto_set": "Qto_RoofBaseQuantities",
+          "field": "ProjectedArea",
+          "missing_candidate": 1,
+          "candidate_values": 0,
+          "reference_values": 1,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCSLAB",
+          "qto_set": "Qto_SlabBaseQuantities",
+          "field": "Depth",
+          "within_1pct": 2,
+          "candidate_values": 2,
+          "reference_values": 2,
+          "comparable_values": 2
+        },
+        {
+          "class": "IFCSLAB",
+          "qto_set": "Qto_SlabBaseQuantities",
+          "field": "GrossArea",
+          "within_1pct": 2,
+          "candidate_values": 2,
+          "reference_values": 2,
+          "comparable_values": 2
+        },
+        {
+          "class": "IFCSLAB",
+          "qto_set": "Qto_SlabBaseQuantities",
+          "field": "GrossVolume",
+          "within_1pct": 2,
+          "candidate_values": 2,
+          "reference_values": 2,
+          "comparable_values": 2
+        },
+        {
+          "class": "IFCSLAB",
+          "qto_set": "Qto_SlabBaseQuantities",
+          "field": "Length",
+          "missing_candidate": 2,
+          "candidate_values": 0,
+          "reference_values": 2,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCSLAB",
+          "qto_set": "Qto_SlabBaseQuantities",
+          "field": "NetArea",
+          "missing_candidate": 2,
+          "candidate_values": 0,
+          "reference_values": 2,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCSLAB",
+          "qto_set": "Qto_SlabBaseQuantities",
+          "field": "NetVolume",
+          "within_1pct": 1,
+          "candidate_values": 2,
+          "reference_values": 2,
+          "comparable_values": 2,
+          "outside_1pct": 1
+        },
+        {
+          "class": "IFCSLAB",
+          "qto_set": "Qto_SlabBaseQuantities",
+          "field": "Perimeter",
+          "missing_candidate": 2,
+          "candidate_values": 0,
+          "reference_values": 2,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCSLAB",
+          "qto_set": "Qto_SlabBaseQuantities",
+          "field": "Width",
+          "missing_candidate": 2,
+          "candidate_values": 0,
+          "reference_values": 2,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCSPACE",
+          "qto_set": "Qto_SpaceBaseQuantities",
+          "field": "GrossCeilingArea",
+          "missing_candidate": 4,
+          "candidate_values": 0,
+          "reference_values": 4,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCSPACE",
+          "qto_set": "Qto_SpaceBaseQuantities",
+          "field": "GrossFloorArea",
+          "missing_candidate": 4,
+          "candidate_values": 0,
+          "reference_values": 4,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCSPACE",
+          "qto_set": "Qto_SpaceBaseQuantities",
+          "field": "GrossPerimeter",
+          "missing_candidate": 4,
+          "candidate_values": 0,
+          "reference_values": 4,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCSPACE",
+          "qto_set": "Qto_SpaceBaseQuantities",
+          "field": "GrossVolume",
+          "missing_candidate": 4,
+          "candidate_values": 0,
+          "reference_values": 4,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCSPACE",
+          "qto_set": "Qto_SpaceBaseQuantities",
+          "field": "Height",
+          "within_1pct": 4,
+          "candidate_values": 4,
+          "reference_values": 4,
+          "comparable_values": 4
+        },
+        {
+          "class": "IFCSPACE",
+          "qto_set": "Qto_SpaceBaseQuantities",
+          "field": "NetFloorArea",
+          "missing_candidate": 4,
+          "candidate_values": 0,
+          "reference_values": 4,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCSPACE",
+          "qto_set": "Qto_SpaceBaseQuantities",
+          "field": "NetVolume",
+          "within_1pct": 4,
+          "candidate_values": 4,
+          "reference_values": 4,
+          "comparable_values": 4
+        },
+        {
+          "class": "IFCSTAIRFLIGHT",
+          "qto_set": "Qto_StairFlightBaseQuantities",
+          "field": "GrossVolume",
+          "missing_candidate": 1,
+          "candidate_values": 0,
+          "reference_values": 1,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCSTAIRFLIGHT",
+          "qto_set": "Qto_StairFlightBaseQuantities",
+          "field": "Length",
+          "within_1pct": 1,
+          "candidate_values": 1,
+          "reference_values": 1,
+          "comparable_values": 1
+        },
+        {
+          "class": "IFCSTAIRFLIGHT",
+          "qto_set": "Qto_StairFlightBaseQuantities",
+          "field": "NetVolume",
+          "within_1pct": 1,
+          "candidate_values": 1,
+          "reference_values": 1,
+          "comparable_values": 1
+        },
+        {
+          "class": "IFCWALL",
+          "qto_set": "Qto_WallBaseQuantities",
+          "field": "GrossFootprintArea",
+          "missing_candidate": 10,
+          "candidate_values": 0,
+          "reference_values": 10,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCWALL",
+          "qto_set": "Qto_WallBaseQuantities",
+          "field": "GrossSideArea",
+          "within_1pct": 10,
+          "candidate_values": 10,
+          "reference_values": 10,
+          "comparable_values": 10
+        },
+        {
+          "class": "IFCWALL",
+          "qto_set": "Qto_WallBaseQuantities",
+          "field": "GrossVolume",
+          "within_1pct": 10,
+          "candidate_values": 10,
+          "reference_values": 10,
+          "comparable_values": 10
+        },
+        {
+          "class": "IFCWALL",
+          "qto_set": "Qto_WallBaseQuantities",
+          "field": "Height",
+          "within_1pct": 10,
+          "candidate_values": 10,
+          "reference_values": 10,
+          "comparable_values": 10
+        },
+        {
+          "class": "IFCWALL",
+          "qto_set": "Qto_WallBaseQuantities",
+          "field": "Length",
+          "missing_candidate": 10,
+          "candidate_values": 0,
+          "reference_values": 10,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCWALL",
+          "qto_set": "Qto_WallBaseQuantities",
+          "field": "NetSideArea",
+          "within_1pct": 10,
+          "candidate_values": 10,
+          "reference_values": 10,
+          "comparable_values": 10
+        },
+        {
+          "class": "IFCWALL",
+          "qto_set": "Qto_WallBaseQuantities",
+          "field": "NetVolume",
+          "within_1pct": 10,
+          "candidate_values": 10,
+          "reference_values": 10,
+          "comparable_values": 10
+        },
+        {
+          "class": "IFCWALL",
+          "qto_set": "Qto_WallBaseQuantities",
+          "field": "Width",
+          "within_1pct": 10,
+          "candidate_values": 10,
+          "reference_values": 10,
+          "comparable_values": 10
+        },
+        {
+          "class": "IFCWINDOW",
+          "qto_set": "Qto_WindowBaseQuantities",
+          "field": "Area",
+          "missing_candidate": 12,
+          "candidate_values": 0,
+          "reference_values": 12,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCWINDOW",
+          "qto_set": "Qto_WindowBaseQuantities",
+          "field": "Height",
+          "within_1pct": 12,
+          "candidate_values": 12,
+          "reference_values": 12,
+          "comparable_values": 12
+        },
+        {
+          "class": "IFCWINDOW",
+          "qto_set": "Qto_WindowBaseQuantities",
+          "field": "Perimeter",
+          "missing_candidate": 12,
+          "candidate_values": 0,
+          "reference_values": 12,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCWINDOW",
+          "qto_set": "Qto_WindowBaseQuantities",
+          "field": "Width",
+          "within_1pct": 12,
+          "candidate_values": 12,
+          "reference_values": 12,
+          "comparable_values": 12
+        }
+      ],
+      "supplemental_review_methods": [
+        {
+          "method": "unvoided_native_room_prism_net_volume_consensus_review",
+          "status": "comparable",
+          "count": 4
+        },
+        {
+          "method": "unvoided_native_room_prism_net_volume_consensus_review",
+          "status": "count",
+          "count": 4
+        },
+        {
+          "method": "unvoided_native_room_prism_net_volume_consensus_review",
+          "status": "within_1pct",
+          "count": 4
+        },
+        {
+          "method": "unvoided_native_room_prism_outline_area_review",
+          "status": "comparable",
+          "count": 12
+        },
+        {
+          "method": "unvoided_native_room_prism_outline_area_review",
+          "status": "count",
+          "count": 12
+        },
+        {
+          "method": "unvoided_native_room_prism_outline_area_review",
+          "status": "within_1pct",
+          "count": 12
+        }
+      ],
+      "new_verification_by_method": {},
+      "fixture_pin": {
+        "rvt_sha256": "7d1301e1a924996ad56ace01ec30246cb8e26d355a38b2f70db526a01321ccca",
+        "rvt_bytes": 38891520,
+        "ifc_sha256": "63d65f7382e223a0c3f327461668a906be3b8fb772ab5e516521b479ba76f9c9",
+        "ifc_bytes": 1083555
+      }
+    },
+    "rvt-holdout-office-2024": {
+      "specialized_geometry": {
+        "proxy_surface": {
+          "checked": 30,
+          "verified": 30,
+          "max_relative_error": 2.775563112689898e-14,
+          "geometry_only_reference_qto_absent_verified": 0
+        }
+      },
+      "artifact_sha256": {
+        "off": {
+          "model.ifc": "7335735f89d4fafb584ed1281deb5105e8bacafca67400b87341ebb4d70eaf9f",
+          "diagnostics.json": "1cf8973fe3e0156d4b4e75c34594ff525c3a223136dbe16e3933034160026c9c",
+          "takeoff.json": "0353b3f720c246197ba6092f354604b26c60bcac1804aaac6e8a2c11e06bc213"
+        },
+        "on": {
+          "model.ifc": "35e54ed246933f957b9007c9f3edb5d2e26e6dad81c221a6fdca5100942c3996",
+          "diagnostics.json": "1cf8973fe3e0156d4b4e75c34594ff525c3a223136dbe16e3933034160026c9c",
+          "takeoff.json": "97404df5b5123c9b821c7846be10a7f7fdf5f2d8e4c3655155acd0f8a7e091d7"
+        }
+      },
+      "geometry_graph_counts": {
+        "IfcProduct": 95,
+        "IfcTypeProduct": 16,
+        "IfcRelAssociatesMaterial": 18,
+        "IfcRelDefinesByType": 16,
+        "IfcRelContainedInSpatialStructure": 6,
+        "IfcRelAggregates": 4,
+        "IfcRelVoidsElement": 14,
+        "IfcRelFillsElement": 14,
+        "IfcRelDefinesByProperties": 584
+      },
+      "previous_recoveries_preserved": 0,
+      "new_recoveries": 30,
+      "new_verified": 30,
+      "new_methods": {
+        "native_proxy_closed_planar_surface_with_held_volume": 10,
+        "native_proxy_disjoint_closed_planar_surfaces_with_held_volume": 20
+      },
+      "recovery_methods": {
+        "native_proxy_closed_planar_surface_with_held_volume": {
+          "added": 10,
+          "reference_verified": 10
+        },
+        "native_proxy_disjoint_closed_planar_surfaces_with_held_volume": {
+          "added": 20,
+          "reference_verified": 20
+        }
+      },
+      "historical_default_identical": true,
+      "conventional_qto_counts": {
+        "within_1pct": 175,
+        "candidate_values": 178,
+        "reference_values": 228,
+        "comparable_values": 178,
+        "missing_candidate": 50,
+        "outside_1pct": 3,
+        "unmatched_reference_values": 6,
+        "unmatched_reference_unresolved": 0
+      },
+      "prior_conventional_qto_counts": {
+        "missing_candidate": 80,
+        "within_1pct": 145,
+        "candidate_values": 148,
+        "reference_values": 228,
+        "comparable_values": 148,
+        "outside_1pct": 3,
+        "unmatched_reference_values": 6,
+        "unmatched_reference_unresolved": 0
+      },
+      "documented_reference_defects": {},
+      "reference_dimensional_qto_oracle": {
+        "schema": "IFC4",
+        "available_values": 234,
+        "unresolved_values": 0,
+        "status": "available"
+      },
+      "conventional_qto_by_field": [
+        {
+          "class": "IFCBUILDINGELEMENTPROXY",
+          "qto_set": "Qto_BuildingElementProxyQuantities",
+          "field": "NetSurfaceArea",
+          "within_1pct": 30,
+          "candidate_values": 30,
+          "reference_values": 40,
+          "comparable_values": 30,
+          "missing_candidate": 10
+        },
+        {
+          "class": "IFCBUILDINGELEMENTPROXY",
+          "qto_set": "Qto_BuildingElementProxyQuantities",
+          "field": "NetVolume",
+          "within_1pct": 40,
+          "candidate_values": 40,
+          "reference_values": 40,
+          "comparable_values": 40
+        },
+        {
+          "class": "IFCDOOR",
+          "qto_set": "Qto_DoorBaseQuantities",
+          "field": "Area",
+          "within_1pct": 4,
+          "candidate_values": 4,
+          "reference_values": 4,
+          "comparable_values": 4
+        },
+        {
+          "class": "IFCDOOR",
+          "qto_set": "Qto_DoorBaseQuantities",
+          "field": "Height",
+          "within_1pct": 4,
+          "candidate_values": 4,
+          "reference_values": 4,
+          "comparable_values": 4
+        },
+        {
+          "class": "IFCDOOR",
+          "qto_set": "Qto_DoorBaseQuantities",
+          "field": "Width",
+          "within_1pct": 4,
+          "candidate_values": 4,
+          "reference_values": 4,
+          "comparable_values": 4
+        },
+        {
+          "class": "IFCROOF",
+          "qto_set": "Qto_RoofBaseQuantities",
+          "field": "GrossArea",
+          "missing_candidate": 1,
+          "candidate_values": 0,
+          "reference_values": 1,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCROOF",
+          "qto_set": "Qto_RoofBaseQuantities",
+          "field": "NetArea",
+          "missing_candidate": 1,
+          "candidate_values": 0,
+          "reference_values": 1,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCROOF",
+          "qto_set": "Qto_RoofBaseQuantities",
+          "field": "ProjectedArea",
+          "missing_candidate": 1,
+          "candidate_values": 0,
+          "reference_values": 1,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCSLAB",
+          "qto_set": "Qto_SlabBaseQuantities",
+          "field": "Depth",
+          "within_1pct": 1,
+          "candidate_values": 1,
+          "reference_values": 1,
+          "comparable_values": 1
+        },
+        {
+          "class": "IFCSLAB",
+          "qto_set": "Qto_SlabBaseQuantities",
+          "field": "GrossArea",
+          "outside_1pct": 1,
+          "candidate_values": 1,
+          "reference_values": 1,
+          "comparable_values": 1
+        },
+        {
+          "class": "IFCSLAB",
+          "qto_set": "Qto_SlabBaseQuantities",
+          "field": "GrossVolume",
+          "outside_1pct": 1,
+          "candidate_values": 1,
+          "reference_values": 1,
+          "comparable_values": 1
+        },
+        {
+          "class": "IFCSLAB",
+          "qto_set": "Qto_SlabBaseQuantities",
+          "field": "NetArea",
+          "missing_candidate": 1,
+          "candidate_values": 0,
+          "reference_values": 1,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCSLAB",
+          "qto_set": "Qto_SlabBaseQuantities",
+          "field": "NetVolume",
+          "outside_1pct": 1,
+          "candidate_values": 1,
+          "reference_values": 1,
+          "comparable_values": 1
+        },
+        {
+          "class": "IFCSLAB",
+          "qto_set": "Qto_SlabBaseQuantities",
+          "field": "Perimeter",
+          "missing_candidate": 1,
+          "candidate_values": 0,
+          "reference_values": 1,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCSPACE",
+          "qto_set": "Qto_SpaceBaseQuantities",
+          "field": "GrossCeilingArea",
+          "missing_candidate": 4,
+          "candidate_values": 0,
+          "reference_values": 4,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCSPACE",
+          "qto_set": "Qto_SpaceBaseQuantities",
+          "field": "GrossFloorArea",
+          "missing_candidate": 4,
+          "candidate_values": 0,
+          "reference_values": 4,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCSPACE",
+          "qto_set": "Qto_SpaceBaseQuantities",
+          "field": "GrossVolume",
+          "missing_candidate": 4,
+          "candidate_values": 0,
+          "reference_values": 4,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCSPACE",
+          "qto_set": "Qto_SpaceBaseQuantities",
+          "field": "Height",
+          "within_1pct": 4,
+          "candidate_values": 4,
+          "reference_values": 4,
+          "comparable_values": 4
+        },
+        {
+          "class": "IFCSPACE",
+          "qto_set": "Qto_SpaceBaseQuantities",
+          "field": "NetFloorArea",
+          "missing_candidate": 4,
+          "candidate_values": 0,
+          "reference_values": 4,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCSPACE",
+          "qto_set": "Qto_SpaceBaseQuantities",
+          "field": "NetVolume",
+          "within_1pct": 4,
+          "candidate_values": 4,
+          "reference_values": 4,
+          "comparable_values": 4
+        },
+        {
+          "class": "IFCWALL",
+          "qto_set": "Qto_WallBaseQuantities",
+          "field": "GrossSideArea",
+          "within_1pct": 9,
+          "candidate_values": 9,
+          "reference_values": 9,
+          "comparable_values": 9
+        },
+        {
+          "class": "IFCWALL",
+          "qto_set": "Qto_WallBaseQuantities",
+          "field": "GrossVolume",
+          "within_1pct": 9,
+          "candidate_values": 9,
+          "reference_values": 9,
+          "comparable_values": 9
+        },
+        {
+          "class": "IFCWALL",
+          "qto_set": "Qto_WallBaseQuantities",
+          "field": "Height",
+          "within_1pct": 9,
+          "candidate_values": 9,
+          "reference_values": 9,
+          "comparable_values": 9
+        },
+        {
+          "class": "IFCWALL",
+          "qto_set": "Qto_WallBaseQuantities",
+          "field": "Length",
+          "missing_candidate": 9,
+          "candidate_values": 0,
+          "reference_values": 9,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCWALL",
+          "qto_set": "Qto_WallBaseQuantities",
+          "field": "NetSideArea",
+          "within_1pct": 9,
+          "candidate_values": 9,
+          "reference_values": 9,
+          "comparable_values": 9
+        },
+        {
+          "class": "IFCWALL",
+          "qto_set": "Qto_WallBaseQuantities",
+          "field": "NetVolume",
+          "within_1pct": 9,
+          "candidate_values": 9,
+          "reference_values": 9,
+          "comparable_values": 9
+        },
+        {
+          "class": "IFCWALL",
+          "qto_set": "Qto_WallBaseQuantities",
+          "field": "Width",
+          "within_1pct": 9,
+          "candidate_values": 9,
+          "reference_values": 9,
+          "comparable_values": 9
+        },
+        {
+          "class": "IFCWINDOW",
+          "qto_set": "Qto_WindowBaseQuantities",
+          "field": "Area",
+          "within_1pct": 10,
+          "candidate_values": 10,
+          "reference_values": 10,
+          "comparable_values": 10
+        },
+        {
+          "class": "IFCWINDOW",
+          "qto_set": "Qto_WindowBaseQuantities",
+          "field": "Height",
+          "within_1pct": 10,
+          "candidate_values": 10,
+          "reference_values": 10,
+          "comparable_values": 10
+        },
+        {
+          "class": "IFCWINDOW",
+          "qto_set": "Qto_WindowBaseQuantities",
+          "field": "Perimeter",
+          "missing_candidate": 10,
+          "candidate_values": 0,
+          "reference_values": 10,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCWINDOW",
+          "qto_set": "Qto_WindowBaseQuantities",
+          "field": "Width",
+          "within_1pct": 10,
+          "candidate_values": 10,
+          "reference_values": 10,
+          "comparable_values": 10
+        }
+      ],
+      "supplemental_review_methods": [
+        {
+          "method": "unvoided_native_room_prism_net_volume_consensus_review",
+          "status": "comparable",
+          "count": 4
+        },
+        {
+          "method": "unvoided_native_room_prism_net_volume_consensus_review",
+          "status": "count",
+          "count": 4
+        },
+        {
+          "method": "unvoided_native_room_prism_net_volume_consensus_review",
+          "status": "within_1pct",
+          "count": 4
+        },
+        {
+          "method": "unvoided_native_room_prism_outline_area_review",
+          "status": "comparable",
+          "count": 12
+        },
+        {
+          "method": "unvoided_native_room_prism_outline_area_review",
+          "status": "count",
+          "count": 12
+        },
+        {
+          "method": "unvoided_native_room_prism_outline_area_review",
+          "status": "within_1pct",
+          "count": 12
+        }
+      ],
+      "new_verification_by_method": {
+        "native_proxy_closed_planar_surface_with_held_volume": {
+          "added": 10,
+          "reference_verified": 10
+        },
+        "native_proxy_disjoint_closed_planar_surfaces_with_held_volume": {
+          "added": 20,
+          "reference_verified": 20
+        }
+      },
+      "fixture_pin": {
+        "rvt_sha256": "6f44f60f3997396f2058571fbabda766c8d71c7603c41710ad91f221a9280c7f",
+        "rvt_bytes": 38592512,
+        "ifc_sha256": "c022547c8803835c84dd1a033251771b2ddf09332b8ac9d8d598173ea13fe692",
+        "ifc_bytes": 435199
+      }
+    },
+    "timber": {
+      "specialized_geometry": {
+        "circular_space": {
+          "candidate_fields": 84,
+          "geometry_verified": 84,
+          "net_geometry_verified": 42,
+          "gross_geometry_and_reference_verified": 42,
+          "worst_relative_error": 0.0004075787023534172,
+          "worst_net_relative_error": 0.0004075787023534172,
+          "worst_gross_relative_error": 5.88418203051333e-15,
+          "verification_tolerance": 0.001,
+          "gross_verification_tolerance": 0.0001
+        },
+        "proxy_surface": {
+          "checked": 6,
+          "verified": 6,
+          "max_relative_error": 1.5185782771864233e-14,
+          "geometry_only_reference_qto_absent_verified": 0
+        },
+        "curved_tread": {
+          "checked": 4,
+          "geometry_verified": 4,
+          "worst_relative_error": 4.440892098500626e-16
+        }
+      },
+      "artifact_sha256": {
+        "off": {
+          "model.ifc": "cdd73fd8c576bf1f8e43d1498e569aa966635b62f4013df60abebce2be20c0e1",
+          "diagnostics.json": "b1be95d480cc90edb8812121fabf03d843dd83998697366725fdb1078064214a",
+          "takeoff.json": "90ddfa659af1acf5444e794e5b9b378147ed53fe2c6d0f0664d61b80e8a5cda4"
+        },
+        "on": {
+          "model.ifc": "8bed0e0123b0df31236f8227a5587592998d51ca1cfc7863169ede38b648eafd",
+          "diagnostics.json": "9b06bde3469654784b6ffd08a407b400f8c6da38b8731fd5dae5562136ec7b9a",
+          "takeoff.json": "0e82deb518e704b93b4c07109cdac9017fb3682e5415d8eb8d4abb1b2955c467"
+        }
+      },
+      "geometry_graph_counts": {
+        "IfcProduct": 11626,
+        "IfcTypeProduct": 1769,
+        "IfcRelAssociatesMaterial": 806,
+        "IfcRelDefinesByType": 1769,
+        "IfcRelContainedInSpatialStructure": 110,
+        "IfcRelAggregates": 125,
+        "IfcRelVoidsElement": 672,
+        "IfcRelFillsElement": 455,
+        "IfcRelDefinesByProperties": 69694
+      },
+      "previous_recoveries_preserved": 8380,
+      "new_recoveries": 52,
+      "new_verified": 52,
+      "new_methods": {
+        "native_curved_tread_depth": 1,
+        "native_curved_tread_gross_area": 1,
+        "native_curved_tread_gross_volume": 1,
+        "native_curved_tread_profile_perimeter": 1,
+        "native_proxy_closed_planar_surface_with_held_volume": 6,
+        "revit_2024_native_family_space_unvoided_circular_profile_gross_volume": 42
+      },
+      "recovery_methods": {
+        "analytic_landing_profile_times_depth": {
+          "added": 1,
+          "reference_verified": 1
+        },
+        "bounded_native_room_body_outline_corroborated_volume": {
+          "added": 3,
+          "reference_verified": 3
+        },
+        "closed_native_landing_brep_volume": {
+          "added": 5,
+          "reference_verified": 5
+        },
+        "closed_oriented_saved_mesh_volume": {
+          "added": 14,
+          "reference_verified": 14
+        },
+        "closed_saved_wall_mesh_height_volume_confirmed": {
+          "added": 4,
+          "reference_verified": 4
+        },
+        "confirmed_wall_footprint_width_native_length_agreement": {
+          "added": 47,
+          "reference_verified": 47
+        },
+        "native_closed_mullion_recovered_kept_end_surface": {
+          "added": 28,
+          "reference_verified": 28
+        },
+        "native_closed_wall_mesh_full_qto_agreement": {
+          "added": 13,
+          "reference_verified": 13
+        },
+        "native_curtain_panel_closed_rectangular_face": {
+          "added": 3,
+          "reference_verified": 3
+        },
+        "native_curved_tread_depth": {
+          "added": 1,
+          "reference_verified": 1
+        },
+        "native_curved_tread_gross_area": {
+          "added": 1,
+          "reference_verified": 1
+        },
+        "native_curved_tread_gross_volume": {
+          "added": 1,
+          "reference_verified": 1
+        },
+        "native_curved_tread_profile_perimeter": {
+          "added": 1,
+          "reference_verified": 1
+        },
+        "native_direct_rectangle_held_footprint_width_consensus": {
+          "added": 1,
+          "reference_verified": 1
+        },
+        "native_family_space_closed_circular_prism_mesh_volume": {
+          "added": 42,
+          "reference_verified": 42
+        },
+        "native_flat_wall_mesh_bounded_gap_volume": {
+          "added": 1,
+          "reference_verified": 1
+        },
+        "native_level_railing_line_closed_horizontal_prism": {
+          "added": 2,
+          "reference_verified": 2
+        },
+        "native_level_sketch_inner_voids_outer_perimeter": {
+          "added": 5,
+          "geometry_verified": 5
+        },
+        "native_level_uncut_floor_outer_perimeter": {
+          "added": 18,
+          "geometry_verified": 18
+        },
+        "native_location_and_join_trimmed_consensus": {
+          "added": 6,
+          "reference_verified": 6
+        },
+        "native_opening_corroborated_type_builtin_dimension": {
+          "added": 4,
+          "reference_verified": 4
+        },
+        "native_opening_instance_builtin_dimension": {
+          "added": 4,
+          "reference_verified": 4
+        },
+        "native_opening_same_record_nominal_rectangle": {
+          "added": 2,
+          "reference_verified": 2
+        },
+        "native_proxy_closed_planar_surface_with_held_volume": {
+          "added": 6,
+          "reference_verified": 6
+        },
+        "native_rebated_frame_insertion_face_and_flange": {
+          "added": 201,
+          "reference_verified": 201
+        },
+        "native_saved_mesh_projected_end_planes": {
+          "added": 7875,
+          "geometry_profile_verified": 7665,
+          "geometry_verified": 7875,
+          "geometry_polygon_verified": 210
+        },
+        "revit2024_compound_floor_native_total_layer_thickness": {
+          "added": 5,
+          "reference_verified": 5
+        },
+        "revit2024_folded_ceiling_native_layer_depth_consensus": {
+          "added": 19,
+          "reference_verified": 19
+        },
+        "revit2024_level_compound_floor_last_native_layer_depth": {
+          "added": 5,
+          "reference_verified": 5
+        },
+        "revit2024_level_compound_floor_qto_area_times_last_layer_depth": {
+          "added": 5,
+          "reference_verified": 5
+        },
+        "revit2024_native_square_roofing_prism_gross_area_consensus": {
+          "added": 10,
+          "reference_verified": 10
+        },
+        "revit_2024_native_family_space_unvoided_circular_profile_gross_volume": {
+          "added": 42,
+          "reference_verified": 42
+        },
+        "revit_2024_native_placed_covering_layer_thickness": {
+          "added": 57,
+          "reference_verified": 57
+        }
+      },
+      "historical_default_identical": true,
+      "conventional_qto_counts": {
+        "missing_candidate": 1386,
+        "candidate_values": 32298,
+        "reference_values": 33684,
+        "comparable_values": 32298,
+        "within_1pct": 32298,
+        "unmatched_reference_values": 7,
+        "unmatched_reference_unresolved": 0
+      },
+      "prior_conventional_qto_counts": {
+        "missing_candidate": 1438,
+        "candidate_values": 32246,
+        "reference_values": 33684,
+        "comparable_values": 32246,
+        "within_1pct": 32246,
+        "unmatched_reference_values": 7,
+        "unmatched_reference_unresolved": 0
+      },
+      "documented_reference_defects": {
+        "reference_values": 7876,
+        "corrected_values_present": 7875,
+        "slab_perimeter_reference_values": 23,
+        "slab_perimeter_additional_reference_values": 5,
+        "slab_perimeter_corrected_values_present": 23
+      },
+      "reference_dimensional_qto_oracle": {
+        "schema": "IFC4",
+        "available_values": 41590,
+        "unresolved_values": 0,
+        "status": "available"
+      },
+      "conventional_qto_by_field": [
+        {
+          "class": "IFCAIRTERMINAL",
+          "qto_set": "Qto_AirTerminalBaseQuantities",
+          "field": "Perimeter",
+          "missing_candidate": 1,
+          "candidate_values": 0,
+          "reference_values": 1,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCBEAM",
+          "qto_set": "Qto_BeamBaseQuantities",
+          "field": "CrossSectionArea",
+          "within_1pct": 71,
+          "candidate_values": 71,
+          "reference_values": 71,
+          "comparable_values": 71
+        },
+        {
+          "class": "IFCBEAM",
+          "qto_set": "Qto_BeamBaseQuantities",
+          "field": "GrossSurfaceArea",
+          "within_1pct": 71,
+          "candidate_values": 71,
+          "reference_values": 71,
+          "comparable_values": 71
+        },
+        {
+          "class": "IFCBEAM",
+          "qto_set": "Qto_BeamBaseQuantities",
+          "field": "GrossVolume",
+          "within_1pct": 71,
+          "candidate_values": 71,
+          "reference_values": 71,
+          "comparable_values": 71
+        },
+        {
+          "class": "IFCBEAM",
+          "qto_set": "Qto_BeamBaseQuantities",
+          "field": "Length",
+          "within_1pct": 71,
+          "candidate_values": 71,
+          "reference_values": 71,
+          "comparable_values": 71
+        },
+        {
+          "class": "IFCBEAM",
+          "qto_set": "Qto_BeamBaseQuantities",
+          "field": "NetSurfaceArea",
+          "within_1pct": 71,
+          "candidate_values": 71,
+          "reference_values": 71,
+          "comparable_values": 71
+        },
+        {
+          "class": "IFCBEAM",
+          "qto_set": "Qto_BeamBaseQuantities",
+          "field": "NetVolume",
+          "within_1pct": 71,
+          "candidate_values": 71,
+          "reference_values": 71,
+          "comparable_values": 71
+        },
+        {
+          "class": "IFCBEAM",
+          "qto_set": "Qto_BeamBaseQuantities",
+          "field": "OuterSurfaceArea",
+          "within_1pct": 71,
+          "candidate_values": 71,
+          "reference_values": 71,
+          "comparable_values": 71
+        },
+        {
+          "class": "IFCBUILDINGELEMENTPROXY",
+          "qto_set": "Qto_BuildingElementProxyQuantities",
+          "field": "NetSurfaceArea",
+          "within_1pct": 6,
+          "candidate_values": 6,
+          "reference_values": 11,
+          "comparable_values": 6,
+          "missing_candidate": 5
+        },
+        {
+          "class": "IFCBUILDINGELEMENTPROXY",
+          "qto_set": "Qto_BuildingElementProxyQuantities",
+          "field": "NetVolume",
+          "within_1pct": 6,
+          "candidate_values": 6,
+          "reference_values": 11,
+          "comparable_values": 6,
+          "missing_candidate": 5
+        },
+        {
+          "class": "IFCCOLUMN",
+          "qto_set": "Qto_ColumnBaseQuantities",
+          "field": "CrossSectionArea",
+          "within_1pct": 340,
+          "candidate_values": 340,
+          "reference_values": 344,
+          "comparable_values": 340,
+          "missing_candidate": 4
+        },
+        {
+          "class": "IFCCOLUMN",
+          "qto_set": "Qto_ColumnBaseQuantities",
+          "field": "GrossVolume",
+          "within_1pct": 338,
+          "candidate_values": 338,
+          "reference_values": 339,
+          "comparable_values": 338,
+          "missing_candidate": 1
+        },
+        {
+          "class": "IFCCOLUMN",
+          "qto_set": "Qto_ColumnBaseQuantities",
+          "field": "Length",
+          "within_1pct": 339,
+          "candidate_values": 339,
+          "reference_values": 339,
+          "comparable_values": 339
+        },
+        {
+          "class": "IFCCOLUMN",
+          "qto_set": "Qto_ColumnBaseQuantities",
+          "field": "NetVolume",
+          "within_1pct": 343,
+          "candidate_values": 343,
+          "reference_values": 344,
+          "comparable_values": 343,
+          "missing_candidate": 1
+        },
+        {
+          "class": "IFCCOLUMN",
+          "qto_set": "Qto_ColumnBaseQuantities",
+          "field": "OuterSurfaceArea",
+          "within_1pct": 339,
+          "candidate_values": 339,
+          "reference_values": 339,
+          "comparable_values": 339
+        },
+        {
+          "class": "IFCCOVERING",
+          "qto_set": "Qto_CoveringBaseQuantities",
+          "field": "GrossArea",
+          "within_1pct": 88,
+          "candidate_values": 88,
+          "reference_values": 88,
+          "comparable_values": 88
+        },
+        {
+          "class": "IFCCOVERING",
+          "qto_set": "Qto_CoveringBaseQuantities",
+          "field": "Width",
+          "within_1pct": 86,
+          "candidate_values": 86,
+          "reference_values": 88,
+          "comparable_values": 86,
+          "missing_candidate": 2
+        },
+        {
+          "class": "IFCCURTAINWALL",
+          "qto_set": "Qto_CurtainWallQuantities",
+          "field": "Length",
+          "within_1pct": 98,
+          "candidate_values": 98,
+          "reference_values": 100,
+          "comparable_values": 98,
+          "missing_candidate": 2
+        },
+        {
+          "class": "IFCDOOR",
+          "qto_set": "Qto_DoorBaseQuantities",
+          "field": "Area",
+          "within_1pct": 262,
+          "candidate_values": 262,
+          "reference_values": 266,
+          "comparable_values": 262,
+          "missing_candidate": 4
+        },
+        {
+          "class": "IFCDOOR",
+          "qto_set": "Qto_DoorBaseQuantities",
+          "field": "Height",
+          "within_1pct": 262,
+          "candidate_values": 262,
+          "reference_values": 266,
+          "comparable_values": 262,
+          "missing_candidate": 4
+        },
+        {
+          "class": "IFCDOOR",
+          "qto_set": "Qto_DoorBaseQuantities",
+          "field": "Perimeter",
+          "missing_candidate": 42,
+          "candidate_values": 0,
+          "reference_values": 42,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCDOOR",
+          "qto_set": "Qto_DoorBaseQuantities",
+          "field": "Width",
+          "within_1pct": 266,
+          "candidate_values": 266,
+          "reference_values": 266,
+          "comparable_values": 266
+        },
+        {
+          "class": "IFCMEMBER",
+          "qto_set": "Qto_MemberBaseQuantities",
+          "field": "Length",
+          "within_1pct": 7872,
+          "candidate_values": 7872,
+          "reference_values": 7876,
+          "comparable_values": 7872,
+          "missing_candidate": 4
+        },
+        {
+          "class": "IFCMEMBER",
+          "qto_set": "Qto_MemberBaseQuantities",
+          "field": "NetSurfaceArea",
+          "within_1pct": 7787,
+          "candidate_values": 7787,
+          "reference_values": 7876,
+          "comparable_values": 7787,
+          "missing_candidate": 89
+        },
+        {
+          "class": "IFCMEMBER",
+          "qto_set": "Qto_MemberBaseQuantities",
+          "field": "NetVolume",
+          "within_1pct": 7875,
+          "candidate_values": 7875,
+          "reference_values": 7876,
+          "comparable_values": 7875,
+          "missing_candidate": 1
+        },
+        {
+          "class": "IFCPIPESEGMENT",
+          "qto_set": "Qto_PipeSegmentBaseQuantities",
+          "field": "GrossCrossSectionArea",
+          "within_1pct": 12,
+          "candidate_values": 12,
+          "reference_values": 12,
+          "comparable_values": 12
+        },
+        {
+          "class": "IFCPIPESEGMENT",
+          "qto_set": "Qto_PipeSegmentBaseQuantities",
+          "field": "Length",
+          "within_1pct": 12,
+          "candidate_values": 12,
+          "reference_values": 12,
+          "comparable_values": 12
+        },
+        {
+          "class": "IFCPIPESEGMENT",
+          "qto_set": "Qto_PipeSegmentBaseQuantities",
+          "field": "NetCrossSectionArea",
+          "missing_candidate": 12,
+          "candidate_values": 0,
+          "reference_values": 12,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCPIPESEGMENT",
+          "qto_set": "Qto_PipeSegmentBaseQuantities",
+          "field": "OuterSurfaceArea",
+          "within_1pct": 12,
+          "candidate_values": 12,
+          "reference_values": 12,
+          "comparable_values": 12
+        },
+        {
+          "class": "IFCPLATE",
+          "qto_set": "Qto_PlateBaseQuantities",
+          "field": "NetVolume",
+          "within_1pct": 268,
+          "candidate_values": 268,
+          "reference_values": 269,
+          "comparable_values": 268,
+          "missing_candidate": 1
+        },
+        {
+          "class": "IFCPLATE",
+          "qto_set": "Qto_PlateBaseQuantities",
+          "field": "Width",
+          "within_1pct": 268,
+          "candidate_values": 268,
+          "reference_values": 268,
+          "comparable_values": 268
+        },
+        {
+          "class": "IFCRAILING",
+          "qto_set": "Qto_RailingBaseQuantities",
+          "field": "Length",
+          "missing_candidate": 35,
+          "candidate_values": 6,
+          "reference_values": 41,
+          "comparable_values": 6,
+          "within_1pct": 6
+        },
+        {
+          "class": "IFCRAMPFLIGHT",
+          "qto_set": "Qto_RampFlightBaseQuantities",
+          "field": "NetVolume",
+          "within_1pct": 1,
+          "candidate_values": 1,
+          "reference_values": 1,
+          "comparable_values": 1
+        },
+        {
+          "class": "IFCRAMPFLIGHT",
+          "qto_set": "Qto_RampFlightBaseQuantities",
+          "field": "Width",
+          "within_1pct": 1,
+          "candidate_values": 1,
+          "reference_values": 1,
+          "comparable_values": 1
+        },
+        {
+          "class": "IFCROOF",
+          "qto_set": "Qto_RoofBaseQuantities",
+          "field": "ProjectedArea",
+          "missing_candidate": 1,
+          "candidate_values": 0,
+          "reference_values": 1,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCSLAB",
+          "qto_set": "Qto_SlabBaseQuantities",
+          "field": "Depth",
+          "missing_candidate": 6,
+          "candidate_values": 35,
+          "reference_values": 41,
+          "comparable_values": 35,
+          "within_1pct": 35
+        },
+        {
+          "class": "IFCSLAB",
+          "qto_set": "Qto_SlabBaseQuantities",
+          "field": "GrossArea",
+          "within_1pct": 40,
+          "candidate_values": 40,
+          "reference_values": 41,
+          "comparable_values": 40,
+          "missing_candidate": 1
+        },
+        {
+          "class": "IFCSLAB",
+          "qto_set": "Qto_SlabBaseQuantities",
+          "field": "GrossVolume",
+          "missing_candidate": 6,
+          "candidate_values": 35,
+          "reference_values": 41,
+          "comparable_values": 35,
+          "within_1pct": 35
+        },
+        {
+          "class": "IFCSLAB",
+          "qto_set": "Qto_SlabBaseQuantities",
+          "field": "Length",
+          "missing_candidate": 26,
+          "candidate_values": 0,
+          "reference_values": 26,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCSLAB",
+          "qto_set": "Qto_SlabBaseQuantities",
+          "field": "NetVolume",
+          "within_1pct": 57,
+          "candidate_values": 57,
+          "reference_values": 58,
+          "comparable_values": 57,
+          "missing_candidate": 1
+        },
+        {
+          "class": "IFCSLAB",
+          "qto_set": "Qto_SlabBaseQuantities",
+          "field": "Perimeter",
+          "missing_candidate": 9,
+          "candidate_values": 9,
+          "reference_values": 18,
+          "comparable_values": 9,
+          "within_1pct": 9
+        },
+        {
+          "class": "IFCSLAB",
+          "qto_set": "Qto_SlabBaseQuantities",
+          "field": "Width",
+          "missing_candidate": 28,
+          "candidate_values": 5,
+          "reference_values": 33,
+          "comparable_values": 5,
+          "within_1pct": 5
+        },
+        {
+          "class": "IFCSPACE",
+          "qto_set": "Qto_SpaceBaseQuantities",
+          "field": "GrossVolume",
+          "missing_candidate": 103,
+          "candidate_values": 42,
+          "reference_values": 145,
+          "comparable_values": 42,
+          "within_1pct": 42
+        },
+        {
+          "class": "IFCSPACE",
+          "qto_set": "Qto_SpaceBaseQuantities",
+          "field": "Height",
+          "within_1pct": 261,
+          "candidate_values": 261,
+          "reference_values": 261,
+          "comparable_values": 261
+        },
+        {
+          "class": "IFCSPACE",
+          "qto_set": "Qto_SpaceBaseQuantities",
+          "field": "NetVolume",
+          "within_1pct": 274,
+          "candidate_values": 274,
+          "reference_values": 275,
+          "comparable_values": 274,
+          "missing_candidate": 1
+        },
+        {
+          "class": "IFCSTAIRFLIGHT",
+          "qto_set": "Qto_StairFlightBaseQuantities",
+          "field": "GrossVolume",
+          "missing_candidate": 1,
+          "candidate_values": 0,
+          "reference_values": 1,
+          "comparable_values": 0
+        },
+        {
+          "class": "IFCSTAIRFLIGHT",
+          "qto_set": "Qto_StairFlightBaseQuantities",
+          "field": "Length",
+          "within_1pct": 28,
+          "candidate_values": 28,
+          "reference_values": 31,
+          "comparable_values": 28,
+          "missing_candidate": 3
+        },
+        {
+          "class": "IFCSTAIRFLIGHT",
+          "qto_set": "Qto_StairFlightBaseQuantities",
+          "field": "NetVolume",
+          "within_1pct": 28,
+          "candidate_values": 28,
+          "reference_values": 31,
+          "comparable_values": 28,
+          "missing_candidate": 3
+        },
+        {
+          "class": "IFCWALL",
+          "qto_set": "Qto_WallBaseQuantities",
+          "field": "GrossFootprintArea",
+          "missing_candidate": 18,
+          "candidate_values": 62,
+          "reference_values": 80,
+          "comparable_values": 62,
+          "within_1pct": 62
+        },
+        {
+          "class": "IFCWALL",
+          "qto_set": "Qto_WallBaseQuantities",
+          "field": "GrossSideArea",
+          "missing_candidate": 116,
+          "candidate_values": 478,
+          "reference_values": 594,
+          "comparable_values": 478,
+          "within_1pct": 478
+        },
+        {
+          "class": "IFCWALL",
+          "qto_set": "Qto_WallBaseQuantities",
+          "field": "GrossVolume",
+          "missing_candidate": 116,
+          "candidate_values": 478,
+          "reference_values": 594,
+          "comparable_values": 478,
+          "within_1pct": 478
+        },
+        {
+          "class": "IFCWALL",
+          "qto_set": "Qto_WallBaseQuantities",
+          "field": "Height",
+          "missing_candidate": 114,
+          "candidate_values": 480,
+          "reference_values": 594,
+          "comparable_values": 480,
+          "within_1pct": 480
+        },
+        {
+          "class": "IFCWALL",
+          "qto_set": "Qto_WallBaseQuantities",
+          "field": "Length",
+          "missing_candidate": 476,
+          "candidate_values": 135,
+          "reference_values": 611,
+          "comparable_values": 135,
+          "within_1pct": 135
+        },
+        {
+          "class": "IFCWALL",
+          "qto_set": "Qto_WallBaseQuantities",
+          "field": "NetSideArea",
+          "missing_candidate": 116,
+          "candidate_values": 478,
+          "reference_values": 594,
+          "comparable_values": 478,
+          "within_1pct": 478
+        },
+        {
+          "class": "IFCWALL",
+          "qto_set": "Qto_WallBaseQuantities",
+          "field": "NetVolume",
+          "within_1pct": 583,
+          "candidate_values": 583,
+          "reference_values": 611,
+          "comparable_values": 583,
+          "missing_candidate": 28
+        },
+        {
+          "class": "IFCWALL",
+          "qto_set": "Qto_WallBaseQuantities",
+          "field": "Width",
+          "within_1pct": 611,
+          "candidate_values": 611,
+          "reference_values": 611,
+          "comparable_values": 611
+        },
+        {
+          "class": "IFCWINDOW",
+          "qto_set": "Qto_WindowBaseQuantities",
+          "field": "Area",
+          "within_1pct": 265,
+          "candidate_values": 265,
+          "reference_values": 265,
+          "comparable_values": 265
+        },
+        {
+          "class": "IFCWINDOW",
+          "qto_set": "Qto_WindowBaseQuantities",
+          "field": "Height",
+          "within_1pct": 265,
+          "candidate_values": 265,
+          "reference_values": 265,
+          "comparable_values": 265
+        },
+        {
+          "class": "IFCWINDOW",
+          "qto_set": "Qto_WindowBaseQuantities",
+          "field": "Width",
+          "within_1pct": 265,
+          "candidate_values": 265,
+          "reference_values": 265,
+          "comparable_values": 265
+        }
+      ],
+      "supplemental_review_methods": [
+        {
+          "method": "unvoided_native_room_prism_net_volume_consensus_review",
+          "status": "comparable",
+          "count": 95
+        },
+        {
+          "method": "unvoided_native_room_prism_net_volume_consensus_review",
+          "status": "count",
+          "count": 161
+        },
+        {
+          "method": "unvoided_native_room_prism_net_volume_consensus_review",
+          "status": "reference_unavailable",
+          "count": 66
+        },
+        {
+          "method": "unvoided_native_room_prism_net_volume_consensus_review",
+          "status": "within_1pct",
+          "count": 95
+        },
+        {
+          "method": "unvoided_native_room_prism_outline_area_review",
+          "status": "count",
+          "count": 483
+        },
+        {
+          "method": "unvoided_native_room_prism_outline_area_review",
+          "status": "reference_unavailable",
+          "count": 483
+        }
+      ],
+      "new_verification_by_method": {
+        "native_curved_tread_depth": {
+          "added": 1,
+          "reference_verified": 1
+        },
+        "native_curved_tread_gross_area": {
+          "added": 1,
+          "reference_verified": 1
+        },
+        "native_curved_tread_gross_volume": {
+          "added": 1,
+          "reference_verified": 1
+        },
+        "native_curved_tread_profile_perimeter": {
+          "added": 1,
+          "reference_verified": 1
+        },
+        "native_proxy_closed_planar_surface_with_held_volume": {
+          "added": 6,
+          "reference_verified": 6
+        },
+        "revit_2024_native_family_space_unvoided_circular_profile_gross_volume": {
+          "added": 42,
+          "reference_verified": 42
+        }
+      },
+      "fixture_pin": {
+        "rvt_sha256": "7c82e16e973b9751333a69d589b0378f60cf19193d7072c1d424a04a3c1290ce",
+        "rvt_bytes": 63111168,
+        "ifc_sha256": "f99b62ccadd9d625c64c4b68f89eda544ea8cac5986970d0a21473d9fcb3fd76",
+        "ifc_bytes": 81357305
+      }
+    }
+  },
+  "new_verification": {
+    "added": 82,
+    "reference_verified": 82
+  },
+  "2015_separate_tag_compatibility_audit": {
+    "scope": "Separate tag identity compatibility census; not a strict GUID acceptance score.",
+    "fixture": "BIMcollab example structural 2015 (KUBUS BV), locally fetched under upstream research/bimcollab-models.tsv pins; no redistribution license stated.",
+    "reference_notes": "Revit Architecture 2015 IFC2X3 Coordination View 2.0 export made before the later RVT save, processed by Solibri IFC Optimizer. No pre-optimizer reference exists. Upstream RE-198 and RE-208 document changed names and unrecoverable first character of stored IfcGUID. Differences must not all be attributed to parser. Element IDs are unique numeric tags; only IfcWallStandardCase to IfcWall normalized, no footing-to-slab conflation.",
+    "stable_default": {
+      "candidate_elements": 241,
+      "reference_elements": 241,
+      "candidate_invalid_tags": 0,
+      "reference_invalid_tags": 0,
+      "candidate_duplicate_tags": 0,
+      "reference_duplicate_tags": 0,
+      "candidate_only_tags": 0,
+      "reference_only_tags": 0,
+      "shared_numeric_tags": 241,
+      "guid_counts": {
+        "full_match": 0,
+        "suffix_match": 0
+      },
+      "class_counts": {
+        "exact_class": 111,
+        "equivalent_wall_class": 114,
+        "other_class_mismatch": 16
+      },
+      "incompatible_class_mismatches": {
+        "IfcSlab vs IfcFooting": 16
+      },
+      "quantity_counts": {
+        "exact_class": {
+          "outside_1pct": 249,
+          "missing_reference": 333,
+          "missing_candidate": 100,
+          "candidate_values": 626,
+          "reference_values": 393,
+          "comparable_values": 293,
+          "within_1pct": 44
+        },
+        "schema_equivalent_wall_class_only": {
+          "outside_1pct": 252,
+          "missing_reference": 333,
+          "missing_candidate": 582,
+          "candidate_values": 828,
+          "reference_values": 1077,
+          "comparable_values": 495,
+          "within_1pct": 243
+        }
+      }
+    },
+    "candidate_default": {
+      "candidate_elements": 241,
+      "reference_elements": 241,
+      "candidate_invalid_tags": 0,
+      "reference_invalid_tags": 0,
+      "candidate_duplicate_tags": 0,
+      "reference_duplicate_tags": 0,
+      "candidate_only_tags": 0,
+      "reference_only_tags": 0,
+      "shared_numeric_tags": 241,
+      "guid_counts": {
+        "full_match": 0,
+        "suffix_match": 0
+      },
+      "class_counts": {
+        "exact_class": 111,
+        "equivalent_wall_class": 114,
+        "other_class_mismatch": 16
+      },
+      "incompatible_class_mismatches": {
+        "IfcSlab vs IfcFooting": 16
+      },
+      "quantity_counts": {
+        "exact_class": {
+          "outside_1pct": 249,
+          "missing_reference": 333,
+          "missing_candidate": 100,
+          "candidate_values": 626,
+          "reference_values": 393,
+          "comparable_values": 293,
+          "within_1pct": 44
+        },
+        "schema_equivalent_wall_class_only": {
+          "outside_1pct": 252,
+          "missing_reference": 333,
+          "missing_candidate": 582,
+          "candidate_values": 828,
+          "reference_values": 1077,
+          "comparable_values": 495,
+          "within_1pct": 243
+        }
+      }
+    },
+    "candidate_recovery": {
+      "candidate_elements": 241,
+      "reference_elements": 241,
+      "candidate_invalid_tags": 0,
+      "reference_invalid_tags": 0,
+      "candidate_duplicate_tags": 0,
+      "reference_duplicate_tags": 0,
+      "candidate_only_tags": 0,
+      "reference_only_tags": 0,
+      "shared_numeric_tags": 241,
+      "guid_counts": {
+        "full_match": 0,
+        "suffix_match": 0
+      },
+      "class_counts": {
+        "exact_class": 111,
+        "equivalent_wall_class": 114,
+        "other_class_mismatch": 16
+      },
+      "incompatible_class_mismatches": {
+        "IfcSlab vs IfcFooting": 16
+      },
+      "quantity_counts": {
+        "exact_class": {
+          "outside_1pct": 249,
+          "missing_reference": 333,
+          "missing_candidate": 100,
+          "candidate_values": 626,
+          "reference_values": 393,
+          "comparable_values": 293,
+          "within_1pct": 44
+        },
+        "schema_equivalent_wall_class_only": {
+          "outside_1pct": 252,
+          "missing_reference": 333,
+          "missing_candidate": 582,
+          "candidate_values": 828,
+          "reference_values": 1077,
+          "comparable_values": 495,
+          "within_1pct": 243
+        }
+      }
+    }
+  }
+}

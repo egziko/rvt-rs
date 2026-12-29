@@ -8,10 +8,12 @@ import argparse
 import json
 import math
 
-from quantity_oracle import DIMENSIONS, finite_number, project_units, scale
+from quantity_oracle import DIMENSIONS, dimensional_qtos, finite_number, project_units, scale
 from room_prism_oracle import _room_body
 
 METHOD = "native_family_space_closed_circular_prism_mesh_volume"
+GROSS_METHOD = "revit_2024_native_family_space_unvoided_circular_profile_gross_volume"
+GROSS_KEY = ("Qto_SpaceBaseQuantities", "GrossVolume")
 
 
 def _radius_for_two_arcs(curve):
@@ -104,24 +106,44 @@ def audit(reference, report):
     spaces = {e.GlobalId: e for e in ref.by_type("IfcSpace")}
     with open(report, encoding="utf-8") as stream:
         rows = json.load(stream).get("recovered_quantities", [])
-    rows = [r for r in rows if r.get("method") == METHOD]
+    rows = [r for r in rows if r.get("method") in (METHOD, GROSS_METHOD)]
     verified = 0
+    gross_verified = 0
     worst = 0.0
+    gross_worst = 0.0
     failures = []
     seen = set()
     for row in rows:
         guid = row.get("ifc_global_id")
-        if guid in seen or row.get("field") != "NetVolume" or row.get("unit") != "m3":
-            failures.append({"guid": guid, "status": "invalid_candidate"})
+        gross = row["method"] == GROSS_METHOD
+        field = "GrossVolume" if gross else "NetVolume"
+        if (guid, field) in seen or row.get("field") != field or row.get("unit") != "m3":
+            failures.append({"guid": guid, "field": field, "status": "invalid_candidate"})
             continue
-        seen.add(guid)
+        seen.add((guid, field))
         reference_space = spaces.get(guid)
         exact = reference_circular_space_prism_volume(reference_space, units) if reference_space else None
         candidate = row.get("value")
         if exact is None or not finite_number(candidate) or candidate <= 0:
-            failures.append({"guid": guid, "status": "geometry_unavailable"})
+            failures.append({"guid": guid, "field": field, "status": "geometry_unavailable"})
             continue
         residual = abs(candidate / exact - 1.0)
+        # Gross must be explicitly present in the reference and agree with
+        # the independently measured, unvoided circle. Missing Qto is not
+        # accepted as proof of a reference-compatible GrossVolume convention.
+        if gross:
+            qtos, q_units, _ = dimensional_qtos(reference_space, units, reference=True)
+            held = qtos.get(GROSS_KEY)
+            if (q_units.get(GROSS_KEY) != "m3" or not finite_number(held)
+                    or held <= 0 or abs(held / exact - 1.0) > 0.0001):
+                failures.append({"guid": guid, "field": field, "status": "gross_reference_unproven"})
+                continue
+            gross_worst = max(gross_worst, residual)
+            if residual <= 0.0001:
+                gross_verified += 1
+            else:
+                failures.append({"guid": guid, "field": field, "status": "geometry_mismatch", "relative": residual})
+            continue
         worst = max(worst, residual)
         # The candidate's closed tessellated prism has a <=0.1% deficit gate;
         # the independent reference circle is exact. Do not relax to the
@@ -129,12 +151,17 @@ def audit(reference, report):
         if residual <= 0.001:
             verified += 1
         else:
-            failures.append({"guid": guid, "status": "geometry_mismatch", "relative": residual})
+            failures.append({"guid": guid, "field": field, "status": "geometry_mismatch", "relative": residual})
     return {
         "candidate_fields": len(rows),
-        "geometry_verified": verified,
-        "worst_relative_error": worst,
+        "geometry_verified": verified + gross_verified,
+        "net_geometry_verified": verified,
+        "gross_geometry_and_reference_verified": gross_verified,
+        "worst_relative_error": max(worst, gross_worst),
+        "worst_net_relative_error": worst,
+        "worst_gross_relative_error": gross_worst,
         "verification_tolerance": 0.001,
+        "gross_verification_tolerance": 0.0001,
         "failures": failures,
     }
 
