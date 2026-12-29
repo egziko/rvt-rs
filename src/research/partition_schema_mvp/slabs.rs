@@ -571,45 +571,71 @@ fn solve_sketch_plan_profiles(
                 };
                 let line = lines.get(id).and_then(|line| {
                     let (a, b) = (line.start(), line.end());
-                    (inside(a) && inside(b) && (a[2] - b[2]).abs() <= eps)
-                        .then(|| vec![[a[0], a[1], b[0], b[1]]])
+                    (inside(a) && inside(b) && (a[2] - b[2]).abs() <= eps).then(|| {
+                        (
+                            vec![[a[0], a[1], b[0], b[1]]],
+                            (a[0] - b[0]).hypot(a[1] - b[1]),
+                            a[2],
+                        )
+                    })
                 });
                 let arc = arcs.get(id).and_then(|arc| {
                     let points = erpp::arc_points(arc)?;
                     let flat = arc.x_axis[2].abs() <= eps && arc.y_axis[2].abs() <= eps;
                     (flat && points.iter().all(|&p| inside(p))).then(|| {
-                        points
-                            .windows(2)
-                            .map(|pair| [pair[0][0], pair[0][1], pair[1][0], pair[1][1]])
-                            .collect::<Vec<_>>()
+                        (
+                            points
+                                .windows(2)
+                                .map(|pair| [pair[0][0], pair[0][1], pair[1][0], pair[1][1]])
+                                .collect::<Vec<_>>(),
+                            arc.radius * (arc.end_angle - arc.start_angle),
+                            arc.centre[2],
+                        )
                     })
                 });
                 match (line, arc) {
-                    (Some(chords), None) => Some((*id, chords, false)),
-                    (None, Some(chords)) => Some((*id, chords, true)),
+                    (Some((chords, length, z)), None) => Some((*id, chords, false, length, z)),
+                    (None, Some((chords, length, z))) => Some((*id, chords, true, length, z)),
                     _ => None,
                 }
             })
-            .collect::<Option<Vec<(u32, Vec<[f64; 4]>, bool)>>>()
+            .collect::<Option<Vec<(u32, Vec<[f64; 4]>, bool, f64, f64)>>>()
             .map(|curves| {
-                let has_arc = curves.iter().any(|(_, _, arc)| *arc);
+                let has_arc = curves.iter().any(|(_, _, arc, _, _)| *arc);
+                let exact_perimeter = curves
+                    .iter()
+                    .map(|(_, _, _, length, _)| *length)
+                    .sum::<f64>();
+                let level = curves.first().is_some_and(|first| {
+                    curves
+                        .iter()
+                        .all(|(_, _, _, _, z)| (*z - first.4).abs() <= eps)
+                });
                 // RE-151: each line's first chord is an edge of its loop.
                 let points = curves
                     .iter()
-                    .filter_map(|(id, chords, arc)| {
+                    .filter_map(|(id, chords, arc, _, _)| {
                         let c = chords.first()?;
                         Some((*id, ((c[0] + c[2]) / 2.0, (c[1] + c[3]) / 2.0), !*arc))
                     })
                     .collect();
                 let chords: Vec<[f64; 4]> = curves
                     .into_iter()
-                    .flat_map(|(_, chords, _)| chords)
+                    .flat_map(|(_, chords, _, _, _)| chords)
                     .collect();
-                (chords, has_arc, points)
+                (chords, has_arc, points, exact_perimeter, level)
             });
-        let Some((mut profile, has_arc, points)) = exact.and_then(|(chords, has_arc, points)| {
-            Some((erpp::plan_profile_from_lines(&chords)?, has_arc, points))
-        }) else {
+        let Some((mut profile, has_arc, points, exact_perimeter, level)) =
+            exact.and_then(|(chords, has_arc, points, exact_perimeter, level)| {
+                Some((
+                    erpp::plan_profile_from_lines(&chords)?,
+                    has_arc,
+                    points,
+                    exact_perimeter,
+                    level,
+                ))
+            })
+        else {
             continue;
         };
         // RE-96: an outline with an arc spans the element's own record box,
@@ -618,6 +644,19 @@ fn solve_sketch_plan_profiles(
             erpp::tag_voids(&mut profile, &points, &erpp::StoredEnds::new());
             if !profile.void_openings.is_empty() {
                 evidence.void_lines.insert(owner, points);
+            }
+            // The accepted profile consumes every chord. Only one outer
+            // loop with no voids or separate pieces has an unambiguous
+            // analytic perimeter. Keep this independently of the exported
+            // chordal polygon so its arcs are never measured as chords.
+            if has_arc
+                && level
+                && profile.pieces.is_empty()
+                && profile.inner_xy.is_empty()
+                && rf.quantity_recovery_enabled()
+                && let Some(value) = curved_sketch_measurement(&profile.outer_xy, exact_perimeter)
+            {
+                rf.remember_curved_sketch_measure(owner, value);
             }
             profile.segment_ids = segments.keys().copied().collect();
             if recording {
@@ -687,10 +726,70 @@ pub(super) fn current_sketch_records(
     (kept, current_lines)
 }
 
+/// Cross-check the exact curve length against the accepted chordal loop.
+/// The loop's geometry is not used as the perimeter itself.
+fn curved_sketch_measurement(points: &[(f64, f64)], exact: f64) -> Option<[f64; 3]> {
+    if !(3..=2048).contains(&points.len()) || !exact.is_finite() || exact <= 0.0 {
+        return None;
+    }
+    // Reject self intersections (a chord crossing or touching a nonadjacent
+    // edge). The original display solve is deliberately untouched.
+    let cross = |a: (f64, f64), b: (f64, f64), c: (f64, f64)| {
+        (b.0 - a.0) * (c.1 - a.1) - (b.1 - a.1) * (c.0 - a.0)
+    };
+    let on_segment = |a: (f64, f64), b: (f64, f64), c: (f64, f64)| {
+        c.0 >= a.0.min(b.0) && c.0 <= a.0.max(b.0) && c.1 >= a.1.min(b.1) && c.1 <= a.1.max(b.1)
+    };
+    let n = points.len();
+    for i in 0..n {
+        let (a, b) = (points[i], points[(i + 1) % n]);
+        for j in i + 2..n {
+            if i == 0 && j == n - 1 {
+                continue;
+            }
+            let (c, d) = (points[j], points[(j + 1) % n]);
+            let (u, v, w, z) = (
+                cross(a, b, c),
+                cross(a, b, d),
+                cross(c, d, a),
+                cross(c, d, b),
+            );
+            if ![u, v, w, z].iter().all(|v| v.is_finite())
+                || (u == 0.0 && on_segment(a, b, c))
+                || (v == 0.0 && on_segment(a, b, d))
+                || (w == 0.0 && on_segment(c, d, a))
+                || (z == 0.0 && on_segment(c, d, b))
+                || ((u > 0.0) != (v > 0.0) && (w > 0.0) != (z > 0.0))
+            {
+                return None;
+            }
+        }
+    }
+    let (x0, y0) = points[0];
+    let mut area = 0.0;
+    let mut chords = 0.0;
+    for (i, &(x, y)) in points.iter().enumerate() {
+        let (u, v) = points[(i + 1) % points.len()];
+        let length = (x - u).hypot(y - v);
+        if !length.is_finite() || length <= 1e-6 {
+            return None;
+        }
+        area += (x - x0) * (v - y0) - (u - x0) * (y - y0);
+        chords += length;
+    }
+    area = area.abs() / 2.0;
+    (area.is_finite()
+        && area > 0.0
+        && chords.is_finite()
+        && exact >= chords - 1e-6
+        && exact - chords <= 0.01 * exact)
+        .then_some([exact, area, chords])
+}
+
 /// A sketch read from its lines' exact ends: the chords, whether any is an
 /// arc's, and each line's ElementId with a point on its edge and whether it
 /// is straight (RE-151, RE-339).
-pub(super) type ExactSketch = (Vec<[f64; 4]>, bool, Vec<(u32, (f64, f64), bool)>);
+pub(super) type ExactSketch = (Vec<[f64; 4]>, bool, Vec<(u32, (f64, f64), bool)>, f64, bool);
 
 /// One curve of a shaft's sketch as chords, and whether it is a straight
 /// line (RE-100).

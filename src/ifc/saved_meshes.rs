@@ -1175,6 +1175,11 @@ fn attach_impl(
     let mullion_axes = rf.mullion_axes();
     // RE-404: the end faces each curtain mullion's solid keeps, by ElementId.
     let kept_ends = rf.mullion_kept_ends();
+    // Separate RE-650 inference: the regular member list and its quantities
+    // stay unchanged; only an opt-in alternate set contributes candidates.
+    let recovery_axes = rf.mullion_surface_recovery_axes();
+    let recovery_ends = rf.mullion_surface_recovery_ends();
+    let mut recovery_members: Vec<MemberMesh> = Vec::new();
     // RE-423: what each beam's mesh gives of its base quantities.
     let mut beams: Vec<(usize, BeamQuantities)> = Vec::new();
     // #1839: how far each beam drawn along its line has to move its ends to be
@@ -1325,6 +1330,17 @@ fn attach_impl(
                 let based = !no_base_join.contains(&element.identity.element_id);
                 if let Some(found) = wall_mesh_quantities(primitives, &frame, boxes, based) {
                     wall_quantities.push((*index, found, layers));
+                } else if matches!(release, 2024 | 2025)
+                    && layers.is_some()
+                    && partial_refusal(&element.meshes, strict).is_none()
+                    && let Some(evidence) = model.native_wall_quantity_evidence.as_mut()
+                    && let Some(id) = id
+                    && let Some(volume) =
+                        super::mesh_wall_quantities::bounded_wall_mesh_volume(primitives)
+                {
+                    let mut values = [0.0; 9];
+                    values[8] = volume;
+                    evidence.insert(id, values);
                 }
                 let opened = opened_walls.contains(index) && !from_mesh;
                 let read = one_layer
@@ -1608,42 +1624,66 @@ fn attach_impl(
             Some(&element.identity.element_id.to_string()),
             &framing_members,
         );
+        let measure_member = |axis: [f64; 3], kept| {
+            let turn = (*rotation_radians).unwrap_or(0.0);
+            let (sin, cos) = (-turn).sin_cos();
+            let local = [
+                axis[0] * cos - axis[1] * sin,
+                axis[0] * sin + axis[1] * cos,
+                axis[2],
+            ];
+            let prism = prism_along(&vertices, &triangles, local)?;
+            // The end faces' centres in the model's frame, where mullions
+            // are compared with one another.
+            let (sin, cos) = turn.sin_cos();
+            let world = |p: [f64; 3]| {
+                [
+                    origin[0] + p[0] * cos - p[1] * sin,
+                    origin[1] + p[0] * sin + p[1] * cos,
+                    origin[2] + p[2],
+                ]
+            };
+            let placed = Placed {
+                axis,
+                ends: prism.ends.map(|end| world(end.centre)),
+                areas: prism.ends.map(|end| end.area),
+            };
+            Some(MemberMesh {
+                index: *index,
+                kept,
+                prism,
+                placed,
+            })
+        };
         let member = volume
             .filter(|_| ifc_type.eq_ignore_ascii_case("IFCMEMBER") && framing.is_none())
             .and_then(|_| {
                 let id = u32::try_from(element.identity.element_id).ok()?;
                 let axis = *mullion_axes.as_deref()?.get(&id)?;
-                let turn = (*rotation_radians).unwrap_or(0.0);
-                let (sin, cos) = (-turn).sin_cos();
-                let local = [
-                    axis[0] * cos - axis[1] * sin,
-                    axis[0] * sin + axis[1] * cos,
-                    axis[2],
-                ];
-                let prism = prism_along(&vertices, &triangles, local)?;
-                // The end faces' centres in the model's frame, where mullions
-                // are compared with one another.
-                let (sin, cos) = turn.sin_cos();
-                let world = |p: [f64; 3]| {
-                    [
-                        origin[0] + p[0] * cos - p[1] * sin,
-                        origin[1] + p[0] * sin + p[1] * cos,
-                        origin[2] + p[2],
-                    ]
-                };
-                let placed = Placed {
-                    axis,
-                    ends: prism.ends.map(|end| world(end.centre)),
-                    areas: prism.ends.map(|end| end.area),
-                };
                 let kept = kept_ends.as_deref().and_then(|kept| kept.get(&id).copied());
-                Some(MemberMesh {
-                    index: *index,
-                    kept,
-                    prism,
-                    placed,
-                })
+                measure_member(axis, kept)
             });
+        if let Some(alternative) = recovery_ends.as_deref()
+            && let Ok(id) = u32::try_from(element.identity.element_id)
+        {
+            let kept = alternative.get(&id).copied();
+            // Every regular prism remains in the partner search, including
+            // those whose own kept-end count is unread. Newly solved axes
+            // contribute their prisms too, not their box surfaces.
+            let candidate = if let Some(member) = &member {
+                Some(MemberMesh {
+                    kept,
+                    ..member.clone()
+                })
+            } else {
+                volume
+                    .filter(|_| ifc_type.eq_ignore_ascii_case("IFCMEMBER") && framing.is_none())
+                    .and_then(|_| measure_member(*recovery_axes.as_deref()?.get(&id)?, kept))
+            };
+            if let Some(candidate) = candidate {
+                recovery_members.push(candidate);
+            }
+        }
         // RE-423: a beam's mesh, where it is a closed solid of flat faces, as
         // the prism Revit's export extrudes its profile into.
         let beam = volume
@@ -1806,6 +1846,13 @@ fn attach_impl(
     let moved = add_mesh_volumes(model, &volumes, &members);
     follow_mesh_span(model, &moved);
     add_mullion_surface_areas(model, &members);
+    if !recovery_members.is_empty() {
+        rf.remember_mullion_surface_recovery_areas(mullion_surface_recovery_candidates(
+            model,
+            &recovery_members,
+            &volumes,
+        ));
+    }
     add_beam_quantities(model, &mut beams);
     move_ends(model, &beam_ends);
     add_column_quantities(model, &mut columns);
@@ -2469,6 +2516,7 @@ fn follow_mesh_over_box(
 
 /// A curtain mullion drawn from its saved mesh, closed and of flat faces, read as
 /// a prism along its own axis (RE-418, RE-404).
+#[derive(Clone)]
 struct MemberMesh {
     /// The mullion's index into the entities.
     index: usize,
@@ -2479,6 +2527,48 @@ struct MemberMesh {
     prism: Prism,
     /// Where its two end faces are, in the model's frame.
     placed: Placed,
+}
+
+/// RE-650 kept-end candidates measured on actual complete native meshes.
+pub(super) fn native_mullion_surface_proposals(
+    rf: &crate::RevitFile,
+    model: &IfcModel,
+) -> Vec<(usize, f64)> {
+    let areas = rf.mullion_surface_recovery_areas();
+    if areas.is_empty() || model.global_ids.revit_version != Some(2024) {
+        return Vec::new();
+    }
+    model
+        .entities
+        .iter()
+        .enumerate()
+        .filter_map(|(index, entity)| {
+            let IfcEntity::BuildingElement {
+                ifc_type,
+                predefined_type: Some(predefined),
+                type_guid: Some(tag),
+                property_set: Some(set),
+                solid_shape: Some(SolidShape::TriangulatedFaceSet { .. }),
+                representation_map_index: None,
+                ..
+            } = entity
+            else {
+                return None;
+            };
+            if !ifc_type.eq_ignore_ascii_case("IFCMEMBER")
+                || predefined != "MULLION"
+                || !set.properties.iter().any(|property| {
+                    property.name == "BodySource"
+                        && matches!(&property.value, PropertyValue::Text(source)
+                        if source == SAVED_MESH_BODY_SOURCE)
+                })
+                || model.body_pieces.contains_key(&index)
+            {
+                return None;
+            }
+            Some((index, *areas.get(&tag.parse::<u32>().ok()?)?))
+        })
+        .collect()
 }
 
 /// Native saved-graphics cross-section recovery candidates. A CurtainWallMullion
@@ -2771,6 +2861,89 @@ fn add_mullion_surface_areas(model: &mut IfcModel, members: &[MemberMesh]) {
             value: PropertyValue::AreaSquareFeet(area),
         });
     }
+}
+
+/// Alternative kept-end inference with the same cross-wall partner guard
+/// as the regular writer. Keep only missing Qto candidates and corroborate the
+/// actual closed-mesh volume against the held native NetVolume. No model
+/// mutation happens here. All ordinary member values have already been added.
+fn mullion_surface_recovery_candidates(
+    model: &IfcModel,
+    members: &[MemberMesh],
+    volumes: &[(usize, f64)],
+) -> BTreeMap<u32, f64> {
+    let mut held = BTreeMap::<usize, Vec<&PropertySet>>::new();
+    for entity in &model.entities {
+        if let IfcEntity::ElementPropertySet { element, set } = entity
+            && set.name == "Qto_MemberBaseQuantities"
+        {
+            held.entry(*element).or_default().push(set);
+        }
+    }
+    let mut mesh_volumes = BTreeMap::<usize, Option<f64>>::new();
+    for &(index, volume) in volumes {
+        mesh_volumes
+            .entry(index)
+            .and_modify(|v| *v = None)
+            .or_insert(Some(volume));
+    }
+    let placed: Vec<Placed> = members.iter().map(|member| member.placed).collect();
+    let partners = partner_ends(&placed);
+    let mut found = BTreeMap::new();
+    let mut ambiguous = BTreeSet::new();
+    for (member, partners) in members.iter().zip(partners) {
+        let Some(ends) = member.kept else {
+            continue;
+        };
+        let Some([set]) = held.get(&member.index).map(Vec::as_slice) else {
+            continue;
+        };
+        if has_property(set, "NetSurfaceArea") {
+            continue;
+        }
+        let Some(Some(measured)) = mesh_volumes.get(&member.index) else {
+            continue;
+        };
+        let mut rows = set.properties.iter().filter(|p| p.name == "NetVolume");
+        let Some(Property {
+            value: PropertyValue::VolumeCubicFeet(volume),
+            ..
+        }) = rows.next()
+        else {
+            continue;
+        };
+        if rows.next().is_some()
+            || !measured.is_finite()
+            || *measured <= 0.0
+            || !volume.is_finite()
+            || *volume <= 0.0
+            || (volume - measured).abs() > 0.005 * volume.min(*measured)
+        {
+            continue;
+        }
+        let missed = partners_the_boxes_missed(&member.placed, partners, ends.partnered);
+        if missed > usize::from(2 - ends.kept.min(2)) {
+            continue;
+        }
+        let Some(area) = mullion_surface_area(&member.prism, ends.kept) else {
+            continue;
+        };
+        let Some(IfcEntity::BuildingElement {
+            type_guid: Some(tag),
+            ..
+        }) = model.entities.get(member.index)
+        else {
+            continue;
+        };
+        let Ok(id) = tag.parse::<u32>() else {
+            continue;
+        };
+        if found.insert(id, area).is_some() {
+            ambiguous.insert(id);
+        }
+    }
+    found.retain(|id, _| !ambiguous.contains(id));
+    found
 }
 
 /// What the saved mesh of a beam drawn along its line gives of its base
@@ -3313,22 +3486,22 @@ fn add_wall_quantities(
         } else {
             None
         };
-        // Keep a native mesh witness independently of whichever representation the
-        // writer will emit. RE-388 measures this exact closed-mesh height. Only
-        // retain the full side-area gate on the measured Revit 2024/2025 formats.
+        // Preserve the M5 full-Qto witness unchanged. In recovery mode
+        // also cache RE-601's one-layer plan extent corroborated by the
+        // complete native solid; this is not a generic record-box length.
         if matches!(model.global_ids.revit_version, Some(2024 | 2025))
-            && let Some(sides) = sides
-            && let Some(gross) = sides.gross
+            && model.native_wall_quantity_evidence.is_some()
             && let Some(IfcEntity::BuildingElement {
                 type_guid: Some(tag),
                 ..
             }) = model.entities.get(*index)
             && let Ok(id) = tag.parse::<u32>()
-            && let Some(evidence) = model.native_wall_quantity_evidence.as_mut()
         {
-            evidence.insert(
-                id,
-                [
+            let mut values = [0.0; 9];
+            if let Some(sides) = sides
+                && let Some(gross) = sides.gross
+            {
+                values[..7].copy_from_slice(&[
                     quantities.height_feet,
                     quantities.net_volume,
                     sides.net,
@@ -3336,8 +3509,27 @@ fn add_wall_quantities(
                     quantities.plan_feet[0],
                     quantities.plan_feet[1],
                     quantities.plan_area,
-                ],
-            );
+                ]);
+            }
+            if one_layer
+                && !quantities.sloped_and_mitred
+                && let Some(IfcEntity::ElementPropertySet { set, .. }) =
+                    model.entities.get(position)
+                && let Some(width) =
+                    set.properties
+                        .iter()
+                        .find_map(|p| match (&p.value, p.name.as_str()) {
+                            (PropertyValue::PositiveLengthFeet(width), "Width") => Some(*width),
+                            _ => None,
+                        })
+                && let Some(length) = confirmed_plan_length(model, *index, quantities, width)
+            {
+                values[1] = quantities.net_volume;
+                values[7] = length;
+            }
+            if let Some(evidence) = model.native_wall_quantity_evidence.as_mut() {
+                evidence.insert(id, values);
+            }
         }
         let body_height = box_heights
             .get(index)
@@ -3457,6 +3649,46 @@ fn confirmed_plan_area(model: &IfcModel, index: usize, mesh: &WallMeshQuantities
             .zip(&mesh.plan_feet)
             .all(|(side, mesh)| (side - mesh).abs() <= PLAN_AGREES_FEET);
     (rectangle && agrees).then_some(area)
+}
+
+/// RE-601: one-layer wall plan extents along its own axes, including
+/// mitres, only where both independently measured mesh extents confirm the
+/// decoded plan. Opposite side must be the actual type width.
+fn confirmed_plan_length(
+    model: &IfcModel,
+    index: usize,
+    mesh: &WallMeshQuantities,
+    width: f64,
+) -> Option<f64> {
+    let IfcEntity::BuildingElement {
+        extrusion: Some(body),
+        ..
+    } = model.entities.get(index)?
+    else {
+        return None;
+    };
+    let (ring, _) = extrusion_rings(body)?;
+    let range = |axis: fn(&(f64, f64)) -> f64| {
+        let (low, high) = ring
+            .iter()
+            .map(axis)
+            .fold((f64::INFINITY, f64::NEG_INFINITY), |(low, high), at| {
+                (low.min(at), high.max(at))
+            });
+        high - low
+    };
+    let [a, b] = [range(|p| p.0), range(|p| p.1)];
+    if ![a, b, width].into_iter().all(|v| v.is_finite() && v > 0.0)
+        || (a - mesh.plan_feet[0]).abs() > PLAN_AGREES_FEET
+        || (b - mesh.plan_feet[1]).abs() > PLAN_AGREES_FEET
+    {
+        return None;
+    }
+    if (b - width).abs() <= PLAN_AGREES_FEET {
+        Some(a)
+    } else {
+        ((a - width).abs() <= PLAN_AGREES_FEET).then_some(b)
+    }
 }
 
 /// Give each curtain panel of `widths` (an index into the entities and the

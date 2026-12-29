@@ -81,6 +81,7 @@
 use crate::Result;
 
 pub mod bimcollect_colors;
+mod bimcollect_covering_recovery;
 mod bimcollect_opening_slab_recovery;
 mod bimcollect_panel_door_recovery;
 mod bimcollect_quantity_recovery;
@@ -296,10 +297,12 @@ pub struct IfcModel {
     #[serde(default, skip_serializing_if = "std::collections::BTreeMap::is_empty")]
     pub wall_profile_height_checks: std::collections::BTreeMap<String, usize>,
     /// Transient native wall mesh evidence for opt-in missing-only recovery:
-    /// height, net volume, net/gross side areas, plan length/width/area (feet).
+    /// height, net volume, net/gross side areas, plan length/width/area (feet),
+    /// RE-601 confirmed plan length and bounded-gap net volume (feet). Zero
+    /// is a sentinel for unavailable evidence; all physical values are positive.
     /// Not serialized or written into the normal IFC or diagnostics.
     #[serde(skip)]
-    pub native_wall_quantity_evidence: Option<std::collections::BTreeMap<u32, [f64; 7]>>,
+    pub native_wall_quantity_evidence: Option<std::collections::BTreeMap<u32, [f64; 9]>>,
     /// The joins between two connectors that the writer leaves out because a
     /// connector of either end is named with two partners that the two sides'
     /// lists do not settle, by why (RE-371, #1524): the partner both sides

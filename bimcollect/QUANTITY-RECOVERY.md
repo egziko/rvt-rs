@@ -37,11 +37,16 @@ Methods enabled in this opt-in recovery path:
   corroborated by one of those curves within 0.5%; closed native saved-wall
   height with full held wall area/volume agreement; one-layer native
   rectangular plan dimensions independently checked against held footprint
-  and type width. No arbitrary choice
+  and type width. Confirmed one-layer lengths and complete planar shells
+  with mathematically bounded tiny mesh-gap volume are admitted separately.
+  No arbitrary choice
   between location and join trimmed length.
 - Native stair support-to-host-run direction and closed saved right-prism
   section, exterior/full surface and volume; explicit host direction, not
-  an arbitrarily chosen mesh axis.
+  an arbitrarily chosen mesh axis. A separate opt-in native mullion
+  kept-end inference for near-singular record boxes measures only
+  corroborated closed saved body surface, respecting joins; it never
+  changes the regular axis/geometry path.
 - Corroborated Revit 2024/25 native nominal door/window dimensions; same-record
   rectangular area with source-identity/held quantity consistency. For rebated
   frames, measure the actual smaller insertion face with opposing planar cap
@@ -55,13 +60,27 @@ Methods enabled in this opt-in recovery path:
   SI, not copied from the documented unscaled reference. A square plan
   has an orientation-independent side length. Exact native rectangular
   landing profiles and closed prisms can yield perimeter, depth, gross area
-  and gross volume without assuming arbitrary plan axis orientation.
+  and gross volume without assuming arbitrary plan axis orientation. Exact
+  native arc-length sketch memo is corroborated against the body, including
+  a closed native constant-depth roof mesh. Interior holes must have
+  one-to-one explicit through-depth openings and stay interior; measure
+  only the actual outer floor perimeter.
 - Revit 2024 covering Width from placed native material layers or exact
-  native wall compound-type thickness; Revit 2025 room floor/ceiling areas
+  native wall compound-type thickness; one visible folded ceiling root
+  requires proof of every native layer-depth body piece; square closed
+  roofing-family footprints require matching held measured area.
+  Revit 2025 room floor/ceiling areas
   from corroborated unvoided prisms; independently closed native room
-  solid net volume when available. Gross room volume remains review-only.
+  solid net volume when available. Native floor outline and bounded tiny-gap
+  saved body corroborate complex room volumes. Closed circular family-space
+  volumes are measured tessellated solids with independently corroborated
+  analytic circular section error within 0.1%. Legacy stored room prism
+  height and volume are recovered only from matching actual native graph
+  and body evidence. Gross room volume remains review-only.
 - Single straight native level railing sketch corroborated by a full-length
   closed horizontal saved body prism, not a sloping stair path or a box.
+  Contiguous exact collinear sketch lines may be joined only under the
+  same strict geometric gate; tested but no further railing quantities yet.
 - Review-only exact placed layer thickness and unvoided native room-prism
   volume and areas, validated against the already measured NetVolume.
   Exporter-specific quantities remain review targets unless an explicit,
@@ -82,7 +101,12 @@ RE-235 additionally documents some floor Perimeter values being stored
 as raw feet even though the IFC project length unit is millimetres. We
 identify a defect only on the exact exporter and subtype when the independent
 reference body outline perimeter equals the normalized value multiplied by
-304.8. A normal SI perimeter is not excluded.
+304.8. A normal SI perimeter is not excluded. When the reference includes
+through-hole perimeter or repeated layer pieces, the oracle proves that
+exact total for identifying the defect, but outputs physical outer boundary
+only after independent same-geometry proof. The 2020 same-save room control
+has a separately proved 1000× GrossVolume unit defect; use actual prismatic
+reference geometry to verify NetVolume instead.
 
 ## Regression
 
@@ -91,6 +115,7 @@ python bimcollect/verify_takeoff.py prior.ifc model.ifc revit-reference.ifc quan
 python bimcollect/verify_recovery_geometry.py prior.ifc model.ifc
 python bimcollect/verify_recovery_extension.py previous-opt-in.ifc model.ifc previous.json quantities.json
 python bimcollect/rebated_frame_oracle.py revit-reference.ifc quantities.json
+python bimcollect/circular_space_oracle.py revit-reference.ifc quantities.json
 ```
 
 The first checks all existing quantities exactly, declares every new quantity
@@ -102,4 +127,4 @@ relationship graphs, independent of STEP entity numbering. The third guards
 all previous opt-in values and evidence (including promotion of the same
 review-only measurement). The optional fourth audit independently measures
 rebated insertion faces in the original reference IFC. See the measured
-[recovery results](benchmark-results/M5-RECOVERY-RESULTS.md).
+[recovery results](benchmark-results/M6-RECOVERY-RESULTS.md).

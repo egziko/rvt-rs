@@ -149,3 +149,36 @@ def reference_room_prism_area(element, default_units):
         return result if math.isfinite(result) and result > 0 else None
     except (AttributeError, TypeError, ValueError, OverflowError, RuntimeError):
         return None
+
+
+def reference_room_prism_depth(element, default_units):
+    """Depth of the actual single horizontal reference body in metres.
+
+    This is not in general the native room Height: the M6 legacy method
+    independently requires that the native RoomElem height matches its
+    exact prism depth before offering a Height quantity.
+    """
+    if element.is_a() != "IfcSpace":
+        return None
+    try:
+        factor = scale(default_units.get("LENGTHUNIT"), DIMENSIONS["IfcQuantityLength"])
+        body = _room_body(element)
+        if factor is None or body is None:
+            return None
+        # Require the same strict unvoided profile proof as the area oracle.
+        if reference_room_prism_area(element, default_units) is None:
+            return None
+        result = body.Depth * factor
+        return result if math.isfinite(result) and result > 0 else None
+    except (AttributeError, TypeError, ValueError, OverflowError, RuntimeError):
+        return None
+
+
+def reference_room_prism_volume(element, default_units):
+    """Actual reference body volume in m³, without consulting GrossVolume."""
+    area = reference_room_prism_area(element, default_units)
+    depth = reference_room_prism_depth(element, default_units)
+    if area is None or depth is None:
+        return None
+    value = area * depth
+    return value if math.isfinite(value) and value > 0 else None

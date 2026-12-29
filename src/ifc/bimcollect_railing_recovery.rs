@@ -1,7 +1,7 @@
 //! A conservative missing-only railing path measurement (RE-254).
 //! A sketch is normally only the plan projection: it is not the length
-//! along a stair, ramp or sloping host. Only a single line on a native
-//! level, corroborated by a full-length square-ended horizontal prism
+//! along a stair, ramp or sloping host. Only a straight line or a contiguous collinear
+//! chain on a native level, corroborated by a full-length square-ended horizontal prism
 //! in the saved physical body, is accepted here.
 
 use super::{
@@ -63,10 +63,62 @@ fn line(fields: &Fv) -> Option<Line> {
     })
 }
 
+/// Merge a native sketch only if every member is a horizontal line on one
+/// axis at one elevation. Reversed segments are fine, but overlapping,
+/// duplicate, discontinuous or cornered intervals cannot prove a length.
+fn collinear_chain(lines: &[Line]) -> Option<Line> {
+    let first = *lines.first()?;
+    if lines.len() == 1 {
+        return Some(first); // identical to M5, including provenance and rounding
+    }
+    if lines.len() > 256 {
+        return None;
+    }
+    const JOIN: f64 = 1e-6; // feet; native coordinate agreement, not a gap estimate
+    let point_at = |t: f64| std::array::from_fn(|j| first.start[j] + first.axis[j] * t);
+    let project = |p: [f64; 3]| {
+        let delta = std::array::from_fn(|j| p[j] - first.start[j]);
+        let t = dot(delta, first.axis);
+        let q: [f64; 3] = point_at(t);
+        (t.is_finite() && (0..3).all(|j| (p[j] - q[j]).abs() <= JOIN)).then_some(t)
+    };
+    let mut intervals = Vec::with_capacity(lines.len());
+    for line in lines {
+        if (dot(line.axis, first.axis).abs() - 1.0).abs() > JOIN {
+            return None;
+        }
+        let (a, b) = (project(line.start)?, project(line.end)?);
+        let (lo, hi) = (a.min(b), a.max(b));
+        if hi - lo <= AGREE || ((hi - lo) - line.length).abs() > JOIN {
+            return None;
+        }
+        intervals.push((lo, hi));
+    }
+    intervals.sort_by(|a, b| a.0.total_cmp(&b.0));
+    let (low, mut high) = intervals[0];
+    for &(lo, hi) in &intervals[1..] {
+        if (lo - high).abs() > JOIN || hi <= high {
+            return None;
+        }
+        high = hi;
+    }
+    let length = high - low;
+    let (start, end): ([f64; 3], [f64; 3]) = (point_at(low), point_at(high));
+    if !length.is_finite() || length <= AGREE || !start.into_iter().chain(end).all(f64::is_finite) {
+        return None;
+    }
+    Some(Line {
+        start,
+        end,
+        axis: first.axis,
+        length,
+    })
+}
+
 fn straight_level_paths(
     rf: &mut RevitFile,
     ids: &BTreeSet<u64>,
-) -> anyhow::Result<BTreeMap<u64, Line>> {
+) -> anyhow::Result<BTreeMap<u64, (Line, bool)>> {
     let mut sketch_of = BTreeMap::<u64, u64>::new();
     let mut duplicate = BTreeSet::new();
     extract_graphs(
@@ -133,21 +185,22 @@ fn straight_level_paths(
                 return Ok(());
             };
             // Same graph curve census as native_stairs::railing_records.
-            // Other curve kinds, multiple lines or an unread/empty sketch
-            // are not a single-line path.
-            let mut curves = graph.objects.iter().filter(|o| {
+            // Other curve kinds, non-collinear or discontinuous lines,
+            // and unread/empty sketches are not a straight path.
+            let curves = graph.objects.iter().filter(|o| {
                 let n = o.class_name.as_str();
                 n.starts_with('G')
                     && (n.contains("Line") || n.contains("Arc") || n.contains("Curve"))
             });
-            let Some(o) = curves.next() else {
+            let Some(lines) = curves
+                .take(257)
+                .map(|o| (o.class_name == "GLine").then(|| line(&o.fields)).flatten())
+                .collect::<Option<Vec<_>>>()
+            else {
                 return Ok(());
             };
-            if o.class_name != "GLine" || curves.next().is_some() {
-                return Ok(());
-            }
-            if let Some(path) = line(&o.fields) {
-                if sketches.insert(id, path).is_some() {
+            if let Some(path) = collinear_chain(&lines) {
+                if sketches.insert(id, (path, lines.len() > 1)).is_some() {
                     duplicate.insert(id);
                 }
             }
@@ -356,7 +409,7 @@ pub(super) fn propose(rf: &mut RevitFile, model: &IfcModel) -> Vec<Proposal> {
         .iter()
         .enumerate()
         .filter_map(|(element, e)| {
-            let path = *paths.get(&eligible(element, e)?)?;
+            let (path, chain) = *paths.get(&eligible(element, e)?)?;
             let IfcEntity::BuildingElement {
                 solid_shape:
                     Some(SolidShape::TriangulatedFaceSet {
@@ -383,7 +436,11 @@ pub(super) fn propose(rf: &mut RevitFile, model: &IfcModel) -> Vec<Proposal> {
                 field: "Length",
                 unit: "m",
                 value: length * FT,
-                method: "native_level_railing_line_closed_horizontal_prism",
+                method: if chain {
+                    "native_level_railing_collinear_chain_closed_horizontal_prism"
+                } else {
+                    "native_level_railing_line_closed_horizontal_prism"
+                },
             })
         })
         .collect()

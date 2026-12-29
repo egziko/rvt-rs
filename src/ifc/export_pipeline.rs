@@ -865,6 +865,7 @@ fn run_export_steps(
         rf.set_export_phase(phase)?;
     }
     rf.set_reinforcement_off(options.no_reinforcement);
+    rf.set_quantity_recovery_enabled(options.recover_quantities);
     // #1360: the readers note the copy they take each value from only when the
     // table that lists them is asked for.
     rf.record_value_sources(options.element_provenance && options.kind != ExportKind::Placeholder);
@@ -928,7 +929,11 @@ fn run_export_steps(
             limits,
             control,
         )?;
-        Some(super::bimcollect_takeoff::collect(&elements))
+        let mut evidence = super::bimcollect_takeoff::collect(&elements);
+        if options.recover_quantities && model.global_ids.revit_version == Some(2024) {
+            super::bimcollect_covering_recovery::collect_wall_type_widths(&elements, &mut evidence);
+        }
+        Some(evidence)
     } else {
         None
     };

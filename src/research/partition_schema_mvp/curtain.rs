@@ -11,6 +11,14 @@ const MODEL_AXES: [[f64; 3]; 3] = [[1.0, 0.0, 0.0], [0.0, 1.0, 0.0], [0.0, 0.0, 
 /// whose axis is not known has no `along`. `kind` is the mullion's type, 0
 /// where it is not known (RE-403).
 fn mullion_box(element: &DecodedElement, kind: u64) -> Option<MullionBox> {
+    mullion_box_for_surface_recovery(element, kind, false)
+}
+
+fn mullion_box_for_surface_recovery(
+    element: &DecodedElement,
+    kind: u64,
+    recover: bool,
+) -> Option<MullionBox> {
     let id = element.id?;
     let [x0, y0, z0, x1, y1, z1] = element_record_bbox(element)?;
     let centre = [(x0 + x1) / 2.0, (y0 + y1) / 2.0, (z0 + z1) / 2.0];
@@ -25,7 +33,16 @@ fn mullion_box(element: &DecodedElement, kind: u64) -> Option<MullionBox> {
         odd: false,
     };
     if let Some(axes) = curtain_axes_from_fields(&element.fields) {
-        return Some(match crate::ifc::export_content::oriented_box(axes, size) {
+        let solved = if recover {
+            crate::ifc::export_content::oriented_box_with_min_det(
+                axes,
+                size,
+                crate::ifc::export_content::MULLION_RECOVERY_BOX_MIN_DET,
+            )
+        } else {
+            crate::ifc::export_content::oriented_box(axes, size)
+        };
+        return Some(match solved {
             Some((axes, half)) => MullionBox {
                 axes,
                 half,
@@ -177,6 +194,11 @@ fn agreed_value(
 /// ([`kept_ends_with_partners`], RE-268), [`MULLION_KEPT_ENDS_FIELD`]. The curtain wall is
 /// the one its native record names, as in the record's own grouping.
 pub(super) fn attach_mullion_plain_hosts(rf: &mut RevitFile, products: &mut [DecodedElement]) {
+    rf.clear_mullion_surface_recovery_evidence();
+    // RE-650 was measured on Revit 2024 office pairs. Do not extrapolate
+    // its empirical near-singular floor to unmeasured native releases.
+    let recover_surface =
+        rf.quantity_recovery_enabled() && rf.layout_release().is_ok_and(|release| release == 2024);
     let mullions: BTreeSet<u64> = products
         .iter()
         .filter(|element| element.class == "CurtainWallMullion")
@@ -214,6 +236,7 @@ pub(super) fn attach_mullion_plain_hosts(rf: &mut RevitFile, products: &mut [Dec
         return;
     };
     let mut groups: BTreeMap<u64, Vec<MullionBox>> = BTreeMap::new();
+    let mut newly_solved = BTreeMap::new();
     for element in products.iter() {
         if element.class != "CurtainWallMullion" {
             continue;
@@ -227,8 +250,40 @@ pub(super) fn attach_mullion_plain_hosts(rf: &mut RevitFile, products: &mut [Dec
             .copied()
             .unwrap_or(0);
         if let Some(mullion) = mullion_box(element, kind) {
+            if recover_surface
+                && mullion.along.is_none()
+                && let Some(candidate) = mullion_box_for_surface_recovery(element, kind, true)
+                && candidate.along.is_some()
+            {
+                newly_solved.insert(mullion.id, candidate);
+            }
             groups.entry(*host).or_default().push(mullion);
         }
+    }
+    // RE-650 (#2597): the newly admitted near-singular boxes can release a
+    // neighbour that already had a valid box. Recompute the *same* kept-end
+    // inference over a separate set of host groups and type-normal sections.
+    // Never publish these boxes or overwrite the original axis/kept memos.
+    if !newly_solved.is_empty() {
+        let mut alternative = groups.clone();
+        let mut axes = BTreeMap::new();
+        for mullion in alternative.values_mut().flatten() {
+            if let Some(candidate) = newly_solved.remove(&mullion.id) {
+                if let Some(along) = candidate.along {
+                    axes.insert(candidate.id, candidate.axes[along]);
+                }
+                *mullion = candidate;
+            }
+        }
+        let usual = usual_sections(&alternative.values().flatten().collect::<Vec<_>>());
+        for mullion in alternative.values_mut().flatten() {
+            mullion.odd = has_unusual_section(mullion, &usual);
+        }
+        let mut kept = BTreeMap::new();
+        for group in alternative.values() {
+            kept.extend(kept_ends_with_partners(group));
+        }
+        rf.remember_mullion_surface_recovery(axes, kept);
     }
     let usual = usual_sections(&groups.values().flatten().collect::<Vec<_>>());
     for mullion in groups.values_mut().flatten() {

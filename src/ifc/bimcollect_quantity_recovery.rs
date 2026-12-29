@@ -163,7 +163,19 @@ fn native_wall_mesh_proposals(model: &IfcModel) -> Vec<Proposal> {
             continue;
         }
         let Ok(id) = tag.parse::<u32>() else { continue };
-        let Some([h, net, s_net, s_gross, plan_len, plan_width, plan_area]) = model
+        let Some(
+            [
+                h,
+                net,
+                s_net,
+                s_gross,
+                plan_len,
+                plan_width,
+                plan_area,
+                _,
+                _,
+            ],
+        ) = model
             .native_wall_quantity_evidence
             .as_ref()
             .and_then(|e| e.get(&id))
@@ -370,6 +382,87 @@ fn native_wall_rectangle_proposals(model: &IfcModel) -> Vec<Proposal> {
     out
 }
 
+/// M6: recover a one-layer wall's plan length only with a measured
+/// complete native solid and a held Height or GrossFootprintArea (RE-601).
+/// For a complete native planar wall with a bounded tiny mesh gap, admit
+/// only NetVolume, never a new side area or Height (RE-388/569).
+fn native_wall_additional_proposals(model: &IfcModel) -> Vec<Proposal> {
+    const QTO: &str = "Qto_WallBaseQuantities";
+    let Some(evidence) = model.native_wall_quantity_evidence.as_ref() else {
+        return Vec::new();
+    };
+    let mut sets = BTreeMap::<usize, Vec<&PropertySet>>::new();
+    for e in &model.entities {
+        if let IfcEntity::ElementPropertySet { element, set } = e
+            && set.name == QTO
+        {
+            sets.entry(*element).or_default().push(set);
+        }
+    }
+    let positive = |v: f64| v.is_finite() && v > 0.0;
+    let mut out = Vec::new();
+    for (element, entity) in model.entities.iter().enumerate() {
+        let IfcEntity::BuildingElement {
+            ifc_type,
+            type_guid: Some(tag),
+            representation_map_index: None,
+            ..
+        } = entity
+        else {
+            continue;
+        };
+        if !matches!(ifc_type.as_str(), "IFCWALL" | "IFCWALLSTANDARDCASE")
+            || model.body_pieces.contains_key(&element)
+        {
+            continue;
+        }
+        let Ok(id) = tag.parse::<u32>() else { continue };
+        let Some([_, mesh_net, _, _, _, _, _, length, bounded_net]) = evidence.get(&id).copied()
+        else {
+            continue;
+        };
+        let Some([set]) = sets.get(&element).map(Vec::as_slice) else {
+            continue;
+        };
+        let one = |name: &str| {
+            let mut p = set.properties.iter().filter(|p| p.name == name);
+            let value = &p.next()?.value;
+            p.next().is_none().then_some(value)
+        };
+        let missing = |name: &str| !set.properties.iter().any(|p| p.name == name);
+        if !matches!(one("Width"), Some(PropertyValue::PositiveLengthFeet(v) | PropertyValue::LengthFeet(v)) if positive(*v))
+        {
+            continue;
+        }
+        if positive(length)
+            && missing("Length")
+            && (matches!(one("Height"), Some(PropertyValue::PositiveLengthFeet(v) | PropertyValue::LengthFeet(v)) if positive(*v))
+                || matches!(one("GrossFootprintArea"), Some(PropertyValue::AreaSquareFeet(v)) if positive(*v)))
+            && matches!(one("NetVolume"), Some(PropertyValue::VolumeCubicFeet(v)) if positive(*v) && (v-mesh_net).abs() <= 0.001 * mesh_net.min(*v))
+        {
+            out.push(Proposal {
+                element,
+                qto_set: QTO,
+                field: "Length",
+                value: length * FT,
+                unit: "m",
+                method: "native_one_layer_plan_mesh_confirmed_length",
+            });
+        }
+        if positive(bounded_net) && missing("NetVolume") {
+            out.push(Proposal {
+                element,
+                qto_set: QTO,
+                field: "NetVolume",
+                value: bounded_net * FT * FT * FT,
+                unit: "m3",
+                method: "native_flat_wall_mesh_bounded_gap_volume",
+            });
+        }
+    }
+    out
+}
+
 pub(crate) fn recover(
     rf: &mut crate::RevitFile,
     model: &mut IfcModel,
@@ -387,6 +480,18 @@ pub(crate) fn recover(
                 value: area * FT * FT,
                 unit: "m2",
                 method: "native_saved_mesh_projected_end_planes",
+            }),
+    );
+    proposals.extend(
+        super::saved_meshes::native_mullion_surface_proposals(rf, model)
+            .into_iter()
+            .map(|(element, area)| Proposal {
+                element,
+                qto_set: "Qto_MemberBaseQuantities",
+                field: "NetSurfaceArea",
+                value: area * FT * FT,
+                unit: "m2",
+                method: "native_closed_mullion_recovered_kept_end_surface",
             }),
     );
     for (element, area, extra) in super::saved_meshes::native_stringer_section_proposals(rf, model)
@@ -432,14 +537,32 @@ pub(crate) fn recover(
             .into_iter()
             .filter(|p| !existing.contains(&(p.element, p.field))),
     );
+    let existing: std::collections::BTreeSet<_> =
+        proposals.iter().map(|p| (p.element, p.field)).collect();
+    proposals.extend(
+        native_wall_additional_proposals(model)
+            .into_iter()
+            .filter(|p| !existing.contains(&(p.element, p.field))),
+    );
     // Additional proposal producers are independent and do not write IFC.
     proposals.extend(super::bimcollect_opening_slab_recovery::propose(
+        rf,
         model,
         dimensions,
         native,
         model.global_ids.revit_version.unwrap_or(0),
     ));
     proposals.extend(super::bimcollect_space_recovery::propose(rf, model));
+    let existing: std::collections::BTreeSet<_> = proposals
+        .iter()
+        .map(|p| (p.element, p.qto_set, p.field))
+        .collect();
+    proposals.extend(
+        super::bimcollect_covering_recovery::propose(model, native)
+            .into_iter()
+            .filter(|p| !existing.contains(&(p.element, p.qto_set, p.field))),
+    );
+
     proposals.extend(super::bimcollect_railing_recovery::propose(rf, model));
     proposals.extend(super::bimcollect_rebated_frame_recovery::propose(
         model, dimensions,
@@ -472,6 +595,7 @@ fn allowed(class: &str, p: &Proposal) -> bool {
         ("IFCWALL" | "IFCWALLSTANDARDCASE", "Qto_WallBaseQuantities", "Length" | "Height", "m") => {
             true
         }
+        ("IFCWALL" | "IFCWALLSTANDARDCASE", "Qto_WallBaseQuantities", "NetVolume", "m3") => true,
         (
             "IFCMEMBER",
             "Qto_MemberBaseQuantities",
@@ -490,6 +614,7 @@ fn allowed(class: &str, p: &Proposal) -> bool {
         ("IFCSLAB", "Qto_SlabBaseQuantities", "GrossArea", "m2") => true,
         ("IFCCOVERING", "Qto_CoveringBaseQuantities", "Width", "m")
         | ("IFCSPACE", "Qto_SpaceBaseQuantities", "NetVolume", "m3")
+        | ("IFCSPACE", "Qto_SpaceBaseQuantities", "Height", "m")
         | (
             "IFCSPACE",
             "Qto_SpaceBaseQuantities",
@@ -557,7 +682,16 @@ fn apply(model: &mut IfcModel, proposals: Vec<Proposal>) -> Vec<RecoveryEntry> {
                     | Placement::InBuilding
             ))
         ) || tag.parse::<u32>().ok().filter(|n| *n > 0).is_none()
-            || counts.get(tag) != Some(&1)
+            || !(counts.get(tag) == Some(&1)
+                || p.method == super::bimcollect_covering_recovery::FOLDED_METHOD
+                    && super::bimcollect_covering_recovery::folded_root_width(
+                        model,
+                        &placements,
+                        p.element,
+                        tag,
+                        counts.get(tag).copied().unwrap_or(0),
+                    )
+                    .is_some_and(|v| v == p.value))
             || !allowed(ifc_type, &p)
         {
             continue;

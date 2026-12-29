@@ -329,6 +329,75 @@ pub(super) fn one_piece_volume(triangles: &[Triangle]) -> Option<f64> {
     (volume.is_finite() && volume > 0.0).then_some(volume)
 }
 
+/// A complete native wall with an almost closed single planar shell may
+/// still supply its physical volume (RE-388, RE-569). Require a single
+/// connected welded mesh and use the existing 1e-5 patch-volume bound,
+/// never a box extent or an unbounded repair.
+pub(super) fn bounded_wall_mesh_volume(primitives: &[Primitive]) -> Option<f64> {
+    if !super::mesh_volume::all_faces_flat(primitives)
+        || primitives
+            .iter()
+            .any(|face| face.source_owner_id.is_some() || face.hidden || face.filtered)
+    {
+        return None;
+    }
+    let mut ids = HashMap::<[i64; 3], u32>::new();
+    let mut vertices = Vec::<[f64; 3]>::new();
+    let mut triangles = Vec::new();
+    let mut parent = Vec::<u32>::new();
+    fn root(parent: &mut [u32], mut x: u32) -> u32 {
+        while parent[x as usize] != x {
+            let up = parent[parent[x as usize] as usize];
+            parent[x as usize] = up;
+            x = up;
+        }
+        x
+    }
+    for face in primitives {
+        let oriented = oriented(face)?;
+        if !oriented.is_empty() {
+            flat_normal(&oriented)?;
+        }
+        for (a, b, c) in oriented {
+            let mut tri = [0u32; 3];
+            for (slot, point) in tri.iter_mut().zip([a, b, c]) {
+                if !point.into_iter().all(|x| x.is_finite() && x.abs() <= 1e9) {
+                    return None;
+                }
+                let key = point.map(|x| (x / WELD_FEET).round() as i64);
+                *slot = if let Some(id) = ids.get(&key) {
+                    *id
+                } else {
+                    let id = u32::try_from(vertices.len()).ok()?;
+                    vertices.push(point);
+                    parent.push(id);
+                    ids.insert(key, id);
+                    id
+                };
+            }
+            let [a, b, c] = tri;
+            if a == b || b == c || c == a {
+                return None;
+            }
+            let roots = [a, b, c].map(|i| root(&mut parent, i));
+            parent[roots[1] as usize] = roots[0];
+            parent[roots[2] as usize] = roots[0];
+            triangles.push(super::entities::BrepTriangle(a, b, c));
+            if triangles.len() > 250_000 {
+                return None;
+            }
+        }
+    }
+    if parent.is_empty() {
+        return None;
+    }
+    let first = root(&mut parent, 0);
+    if (1..parent.len()).any(|i| root(&mut parent, i as u32) != first) {
+        return None;
+    }
+    super::mesh_volume::bounded_open_mesh_volume(&vertices, &triangles)
+}
+
 /// The gross side area of the wall whose two largest vertical faces are
 /// `first` and `second`: the area inside their outer loops where they face
 /// opposite ways and agree on it.

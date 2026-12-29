@@ -1,0 +1,629 @@
+{
+  "scope": "Seven additional version/discipline fixture comparisons; separate from core and four R2025 regressions. Aggregate counts only.",
+  "sources": {
+    "rvt-holdout-2022": "hemanth1986/rvt-holdout-models at pinned b9499a43; house, Revit 2022 native IFC4 Reference View with Qto; CC BY 4.0 modelling, Autodesk template families excluded; local only.",
+    "rvt-holdout-office-2024": "same pinned source; office, Revit 2024 IFC4 Reference View with Qto; local only.",
+    "rvt-holdout-2027": "same pinned source; house, Revit 2027 IFC4 Reference View with Qto; local only.",
+    "bimspeed-frigento-2020": "BIM-Speed demonstration Frigento, DOI 10.14279/depositonce-16441, CC BY 4.0, no explicit reference dimensional Qto in native 2020 IFC4 export; local only.",
+    "02_BIMcollab_Example_STR": "BIMcollab example structural 2015 (KUBUS BV), pinned optimized IFC2X3 reference via Solibri, local only; no GUID matches; separate tag compatibility audit below.",
+    "timber": "Upstream BIM4LCA as-built timber office pair, fetched with research/bim4lca-measure.tsv pins; RVT SHA 7c82e16e973b9751333a69d589b0378f60cf19193d7072c1d424a04a3c1290ce; reference SHA f99b62ccadd9d625c64c4b68f89eda544ea8cac5986970d0a21473d9fcb3fd76; local only.",
+    "rooms-lshape-2020": "Upstream original-rooms-2020 at 1778255e; Apache-2.0, same native Revit save/export, hashes in M6-UPSTREAM-PROBE-AGGREGATE.json. Reference GrossVolume proven 1000x too large; NetVolume checked using geometry."
+  },
+  "tested_binary_sha256": "dc7633170a0b757635a8d297f3e13d72ff0716eab7d203ecd50ca72b5bf08ea1",
+  "all_default_artifacts_identical": true,
+  "all_non_qto_geometry_graphs_equivalent": true,
+  "all_prior_recoveries_preserved": true,
+  "all_new_independently_verified": true,
+  "pairs": {
+    "02_BIMcollab_Example_STR": {
+      "artifact_sha256": {
+        "off": {
+          "model.ifc": "9a77e504e26e8fe5f217ffb7c14de3fc598103164fe50b38389842c2e4c11ca4",
+          "diagnostics.json": "2cf39b4ed6076fd87d1d36d2449109bdba97a9e838bb5bbb8df9059b373c63be",
+          "takeoff.json": "336db8f398693f08e5012bde30dfc53d69846c1e1c32f9e18952fbf88bbcedc0"
+        },
+        "on": {
+          "model.ifc": "9a77e504e26e8fe5f217ffb7c14de3fc598103164fe50b38389842c2e4c11ca4",
+          "diagnostics.json": "2cf39b4ed6076fd87d1d36d2449109bdba97a9e838bb5bbb8df9059b373c63be",
+          "takeoff.json": "336db8f398693f08e5012bde30dfc53d69846c1e1c32f9e18952fbf88bbcedc0"
+        },
+        "prior_on": {
+          "model.ifc": "9a77e504e26e8fe5f217ffb7c14de3fc598103164fe50b38389842c2e4c11ca4",
+          "diagnostics.json": "2cf39b4ed6076fd87d1d36d2449109bdba97a9e838bb5bbb8df9059b373c63be",
+          "takeoff.json": "336db8f398693f08e5012bde30dfc53d69846c1e1c32f9e18952fbf88bbcedc0"
+        },
+        "prior_off": {
+          "model.ifc": "9a77e504e26e8fe5f217ffb7c14de3fc598103164fe50b38389842c2e4c11ca4",
+          "diagnostics.json": "2cf39b4ed6076fd87d1d36d2449109bdba97a9e838bb5bbb8df9059b373c63be",
+          "takeoff.json": "336db8f398693f08e5012bde30dfc53d69846c1e1c32f9e18952fbf88bbcedc0"
+        }
+      },
+      "geometry_graph_counts": {
+        "IfcProduct": 271,
+        "IfcTypeProduct": 75,
+        "IfcRelAssociatesMaterial": 127,
+        "IfcRelDefinesByType": 75,
+        "IfcRelContainedInSpatialStructure": 5,
+        "IfcRelAggregates": 3,
+        "IfcRelVoidsElement": 18,
+        "IfcRelFillsElement": 0,
+        "IfcRelDefinesByProperties": 1698
+      },
+      "previous_recoveries_preserved": 0,
+      "new_methods": {},
+      "new_recoveries": 0,
+      "new_verified": 0,
+      "prior_conventional_qto_counts": {
+        "unmatched_reference_values": 1077,
+        "unmatched_reference_unresolved": 0,
+        "unmatched_candidate_values": 828,
+        "unmatched_candidate_unresolved": 0
+      },
+      "conventional_qto_counts": {
+        "unmatched_reference_values": 1077,
+        "unmatched_reference_unresolved": 0,
+        "unmatched_candidate_values": 828,
+        "unmatched_candidate_unresolved": 0
+      },
+      "documented_reference_defects": {},
+      "reference_dimensional_qto_oracle": {
+        "schema": "IFC2X3",
+        "available_values": 1077,
+        "unresolved_values": 0,
+        "status": "available"
+      }
+    },
+    "bimspeed-frigento-2020": {
+      "artifact_sha256": {
+        "off": {
+          "model.ifc": "fb05aade37ff247aeb175daf383ebf45fee6643fa52de06e8613c7d54ebb20bb",
+          "diagnostics.json": "3d0551dd9c0ff719c3c885a6eb4aa55a4687aedfde1e7b2a5cb23b18f67d2f59",
+          "takeoff.json": "877dc4c2078b946b934986e85002c5b34c8f9cfe6e70324518d5132cdc556290"
+        },
+        "on": {
+          "model.ifc": "fb05aade37ff247aeb175daf383ebf45fee6643fa52de06e8613c7d54ebb20bb",
+          "diagnostics.json": "3d0551dd9c0ff719c3c885a6eb4aa55a4687aedfde1e7b2a5cb23b18f67d2f59",
+          "takeoff.json": "877dc4c2078b946b934986e85002c5b34c8f9cfe6e70324518d5132cdc556290"
+        },
+        "prior_on": {
+          "model.ifc": "fb05aade37ff247aeb175daf383ebf45fee6643fa52de06e8613c7d54ebb20bb",
+          "diagnostics.json": "3d0551dd9c0ff719c3c885a6eb4aa55a4687aedfde1e7b2a5cb23b18f67d2f59",
+          "takeoff.json": "877dc4c2078b946b934986e85002c5b34c8f9cfe6e70324518d5132cdc556290"
+        },
+        "prior_off": {
+          "model.ifc": "fb05aade37ff247aeb175daf383ebf45fee6643fa52de06e8613c7d54ebb20bb",
+          "diagnostics.json": "3d0551dd9c0ff719c3c885a6eb4aa55a4687aedfde1e7b2a5cb23b18f67d2f59",
+          "takeoff.json": "877dc4c2078b946b934986e85002c5b34c8f9cfe6e70324518d5132cdc556290"
+        }
+      },
+      "geometry_graph_counts": {
+        "IfcProduct": 229,
+        "IfcTypeProduct": 74,
+        "IfcRelAssociatesMaterial": 32,
+        "IfcRelDefinesByType": 74,
+        "IfcRelContainedInSpatialStructure": 4,
+        "IfcRelAggregates": 6,
+        "IfcRelVoidsElement": 56,
+        "IfcRelFillsElement": 56,
+        "IfcRelDefinesByProperties": 1130
+      },
+      "previous_recoveries_preserved": 0,
+      "new_methods": {},
+      "new_recoveries": 0,
+      "new_verified": 0,
+      "prior_conventional_qto_counts": {
+        "unmatched_candidate_values": 6,
+        "unmatched_candidate_unresolved": 0,
+        "candidate_values": 104,
+        "reference_values": 0,
+        "comparable_values": 0,
+        "missing_reference": 104,
+        "unmatched_reference_values": 0,
+        "unmatched_reference_unresolved": 0
+      },
+      "conventional_qto_counts": {
+        "unmatched_candidate_values": 6,
+        "unmatched_candidate_unresolved": 0,
+        "candidate_values": 104,
+        "reference_values": 0,
+        "comparable_values": 0,
+        "missing_reference": 104,
+        "unmatched_reference_values": 0,
+        "unmatched_reference_unresolved": 0
+      },
+      "documented_reference_defects": {},
+      "reference_dimensional_qto_oracle": {
+        "schema": "IFC4",
+        "available_values": 0,
+        "unresolved_values": 0,
+        "status": "no_verifiable_dimensional_qto"
+      }
+    },
+    "rooms-lshape-2020": {
+      "artifact_sha256": {
+        "off": {
+          "model.ifc": "a63c53dd11700af11698ce36350c7b044f91771f8848ee89dc680dbd25af346b",
+          "diagnostics.json": "ec28915b2f80c29c42bc9270c3897e547fda3b577f53b14cfbfd47026fa94ddf",
+          "takeoff.json": "91063552520144744a9a4680f4c5457bffbb3fb0e4ccda65ab43cbb17f50cab1"
+        },
+        "on": {
+          "model.ifc": "6179c9e357526ab6bdce087886e712e99a814863171c4b9e583cfa2ea28e2cfe",
+          "diagnostics.json": "d9e8749e2520842243b48eee6c1fa66142502207aa8e94a104ec4963cf231107",
+          "takeoff.json": "5dc960a94fb91316db54ecd578925a704462ba81508ef6bf939008cb238417f9"
+        },
+        "prior_on": {
+          "model.ifc": "a63c53dd11700af11698ce36350c7b044f91771f8848ee89dc680dbd25af346b",
+          "diagnostics.json": "ec28915b2f80c29c42bc9270c3897e547fda3b577f53b14cfbfd47026fa94ddf",
+          "takeoff.json": "91063552520144744a9a4680f4c5457bffbb3fb0e4ccda65ab43cbb17f50cab1"
+        },
+        "prior_off": {
+          "model.ifc": "a63c53dd11700af11698ce36350c7b044f91771f8848ee89dc680dbd25af346b",
+          "diagnostics.json": "ec28915b2f80c29c42bc9270c3897e547fda3b577f53b14cfbfd47026fa94ddf",
+          "takeoff.json": "91063552520144744a9a4680f4c5457bffbb3fb0e4ccda65ab43cbb17f50cab1"
+        }
+      },
+      "geometry_graph_counts": {
+        "IfcProduct": 11,
+        "IfcTypeProduct": 3,
+        "IfcRelAssociatesMaterial": 6,
+        "IfcRelDefinesByType": 3,
+        "IfcRelContainedInSpatialStructure": 1,
+        "IfcRelAggregates": 4,
+        "IfcRelVoidsElement": 0,
+        "IfcRelFillsElement": 0,
+        "IfcRelDefinesByProperties": 48
+      },
+      "previous_recoveries_preserved": 0,
+      "new_methods": {
+        "legacy_native_room_height_prism_confirmed": 2,
+        "legacy_native_room_stored_prism_volume": 2
+      },
+      "new_recoveries": 4,
+      "new_verified": 4,
+      "prior_conventional_qto_counts": {
+        "missing_candidate": 20,
+        "candidate_values": 12,
+        "reference_values": 32,
+        "comparable_values": 12,
+        "reference_unresolved": 12,
+        "within_1pct": 12
+      },
+      "conventional_qto_counts": {
+        "missing_reference": 2,
+        "missing_candidate": 18,
+        "within_1pct": 14,
+        "candidate_values": 16,
+        "reference_values": 32,
+        "comparable_values": 14,
+        "reference_unresolved": 12
+      },
+      "documented_reference_defects": {
+        "room_gross_volume_reference_values": 2
+      },
+      "reference_dimensional_qto_oracle": {
+        "schema": "IFC4",
+        "available_values": 34,
+        "unresolved_values": 12,
+        "status": "available"
+      }
+    },
+    "rvt-holdout-2022": {
+      "artifact_sha256": {
+        "off": {
+          "model.ifc": "cf9ebaecad23401d82579c4671621a16b68c998ce8bd341fbb62c9a8abf1fec0",
+          "diagnostics.json": "6a7eefcdd484080f395c8d9f254892b0528e4cd081f9d3f0ef7dab4e16039b9c",
+          "takeoff.json": "0e87222f1c72adf64750d56771eeced3018f181b247cc0b54437109bcffa8b93"
+        },
+        "on": {
+          "model.ifc": "6323a10d665cb7a4a2852bf17d902a1a1dcf42725e9b67c161c9335bd4fcfa24",
+          "diagnostics.json": "eef1c7f812cce9bcef0ef11662217a8b6df729ca4d56487915505acd1fbf6543",
+          "takeoff.json": "e4d6ec934479e450e6fb46bd12dbd44735ea465bee2eb87e20eee54c5a265d66"
+        },
+        "prior_on": {
+          "model.ifc": "65ca9baedd52a1cbb6b7c32e10fc44c7c34f7b63f2e4062d5aa533225027c122",
+          "diagnostics.json": "6a7eefcdd484080f395c8d9f254892b0528e4cd081f9d3f0ef7dab4e16039b9c",
+          "takeoff.json": "6fb3dedb89a6ff974c3a382c9e9faa691191d60c0828f67599406be6996ad8f7"
+        },
+        "prior_off": {
+          "model.ifc": "cf9ebaecad23401d82579c4671621a16b68c998ce8bd341fbb62c9a8abf1fec0",
+          "diagnostics.json": "6a7eefcdd484080f395c8d9f254892b0528e4cd081f9d3f0ef7dab4e16039b9c",
+          "takeoff.json": "0e87222f1c72adf64750d56771eeced3018f181b247cc0b54437109bcffa8b93"
+        }
+      },
+      "geometry_graph_counts": {
+        "IfcProduct": 66,
+        "IfcTypeProduct": 16,
+        "IfcRelAssociatesMaterial": 18,
+        "IfcRelDefinesByType": 16,
+        "IfcRelContainedInSpatialStructure": 4,
+        "IfcRelAggregates": 6,
+        "IfcRelVoidsElement": 15,
+        "IfcRelFillsElement": 15,
+        "IfcRelDefinesByProperties": 258
+      },
+      "previous_recoveries_preserved": 10,
+      "new_methods": {
+        "legacy_native_room_height_prism_confirmed": 4,
+        "legacy_native_room_stored_prism_volume": 4
+      },
+      "new_recoveries": 8,
+      "new_verified": 8,
+      "prior_conventional_qto_counts": {
+        "missing_candidate": 159,
+        "candidate_values": 28,
+        "reference_values": 187,
+        "comparable_values": 28,
+        "within_1pct": 28,
+        "unmatched_reference_values": 1,
+        "unmatched_reference_unresolved": 0
+      },
+      "conventional_qto_counts": {
+        "missing_candidate": 151,
+        "candidate_values": 36,
+        "reference_values": 187,
+        "comparable_values": 36,
+        "within_1pct": 36,
+        "unmatched_reference_values": 1,
+        "unmatched_reference_unresolved": 0
+      },
+      "documented_reference_defects": {},
+      "reference_dimensional_qto_oracle": {
+        "schema": "IFC4",
+        "available_values": 188,
+        "unresolved_values": 0,
+        "status": "available"
+      }
+    },
+    "rvt-holdout-2027": {
+      "artifact_sha256": {
+        "off": {
+          "model.ifc": "9adde1a790c4e79ab3cf5ac29c65dff5e36a6e807eb4fb39ab97d616676f74fc",
+          "diagnostics.json": "4caf2b7cc6c35dbf38deecd217ec2988f49b8e621d282ee909b374659f5edbb0",
+          "takeoff.json": "a9dcea5e25e5fdca40a7f3cac964131e39b98e7cb6c3a0e0bf783e1d35732703"
+        },
+        "on": {
+          "model.ifc": "a116b35143a6e91cb28bafe585f936f51db5835c269f5190294cb6a2b10d6676",
+          "diagnostics.json": "4caf2b7cc6c35dbf38deecd217ec2988f49b8e621d282ee909b374659f5edbb0",
+          "takeoff.json": "bec9fcb1ef7127647f3a9ac58a95361742798385f8a8843569d334431b7da289"
+        },
+        "prior_on": {
+          "model.ifc": "a116b35143a6e91cb28bafe585f936f51db5835c269f5190294cb6a2b10d6676",
+          "diagnostics.json": "4caf2b7cc6c35dbf38deecd217ec2988f49b8e621d282ee909b374659f5edbb0",
+          "takeoff.json": "bec9fcb1ef7127647f3a9ac58a95361742798385f8a8843569d334431b7da289"
+        },
+        "prior_off": {
+          "model.ifc": "9adde1a790c4e79ab3cf5ac29c65dff5e36a6e807eb4fb39ab97d616676f74fc",
+          "diagnostics.json": "4caf2b7cc6c35dbf38deecd217ec2988f49b8e621d282ee909b374659f5edbb0",
+          "takeoff.json": "a9dcea5e25e5fdca40a7f3cac964131e39b98e7cb6c3a0e0bf783e1d35732703"
+        }
+      },
+      "geometry_graph_counts": {
+        "IfcProduct": 110,
+        "IfcTypeProduct": 20,
+        "IfcRelAssociatesMaterial": 22,
+        "IfcRelDefinesByType": 20,
+        "IfcRelContainedInSpatialStructure": 7,
+        "IfcRelAggregates": 6,
+        "IfcRelVoidsElement": 15,
+        "IfcRelFillsElement": 15,
+        "IfcRelDefinesByProperties": 606
+      },
+      "previous_recoveries_preserved": 10,
+      "new_methods": {},
+      "new_recoveries": 0,
+      "new_verified": 0,
+      "prior_conventional_qto_counts": {
+        "within_1pct": 169,
+        "missing_candidate": 127,
+        "candidate_values": 170,
+        "reference_values": 297,
+        "comparable_values": 170,
+        "outside_1pct": 1,
+        "unmatched_reference_values": 14,
+        "unmatched_reference_unresolved": 0
+      },
+      "conventional_qto_counts": {
+        "within_1pct": 169,
+        "missing_candidate": 127,
+        "candidate_values": 170,
+        "reference_values": 297,
+        "comparable_values": 170,
+        "outside_1pct": 1,
+        "unmatched_reference_values": 14,
+        "unmatched_reference_unresolved": 0
+      },
+      "documented_reference_defects": {},
+      "reference_dimensional_qto_oracle": {
+        "schema": "IFC4",
+        "available_values": 311,
+        "unresolved_values": 0,
+        "status": "available"
+      }
+    },
+    "rvt-holdout-office-2024": {
+      "artifact_sha256": {
+        "off": {
+          "model.ifc": "7335735f89d4fafb584ed1281deb5105e8bacafca67400b87341ebb4d70eaf9f",
+          "diagnostics.json": "1cf8973fe3e0156d4b4e75c34594ff525c3a223136dbe16e3933034160026c9c",
+          "takeoff.json": "0353b3f720c246197ba6092f354604b26c60bcac1804aaac6e8a2c11e06bc213"
+        },
+        "on": {
+          "model.ifc": "7335735f89d4fafb584ed1281deb5105e8bacafca67400b87341ebb4d70eaf9f",
+          "diagnostics.json": "1cf8973fe3e0156d4b4e75c34594ff525c3a223136dbe16e3933034160026c9c",
+          "takeoff.json": "d388ef7fc6424bb1734b4a85b6674e3fd5e60b0ee0eebd291ba005238e08d8aa"
+        },
+        "prior_on": {
+          "model.ifc": "7335735f89d4fafb584ed1281deb5105e8bacafca67400b87341ebb4d70eaf9f",
+          "diagnostics.json": "1cf8973fe3e0156d4b4e75c34594ff525c3a223136dbe16e3933034160026c9c",
+          "takeoff.json": "d388ef7fc6424bb1734b4a85b6674e3fd5e60b0ee0eebd291ba005238e08d8aa"
+        },
+        "prior_off": {
+          "model.ifc": "7335735f89d4fafb584ed1281deb5105e8bacafca67400b87341ebb4d70eaf9f",
+          "diagnostics.json": "1cf8973fe3e0156d4b4e75c34594ff525c3a223136dbe16e3933034160026c9c",
+          "takeoff.json": "0353b3f720c246197ba6092f354604b26c60bcac1804aaac6e8a2c11e06bc213"
+        }
+      },
+      "geometry_graph_counts": {
+        "IfcProduct": 95,
+        "IfcTypeProduct": 16,
+        "IfcRelAssociatesMaterial": 18,
+        "IfcRelDefinesByType": 16,
+        "IfcRelContainedInSpatialStructure": 6,
+        "IfcRelAggregates": 4,
+        "IfcRelVoidsElement": 14,
+        "IfcRelFillsElement": 14,
+        "IfcRelDefinesByProperties": 584
+      },
+      "previous_recoveries_preserved": 0,
+      "new_methods": {},
+      "new_recoveries": 0,
+      "new_verified": 0,
+      "prior_conventional_qto_counts": {
+        "missing_candidate": 80,
+        "within_1pct": 145,
+        "candidate_values": 148,
+        "reference_values": 228,
+        "comparable_values": 148,
+        "outside_1pct": 3,
+        "unmatched_reference_values": 6,
+        "unmatched_reference_unresolved": 0
+      },
+      "conventional_qto_counts": {
+        "missing_candidate": 80,
+        "within_1pct": 145,
+        "candidate_values": 148,
+        "reference_values": 228,
+        "comparable_values": 148,
+        "outside_1pct": 3,
+        "unmatched_reference_values": 6,
+        "unmatched_reference_unresolved": 0
+      },
+      "documented_reference_defects": {},
+      "reference_dimensional_qto_oracle": {
+        "schema": "IFC4",
+        "available_values": 234,
+        "unresolved_values": 0,
+        "status": "available"
+      }
+    },
+    "timber": {
+      "artifact_sha256": {
+        "off": {
+          "model.ifc": "cdd73fd8c576bf1f8e43d1498e569aa966635b62f4013df60abebce2be20c0e1",
+          "diagnostics.json": "b1be95d480cc90edb8812121fabf03d843dd83998697366725fdb1078064214a",
+          "takeoff.json": "90ddfa659af1acf5444e794e5b9b378147ed53fe2c6d0f0664d61b80e8a5cda4"
+        },
+        "on": {
+          "model.ifc": "ff2ed2469e89214fd828edfe898e1bdf53d2d6ea811e6e41b89b5d951adc4e7b",
+          "diagnostics.json": "9b06bde3469654784b6ffd08a407b400f8c6da38b8731fd5dae5562136ec7b9a",
+          "takeoff.json": "6132cb964ddb1fad6f35d08c821cf3c59984c72ebfbb82c299838c802abd5727"
+        },
+        "prior_on": {
+          "model.ifc": "335aaec04748ce3602c1b57c575c95699092e446bb8fa7a5cab82a74a2f260eb",
+          "diagnostics.json": "2915cb820024568c57fff6f90503eba9c4f65d37f55ae36bc2c7557f134d4a1c",
+          "takeoff.json": "114bb1515757f6cbf9fac99f593a0d6be21279f1ab7530d325c95a980b8c6280"
+        },
+        "prior_off": {
+          "model.ifc": "cdd73fd8c576bf1f8e43d1498e569aa966635b62f4013df60abebce2be20c0e1",
+          "diagnostics.json": "b1be95d480cc90edb8812121fabf03d843dd83998697366725fdb1078064214a",
+          "takeoff.json": "90ddfa659af1acf5444e794e5b9b378147ed53fe2c6d0f0664d61b80e8a5cda4"
+        }
+      },
+      "geometry_graph_counts": {
+        "IfcProduct": 11626,
+        "IfcTypeProduct": 1769,
+        "IfcRelAssociatesMaterial": 806,
+        "IfcRelDefinesByType": 1769,
+        "IfcRelContainedInSpatialStructure": 110,
+        "IfcRelAggregates": 125,
+        "IfcRelVoidsElement": 672,
+        "IfcRelFillsElement": 455,
+        "IfcRelDefinesByProperties": 69694
+      },
+      "previous_recoveries_preserved": 8272,
+      "new_methods": {
+        "revit2024_native_square_roofing_prism_gross_area_consensus": 10,
+        "revit2024_folded_ceiling_native_layer_depth_consensus": 19,
+        "native_family_space_closed_circular_prism_mesh_volume": 42,
+        "native_closed_mullion_recovered_kept_end_surface": 28,
+        "native_flat_wall_mesh_bounded_gap_volume": 1,
+        "native_level_sketch_inner_voids_outer_perimeter": 5,
+        "bounded_native_room_body_outline_corroborated_volume": 3
+      },
+      "new_recoveries": 108,
+      "new_verified": 108,
+      "prior_conventional_qto_counts": {
+        "missing_candidate": 1546,
+        "candidate_values": 32143,
+        "reference_values": 33689,
+        "comparable_values": 32143,
+        "within_1pct": 32143,
+        "unmatched_reference_values": 7,
+        "unmatched_reference_unresolved": 0
+      },
+      "conventional_qto_counts": {
+        "missing_candidate": 1438,
+        "candidate_values": 32246,
+        "reference_values": 33684,
+        "comparable_values": 32246,
+        "within_1pct": 32246,
+        "unmatched_reference_values": 7,
+        "unmatched_reference_unresolved": 0
+      },
+      "documented_reference_defects": {
+        "reference_values": 7876,
+        "corrected_values_present": 7875,
+        "slab_perimeter_reference_values": 23,
+        "slab_perimeter_additional_reference_values": 5,
+        "slab_perimeter_corrected_values_present": 23
+      },
+      "reference_dimensional_qto_oracle": {
+        "schema": "IFC4",
+        "available_values": 41590,
+        "unresolved_values": 0,
+        "status": "available"
+      },
+      "circular_geometry": {
+        "candidate_fields": 42,
+        "geometry_verified": 42,
+        "worst_relative_error": 0.0004075787023534172,
+        "verification_tolerance": 0.001,
+        "failures": []
+      }
+    }
+  },
+  "2015_separate_tag_compatibility_audit": {
+    "scope": "Separate tag identity compatibility census; not a strict GUID acceptance score.",
+    "fixture": "BIMcollab example structural 2015 (KUBUS BV), locally fetched under upstream research/bimcollab-models.tsv pins; no redistribution license stated.",
+    "reference_notes": "Revit Architecture 2015 IFC2X3 Coordination View 2.0 export made before the later RVT save, processed by Solibri IFC Optimizer. No pre-optimizer reference exists. Upstream RE-198 and RE-208 document changed names and unrecoverable first character of stored IfcGUID. Differences must not all be attributed to parser. Element IDs are unique numeric tags; only IfcWallStandardCase to IfcWall normalized, no footing-to-slab conflation.",
+    "stable_default": {
+      "candidate_elements": 241,
+      "reference_elements": 241,
+      "candidate_invalid_tags": 0,
+      "reference_invalid_tags": 0,
+      "candidate_duplicate_tags": 0,
+      "reference_duplicate_tags": 0,
+      "candidate_only_tags": 0,
+      "reference_only_tags": 0,
+      "shared_numeric_tags": 241,
+      "guid_counts": {
+        "full_match": 0,
+        "suffix_match": 0
+      },
+      "class_counts": {
+        "exact_class": 111,
+        "equivalent_wall_class": 114,
+        "other_class_mismatch": 16
+      },
+      "incompatible_class_mismatches": {
+        "IfcSlab vs IfcFooting": 16
+      },
+      "quantity_counts": {
+        "exact_class": {
+          "outside_1pct": 249,
+          "missing_reference": 333,
+          "missing_candidate": 100,
+          "candidate_values": 626,
+          "reference_values": 393,
+          "comparable_values": 293,
+          "within_1pct": 44
+        },
+        "schema_equivalent_wall_class_only": {
+          "outside_1pct": 252,
+          "missing_reference": 333,
+          "missing_candidate": 582,
+          "candidate_values": 828,
+          "reference_values": 1077,
+          "comparable_values": 495,
+          "within_1pct": 243
+        }
+      }
+    },
+    "candidate_default": {
+      "candidate_elements": 241,
+      "reference_elements": 241,
+      "candidate_invalid_tags": 0,
+      "reference_invalid_tags": 0,
+      "candidate_duplicate_tags": 0,
+      "reference_duplicate_tags": 0,
+      "candidate_only_tags": 0,
+      "reference_only_tags": 0,
+      "shared_numeric_tags": 241,
+      "guid_counts": {
+        "full_match": 0,
+        "suffix_match": 0
+      },
+      "class_counts": {
+        "exact_class": 111,
+        "equivalent_wall_class": 114,
+        "other_class_mismatch": 16
+      },
+      "incompatible_class_mismatches": {
+        "IfcSlab vs IfcFooting": 16
+      },
+      "quantity_counts": {
+        "exact_class": {
+          "outside_1pct": 249,
+          "missing_reference": 333,
+          "missing_candidate": 100,
+          "candidate_values": 626,
+          "reference_values": 393,
+          "comparable_values": 293,
+          "within_1pct": 44
+        },
+        "schema_equivalent_wall_class_only": {
+          "outside_1pct": 252,
+          "missing_reference": 333,
+          "missing_candidate": 582,
+          "candidate_values": 828,
+          "reference_values": 1077,
+          "comparable_values": 495,
+          "within_1pct": 243
+        }
+      }
+    },
+    "candidate_recovery": {
+      "candidate_elements": 241,
+      "reference_elements": 241,
+      "candidate_invalid_tags": 0,
+      "reference_invalid_tags": 0,
+      "candidate_duplicate_tags": 0,
+      "reference_duplicate_tags": 0,
+      "candidate_only_tags": 0,
+      "reference_only_tags": 0,
+      "shared_numeric_tags": 241,
+      "guid_counts": {
+        "full_match": 0,
+        "suffix_match": 0
+      },
+      "class_counts": {
+        "exact_class": 111,
+        "equivalent_wall_class": 114,
+        "other_class_mismatch": 16
+      },
+      "incompatible_class_mismatches": {
+        "IfcSlab vs IfcFooting": 16
+      },
+      "quantity_counts": {
+        "exact_class": {
+          "outside_1pct": 249,
+          "missing_reference": 333,
+          "missing_candidate": 100,
+          "candidate_values": 626,
+          "reference_values": 393,
+          "comparable_values": 293,
+          "within_1pct": 44
+        },
+        "schema_equivalent_wall_class_only": {
+          "outside_1pct": 252,
+          "missing_reference": 333,
+          "missing_candidate": 582,
+          "candidate_values": 828,
+          "reference_values": 1077,
+          "comparable_values": 495,
+          "within_1pct": 243
+        }
+      }
+    }
+  }
+}

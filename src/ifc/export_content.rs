@@ -5976,6 +5976,11 @@ pub const INSTANCE_ORIENTED_BODY_SOURCE: &str = "partition_family_instance_orien
 /// nothing here checks a solve that close to singular (#1193).
 const ORIENTED_BOX_MIN_DET: f64 = 0.05;
 
+/// RE-650 (#2597): lower determinant floor for the *recovery-only* curtain
+/// mullion kept-end inference. The regular oriented-box solve, emitted
+/// geometry and native length/volume paths retain the original 0.05 floor.
+pub(crate) const MULLION_RECOVERY_BOX_MIN_DET: f64 = 0.001;
+
 /// The half-extents along `axes` (X, Y and Z, each in model coordinates) of
 /// the box whose axis-aligned box is `size` (RE-106): the box centred on the
 /// record box's centre whose extent along each model axis, `sum |a_i| e_i`,
@@ -5985,11 +5990,24 @@ pub(crate) fn oriented_box(
     axes: [[f64; 3]; 3],
     size: [f64; 3],
 ) -> Option<([[f64; 3]; 3], [f64; 3])> {
+    oriented_box_with_min_det(axes, size, ORIENTED_BOX_MIN_DET)
+}
+
+/// Same finite positive Cramer's-rule solution, but an explicitly supplied
+/// determinant floor. A caller cannot disable the guard with zero or NaN.
+pub(crate) fn oriented_box_with_min_det(
+    axes: [[f64; 3]; 3],
+    size: [f64; 3],
+    min_det: f64,
+) -> Option<([[f64; 3]; 3], [f64; 3])> {
+    if !min_det.is_finite() || min_det <= 0.0 {
+        return None;
+    }
     let m = |row: usize, col: usize| axes[col][row].abs();
     let det = m(0, 0) * (m(1, 1) * m(2, 2) - m(1, 2) * m(2, 1))
         - m(0, 1) * (m(1, 0) * m(2, 2) - m(1, 2) * m(2, 0))
         + m(0, 2) * (m(1, 0) * m(2, 1) - m(1, 1) * m(2, 0));
-    if !det.is_finite() || det.abs() < ORIENTED_BOX_MIN_DET {
+    if !det.is_finite() || det.abs() < min_det {
         return None;
     }
     let h = size.map(|s| s / 2.0);
@@ -9281,6 +9299,35 @@ fn floor_boundary_annotation_from_decoded(decoded: &DecodedElement) -> Option<Pr
 #[cfg(test)]
 mod tests {
     use super::square_corner_count;
+
+    #[test]
+    fn mullion_recovery_solver_does_not_lower_default_floor() {
+        use super::{MULLION_RECOVERY_BOX_MIN_DET, oriented_box, oriented_box_with_min_det};
+        let theta = std::f64::consts::FRAC_PI_4 - 0.01;
+        let (s, c) = theta.sin_cos();
+        let axes = [[c, s, 0.0], [-s, c, 0.0], [0.0, 0.0, 1.0]];
+        let half = [1.0, 2.0, 3.0];
+        let size = std::array::from_fn(|row| {
+            2.0 * (0..3)
+                .map(|col| axes[col][row].abs() * half[col])
+                .sum::<f64>()
+        });
+        assert!(oriented_box(axes, size).is_none());
+        let (_, recovered) =
+            oriented_box_with_min_det(axes, size, MULLION_RECOVERY_BOX_MIN_DET).unwrap();
+        assert!(
+            recovered
+                .iter()
+                .zip(half)
+                .all(|(a, b)| (a - b).abs() < 1e-10)
+        );
+        for invalid in [0.0, -1.0, f64::NAN] {
+            assert!(oriented_box_with_min_det(axes, size, invalid).is_none());
+        }
+        let q = std::f64::consts::FRAC_1_SQRT_2;
+        let singular = [[q, q, 0.0], [-q, q, 0.0], [0.0, 0.0, 1.0]];
+        assert!(oriented_box_with_min_det(singular, size, MULLION_RECOVERY_BOX_MIN_DET).is_none());
+    }
 
     /// A square with one corner rounded by a quarter circle of radius 1,
     /// the arc as `chords` chords, which is how a sketch arc reaches an

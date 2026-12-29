@@ -308,6 +308,15 @@ pub struct RevitFile {
     /// Native transform axes of mullions whose oriented box did not resolve.
     /// Kept separately to preserve the default geometry and quantity path.
     mullion_recovery_axes: Option<Arc<BTreeMap<u32, [f64; 3]>>>,
+    /// Opt-in RE-650 inference only. The default native axes and kept-end
+    /// memos are independent and never replaced by these candidate boxes.
+    recover_bimcollect_quantities: bool,
+    mullion_surface_recovery_axes: Option<Arc<BTreeMap<u32, [f64; 3]>>>,
+    mullion_surface_recovery_ends:
+        Option<Arc<BTreeMap<u32, crate::partition_schema_mvp::KeptEnds>>>,
+    /// Closed saved-mesh areas, square feet, by native ElementId. Consumed
+    /// only by the missing-only quantity recovery stage.
+    mullion_surface_recovery_areas: BTreeMap<u32, f64>,
     /// The columns each wall gives way to (RE-522).
     wall_columns: Option<Arc<BTreeMap<u32, Vec<u32>>>>,
     /// The solid each door's or window's family cuts out of its wall, where it
@@ -318,6 +327,8 @@ pub struct RevitFile {
     /// The walls whose saved mesh has cuts that no opening is written for (RE-554).
     walls_with_cuts_left_out: Option<Arc<BTreeSet<u32>>>,
     uneven_rooms: Option<Arc<BTreeSet<u32>>>,
+    /// Native exact curved sketch measures for opt-in recovery; feet, square feet, feet.
+    curved_sketch_measures: BTreeMap<u32, Option<[f64; 3]>>,
     /// Memoised `Formats/Latest` classes: a dozen partition readers each
     /// read and parsed the schema again for a few class tags.
     schema_classes_memo: Option<Arc<crate::formats::SchemaClasses>>,
@@ -628,11 +639,16 @@ impl RevitFile {
             mullion_kept_ends: None,
             mullion_axes: None,
             mullion_recovery_axes: None,
+            recover_bimcollect_quantities: false,
+            mullion_surface_recovery_axes: None,
+            mullion_surface_recovery_ends: None,
+            mullion_surface_recovery_areas: BTreeMap::new(),
             wall_columns: None,
             opening_solids: None,
             wall_layer_counts: None,
             walls_with_cuts_left_out: None,
             uneven_rooms: None,
+            curved_sketch_measures: BTreeMap::new(),
             schema_classes_memo: None,
             layout_release_memo: None,
             project_units_memo: None,
@@ -1352,6 +1368,54 @@ impl RevitFile {
         self.mullion_recovery_axes.clone()
     }
 
+    /// Enable the opt-in native quantity evidence only for a recovery
+    /// export. A memoised walk from the other setting lacks this evidence.
+    pub(crate) fn set_quantity_recovery_enabled(&mut self, enabled: bool) {
+        self.mullion_surface_recovery_areas.clear();
+        if std::mem::replace(&mut self.recover_bimcollect_quantities, enabled) != enabled {
+            self.walk = None;
+            self.curved_sketch_measures.clear();
+            self.mullion_surface_recovery_axes = None;
+            self.mullion_surface_recovery_ends = None;
+        }
+    }
+
+    pub(crate) fn quantity_recovery_enabled(&self) -> bool {
+        self.recover_bimcollect_quantities
+    }
+
+    pub(crate) fn clear_mullion_surface_recovery_evidence(&mut self) {
+        self.mullion_surface_recovery_axes = None;
+        self.mullion_surface_recovery_ends = None;
+    }
+
+    pub(crate) fn remember_mullion_surface_recovery(
+        &mut self,
+        axes: BTreeMap<u32, [f64; 3]>,
+        ends: BTreeMap<u32, crate::partition_schema_mvp::KeptEnds>,
+    ) {
+        self.mullion_surface_recovery_axes = Some(Arc::new(axes));
+        self.mullion_surface_recovery_ends = Some(Arc::new(ends));
+    }
+
+    pub(crate) fn mullion_surface_recovery_axes(&self) -> Option<Arc<BTreeMap<u32, [f64; 3]>>> {
+        self.mullion_surface_recovery_axes.clone()
+    }
+
+    pub(crate) fn mullion_surface_recovery_ends(
+        &self,
+    ) -> Option<Arc<BTreeMap<u32, crate::partition_schema_mvp::KeptEnds>>> {
+        self.mullion_surface_recovery_ends.clone()
+    }
+
+    pub(crate) fn remember_mullion_surface_recovery_areas(&mut self, areas: BTreeMap<u32, f64>) {
+        self.mullion_surface_recovery_areas = areas;
+    }
+
+    pub(crate) fn mullion_surface_recovery_areas(&self) -> &BTreeMap<u32, f64> {
+        &self.mullion_surface_recovery_areas
+    }
+
     /// Keep the columns each wall gives way to, by ElementId (RE-522).
     pub(crate) fn remember_wall_columns(&mut self, columns: BTreeMap<u32, Vec<u32>>) {
         self.wall_columns = Some(Arc::new(columns));
@@ -1414,6 +1478,23 @@ impl RevitFile {
     /// solid was read.
     pub(crate) fn uneven_rooms(&self) -> Option<Arc<BTreeSet<u32>>> {
         self.uneven_rooms.clone()
+    }
+
+    /// Retain analytic sketch perimeter, its corroborating chordal polygon
+    /// area and chordal perimeter. Ambiguous repeated evidence is refused.
+    pub(crate) fn remember_curved_sketch_measure(&mut self, id: u32, value: [f64; 3]) {
+        self.curved_sketch_measures
+            .entry(id)
+            .and_modify(|held| {
+                if *held != Some(value) {
+                    *held = None;
+                }
+            })
+            .or_insert(Some(value));
+    }
+
+    pub(crate) fn curved_sketch_measure(&self, id: u32) -> Option<[f64; 3]> {
+        self.curved_sketch_measures.get(&id).copied().flatten()
     }
 
     /// Keep the record index of `channel` a native pass recorded (#1032).

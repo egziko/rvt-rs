@@ -4,7 +4,9 @@
 use super::{
     IfcModel,
     bimcollect_quantity_recovery::{self, Proposal},
-    entities::{BrepTriangle, IfcEntity, PropertySet, PropertyValue},
+    entities::{
+        BrepTriangle, Extrusion, IfcEntity, ProfileDef, PropertySet, PropertyValue, SolidShape,
+    },
     mesh_volume,
     step_writer::{self, Placement},
 };
@@ -78,12 +80,500 @@ fn one_connected_volume(mesh: &GraphicsMeshes) -> Option<f64> {
     mesh_volume::closed_mesh_volume(&vertices, &triangles)
 }
 
+/// The exported body's native saved mesh must be one connected shell. The
+/// volume helpers verify orientation and edge use; this additional weld test
+/// prevents cancellation across independently wound components.
+fn connected_body(vertices: &[[f64; 3]], triangles: &[BrepTriangle]) -> Option<()> {
+    // A conservative budget for the opt-in quantity read.
+    if vertices.len() > 200_000 || triangles.len() > 400_000 {
+        return None;
+    }
+    let mut adjacency = BTreeMap::<[i64; 3], BTreeSet<[i64; 3]>>::new();
+    let key = |i: u32| -> Option<[i64; 3]> {
+        let p = vertices.get(i as usize)?;
+        p.iter()
+            .all(|v| v.is_finite() && v.abs() < 1e9)
+            .then(|| p.map(|v| (v / 1e-6).round() as i64))
+    };
+    for &BrepTriangle(a, b, c) in triangles {
+        let [a, b, c] = [key(a)?, key(b)?, key(c)?];
+        if a != b && b != c && c != a {
+            for (p, q) in [(a, b), (b, c), (c, a)] {
+                adjacency.entry(p).or_default().insert(q);
+                adjacency.entry(q).or_default().insert(p);
+            }
+        }
+    }
+    let mut stack = vec![*adjacency.keys().next()?];
+    let mut seen = BTreeSet::new();
+    while let Some(key) = stack.pop() {
+        if seen.insert(key) {
+            stack.extend(adjacency.get(&key)?.iter().copied());
+        }
+    }
+    (seen.len() == adjacency.len()).then_some(())
+}
+
+fn positive(v: f64) -> bool {
+    v.is_finite() && v > 0.0
+}
+
+fn held_outline_area(body: &Extrusion) -> Option<f64> {
+    use super::from_decoded::polygon_area_sqft as area;
+    let result = match body.profile_override.as_ref()? {
+        ProfileDef::ArbitraryClosed { points } => area(points),
+        ProfileDef::ArbitraryWithVoids { points, voids } => {
+            area(points) - voids.iter().map(|ring| area(ring)).sum::<f64>()
+        }
+        ProfileDef::Rectangle {
+            width_feet,
+            depth_feet,
+        } => width_feet * depth_feet,
+        _ => return None,
+    };
+    positive(result).then_some(result)
+}
+
+/// Bottom-plane triangle area of an admitted native saved body. The
+/// independent native stored-solid outline must agree before measuring
+/// its complex room volume (not outline area times the room's height).
+fn room_mesh_volume(
+    vertices: &[[f64; 3]],
+    triangles: &[BrepTriangle],
+    body: &Extrusion,
+) -> Option<(f64, &'static str)> {
+    connected_body(vertices, triangles)?;
+    let area = held_outline_area(body)?;
+    let bounds = z_bounds(vertices, triangles)?;
+    let height = bounds[1] - bounds[0];
+    if !positive(height)
+        || !positive(body.height_feet)
+        || height > body.height_feet * 1.005
+        || bounds[0].abs() > 0.001
+    {
+        return None;
+    }
+    let mut floor_area = 0.0;
+    for &BrepTriangle(a, b, c) in triangles {
+        let [a, b, c] = [
+            vertices[a as usize],
+            vertices[b as usize],
+            vertices[c as usize],
+        ];
+        if [a, b, c].iter().all(|v| (v[2] - bounds[0]).abs() <= 1e-5) {
+            floor_area +=
+                ((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])).abs() * 0.5;
+        }
+    }
+    if !positive(floor_area) || (area - floor_area).abs() > 0.002 * area.min(floor_area) {
+        return None;
+    }
+    let (volume, method) = if let Some(v) = mesh_volume::closed_mesh_volume(vertices, triangles) {
+        (v, "closed_native_room_body_outline_corroborated_volume")
+    } else {
+        // The upstream helper independently bounds the largest possible
+        // volume displacement from closing all tiny open-edge loops to
+        // 1e-5 relative. Never fill a genuinely missing room face.
+        (
+            mesh_volume::bounded_open_mesh_volume(vertices, triangles)?,
+            "bounded_native_room_body_outline_corroborated_volume",
+        )
+    };
+    (positive(volume) && volume <= area * height * 1.002).then_some((volume, method))
+}
+
+fn z_bounds(vertices: &[[f64; 3]], triangles: &[BrepTriangle]) -> Option<[f64; 2]> {
+    let mut low = f64::INFINITY;
+    let mut high = f64::NEG_INFINITY;
+    for &BrepTriangle(a, b, c) in triangles {
+        for id in [a, b, c] {
+            let point = vertices.get(id as usize)?;
+            if !point.iter().all(|v| v.is_finite()) {
+                return None;
+            }
+            low = low.min(point[2]);
+            high = high.max(point[2]);
+        }
+    }
+    (low.is_finite() && high.is_finite() && high > low).then_some([low, high])
+}
+
+/// A near-circular vertical prism's *measured tessellated volume*, never an
+/// inferred box or a circle snapped to a family name. Every nonhorizontal
+/// triangle lies on one fitted ring, caps only at the two vertical extremes,
+/// and the already measured closed volume has at most 0.1% circular
+/// tessellation deficit. The actual mesh volume, not pi*r^2*h, is retained.
+fn circular_space_mesh_volume(vertices: &[[f64; 3]], triangles: &[BrepTriangle]) -> Option<f64> {
+    connected_body(vertices, triangles)?;
+    let volume = mesh_volume::closed_mesh_volume(vertices, triangles)?;
+    let bounds = z_bounds(vertices, triangles)?;
+    let height = bounds[1] - bounds[0];
+    let eps_z = 1e-5;
+    let mut ring = BTreeSet::<[i64; 2]>::new();
+    let mut side = Vec::<[f64; 2]>::new();
+    let mut caps = [false; 2];
+    for &BrepTriangle(a, b, c) in triangles {
+        let xyz = [
+            vertices[a as usize],
+            vertices[b as usize],
+            vertices[c as usize],
+        ];
+        if xyz.iter().all(|p| (p[2] - xyz[0][2]).abs() <= eps_z) {
+            let cap = bounds.iter().position(|z| (xyz[0][2] - z).abs() <= eps_z)?;
+            caps[cap] = true;
+        } else {
+            for p in xyz {
+                let key = [(p[0] / 1e-6).round() as i64, (p[1] / 1e-6).round() as i64];
+                if ring.insert(key) {
+                    side.push([p[0], p[1]]);
+                }
+            }
+        }
+    }
+    if side.len() < 32 || !caps.into_iter().all(|yes| yes) {
+        return None;
+    }
+    let origin = side[0];
+    let distance = |p: [f64; 2]| (p[0] - origin[0]).hypot(p[1] - origin[1]);
+    let far = *side
+        .iter()
+        .max_by(|a, b| distance(**a).total_cmp(&distance(**b)))?;
+    let u = [far[0] - origin[0], far[1] - origin[1]];
+    let cross = |p: [f64; 2]| u[0] * (p[1] - origin[1]) - u[1] * (p[0] - origin[0]);
+    let third = *side
+        .iter()
+        .max_by(|a, b| cross(**a).abs().total_cmp(&cross(**b).abs()))?;
+    let v = [third[0] - origin[0], third[1] - origin[1]];
+    let determinant = 2.0 * (u[0] * v[1] - u[1] * v[0]);
+    let d2 = |a: [f64; 2]| a[0] * a[0] + a[1] * a[1];
+    if determinant.abs() < 1e-8 * d2(u) || !determinant.is_finite() {
+        return None;
+    }
+    let centre = [
+        origin[0] + (d2(u) * v[1] - d2(v) * u[1]) / determinant,
+        origin[1] + (u[0] * d2(v) - v[0] * d2(u)) / determinant,
+    ];
+    let radial = |p: [f64; 2]| (p[0] - centre[0]).hypot(p[1] - centre[1]);
+    let radius = radial(origin);
+    if !positive(radius) {
+        return None;
+    }
+    let tolerance = (radius * 1e-5).max(3e-5);
+    if side.iter().any(|p| (radial(*p) - radius).abs() > tolerance)
+        || vertices
+            .iter()
+            .any(|p| radial([p[0], p[1]]) > radius + tolerance)
+    {
+        return None;
+    }
+    let analytic = std::f64::consts::PI * radius * radius * height;
+    (positive(analytic) && volume <= analytic * 1.00001 && analytic - volume <= analytic * 0.001)
+        .then_some(volume)
+}
+
+fn text_property<'a>(set: &'a PropertySet, name: &str) -> Option<&'a str> {
+    let mut found = set.properties.iter().filter(|p| p.name == name);
+    let PropertyValue::Text(text) = &found.next()?.value else {
+        return None;
+    };
+    found.next().is_none().then_some(text.as_str())
+}
+
+fn missing_field(sets: &BTreeMap<usize, Vec<&PropertySet>>, element: usize, field: &str) -> bool {
+    sets.get(&element)
+        .is_none_or(|sets| sets.len() == 1 && !sets[0].properties.iter().any(|p| p.name == field))
+}
+
+/// Opt-in RE-615 legacy-room path, without widening any default decoder.
+/// A native RoomElem graph ties the identity and its actual m_height to
+/// its own partition. The stored solid's exact outline and prism check
+/// are re-run on that partition and matched to the existing body.
+fn legacy_room_proposals(rf: &mut RevitFile, model: &IfcModel) -> Vec<Proposal> {
+    use super::from_decoded::polygon_area_sqft as area;
+    use crate::partition_room_boundaries as prb;
+    let mut tags = BTreeMap::<&str, usize>::new();
+    let mut qtos = BTreeMap::<usize, Vec<&PropertySet>>::new();
+    for e in &model.entities {
+        match e {
+            IfcEntity::BuildingElement {
+                type_guid: Some(tag),
+                ..
+            } => {
+                *tags.entry(tag.as_str()).or_default() += 1;
+            }
+            IfcEntity::ElementPropertySet { element, set } if set.name == SPACE => {
+                qtos.entry(*element).or_default().push(set);
+            }
+            _ => {}
+        }
+    }
+    let placements = step_writer::placements(model);
+    let opened = super::saved_meshes::opened_hosts(&model.entities);
+    let mut rooms = BTreeMap::<u64, (usize, [f64; 6], f64)>::new();
+    for (element, e) in model.entities.iter().enumerate() {
+        let IfcEntity::BuildingElement {
+            ifc_type,
+            type_guid: Some(tag),
+            property_set: Some(set),
+            location_feet: Some(at),
+            rotation_radians,
+            extrusion: Some(body),
+            representation_map_index: None,
+            solid_shape: None,
+            ..
+        } = e
+        else {
+            continue;
+        };
+        if ifc_type != "IFCSPACE"
+            || tags.get(tag.as_str()) != Some(&1)
+            || text_property(set, "SpaceKind") != Some("room")
+            || text_property(set, "SpaceOutlineSource") != Some("stored_solid")
+            || rotation_radians.unwrap_or(0.0).abs() > 1e-10
+            || model.body_pieces.contains_key(&element)
+            || opened.contains(&element)
+            || !matches!(
+                placements.get(element),
+                Some(Some(Placement::OnStorey(_) | Placement::InBuilding))
+            )
+            || ![body.width_feet, body.depth_feet, body.height_feet]
+                .into_iter()
+                .all(positive)
+            || !at.iter().all(|v| v.is_finite())
+            || (!missing_field(&qtos, element, "Height")
+                && !missing_field(&qtos, element, "NetVolume"))
+        {
+            continue;
+        }
+        let Some(plan_area) = held_outline_area(body) else {
+            continue;
+        };
+        let Ok(id) = tag.parse::<u32>() else { continue };
+        if id == 0 {
+            continue;
+        }
+        let bbox = [
+            at[0] - body.width_feet / 2.0,
+            at[1] - body.depth_feet / 2.0,
+            at[2],
+            at[0] + body.width_feet / 2.0,
+            at[1] + body.depth_feet / 2.0,
+            at[2] + body.height_feet,
+        ];
+        rooms.insert(u64::from(id), (element, bbox, plan_area));
+    }
+    if rooms.is_empty() {
+        return Vec::new();
+    }
+    let options = Options {
+        selected_ids: rooms.keys().copied().collect(),
+        releases: NATIVE_RELEASES,
+        ..Options::default()
+    };
+    let mut records = BTreeMap::<u64, Vec<(String, f64)>>::new();
+    let result = crate::native_document::extract_graphs(rf, &options, |record| {
+        let id = record.identity.element_id;
+        let entries = records.entry(id).or_default();
+        let Some(graph) = record.graph.as_ref() else {
+            entries.push((String::new(), 0.0));
+            return Ok(());
+        };
+        let mut room = graph.objects.iter().filter(|o| o.class_name == "RoomElem");
+        let height = room
+            .next()
+            .and_then(|o| o.fields.get("m_height"))
+            .and_then(crate::graph_value::Fv::as_f64);
+        if room.next().is_none()
+            && graph
+                .objects
+                .iter()
+                .filter(|o| o.class_name == "Face")
+                .count()
+                >= 2
+            && let Some(h) = height.filter(|v| positive(*v))
+        {
+            entries.push((record.source.stream.clone(), h));
+        } else {
+            entries.push((String::new(), 0.0));
+        }
+        Ok(())
+    });
+    if result.is_err() {
+        return Vec::new();
+    }
+    let mut streams = BTreeMap::<String, BTreeSet<u64>>::new();
+    for (&id, entries) in &records {
+        if let [(stream, height)] = entries.as_slice()
+            && !stream.is_empty()
+            && positive(*height)
+        {
+            streams.entry(stream.clone()).or_default().insert(id);
+        }
+    }
+    let mut out = Vec::new();
+    for (stream, ids) in streams {
+        let Ok(inflated) = rf.inflated_partition(&stream) else {
+            continue;
+        };
+        let bytes = inflated.bytes();
+        let headers = prb::solid_headers_for(bytes, &ids);
+        for id in ids {
+            let Some(&(element, bbox, expected_area)) = rooms.get(&id) else {
+                continue;
+            };
+            let Some(header) = headers.get(&id) else {
+                continue;
+            };
+            let Some(outline) = prb::outline_of_solids(bytes, header, bbox) else {
+                continue;
+            };
+            if !outline.pieces.is_empty() || !prb::prism_of_solids(bytes, header, bbox) {
+                continue;
+            }
+            let native_area = area(&outline.outer_xy)
+                - outline.inner_xy.iter().map(|ring| area(ring)).sum::<f64>();
+            let height = records[&id][0].1;
+            let depth = bbox[5] - bbox[2];
+            if !positive(native_area)
+                || !positive(depth)
+                || (native_area - expected_area).abs() > 1e-6 * native_area.min(expected_area)
+            {
+                continue;
+            }
+            // Restrict the opt-in legacy compatibility path further to
+            // cases where the stored native room height corroborates the
+            // prism depth; do not invent a Height from a clear ceiling.
+            if (height - depth).abs() > 1e-6 * height.min(depth) {
+                continue;
+            }
+            if missing_field(&qtos, element, "NetVolume") {
+                out.push(Proposal {
+                    element,
+                    qto_set: SPACE,
+                    field: "NetVolume",
+                    value: native_area * depth * FT * FT * FT,
+                    unit: "m3",
+                    method: "legacy_native_room_stored_prism_volume",
+                });
+            }
+            if missing_field(&qtos, element, "Height") {
+                out.push(Proposal {
+                    element,
+                    qto_set: SPACE,
+                    field: "Height",
+                    value: height * FT,
+                    unit: "m",
+                    method: "legacy_native_room_height_prism_confirmed",
+                });
+            }
+        }
+    }
+    out
+}
+
+fn saved_space_body_proposals(model: &IfcModel, prior: &[Proposal]) -> Vec<Proposal> {
+    let mut tags = BTreeMap::<&str, usize>::new();
+    let mut qtos = BTreeMap::<usize, Vec<&PropertySet>>::new();
+    for e in &model.entities {
+        match e {
+            IfcEntity::BuildingElement {
+                type_guid: Some(tag),
+                ..
+            } => {
+                *tags.entry(tag.as_str()).or_default() += 1;
+            }
+            IfcEntity::ElementPropertySet { element, set } if set.name == SPACE => {
+                qtos.entry(*element).or_default().push(set);
+            }
+            _ => {}
+        }
+    }
+    let placements = step_writer::placements(model);
+    let opened = super::saved_meshes::opened_hosts(&model.entities);
+    let mut out = Vec::new();
+    for (element, e) in model.entities.iter().enumerate() {
+        let IfcEntity::BuildingElement {
+            ifc_type,
+            type_guid: Some(tag),
+            property_set: Some(set),
+            solid_shape:
+                Some(
+                    SolidShape::TriangulatedFaceSet {
+                        vertices_feet,
+                        triangles,
+                    }
+                    | SolidShape::FacetedBrep {
+                        vertices_feet,
+                        triangles,
+                    },
+                ),
+            extrusion,
+            representation_map_index: None,
+            ..
+        } = e
+        else {
+            continue;
+        };
+        if ifc_type != "IFCSPACE"
+            || tags.get(tag.as_str()) != Some(&1)
+            || !matches!(tag.parse::<u32>(), Ok(id) if id > 0)
+            || text_property(set, "BodySource") != Some(super::saved_meshes::SAVED_MESH_BODY_SOURCE)
+            || model.body_pieces.contains_key(&element)
+            || opened.contains(&element)
+            || !matches!(
+                placements.get(element),
+                Some(Some(Placement::OnStorey(_) | Placement::InBuilding))
+            )
+            || !missing_field(&qtos, element, "NetVolume")
+            || prior
+                .iter()
+                .any(|p| p.element == element && p.qto_set == SPACE && p.field == "NetVolume")
+        {
+            continue;
+        }
+        let measurement = match text_property(set, "SpaceKind") {
+            Some("room")
+                if matches!(
+                    text_property(set, "SpaceOutlineSource"),
+                    Some("stored_solid" | "stored_solid_faces" | "stored_solid_edges")
+                ) =>
+            {
+                extrusion
+                    .as_ref()
+                    .and_then(|body| room_mesh_volume(vertices_feet, triangles, body))
+            }
+            Some("family_instance")
+                if text_property(set, "RevitClass") == Some("FamilyInstance") =>
+            {
+                circular_space_mesh_volume(vertices_feet, triangles)
+                    .map(|v| (v, "native_family_space_closed_circular_prism_mesh_volume"))
+            }
+            _ => None,
+        };
+        if let Some((volume, method)) = measurement {
+            out.push(Proposal {
+                element,
+                qto_set: SPACE,
+                field: "NetVolume",
+                value: volume * FT * FT * FT,
+                unit: "m3",
+                method,
+            });
+        }
+    }
+    out
+}
+
 pub(super) fn propose(rf: &mut RevitFile, model: &IfcModel) -> Vec<Proposal> {
     let version = model.global_ids.revit_version.unwrap_or(0);
     // RE-294 and RE-296 were measured on these releases. Restrict recovery
     // rather than silently changing the conventions of any other exporter.
     if !matches!(version, 2024 | 2025) {
-        return Vec::new();
+        return if (2015..=2023).contains(&version) {
+            legacy_room_proposals(rf, model)
+        } else {
+            Vec::new()
+        };
     }
     let mut tags = BTreeMap::<&str, Vec<usize>>::new();
     let mut space_qtos = BTreeMap::<usize, Vec<&PropertySet>>::new();
@@ -287,6 +777,8 @@ pub(super) fn propose(rf: &mut RevitFile, model: &IfcModel) -> Vec<Proposal> {
         }
     }
     if rooms.is_empty() {
+        let extra = saved_space_body_proposals(model, &out);
+        out.extend(extra);
         return out;
     }
     let options = Options {
@@ -325,5 +817,7 @@ pub(super) fn propose(rf: &mut RevitFile, model: &IfcModel) -> Vec<Proposal> {
             });
         }
     }
+    let extra = saved_space_body_proposals(model, &out);
+    out.extend(extra);
     out
 }

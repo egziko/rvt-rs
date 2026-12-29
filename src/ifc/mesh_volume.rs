@@ -668,6 +668,81 @@ pub(super) fn native_stringer_prism_quantities(
     })
 }
 
+/// Corroborating level prismatic mesh witness, without the small-member
+/// plane-count limit. A complete curved roof can have hundreds of side
+/// planes. This does not measure an analytic arc: its tessellated lateral
+/// perimeter is only a check on an independently read native sketch.
+pub(super) fn native_level_prism_witness(
+    vertices: &[[f64; 3]],
+    triangles: &[BrepTriangle],
+) -> Option<[f64; 4]> {
+    if vertices.len() > 20000 || triangles.len() > 40000 {
+        return None;
+    }
+    let closed = closed_mesh(vertices, triangles)?;
+    if closed.components != 1 || 2 * closed.vertices as i64 - closed.triangles as i64 != 4 {
+        return None;
+    }
+    let (mut lo, mut hi) = (f64::INFINITY, f64::NEG_INFINITY);
+    for vertex in vertices {
+        lo = lo.min(vertex[2]);
+        hi = hi.max(vertex[2]);
+    }
+    let depth = hi - lo;
+    if !depth.is_finite() || depth <= 1e-4 {
+        return None;
+    }
+    let level = |z: f64| {
+        if (z - lo).abs() <= 1e-5 {
+            Some(0)
+        } else if (z - hi).abs() <= 1e-5 {
+            Some(1)
+        } else {
+            None
+        }
+    };
+    let mut caps = [0.0; 2];
+    let mut side = 0.0;
+    for BrepTriangle(a, b, c) in triangles {
+        let [p, q, r] = [
+            *vertices.get(*a as usize)?,
+            *vertices.get(*b as usize)?,
+            *vertices.get(*c as usize)?,
+        ];
+        let levels = [level(p[2])?, level(q[2])?, level(r[2])?];
+        let normal = cross(sub(q, p), sub(r, p));
+        let twice = dot(normal, normal).sqrt();
+        if !twice.is_finite() {
+            return None;
+        }
+        if twice <= 1e-12 {
+            continue;
+        }
+        if levels.iter().all(|&l| l == levels[0]) {
+            if normal[0].hypot(normal[1]) > 1e-4 * twice {
+                return None;
+            }
+            caps[levels[0]] += twice * 0.5;
+        } else {
+            if normal[2].abs() > 1e-4 * twice {
+                return None;
+            }
+            side += twice * 0.5;
+        }
+    }
+    let area = (caps[0] + caps[1]) * 0.5;
+    let perimeter = side / depth;
+    if ![area, perimeter, closed.volume]
+        .iter()
+        .all(|v| v.is_finite() && *v > 0.0)
+        || (caps[0] - caps[1]).abs() > 1e-4 * area
+        || (area * depth - closed.volume).abs() > 1e-4 * closed.volume
+    {
+        return None;
+    }
+    Some([area, depth, perimeter, closed.volume])
+}
+
 /// The base quantities of a column read from the mesh of its body (RE-424),
 /// feet, square and cubic feet.
 #[derive(Debug, Clone, Copy, PartialEq)]

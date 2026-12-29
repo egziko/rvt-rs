@@ -475,6 +475,406 @@ fn level_floor_perimeter(
     }
 }
 
+/// The exact native sketch line/arc lengths, not its chord approximation.
+/// A single level prism with the same chord polygon and held dimensions/area
+/// corroborates that the native curve loop is the body's own outer boundary.
+fn level_curved_slab_perimeter(
+    rf: &crate::RevitFile,
+    model: &IfcModel,
+    element: usize,
+    id: u32,
+    predefined_type: Option<&str>,
+    body_source: Option<&str>,
+    profile_source: Option<&str>,
+    extrusion: Option<&super::entities::Extrusion>,
+    qto: Option<&PropertySet>,
+    native: &NativeEvidence,
+    out: &mut Vec<Proposal>,
+) {
+    if !missing(qto, "Perimeter")
+        || !matches!(
+            predefined_type,
+            Some("ROOF" | "FLOOR" | "BASESLAB" | "LANDING")
+        )
+        || profile_source != Some(crate::element_record_plan_profiles::PLAN_PROFILE_SOURCE)
+        || body_source != Some(super::export_content::RECORD_BBOX_BODY_SOURCE)
+    {
+        return;
+    }
+    let Some([perimeter, area, chord_perimeter]) = rf.curved_sketch_measure(id) else {
+        return;
+    };
+    let Some(body) = extrusion else { return };
+    let Some(ProfileDef::ArbitraryClosed { points }) = &body.profile_override else {
+        return;
+    };
+    if !(3..=2048).contains(&points.len()) {
+        return;
+    }
+    let body_area = super::from_decoded::polygon_area_sqft(points);
+    let body_chords = points
+        .iter()
+        .enumerate()
+        .map(|(i, (x, y))| {
+            let (u, v) = points[(i + 1) % points.len()];
+            (x - u).hypot(y - v)
+        })
+        .sum::<f64>();
+    let agrees = |a: f64, b: f64| {
+        positive(a).is_some()
+            && positive(b).is_some()
+            && (a - b).abs() <= (1e-6 * a.min(b)).max(1e-8)
+    };
+    if !agrees(area, body_area)
+        || !agrees(chord_perimeter, body_chords)
+        || perimeter < body_chords - 1e-6
+    {
+        return;
+    }
+    let Some(layers) = model.element_layers.get(&id).filter(|l| {
+        l.stacked
+            && !l.layers.is_empty()
+            && l.layers
+                .iter()
+                .all(|layer| positive(layer.width_feet).is_some())
+    }) else {
+        return;
+    };
+    let thickness: f64 = layers.layers.iter().map(|l| l.width_feet).sum();
+    if positive(thickness).is_none()
+        || !body.height_feet.is_finite()
+        || (body.height_feet - thickness).abs() > 1e-3
+    {
+        return;
+    }
+    let held = |field: &str| {
+        let mut rows = qto?.properties.iter().filter(|p| p.name == field);
+        let p = rows.next()?;
+        rows.next().is_none().then_some(&p.value)
+    };
+    if !matches!(held("GrossArea"),Some(PropertyValue::AreaSquareFeet(v)) if agrees(*v,area)) {
+        return;
+    }
+    if predefined_type == Some("ROOF") {
+        // A flat roof has full-layer depth/gross volume in the established
+        // default path (RE-298). Slope/shape-edited bodies fail the gate.
+        if !matches!(held("Depth"),Some(PropertyValue::LengthFeet(v) | PropertyValue::PositiveLengthFeet(v)) if agrees(*v,thickness))
+            || !matches!(held("GrossVolume"),Some(PropertyValue::VolumeCubicFeet(v)) if agrees(*v,area*thickness))
+        {
+            return;
+        }
+    } else {
+        let Some(alts) = native.get(&id) else { return };
+        let unique_alt = |name, field, unit, expected| {
+            let mut rows = alts
+                .iter()
+                .filter(|a| a.name == name && a.candidate_for == field && a.quantity.unit == unit);
+            rows.next()
+                .is_some_and(|a| agrees(a.quantity.value, expected))
+                && rows.next().is_none()
+        };
+        if !unique_alt(
+            "flat_sketch_area_less_holes",
+            "GrossArea",
+            "m2",
+            area * FT * FT,
+        ) || !unique_alt(
+            "uncut_flat_sketch_net_volume",
+            "NetVolume",
+            "m3",
+            area * thickness * FT * FT * FT,
+        ) {
+            return;
+        }
+    }
+    if !matches!(held("NetVolume"),Some(PropertyValue::VolumeCubicFeet(v)) if agrees(*v,area*thickness))
+    {
+        return;
+    }
+    out.push(Proposal {
+        element,
+        qto_set: SLAB_SET,
+        field: "Perimeter",
+        value: perimeter * FT,
+        unit: "m",
+        method: "native_level_sketch_exact_line_arc_outer_perimeter",
+    });
+}
+
+/// The native footprint sketch can survive in the reader even where a roof's
+/// displayed body is replaced by saved graphics (RE-96, #824). Only the exact
+/// analytic sketch perimeter is recovered; a separately closed, connected,
+/// constant-depth two-cap mesh checks the outline, layer depth and volume.
+fn level_curved_saved_roof_perimeter(
+    rf: &crate::RevitFile,
+    model: &IfcModel,
+    element: usize,
+    id: u32,
+    predefined_type: Option<&str>,
+    source: Option<&str>,
+    class: Option<&str>,
+    shape: Option<&SolidShape>,
+    qto: Option<&PropertySet>,
+    out: &mut Vec<Proposal>,
+) {
+    if predefined_type != Some("ROOF")
+        || class != Some("ProfileRoof")
+        || source != Some(super::saved_meshes::SAVED_MESH_BODY_SOURCE)
+        || !missing(qto, "Perimeter")
+    {
+        return;
+    }
+    let Some([exact, sketch_area, sketch_chords]) = rf.curved_sketch_measure(id) else {
+        return;
+    };
+    let Some(SolidShape::TriangulatedFaceSet {
+        vertices_feet,
+        triangles,
+    }) = shape
+    else {
+        return;
+    };
+    let Some([area, depth, perimeter, volume]) =
+        super::mesh_volume::native_level_prism_witness(vertices_feet, triangles)
+    else {
+        return;
+    };
+    let agrees = |a: f64, b: f64| {
+        positive(a).is_some() && positive(b).is_some() && (a - b).abs() <= 0.001 * a.min(b)
+    };
+    if !agrees(area, sketch_area) || !agrees(perimeter, sketch_chords) || !agrees(perimeter, exact)
+    {
+        return;
+    }
+    let Some(layers) = model.element_layers.get(&id).filter(|l| {
+        l.stacked
+            && !l.layers.is_empty()
+            && l.layers
+                .iter()
+                .all(|layer| positive(layer.width_feet).is_some())
+    }) else {
+        return;
+    };
+    let thickness: f64 = layers.layers.iter().map(|l| l.width_feet).sum();
+    if !agrees(depth, thickness) {
+        return;
+    }
+    let held = |field: &str| {
+        let mut rows = qto?.properties.iter().filter(|p| p.name == field);
+        let p = rows.next()?;
+        rows.next().is_none().then_some(&p.value)
+    };
+    if !matches!(held("GrossArea"),Some(PropertyValue::AreaSquareFeet(v)) if agrees(*v,area))
+        || !matches!(held("Depth"),Some(PropertyValue::LengthFeet(v) | PropertyValue::PositiveLengthFeet(v)) if agrees(*v,depth))
+        || !matches!(held("GrossVolume"),Some(PropertyValue::VolumeCubicFeet(v)) if agrees(*v,volume))
+        || !matches!(held("NetVolume"),Some(PropertyValue::VolumeCubicFeet(v)) if agrees(*v,volume))
+    {
+        return;
+    }
+    out.push(Proposal {
+        element,
+        qto_set: SLAB_SET,
+        field: "Perimeter",
+        value: exact * FT,
+        unit: "m",
+        method: "native_level_sketch_exact_line_arc_outer_perimeter",
+    });
+}
+
+/// Prove a flat sketch's outer boundary remains uncut: its explicit voids
+/// match the same interior loops exactly, none reaches the outer boundary,
+/// and the held area and volume corroborate the prismatic net geometry.
+fn level_cut_floor_outer_perimeter(
+    model: &IfcModel,
+    element: usize,
+    id: u32,
+    predefined_type: Option<&str>,
+    source: Option<&str>,
+    profile: Option<&str>,
+    body: Option<&super::entities::Extrusion>,
+    qto: Option<&PropertySet>,
+    native: &NativeEvidence,
+    out: &mut Vec<Proposal>,
+) {
+    if !missing(qto, "Perimeter")
+        || !matches!(predefined_type, Some("FLOOR" | "BASESLAB" | "LANDING"))
+        || source != Some(super::export_content::RECORD_BBOX_BODY_SOURCE)
+        || profile != Some(crate::element_record_plan_profiles::PLAN_PROFILE_SOURCE)
+    {
+        return;
+    }
+    let Some(body) = body else { return };
+    let Some(ProfileDef::ArbitraryWithVoids { points, voids }) = &body.profile_override else {
+        return;
+    };
+    if voids.is_empty() || voids.len() > 64 {
+        return;
+    }
+    let Some((outer_area, perimeter, _)) = rectilinear_perimeter(points) else {
+        return;
+    };
+    let mut net_area = outer_area;
+    // Reject touching or crossing boundaries, including disjoint parallel
+    // collinear lines correctly distinguished by the segment bounds.
+    let meet = |a: &[(f64, f64)], b: &[(f64, f64)]| {
+        let cross = |p: (f64, f64), q: (f64, f64), r: (f64, f64)| {
+            (q.0 - p.0) * (r.1 - p.1) - (q.1 - p.1) * (r.0 - p.0)
+        };
+        let on = |p: (f64, f64), q: (f64, f64), r: (f64, f64)| {
+            r.0 >= p.0.min(q.0) && r.0 <= p.0.max(q.0) && r.1 >= p.1.min(q.1) && r.1 <= p.1.max(q.1)
+        };
+        a.iter().enumerate().any(|(i, &p)| {
+            let q = a[(i + 1) % a.len()];
+            b.iter().enumerate().any(|(j, &r)| {
+                let t = b[(j + 1) % b.len()];
+                let (u, v, w, z) = (
+                    cross(p, q, r),
+                    cross(p, q, t),
+                    cross(r, t, p),
+                    cross(r, t, q),
+                );
+                (u == 0. && on(p, q, r))
+                    || (v == 0. && on(p, q, t))
+                    || (w == 0. && on(r, t, p))
+                    || (z == 0. && on(r, t, q))
+                    || ((u > 0.) != (v > 0.) && (w > 0.) != (z > 0.))
+            })
+        })
+    };
+    let inside = |ring: &[(f64, f64)], p: (f64, f64)| {
+        let mut yes = false;
+        for (i, &a) in ring.iter().enumerate() {
+            let b = ring[(i + 1) % ring.len()];
+            if (a.1 > p.1) != (b.1 > p.1) && p.0 < (b.0 - a.0) * (p.1 - a.1) / (b.1 - a.1) + a.0 {
+                yes = !yes;
+            }
+        }
+        yes
+    };
+    for (i, hole) in voids.iter().enumerate() {
+        let Some((area, _, _)) = rectilinear_perimeter(hole) else {
+            return;
+        };
+        if meet(points, hole)
+            || !hole.iter().all(|&p| inside(points, p))
+            || voids[..i]
+                .iter()
+                .any(|other| meet(hole, other) || inside(hole, other[0]) || inside(other, hole[0]))
+        {
+            return;
+        }
+        net_area -= area;
+    }
+    if positive(net_area).is_none() {
+        return;
+    }
+    let Some(layers) = model.element_layers.get(&id).filter(|l| {
+        l.stacked
+            && !l.layers.is_empty()
+            && l.layers
+                .iter()
+                .all(|layer| positive(layer.width_feet).is_some())
+    }) else {
+        return;
+    };
+    let thick: f64 = layers.layers.iter().map(|l| l.width_feet).sum();
+    if positive(thick).is_none()
+        || !body.height_feet.is_finite()
+        || (body.height_feet - thick).abs() > 1e-3
+    {
+        return;
+    }
+    let agrees = |a: f64, b: f64| {
+        positive(a).is_some()
+            && positive(b).is_some()
+            && (a - b).abs() <= (1e-6 * a.min(b)).max(1e-8)
+    };
+    let similar_loop = |a: &[(f64, f64)], b: &[(f64, f64)]| {
+        if a.len() != b.len() || a.is_empty() {
+            return false;
+        }
+        (0..a.len()).any(|start| {
+            [false, true].into_iter().any(|reverse| {
+                a.iter().enumerate().all(|(i, p)| {
+                    let q = b[(start + if reverse { a.len() - i } else { i }) % a.len()];
+                    (p.0 - q.0).hypot(p.1 - q.1) <= 1e-5
+                })
+            })
+        })
+    };
+    let mut used = BTreeSet::new();
+    for e in &model.entities {
+        match e {
+            IfcEntity::VoidOpening {
+                host,
+                outline_feet,
+                depth_feet,
+                ..
+            } if *host == element => {
+                if !agrees(*depth_feet, thick) {
+                    return;
+                }
+                let found: Vec<_> = voids
+                    .iter()
+                    .enumerate()
+                    .filter(|(_, ring)| similar_loop(ring, outline_feet))
+                    .map(|(i, _)| i)
+                    .collect();
+                let [i] = found.as_slice() else { return };
+                if !used.insert(*i) {
+                    return;
+                }
+            }
+            IfcEntity::HostedCutOpening { host, .. }
+            | IfcEntity::WallProfileOpening { host, .. }
+            | IfcEntity::WallCutOpening { host, .. }
+                if *host == element =>
+            {
+                return;
+            }
+            IfcEntity::BuildingElement {
+                host_element_index: Some(host),
+                ..
+            } if *host == element => return,
+            _ => {}
+        }
+    }
+    if used.len() != voids.len() {
+        return;
+    }
+    let Some(alts) = native.get(&id) else { return };
+    let mut measured_area = alts.iter().filter(|a| {
+        a.name == "flat_sketch_area_less_holes"
+            && a.candidate_for == "GrossArea"
+            && a.quantity.unit == "m2"
+    });
+    if !measured_area
+        .next()
+        .is_some_and(|a| agrees(a.quantity.value, net_area * FT * FT))
+        || measured_area.next().is_some()
+    {
+        return;
+    }
+    let held = |field: &str| {
+        let mut rows = qto?.properties.iter().filter(|p| p.name == field);
+        let p = rows.next()?;
+        rows.next().is_none().then_some(&p.value)
+    };
+    if !matches!(held("GrossArea"),Some(PropertyValue::AreaSquareFeet(v)) if agrees(*v,net_area))
+        || !matches!(held("NetVolume"),Some(PropertyValue::VolumeCubicFeet(v)) if agrees(*v,net_area*thick))
+    {
+        return;
+    }
+    out.push(Proposal {
+        element,
+        qto_set: SLAB_SET,
+        field: "Perimeter",
+        value: perimeter * FT,
+        unit: "m",
+        method: "native_level_sketch_inner_voids_outer_perimeter",
+    });
+}
+
 /// Native landing outline and geometry provide these measurements only when
 /// the source is a vertical, unvoided constant-depth extrusion/closed prism.
 /// Never use a box as a fallback: the saved native mesh's entire surface,
@@ -721,6 +1121,7 @@ fn source_property<'a>(set: Option<&'a PropertySet>, name: &str) -> Option<&'a s
 /// from reference Qto values; the physical outline can be measured from a
 /// corroborated native level uncut floor sketch (RE-235/294/298).
 pub(crate) fn propose(
+    rf: &crate::RevitFile,
     model: &IfcModel,
     native_dimensions: &NativeDimensionRead,
     native: &NativeEvidence,
@@ -818,6 +1219,24 @@ pub(crate) fn propose(
         } else if revit_version == 2024
             && representation_map_index.is_none()
             && !model.body_pieces.contains_key(&element)
+            && explicit_void_hosts.contains(&element)
+            && solid_shape.is_none()
+        {
+            level_cut_floor_outer_perimeter(
+                model,
+                element,
+                id,
+                predefined_type.as_deref(),
+                source_property(property_set.as_ref(), "BodySource"),
+                source_property(property_set.as_ref(), "ProfileSource"),
+                extrusion.as_ref(),
+                qto,
+                native,
+                &mut out,
+            );
+        } else if revit_version == 2024
+            && representation_map_index.is_none()
+            && !model.body_pieces.contains_key(&element)
             && !explicit_void_hosts.contains(&element)
         {
             let source = source_property(property_set.as_ref(), "BodySource");
@@ -837,6 +1256,18 @@ pub(crate) fn propose(
                     });
                 }
             }
+            level_curved_saved_roof_perimeter(
+                rf,
+                model,
+                element,
+                id,
+                predefined_type.as_deref(),
+                source,
+                source_property(property_set.as_ref(), "RevitClass"),
+                solid_shape.as_ref(),
+                qto,
+                &mut out,
+            );
             landing_dimensions(
                 element,
                 predefined_type.as_deref(),
@@ -849,6 +1280,19 @@ pub(crate) fn propose(
             // extrusion path; richer solid bodies are not assumed level.
             if solid_shape.is_none() {
                 level_floor_perimeter(
+                    model,
+                    element,
+                    id,
+                    predefined_type.as_deref(),
+                    source,
+                    profile,
+                    extrusion.as_ref(),
+                    qto,
+                    native,
+                    &mut out,
+                );
+                level_curved_slab_perimeter(
+                    rf,
                     model,
                     element,
                     id,

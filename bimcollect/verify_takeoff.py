@@ -51,7 +51,9 @@ def main():
     from member_section_oracle import is_documented_defective_mullion_qto, reference_member_profile_area, SECTION_KEY
     from tessellated_member_oracle import reference_member_polygon_area
     from slab_perimeter_oracle import PERIMETER_KEY, reference_slab_outer_perimeter, is_documented_defective_slab_perimeter
-    from room_prism_oracle import ROOM_AREA_METHOD, ROOM_AREA_KEYS, reference_room_prism_area
+    from room_prism_oracle import ROOM_AREA_METHOD, ROOM_AREA_KEYS, reference_room_prism_area, reference_room_prism_depth, reference_room_prism_volume
+    from curved_slab_perimeter_oracle import reference_slab_analytic_outer_perimeter, is_additional_floor_perimeter_unit_defect, reference_cut_floor_outer_perimeter
+    from room_volume_defect_oracle import is_documented_defective_room_gross_volume
     for row in recovered:
         key = row['ifc_global_id'], (row['qto_set'], row['field'])
         assert key not in recovered_keys and row['method'] and row['value'] > 0 and finite_number(row['value'])
@@ -83,7 +85,9 @@ def main():
         assert row['element_id'] == str(expected_tag)
         assert row['method'].endswith('_review') and row['value'] > 0 and finite_number(row['value'])
         method = row['method']; supplements[method,'count'] += 1
-        if guid in ref and cand[guid].is_a() == ref[guid].is_a() and k in ref_q[guid][0] and ref_q[guid][1][k] == row['unit']:
+        if guid in ref and is_documented_defective_room_gross_volume(models[2],ref[guid],k,units[2]):
+            supplements[method,'documented_reference_defect'] += 1
+        elif guid in ref and cand[guid].is_a() == ref[guid].is_a() and k in ref_q[guid][0] and ref_q[guid][1][k] == row['unit']:
             supplements[method,'comparable'] += 1
             supplements[method,'within_1pct' if close(row['value'],ref_q[guid][0][k]) else 'outside_1pct'] += 1
         else: supplements[method,'reference_unavailable'] += 1
@@ -97,6 +101,13 @@ def main():
                 if guid in cand and k in cand_q[guid][0]: known_defects['corrected_values_present'] += 1
             elif is_documented_defective_slab_perimeter(models[2],entity,k,units[2]):
                 known_defects['slab_perimeter_reference_values'] += 1
+                if guid in cand and k in cand_q[guid][0]: known_defects['slab_perimeter_corrected_values_present'] += 1
+            elif is_documented_defective_room_gross_volume(models[2],entity,k,units[2]):
+                known_defects['room_gross_volume_reference_values'] += 1
+                if guid in cand and k in cand_q[guid][0]: known_defects['room_gross_volume_corrected_values_present'] += 1
+            elif is_additional_floor_perimeter_unit_defect(models[2],entity,k,units[2]):
+                known_defects['slab_perimeter_reference_values'] += 1
+                known_defects['slab_perimeter_additional_reference_values'] += 1
                 if guid in cand and k in cand_q[guid][0]: known_defects['slab_perimeter_corrected_values_present'] += 1
     for (guid,k), row in recovered_keys.items():
         metrics = recovered_checks[row['method']]
@@ -115,10 +126,22 @@ def main():
         elif k == PERIMETER_KEY and row['method'] == 'native_level_uncut_floor_outer_perimeter':
             oracle = reference_slab_outer_perimeter(reference,units[2])
             status = 'geometry_unavailable' if oracle is None else 'geometry_verified' if close(row['value'],oracle) else 'geometry_mismatch'
+        elif k == PERIMETER_KEY and row['method'] == 'native_level_sketch_exact_line_arc_outer_perimeter':
+            oracle = reference_slab_analytic_outer_perimeter(reference,units[2])
+            status = 'geometry_unavailable' if oracle is None else 'geometry_verified' if close(row['value'],oracle) else 'geometry_mismatch'
+        elif k == PERIMETER_KEY and row['method'] == 'native_level_sketch_inner_voids_outer_perimeter':
+            oracle = reference_cut_floor_outer_perimeter(reference,units[2])
+            status = 'geometry_unavailable' if oracle is None else 'geometry_verified' if close(row['value'],oracle) else 'geometry_mismatch'
         elif row['method'] == ROOM_AREA_METHOD and k in ROOM_AREA_KEYS and k not in ref_q[guid][0] and row['unit'] == 'm2':
             oracle = reference_room_prism_area(reference,units[2])
             status = 'geometry_unavailable' if oracle is None else 'geometry_verified' if close(row['value'],oracle) else 'geometry_mismatch'
             if status == 'geometry_verified': metrics['geometry_room_prism_verified'] += 1
+        elif k == ('Qto_SpaceBaseQuantities','NetVolume') and row['method'] == 'legacy_native_room_stored_prism_volume' and k not in ref_q[guid][0] and row['unit'] == 'm3':
+            oracle = reference_room_prism_volume(reference, units[2])
+            status = 'geometry_unavailable' if oracle is None else 'geometry_verified' if close(row['value'],oracle) else 'geometry_mismatch'
+        elif k == ('Qto_SpaceBaseQuantities','Height') and row['method'] == 'legacy_native_room_height_prism_confirmed' and k not in ref_q[guid][0] and row['unit'] == 'm':
+            oracle = reference_room_prism_depth(reference, units[2])
+            status = 'geometry_unavailable' if oracle is None else 'geometry_verified' if close(row['value'],oracle) else 'geometry_mismatch'
         elif k not in ref_q[guid][0]:
             status = 'reference_unavailable'
         elif row['unit'] != ref_q[guid][1][k]:
@@ -148,7 +171,7 @@ def main():
             identities['matched_elements'] += 1
             candidate, reference = cand_q[guid], ref_q[guid]
             if args.allow_recovered:
-                defective = {k for k in reference[0] if is_documented_defective_mullion_qto(models[2],entity,k) or is_documented_defective_slab_perimeter(models[2],entity,k,units[2])}
+                defective = {k for k in reference[0] if is_documented_defective_mullion_qto(models[2],entity,k) or is_documented_defective_slab_perimeter(models[2],entity,k,units[2]) or is_additional_floor_perimeter_unit_defect(models[2],entity,k,units[2]) or is_documented_defective_room_gross_volume(models[2],entity,k,units[2])}
                 # This exporter's length-dependent mullion value is not a true section-area oracle.
                 candidate = tuple({k:v for k,v in mapping.items() if k not in defective} for mapping in candidate)
                 reference = tuple({k:v for k,v in mapping.items() if k not in defective} for mapping in reference)

@@ -1,0 +1,325 @@
+{
+  "purpose": "Pinned read-only probe, not adopted as a merge. No claims on runtime; conversions not timed.",
+  "baseline_fork": "egziko/rvt-rs@6bca6e8c25be45c746d3ec6b1967bee290291c2e, opt-in M5 recovery",
+  "upstream": "DrunkOnJava/rvt-rs@1778255ea91bceffb3405e862195b1f26b11435e, normal export",
+  "build": "Rust 1.101.0 default features locked CI profile, Linux x86_64; IfcOpenShell 0.9.0.post1; SOURCE_DATE_EPOCH=946684800. Both --mode geometry --revit-property-sets --diagnostics; fork additionally --takeoff-report --recover-quantities.",
+  "m5_binary_sha256": "2595506e1c172731f043eb393107c784a98ca21d094b06dcf5d912f6db97b439",
+  "upstream_binary_sha256": "1368ed950799178ae306fadc919cc5970fab9a5e4318248a3a6b12cf853cc7bd",
+  "office_fixture": {
+    "source": "Public BIM4LCA concrete office as built, pinned upstream research/bim4lca-measure.tsv",
+    "rvt_sha256": "747120005b4b35c7cb66ec61158aab50ded95e052e172cb387b86cd15b31d906",
+    "ifc_sha256": "b2f530eba8b4424c4542b98e9a2c7bbcc726367f21b2740f3074e4a6ce917382",
+    "reference_view": "IFC4 ReferenceView_V1.2, Autodesk Revit 24.0.5.432 (ENU) - IFC 24.0.5.432"
+  },
+  "room_control": {
+    "source": "Apache-2.0 WallanceLee original-rooms-2020, upstream pinned tree corpus/original-rooms-2020",
+    "rvt_sha256": "5273fe08428e3ff6836768bae71ead06679181658c4521cfed03ee2b706635fd",
+    "ifc_sha256": "47cc9ac69f265ef7a4f169950c0f103197fc8df79eadadddb8510f5f939148d9",
+    "reference_view": "IFC4 CoordinationView_V2.0, QuantityTakeOffAddOnView; Revit 2020 exact reopened on-disk save"
+  },
+  "reference_compare_definition": "Exact GUID and IFC class, exact typed instance Qto set and field, resolved SI unit, 1% relative or 1e-5 SI absolute. New geometry-only room net volumes scored separately; 2020 GrossVolume proved \u00d71000 defect excluded. Unverified extras are not mismatches or hits.",
+  "office": {
+    "identity": {
+      "IfcMember:exact_guid_class": 10003,
+      "IfcWall:exact_guid_class": 607,
+      "IfcSpace:exact_guid_class": 308
+    },
+    "fields": {
+      "IfcMember.NetSurfaceArea": {
+        "transitions": {
+          "hit\u2192hit": 9896,
+          "missing\u2192missing": 82,
+          "missing\u2192hit": 25
+        },
+        "existing_m5_verified_lost_or_wrong": 0,
+        "existing_m5_value_changed": 0,
+        "verified_new": 25,
+        "unverified_or_wrong_new": 0
+      },
+      "IfcSpace.GrossVolume": {
+        "transitions": {
+          "missing\u2192missing": 136
+        },
+        "existing_m5_verified_lost_or_wrong": 0,
+        "existing_m5_value_changed": 0,
+        "verified_new": 0,
+        "unverified_or_wrong_new": 0
+      },
+      "IfcSpace.Height": {
+        "transitions": {
+          "hit\u2192hit": 264
+        },
+        "existing_m5_verified_lost_or_wrong": 0,
+        "existing_m5_value_changed": 0,
+        "verified_new": 0,
+        "unverified_or_wrong_new": 0
+      },
+      "IfcSpace.NetVolume": {
+        "transitions": {
+          "missing\u2192missing": 63,
+          "hit\u2192hit": 212,
+          "hit\u2192missing": 2,
+          "missing\u2192hit": 1
+        },
+        "existing_m5_verified_lost_or_wrong": 2,
+        "existing_m5_value_changed": 2,
+        "verified_new": 1,
+        "unverified_or_wrong_new": 0
+      },
+      "IfcWall.GrossFootprintArea": {
+        "transitions": {
+          "missing\u2192missing": 30,
+          "hit\u2192hit": 233,
+          "both_absent\u2192extra": 223,
+          "missing\u2192hit": 16
+        },
+        "existing_m5_verified_lost_or_wrong": 0,
+        "existing_m5_value_changed": 0,
+        "verified_new": 16,
+        "unverified_or_wrong_new": 223
+      },
+      "IfcWall.GrossSideArea": {
+        "transitions": {
+          "missing\u2192missing": 100,
+          "hit\u2192hit": 461,
+          "hit\u2192missing": 18
+        },
+        "existing_m5_verified_lost_or_wrong": 18,
+        "existing_m5_value_changed": 18,
+        "verified_new": 0,
+        "unverified_or_wrong_new": 0
+      },
+      "IfcWall.GrossVolume": {
+        "transitions": {
+          "missing\u2192missing": 100,
+          "hit\u2192hit": 461,
+          "hit\u2192missing": 18
+        },
+        "existing_m5_verified_lost_or_wrong": 18,
+        "existing_m5_value_changed": 18,
+        "verified_new": 0,
+        "unverified_or_wrong_new": 0
+      },
+      "IfcWall.Height": {
+        "transitions": {
+          "missing\u2192missing": 100,
+          "hit\u2192hit": 464,
+          "hit\u2192missing": 15
+        },
+        "existing_m5_verified_lost_or_wrong": 15,
+        "existing_m5_value_changed": 15,
+        "verified_new": 0,
+        "unverified_or_wrong_new": 0
+      },
+      "IfcWall.Length": {
+        "transitions": {
+          "missing\u2192missing": 129,
+          "hit\u2192hit": 241,
+          "missing\u2192wrong": 188,
+          "missing\u2192hit": 46,
+          "hit\u2192missing": 3
+        },
+        "existing_m5_verified_lost_or_wrong": 3,
+        "existing_m5_value_changed": 11,
+        "verified_new": 46,
+        "unverified_or_wrong_new": 188,
+        "upstream_wrong_qto_but_dimensions_agrees": 188,
+        "m5_missing_upstream_dimensions_agrees": 323,
+        "upstream_wrong_qto_but_axis_agrees": 0
+      },
+      "IfcWall.NetSideArea": {
+        "transitions": {
+          "missing\u2192missing": 100,
+          "hit\u2192hit": 479
+        },
+        "existing_m5_verified_lost_or_wrong": 0,
+        "existing_m5_value_changed": 0,
+        "verified_new": 0,
+        "unverified_or_wrong_new": 0
+      },
+      "IfcWall.NetVolume": {
+        "transitions": {
+          "hit\u2192hit": 556,
+          "missing\u2192hit": 1,
+          "missing\u2192missing": 50
+        },
+        "existing_m5_verified_lost_or_wrong": 0,
+        "existing_m5_value_changed": 0,
+        "verified_new": 1,
+        "unverified_or_wrong_new": 0
+      }
+    },
+    "room_controls": {
+      "prism_reference_geometries": 104,
+      "m5_net_body_verified": 85,
+      "upstream_net_body_verified": 85,
+      "new_geometry_only_net_verified": 0,
+      "gross_1000x_actual_body_with_no_explicit_net": 0
+    }
+  },
+  "mullion_surface_exact_id_overlap": {
+    "m5_missing": 107,
+    "upstream_verified_new": 25,
+    "all_added_were_m5_missing": true,
+    "same_9_direct_ids_all_gained": true,
+    "additional_neighbors": 16,
+    "remaining": 82
+  },
+  "office_output_artifacts": {
+    "m5": {
+      "bytes": 80033842,
+      "sha256": "c121246e49eceba3f303aea5d64ad5eb7a60c3a5029dd783477f7b1de1fc1e7c",
+      "geometry_and_relationship_entity_counts": {
+        "IFCPRODUCTDEFINITIONSHAPE": 13427,
+        "IFCTRIANGULATEDFACESET": 1634,
+        "IFCEXTRUDEDAREASOLID": 1800,
+        "IFCREPRESENTATIONMAP": 458,
+        "IFCMAPPEDITEM": 10714,
+        "IFCLOCALPLACEMENT": 13742,
+        "IFCSHAPEREPRESENTATION": 13885,
+        "IFCRELDEFINESBYPROPERTIES": 94678
+      }
+    },
+    "upstream": {
+      "bytes": 46890673,
+      "sha256": "47a8630640bab75e10aa19249892aa88d63323b8f481f683ee77db670fa096e1",
+      "geometry_and_relationship_entity_counts": {
+        "IFCPRODUCTDEFINITIONSHAPE": 13427,
+        "IFCTRIANGULATEDFACESET": 1800,
+        "IFCEXTRUDEDAREASOLID": 2755,
+        "IFCREPRESENTATIONMAP": 459,
+        "IFCMAPPEDITEM": 10714,
+        "IFCLOCALPLACEMENT": 13742,
+        "IFCSHAPEREPRESENTATION": 14514,
+        "IFCRELDEFINESBYPROPERTIES": 95435
+      }
+    }
+  },
+  "room": {
+    "identity": {
+      "IfcWall:exact_guid_class": 6,
+      "IfcSpace:exact_guid_class": 2
+    },
+    "fields": {
+      "IfcSpace.GrossFloorArea": {
+        "transitions": {
+          "missing\u2192missing": 2
+        },
+        "existing_m5_verified_lost_or_wrong": 0,
+        "existing_m5_value_changed": 0,
+        "verified_new": 0,
+        "unverified_or_wrong_new": 0
+      },
+      "IfcSpace.GrossVolume": {
+        "transitions": {
+          "reference_defective_gross_volume\u2192reference_defective_gross_volume": 2
+        },
+        "existing_m5_verified_lost_or_wrong": 0,
+        "existing_m5_value_changed": 0,
+        "verified_new": 0,
+        "unverified_or_wrong_new": 0
+      },
+      "IfcSpace.Height": {
+        "transitions": {
+          "missing\u2192hit": 2
+        },
+        "existing_m5_verified_lost_or_wrong": 0,
+        "existing_m5_value_changed": 0,
+        "verified_new": 2,
+        "unverified_or_wrong_new": 0
+      },
+      "IfcSpace.NetFloorArea": {
+        "transitions": {
+          "missing\u2192missing": 2
+        },
+        "existing_m5_verified_lost_or_wrong": 0,
+        "existing_m5_value_changed": 0,
+        "verified_new": 0,
+        "unverified_or_wrong_new": 0
+      },
+      "IfcSpace.NetVolume": {
+        "transitions": {
+          "both_absent\u2192extra": 2
+        },
+        "existing_m5_verified_lost_or_wrong": 0,
+        "existing_m5_value_changed": 0,
+        "verified_new": 0,
+        "unverified_or_wrong_new": 2
+      },
+      "IfcWall.GrossFootprintArea": {
+        "transitions": {
+          "missing\u2192hit": 6
+        },
+        "existing_m5_verified_lost_or_wrong": 0,
+        "existing_m5_value_changed": 0,
+        "verified_new": 6,
+        "unverified_or_wrong_new": 0
+      },
+      "IfcWall.GrossSideArea": {
+        "transitions": {
+          "both_absent\u2192extra": 6
+        },
+        "existing_m5_verified_lost_or_wrong": 0,
+        "existing_m5_value_changed": 0,
+        "verified_new": 0,
+        "unverified_or_wrong_new": 6
+      },
+      "IfcWall.GrossVolume": {
+        "transitions": {
+          "both_absent\u2192extra": 6
+        },
+        "existing_m5_verified_lost_or_wrong": 0,
+        "existing_m5_value_changed": 0,
+        "verified_new": 0,
+        "unverified_or_wrong_new": 6
+      },
+      "IfcWall.Height": {
+        "transitions": {
+          "hit\u2192hit": 6
+        },
+        "existing_m5_verified_lost_or_wrong": 0,
+        "existing_m5_value_changed": 0,
+        "verified_new": 0,
+        "unverified_or_wrong_new": 0
+      },
+      "IfcWall.Length": {
+        "transitions": {
+          "missing\u2192hit": 6
+        },
+        "existing_m5_verified_lost_or_wrong": 0,
+        "existing_m5_value_changed": 0,
+        "verified_new": 6,
+        "unverified_or_wrong_new": 0,
+        "upstream_wrong_qto_but_dimensions_agrees": 0,
+        "m5_missing_upstream_dimensions_agrees": 3,
+        "upstream_wrong_qto_but_axis_agrees": 0
+      },
+      "IfcWall.NetSideArea": {
+        "transitions": {
+          "reference_unresolved\u2192reference_unresolved": 6
+        },
+        "existing_m5_verified_lost_or_wrong": 0,
+        "existing_m5_value_changed": 0,
+        "verified_new": 0,
+        "unverified_or_wrong_new": 6
+      },
+      "IfcWall.NetVolume": {
+        "transitions": {
+          "reference_unresolved\u2192reference_unresolved": 6
+        },
+        "existing_m5_verified_lost_or_wrong": 0,
+        "existing_m5_value_changed": 0,
+        "verified_new": 0,
+        "unverified_or_wrong_new": 6
+      }
+    },
+    "room_controls": {
+      "prism_reference_geometries": 2,
+      "m5_net_body_verified": 0,
+      "upstream_net_body_verified": 2,
+      "new_geometry_only_net_verified": 2,
+      "gross_1000x_actual_body_with_no_explicit_net": 2
+    }
+  },
+  "implication": "Upstream confirms narrow mullion surface fix exactly; standard wall Length choices diverge from pinned Reference View, and prior verified values disappear. Unrelated IFC representation/entity graph changes make bulk sync unsuitable for M5 default contract. Adapt only separately measured missing-only evidence, keep length definitions distinct; this is not a universal validation."
+}

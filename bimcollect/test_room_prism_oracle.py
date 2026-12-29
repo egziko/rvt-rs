@@ -2,7 +2,7 @@ import math
 import unittest
 import ifcopenshell
 
-from room_prism_oracle import reference_room_prism_area
+from room_prism_oracle import reference_room_prism_area, reference_room_prism_depth, reference_room_prism_volume
 
 
 def model_and_room(*, mapped=False, mapped_scale=1., direction=(0., 0., 1.), map_axis=None,
@@ -66,6 +66,28 @@ class RoomPrismOracleTest(unittest.TestCase):
     def test_rigid_map(self):
         f,e,u = model_and_room(mapped=True,mapped_scale=1.)
         self.assertAlmostEqual(reference_room_prism_area(e,u),7.)
+
+    def test_legacy_depth_and_volume(self):
+        f,e,u = model_and_room()
+        self.assertAlmostEqual(reference_room_prism_depth(e,u),1.)
+        self.assertAlmostEqual(reference_room_prism_volume(e,u),7.)
+
+    def test_legacy_depth_and_volume_for_rigid_map(self):
+        f,e,u = model_and_room(mapped=True,mapped_scale=1.)
+        self.assertAlmostEqual(reference_room_prism_depth(e,u),1.)
+        self.assertAlmostEqual(reference_room_prism_volume(e,u),7.)
+
+    def test_legacy_depth_and_volume_reject_incomplete_or_nonrigid(self):
+        for kwargs in (
+            {"mapped": True, "mapped_scale": 2.},
+            {"direction": (.1,0.,1.)},
+            {"multiple": True},
+            {"polygon": [(0,0),(2000,0),(2000,3000),(0,3000)]},
+        ):
+            with self.subTest(**kwargs):
+                f,e,u = model_and_room(**kwargs)
+                self.assertIsNone(reference_room_prism_depth(e,u))
+                self.assertIsNone(reference_room_prism_volume(e,u))
 
     def test_nonunit_map_rejected(self):
         f,e,u = model_and_room(mapped=True,mapped_scale=2.)
