@@ -1127,8 +1127,16 @@ fn run_export_steps(
     }
 
     finish_stage("post_mesh_geometry");
+    let mut native_dimensions = super::bimcollect_takeoff::NativeDimensionRead {
+        status: "read_failed",
+        ..Default::default()
+    };
     if options.revit_property_sets {
-        match super::revit_property_sets::attach_counting_local_only(rf, &mut model) {
+        match super::revit_property_sets::attach_counting_local_only(
+            rf,
+            &mut model,
+            takeoff_evidence.as_ref().map(|_| &mut native_dimensions),
+        ) {
             Ok((report, local_only_values)) => {
                 // The sets are entities of the model: the counts follow them,
                 // as after every other step that changes the model.
@@ -1268,9 +1276,18 @@ fn run_export_steps(
     record_unread_streams(&mut diagnostics, rf.unread_streams());
     let unread = rf.unread_streams().to_vec();
     finish_stage("finalize_model");
+    // A takeoff-only native evidence read is separate from the export. Its
+    // resource reads must not change the already-finalized IFC diagnostics.
+    if takeoff_evidence.is_some() && !options.revit_property_sets {
+        control.check()?;
+        match super::bimcollect_takeoff::read_native_dimensions(rf, &model) {
+            Ok(read) => native_dimensions = read,
+            Err(_) => control.check()?,
+        }
+    }
     let takeoff_report = takeoff_evidence
         .as_ref()
-        .map(|e| super::bimcollect_takeoff::report(&model, e));
+        .map(|e| super::bimcollect_takeoff::report(&model, e, &native_dimensions));
     finish_stage("build_takeoff_report");
     Ok(ExportRun {
         model,

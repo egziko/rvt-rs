@@ -297,7 +297,7 @@ fn grouped<'a>(parameters: impl Iterator<Item = &'a ElementParameter>) -> (Group
 /// set of the same name already written (`Other`, `Identity Data`,
 /// `Phasing`) takes the properties it does not hold.
 pub fn attach(file: &mut RevitFile, model: &mut IfcModel) -> Result<Report> {
-    attach_counting_local_only(file, model).map(|(report, _)| report)
+    attach_counting_local_only(file, model, None).map(|(report, _)| report)
 }
 
 /// [`attach`], and how many of the properties written are built-ins whose
@@ -307,6 +307,7 @@ pub fn attach(file: &mut RevitFile, model: &mut IfcModel) -> Result<Report> {
 pub(crate) fn attach_counting_local_only(
     file: &mut RevitFile,
     model: &mut IfcModel,
+    native_dimensions: Option<&mut super::bimcollect_takeoff::NativeDimensionRead>,
 ) -> Result<(Report, usize)> {
     let mut local_only_values = 0;
     let mut by_id: BTreeMap<u64, Vec<usize>> = BTreeMap::new();
@@ -325,6 +326,9 @@ pub(crate) fn attach_counting_local_only(
     let mut report = Report::default();
     let ids: BTreeSet<u64> = by_id.keys().copied().collect();
     let saved = crate::research::native_element_parameters::read(file, &ids)?;
+    if let Some(out) = native_dimensions {
+        *out = super::bimcollect_takeoff::collect_native_dimensions(model, &saved);
+    }
     // Where each element's sets already are, by (element, set name).
     let mut held: BTreeMap<(usize, String), usize> = BTreeMap::new();
     for (position, entity) in model.entities.iter().enumerate() {

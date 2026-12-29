@@ -9,6 +9,9 @@ use super::{
 };
 use crate::element_record_plan_profiles as plans;
 use crate::partition_schema_mvp as mvp;
+use crate::research::native_element_parameters::{
+    ElementParameter, ElementParameters, ParameterKind, ParameterLevel,
+};
 use crate::walker::{DEFAULT_MIN_ELEMENT_CONFIDENCE, DecodedElement, InstanceField};
 use serde::Serialize;
 use std::collections::{BTreeMap, BTreeSet};
@@ -31,6 +34,221 @@ pub struct Alternative {
 }
 
 pub(crate) type NativeEvidence = BTreeMap<u32, Vec<Alternative>>;
+
+/// A native nominal opening dimension. Only the measured Revit built-in IDs
+/// qualify; do not match translated captions or a family's “Rough Width”.
+/// This reports a saved parameter, not proof of Revit's exported Qto value.
+#[derive(Debug, Clone, PartialEq, Serialize)]
+pub struct NativeDimensionParameter {
+    pub field: &'static str,
+    pub parameter_id: i64,
+    pub level: ParameterLevel,
+    pub source_element_id: i64,
+    pub source_class: String,
+    pub identity_basis: &'static str,
+    pub raw_value_feet: f64,
+    pub quantity: Quantity,
+    pub review_required: bool,
+}
+
+#[derive(Debug, Default)]
+pub(crate) struct NativeDimensionRead {
+    pub status: &'static str,
+    pub(super) by_id: BTreeMap<u32, Vec<NativeDimensionParameter>>,
+}
+
+const OPENING_DIMENSION_IDS: [(i64, &str); 2] = [(-1001301, "Width"), (-1001300, "Height")];
+
+fn opening_dimension(
+    id: u32,
+    type_id: Option<u32>,
+    parameter: &ElementParameter,
+) -> Option<NativeDimensionParameter> {
+    let field = OPENING_DIMENSION_IDS
+        .iter()
+        .find(|(key, _)| *key == parameter.parameter_id)?
+        .1;
+    if parameter.kind != ParameterKind::BuiltIn
+        || parameter.storage_type != "Double"
+        || parameter.si_unit != Some("m")
+        || parameter.source_element_id <= 0
+    {
+        return None;
+    }
+    let identity_basis = match parameter.level {
+        ParameterLevel::Instance
+            if parameter.source_class == "FamilyInstance"
+                && parameter.source_element_id == i64::from(id) =>
+        {
+            "native_instance_id"
+        }
+        ParameterLevel::Type
+            if parameter.source_class == "FamilySymbol"
+                && parameter.source_element_id != i64::from(id) =>
+        {
+            match type_id {
+                Some(type_id) if i64::from(type_id) == parameter.source_element_id => {
+                    "native_and_model_type_id"
+                }
+                // The native reader followed the instance's master symbol,
+                // but the IFC type identity is not independently available.
+                None => "native_master_symbol_only",
+                Some(_) => return None,
+            }
+        }
+        _ => return None,
+    };
+    let raw_value_feet = parameter.value.as_f64()?;
+    let value = parameter.si_value?;
+    if !raw_value_feet.is_finite()
+        || raw_value_feet <= 0.0
+        || !value.is_finite()
+        || value <= 0.0
+        || (value - raw_value_feet * FT).abs() > (value.abs() * 1e-12).max(1e-12)
+    {
+        return None;
+    }
+    Some(NativeDimensionParameter {
+        field,
+        parameter_id: parameter.parameter_id,
+        level: parameter.level,
+        source_element_id: parameter.source_element_id,
+        source_class: parameter.source_class.clone(),
+        identity_basis,
+        raw_value_feet,
+        quantity: Quantity {
+            value,
+            unit: "m",
+            source: "decoded_native_builtin_parameter",
+        },
+        review_required: true,
+    })
+}
+
+/// Only emitted, non-folded unique numeric Revit tags are eligible. A
+/// duplicated tag (split elements) must never double-apply a type measure.
+fn opening_ids(model: &IfcModel) -> BTreeSet<u64> {
+    let placements = step_writer::placements(model);
+    let mut counts = BTreeMap::<u32, (usize, bool)>::new();
+    for (index, entity) in model.entities.iter().enumerate() {
+        let IfcEntity::BuildingElement {
+            ifc_type,
+            type_guid: Some(tag),
+            ..
+        } = entity
+        else {
+            continue;
+        };
+        let Ok(id) = tag.parse::<u32>() else { continue };
+        if matches!(
+            placements.get(index),
+            Some(Some(Placement::Folded | Placement::Opening { .. }))
+        ) {
+            continue;
+        }
+        let entry = counts.entry(id).or_default();
+        entry.0 += 1;
+        entry.1 |= matches!(ifc_type.as_str(), "IFCDOOR" | "IFCWINDOW");
+    }
+    counts
+        .into_iter()
+        .filter_map(|(id, entry)| (entry == (1, true)).then_some(u64::from(id)))
+        .collect()
+}
+
+/// Reuse the native saved-parameter extraction already made for Revit
+/// property sets; do not traverse the native records for a second time.
+pub(crate) fn collect_native_dimensions(
+    model: &IfcModel,
+    saved: &ElementParameters,
+) -> NativeDimensionRead {
+    let ids = opening_ids(model);
+    let mut result = NativeDimensionRead {
+        status: if ids.is_empty() {
+            "not_applicable"
+        } else {
+            "read_attempted"
+        },
+        ..Default::default()
+    };
+    for id in ids {
+        let Some(parameters) = saved.elements.get(&id) else {
+            continue;
+        };
+        let id = id as u32;
+        let mut entries = Vec::new();
+        for (_, field) in OPENING_DIMENSION_IDS {
+            let mut matching = parameters
+                .iter()
+                .filter_map(|p| opening_dimension(id, model.element_type_ids.get(&id).copied(), p))
+                .filter(|p| p.field == field);
+            // No silently selected conflicting duplicate, even if a future
+            // decoder starts producing multiple values for the same ID.
+            if let Some(first) = matching.next()
+                && matching.next().is_none()
+            {
+                entries.push(first);
+            }
+        }
+        if !entries.is_empty() {
+            result.by_id.insert(id, entries);
+        }
+    }
+    result
+}
+
+/// The takeoff sidecar also works without `--revit-property-sets`. Read only
+/// the opening IDs through the same native reader in that case. This does
+/// not mutate the IFC model, and error state is visible in the sidecar.
+pub(crate) fn read_native_dimensions(
+    file: &mut crate::RevitFile,
+    model: &IfcModel,
+) -> anyhow::Result<NativeDimensionRead> {
+    let ids = opening_ids(model);
+    if ids.is_empty() {
+        return Ok(NativeDimensionRead {
+            status: "not_applicable",
+            ..Default::default()
+        });
+    }
+    let saved = crate::research::native_element_parameters::read(file, &ids)?;
+    Ok(collect_native_dimensions(model, &saved))
+}
+
+fn native_dimension_alternatives(parameters: &[NativeDimensionParameter]) -> Vec<Alternative> {
+    let mut out = Vec::new();
+    for parameter in parameters {
+        let name = match (parameter.level, parameter.field) {
+            (ParameterLevel::Instance, "Width") => "native_builtin_instance_width",
+            (ParameterLevel::Instance, "Height") => "native_builtin_instance_height",
+            (ParameterLevel::Type, "Width") => "native_builtin_type_width",
+            (ParameterLevel::Type, "Height") => "native_builtin_type_height",
+            _ => continue,
+        };
+        out.push(Alternative {
+            name,
+            candidate_for: parameter.field,
+            quantity: parameter.quantity.clone(),
+            review_required: true,
+        });
+    }
+    if let (Some(width), Some(height)) = (
+        parameters.iter().find(|p| p.field == "Width"),
+        parameters.iter().find(|p| p.field == "Height"),
+    ) && width.level == height.level
+        && width.source_element_id == height.source_element_id
+        && let Some(area) = alternative(
+            "native_builtin_same_record_rectangle_area",
+            "Area",
+            width.quantity.value * height.quantity.value,
+            "m2",
+            "derived_native_builtin_nominal_rectangle",
+        )
+    {
+        out.push(area);
+    }
+    out
+}
 
 fn alternative(
     name: &'static str,
@@ -289,12 +507,15 @@ pub struct Coverage {
 pub struct ElementTakeoff {
     pub element_id: Option<String>,
     pub ifc_global_id: Option<String>,
+    pub ifc_global_id_source: &'static str,
     pub ifc_class: String,
     pub geometry_source: Option<String>,
     pub bounding_box_approximation: bool,
     pub quantities: BTreeMap<String, Quantity>,
     pub missing_fields: Vec<&'static str>,
     pub review_alternatives: Vec<Alternative>,
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub native_dimension_parameters: Vec<NativeDimensionParameter>,
     /// Mathematical observations that are not substitutes for IFC quantities.
     pub diagnostics: BTreeMap<String, Quantity>,
     /// Missing fields with two review alternatives differing by more than 1%.
@@ -307,6 +528,7 @@ pub struct TakeoffReport {
     pub basis: &'static str,
     pub quantity_source: &'static str,
     pub coverage_by_class: BTreeMap<String, Coverage>,
+    pub native_dimension_parameter_read: &'static str,
     pub elements: Vec<ElementTakeoff>,
 }
 
@@ -344,6 +566,22 @@ fn profile(class: &str) -> Option<(&'static str, &'static [&'static str])> {
             "Qto_MemberBaseQuantities",
             &["Length", "CrossSectionArea", "NetVolume", "NetSurfaceArea"],
         ),
+        "IFCCOVERING" => ("Qto_CoveringBaseQuantities", &["GrossArea"]),
+        "IFCSPACE" => (
+            "Qto_SpaceBaseQuantities",
+            &["Height", "GrossArea", "NetArea", "GrossVolume", "NetVolume"],
+        ),
+        "IFCSTAIRFLIGHT" => ("Qto_StairFlightBaseQuantities", &["Length", "NetVolume"]),
+        "IFCRAMPFLIGHT" => ("Qto_RampFlightBaseQuantities", &["Width", "NetVolume"]),
+        "IFCRAILING" => ("Qto_RailingBaseQuantities", &["Length"]),
+        "IFCCURTAINWALL" => ("Qto_CurtainWallQuantities", &["Length"]),
+        "IFCPLATE" => ("Qto_PlateBaseQuantities", &["Width", "NetVolume"]),
+        "IFCPIPESEGMENT" => (
+            "Qto_PipeSegmentBaseQuantities",
+            &["Length", "GrossCrossSectionArea", "OuterSurfaceArea"],
+        ),
+        "IFCDUCTSEGMENT" => ("Qto_DuctSegmentBaseQuantities", &["Length"]),
+        "IFCBUILDINGELEMENTPROXY" => ("Qto_BuildingElementProxyQuantities", &["NetVolume"]),
         _ => return None,
     })
 }
@@ -371,8 +609,13 @@ fn text_property(set: Option<&PropertySet>, name: &str) -> Option<String> {
 /// profile is not an assertion that every field is required by IFC or Revit.
 /// The report excludes folded pieces and synthetic void openings, and never
 /// writes or changes the model's standard quantities.
-pub(crate) fn report(model: &IfcModel, native: &NativeEvidence) -> TakeoffReport {
+pub(crate) fn report(
+    model: &IfcModel,
+    native: &NativeEvidence,
+    native_dimensions: &NativeDimensionRead,
+) -> TakeoffReport {
     let placements = step_writer::placements(model);
+    let mut global_ids = step_writer::element_global_ids(model);
     let mut sets = BTreeMap::<usize, Vec<&PropertySet>>::new();
     let mut explicit_void_hosts = BTreeSet::new();
     let mut tag_counts = BTreeMap::<&str, usize>::new();
@@ -407,7 +650,8 @@ pub(crate) fn report(model: &IfcModel, native: &NativeEvidence) -> TakeoffReport
         }
     }
     let mut out = TakeoffReport {
-        schema_version: 2,
+        schema_version: 3,
+        native_dimension_parameter_read: native_dimensions.status,
         basis: "BIMCollect estimating profile; expected fields are review targets, not IFC requirements",
         quantity_source: "exported IFC Qto; alternatives are separate and never automatically substituted",
         coverage_by_class: BTreeMap::new(),
@@ -499,6 +743,22 @@ pub(crate) fn report(model: &IfcModel, native: &NativeEvidence) -> TakeoffReport
                     .filter(|v| missing_fields.contains(&v.candidate_for)),
             );
         }
+        let native_dimension_parameters = if matches!(ifc_type.as_str(), "IFCDOOR" | "IFCWINDOW") {
+            type_guid
+                .as_deref()
+                .filter(|tag| tag_counts.get(tag) == Some(&1))
+                .and_then(|tag| tag.parse::<u32>().ok())
+                .and_then(|id| native_dimensions.by_id.get(&id))
+                .cloned()
+                .unwrap_or_default()
+        } else {
+            Vec::new()
+        };
+        review_alternatives.extend(
+            native_dimension_alternatives(&native_dimension_parameters)
+                .into_iter()
+                .filter(|v| missing_fields.contains(&v.candidate_for)),
+        );
         let geometry_source = text_property(property_set.as_ref(), "BodySource");
         let bounding_box_approximation = geometry_source.as_deref().is_some_and(|v| {
             matches!(
@@ -627,16 +887,124 @@ pub(crate) fn report(model: &IfcModel, native: &NativeEvidence) -> TakeoffReport
             .count();
         out.elements.push(ElementTakeoff {
             element_id: type_guid.clone(),
-            ifc_global_id: model.global_ids.elements.get(&index).cloned(),
+            ifc_global_id: global_ids[index].take(),
+            ifc_global_id_source: if model.global_ids.elements.contains_key(&index) {
+                "revit_or_revit_derived_guid"
+            } else {
+                "generated_ifc_guid"
+            },
             ifc_class: ifc_type.clone(),
             geometry_source,
             bounding_box_approximation,
             quantities,
             missing_fields,
             review_alternatives,
+            native_dimension_parameters,
             diagnostics,
             conflicting_fields,
         });
     }
     out
+}
+
+#[cfg(test)]
+mod native_dimension_tests {
+    use super::*;
+    use crate::graph_value::Fv;
+    use crate::research::native_element_parameters::parameter;
+
+    fn builtin(id: i64, source: i64, level: ParameterLevel, feet: f64) -> ElementParameter {
+        let class = if level == ParameterLevel::Type {
+            "FamilySymbol"
+        } else {
+            "FamilyInstance"
+        };
+        let mut p = parameter(id, "Double", &Fv::F64(feet), None, source, class);
+        p.level = level;
+        p
+    }
+
+    #[test]
+    fn builtin_nominal_width_height_are_native_si_evidence() {
+        let w = opening_dimension(
+            10,
+            Some(20),
+            &builtin(-1001301, 20, ParameterLevel::Type, 3.0),
+        )
+        .unwrap();
+        let h = opening_dimension(
+            10,
+            Some(20),
+            &builtin(-1001300, 20, ParameterLevel::Type, 7.0),
+        )
+        .unwrap();
+        assert_eq!(w.identity_basis, "native_and_model_type_id");
+        assert_eq!(w.quantity.value, 3.0 * FT);
+        assert_eq!(w.raw_value_feet, 3.0);
+        let candidates = native_dimension_alternatives(&[w, h]);
+        assert_eq!(candidates.len(), 3);
+        assert_eq!(candidates[2].candidate_for, "Area");
+        assert!((candidates[2].quantity.value - 21.0 * FT * FT).abs() < 1e-12);
+        assert!(candidates.iter().all(|v| v.review_required));
+    }
+
+    #[test]
+    fn rejects_rough_wrong_id_wrong_source_or_invalid_units() {
+        assert!(
+            opening_dimension(
+                10,
+                Some(20),
+                &builtin(-1001305, 20, ParameterLevel::Type, 3.0)
+            )
+            .is_none()
+        );
+        assert!(
+            opening_dimension(
+                10,
+                Some(21),
+                &builtin(-1001301, 20, ParameterLevel::Type, 3.0)
+            )
+            .is_none()
+        );
+        assert!(
+            opening_dimension(
+                10,
+                Some(20),
+                &builtin(-1001301, 20, ParameterLevel::Instance, 3.0)
+            )
+            .is_none()
+        );
+        for feet in [0.0, -2.0, f64::INFINITY, f64::NAN] {
+            assert!(
+                opening_dimension(
+                    10,
+                    Some(20),
+                    &builtin(-1001300, 20, ParameterLevel::Type, feet)
+                )
+                .is_none()
+            );
+        }
+        let mut p = builtin(-1001300, 10, ParameterLevel::Instance, 7.0);
+        p.si_unit = Some("m2");
+        assert!(opening_dimension(10, None, &p).is_none());
+        p.si_unit = Some("m");
+        p.si_value = Some(7.0);
+        assert!(opening_dimension(10, None, &p).is_none());
+    }
+
+    #[test]
+    fn never_mixes_source_records_for_nominal_area() {
+        let w =
+            opening_dimension(10, None, &builtin(-1001301, 20, ParameterLevel::Type, 3.0)).unwrap();
+        assert_eq!(w.identity_basis, "native_master_symbol_only");
+        let h = opening_dimension(
+            10,
+            None,
+            &builtin(-1001300, 10, ParameterLevel::Instance, 7.0),
+        )
+        .unwrap();
+        assert_eq!(h.identity_basis, "native_instance_id");
+        let candidates = native_dimension_alternatives(&[w, h]);
+        assert_eq!(candidates.len(), 2);
+    }
 }

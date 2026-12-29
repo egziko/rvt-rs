@@ -8,34 +8,16 @@ import argparse
 import collections
 import json
 import math
-import ifcopenshell
-from ifcopenshell.util.element import get_psets
-from ifcopenshell.util.unit import calculate_unit_scale
+from quantity_oracle import PROFILES, LEGACY_PROFILES, dimensional_qtos, finite_number, project_units, quantity_relation
 
 
 def elements(model):
     # Roof/slab decomposition may differ even with the same Revit Tag.
     rows = [x for x in model.by_type('IfcElement') if not x.is_a('IfcOpeningElement')]
+    rows.extend(model.by_type('IfcSpace'))
     result = {x.GlobalId: x for x in rows}
     assert len(result) == len(rows), 'Duplicate IFC GlobalId'
     return result
-
-
-def quantities(element, scales):
-    values = {}
-    for pset, props in get_psets(element, qtos_only=True).items():
-        for field, value in props.items():
-            if field == 'id' or not isinstance(value, (int, float)) or isinstance(value, bool):
-                continue
-            dim = ('AREAUNIT' if 'Area' in field else 'VOLUMEUNIT' if 'Volume' in field else
-                   'LENGTHUNIT' if field in ('Width','Height','Length','Depth','Thickness','Perimeter') else None)
-            if dim:
-                values[pset, field] = value * scales[dim]
-    return values
-
-
-def by_field(q):
-    return {key[1]: val for key,val in q.items()}
 
 
 def close(a, b):
@@ -49,17 +31,57 @@ def main():
     parser.add_argument('reference')
     parser.add_argument('sidecar')
     args = parser.parse_args()
+    import ifcopenshell
     models = [ifcopenshell.open(x) for x in (args.baseline,args.candidate,args.reference)]
     base, cand, ref = [elements(x) for x in models]
-    scales = [{n:calculate_unit_scale(f,n) for n in ('LENGTHUNIT','AREAUNIT','VOLUMEUNIT')} for f in models]
+    units = [project_units(f) for f in models]
     assert set(base) == set(cand), 'Element identity regression'
+    base_q, cand_q, ref_q = [
+        {guid: dimensional_qtos(entity, units[i], reference=(i == 2)) for guid, entity in elements_.items()}
+        for i, elements_ in enumerate((base, cand, ref))
+    ]
     for guid in base:
         assert base[guid].is_a() == cand[guid].is_a(), f'Class change {guid}'
-        left, right = quantities(base[guid],scales[0]), quantities(cand[guid],scales[1])
-        assert left.keys() == right.keys(), f'Unexpected IFC quantity coverage change {guid}'
-        assert all(math.isclose(left[k],right[k],rel_tol=1e-7,abs_tol=1e-7) for k in left), f'Unexpected IFC Qto value change {guid}'
-    report = json.load(open(args.sidecar,encoding='utf8'))
-    assert report['schema_version'] in (1, 2)
+        left, lu, lbad = base_q[guid]
+        right, ru, rbad = cand_q[guid]
+        assert left.keys() == right.keys() and lu == ru and lbad == rbad, f'Unexpected IFC quantity coverage/unit change {guid}'
+        assert all(math.isclose(left[k], right[k], rel_tol=1e-7, abs_tol=1e-7) for k in left), f'Unexpected IFC Qto value change {guid}'
+    # Audit all explicit instance dimensional Qto, not just report-profile
+    # classes or fields appearing in the sidecar. Denominators include
+    # omitted native quantities; unsupported units are not successes.
+    authority = collections.defaultdict(collections.Counter)
+    field_authority = collections.defaultdict(collections.Counter)
+    identities = collections.Counter()
+    for guid, entity in ref.items():
+        klass = entity.is_a().upper()
+        if guid not in cand:
+            identities['reference_only_elements'] += 1
+            authority[klass]['unmatched_reference_values'] += len(ref_q[guid][0])
+            authority[klass]['unmatched_reference_unresolved'] += len(ref_q[guid][2])
+        elif cand[guid].is_a().upper() != klass:
+            identities['class_mismatches'] += 1
+            authority[klass]['class_mismatched_reference_values'] += len(ref_q[guid][0])
+            authority[cand[guid].is_a().upper()]['class_mismatched_candidate_values'] += len(cand_q[guid][0])
+        else:
+            identities['matched_elements'] += 1
+            candidate, reference = cand_q[guid], ref_q[guid]
+            authority[klass].update(quantity_relation(candidate, reference, close))
+            keys = set().union(*(mapping.keys() for mapping in (*candidate, *reference)))
+            for key in keys:
+                left = tuple({key: mapping[key]} if key in mapping else {} for mapping in candidate)
+                right = tuple({key: mapping[key]} if key in mapping else {} for mapping in reference)
+                field_authority[klass, *key].update(quantity_relation(left, right, close))
+    for guid, entity in cand.items():
+        if guid not in ref:
+            identities['candidate_only_elements'] += 1
+            authority[entity.is_a().upper()]['unmatched_candidate_values'] += len(cand_q[guid][0])
+            authority[entity.is_a().upper()]['unmatched_candidate_unresolved'] += len(cand_q[guid][2])
+    report = json.load(open(args.sidecar, encoding='utf8'))
+    assert report['schema_version'] in (1, 2, 3)
+    if report['schema_version'] >= 3:
+        assert report['native_dimension_parameter_read'] in ('read_attempted','read_failed','not_applicable')
+    profiles = PROFILES if report['schema_version'] >= 3 else LEGACY_PROFILES
+    native_dimensions = collections.defaultdict(collections.Counter)
     summaries = collections.defaultdict(collections.Counter)
     union = collections.defaultdict(collections.Counter)
     observed_coverage = collections.defaultdict(collections.Counter)
@@ -79,13 +101,19 @@ def main():
         alternatives = row['review_alternatives']
         targets = {a['candidate_for'] for a in alternatives}
         counts = observed_coverage[klass]
+        assert klass in profiles, f'Unknown report quantity profile {klass}'
+        qto, expected = profiles[klass]
+        assert len(missing) == len(row['missing_fields'])
+        assert missing == set(expected) - row['quantities'].keys(), f'Invalid missing profile {guid}'
         counts['elements'] += 1
+        counts['expected_fields'] += len(expected)
+        counts['reported_fields'] += len(expected) - len(missing)
         counts['missing_fields'] += len(missing)
         counts['missing_fields_with_review_alternative'] += len(missing & targets)
         for d in row.get('diagnostics', {}).values():
             assert d['value'] > 0 and math.isfinite(d['value'])
         warnings['diagnostic_observations'] += len(row.get('diagnostics', {}))
-        if report['schema_version'] == 2:
+        if report['schema_version'] >= 2:
             assert not any(a['name'] in row['diagnostics'] for a in alternatives)
             conflicts = set()
             for field in targets:
@@ -93,30 +121,67 @@ def main():
                 if max(v)-min(v) > max(0.01*max(v),1e-5): conflicts.add(field)
             assert conflicts == set(row['conflicting_fields'])
             warnings['conflicting_fields'] += len(conflicts)
+        if report['schema_version'] >= 3:
+            assert guid is not None and row['ifc_global_id_source'] in ('revit_or_revit_derived_guid','generated_ifc_guid')
         if guid is None:
             warnings['missing_report_guid'] += 1
             continue
         assert guid not in seen, f'Duplicate report GUID {guid}'
         seen.add(guid)
         assert guid in cand, f'Report includes non-exported GUID {guid}'
-        candidate_values = by_field(quantities(cand[guid],scales[1]))
-        for name,data in row['quantities'].items():
-            if name in candidate_values:
-                assert close(data['value'],candidate_values[name]), f'Report quantity mismatch {guid}:{name}'
+        cq, cu, cbad = cand_q[guid]
+        candidate_values = {field: value for (group, field), value in cq.items() if group == qto}
+        assert not any(group == qto for group, _ in cbad), f'Unresolved candidate Qto unit/value {guid}'
+        assert row['quantities'].keys() == candidate_values.keys(), f'Report missing or invented Qto {guid}'
+        for name, data in row['quantities'].items():
+            assert finite_number(data['value']) and data['value'] >= 0
+            assert data['unit'] == cu[qto, name], f'Report unit mismatch {guid}:{name}'
+            assert data['source'] == 'exported_ifc_qto'
+            # The STEP writer formats dimensional SI values to six decimals.
+            assert math.isclose(data['value'], candidate_values[name], rel_tol=1e-12, abs_tol=5.1e-7), f'Report quantity mismatch {guid}:{name}'
         assert cand[guid].is_a().upper() == klass, f'Report IFC class mismatch {guid}'
         hits = collections.defaultdict(list)
-        reference_values = {}
+        reference_values, ru = {}, {}
         if guid in ref and ref[guid].is_a().upper() == klass:
-            reference_values = by_field(quantities(ref[guid],scales[2]))
+            rq, ru, rbad = ref_q[guid]
+            reference_values = {field: value for (group, field), value in rq.items() if group == qto}
         elif guid in ref:
             warnings['reference_class_mismatch'] += 1
+        parameters = row.get('native_dimension_parameters', [])
+        fields = set()
+        for parameter in parameters:
+            field = parameter['field']
+            assert klass in ('IFCDOOR','IFCWINDOW') and field in ('Width','Height') and field not in fields
+            fields.add(field)
+            assert parameter['parameter_id'] == {'Width':-1001301,'Height':-1001300}[field]
+            assert parameter['review_required'] and parameter['quantity']['unit'] == 'm'
+            assert parameter['quantity']['source'] == 'decoded_native_builtin_parameter'
+            assert finite_number(parameter['raw_value_feet']) and parameter['raw_value_feet'] > 0
+            assert finite_number(parameter['quantity']['value']) and parameter['quantity']['value'] > 0
+            assert math.isclose(parameter['raw_value_feet']*0.3048, parameter['quantity']['value'], rel_tol=1e-12, abs_tol=1e-12)
+            if parameter['level'] == 'instance':
+                assert parameter['source_class'] == 'FamilyInstance' and parameter['identity_basis'] == 'native_instance_id'
+                assert str(parameter['source_element_id']) == row['element_id']
+            else:
+                assert parameter['level'] == 'type' and parameter['source_class'] == 'FamilySymbol'
+                assert parameter['identity_basis'] in ('native_and_model_type_id','native_master_symbol_only')
+                assert parameter['source_element_id'] > 0 and str(parameter['source_element_id']) != row['element_id']
+            native_stats = native_dimensions[klass,field,parameter['level']]
+            native_stats['read'] += 1
+            native_stats['previously_missing'] += field in missing
+            if field in reference_values and ru.get((qto,field)) == 'm':
+                native_stats['comparable'] += 1
+                native_stats['within_1pct'] += close(parameter['quantity']['value'],reference_values[field])
+                native_stats['missing_qto_within_1pct'] += field in missing and close(parameter['quantity']['value'],reference_values[field])
+            else:
+                native_stats['reference_unavailable'] += 1
         for alt in alternatives:
             assert alt['review_required'], 'Unreviewed alternative'
             assert alt['candidate_for'] in row['missing_fields'], 'Alternative overrides existing quantity'
             assert alt['quantity']['value'] > 0 and math.isfinite(alt['quantity']['value'])
             assert alt['quantity']['unit'] == unit_for(alt['candidate_for'])
             target = alt['candidate_for']
-            if target not in reference_values:
+            if target not in reference_values or ru.get((qto,target)) != alt['quantity']['unit']:
                 continue
             group = summaries[(row['ifc_class'],alt['name'])]
             group['comparable'] += 1
@@ -128,10 +193,29 @@ def main():
             stats['comparable_elements'] += 1
             stats['at_least_one_within_1pct'] += any(matches)
             stats['all_within_1pct'] += all(matches)
+    assert observed_coverage.keys() == report['coverage_by_class'].keys(), 'Coverage class mismatch'
     for klass, counts in observed_coverage.items():
-        for field in ('elements','missing_fields','missing_fields_with_review_alternative'):
+        for field in ('elements','expected_fields','reported_fields','missing_fields','missing_fields_with_review_alternative'):
             assert counts[field] == report['coverage_by_class'][klass][field], f'Coverage mismatch {klass}:{field}'
+    # Generated/unknown IDs in v1-v3 are counted rather than assumed matched.
+    expected_report_guids = {guid for guid, entity in cand.items() if entity.is_a().upper() in profiles}
+    warnings['candidate_profile_without_report_guid'] = len(expected_report_guids - seen)
+    warnings['report_guid_not_in_profile'] = len(seen - expected_report_guids)
+    assert not warnings['report_guid_not_in_profile']
+    if report['schema_version'] >= 3:
+        assert expected_report_guids == seen, 'Incomplete candidate profile report identities'
     print(json.dumps({'elements_unchanged':len(base),'coverage_by_class':report['coverage_by_class'],
+        'authoritative_qto_vs_reference_by_class':{k:dict(v) for k,v in sorted(authority.items())},
+        'reference_element_identity':dict(identities),
+        'reference_dimensional_qto_oracle':{
+            'schema':models[2].schema,
+            'available_values':sum(len(v[0]) for v in ref_q.values()),
+            'unresolved_values':sum(len(v[2]) for v in ref_q.values()),
+            'status':'available' if any(v[0] for v in ref_q.values()) else 'no_verifiable_dimensional_qto',
+        },
+        'authoritative_qto_vs_reference_by_field':[{'class':k[0],'qto_set':k[1],'field':k[2],**v} for k,v in sorted(field_authority.items())],
+        'candidate_elements_outside_profile':dict(collections.Counter(e.is_a().upper() for e in cand.values() if e.is_a().upper() not in profiles)),
+        'native_dimension_parameters_vs_reference':[{'class':k[0],'field':k[1],'level':k[2],**v} for k,v in sorted(native_dimensions.items())],
         'review_alternatives_vs_reference':[{'class':k[0],'alternative':k[1],**v} for k,v in sorted(summaries.items())],
         'review_coverage_vs_reference':[{'class':k[0],'field':k[1],**v} for k,v in sorted(union.items())],
         'report_checks':dict(warnings)},indent=2))

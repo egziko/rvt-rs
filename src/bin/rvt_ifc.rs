@@ -326,42 +326,8 @@ fn run(args: Args) -> anyhow::Result<()> {
             args.input.display()
         );
     }
-    if let Some(report) = &args.takeoff_report {
-        for other in [
-            Some(&args.input),
-            Some(&out_path),
-            args.diagnostics.as_ref(),
-            args.observation.as_ref(),
-        ]
-        .into_iter()
-        .flatten()
-        {
-            let normal = |p: &std::path::Path| {
-                p.parent()
-                    .and_then(|parent| {
-                        std::fs::canonicalize(if parent.as_os_str().is_empty() {
-                            std::path::Path::new(".")
-                        } else {
-                            parent
-                        })
-                        .ok()
-                    })
-                    .and_then(|parent| p.file_name().map(|name| parent.join(name)))
-            };
-            if report == other
-                || rvt::cli::same_file(report, other)
-                || normal(report)
-                    .zip(normal(other))
-                    .is_some_and(|(a, b)| a == b)
-            {
-                anyhow::bail!(
-                    "takeoff report must use a distinct path from input, IFC, diagnostics and observation"
-                );
-            }
-        }
-    }
-    if let Some(report) = &args.color_report {
-        check_color_paths(&args, &out_path, report)?;
+    if args.takeoff_report.is_some() || args.color_report.is_some() {
+        check_evidence_paths(&args, &out_path)?;
     }
     let profile_start = args.profile_timings.then(std::time::Instant::now);
     let mut rf = RevitFile::open_with_limits(
@@ -551,14 +517,10 @@ fn run(args: Args) -> anyhow::Result<()> {
     Ok(())
 }
 
-/// With a color report every output must have its own destination, including
+/// With a takeoff or color report every output must have its own destination, including
 /// the scratch files used by the atomic writers. Run before opening the input
 /// so even aliasing paths to a not-yet-created output cannot lead to writes.
-fn check_color_paths(
-    args: &Args,
-    out: &std::path::Path,
-    report: &std::path::Path,
-) -> anyhow::Result<()> {
+fn check_evidence_paths(args: &Args, out: &std::path::Path) -> anyhow::Result<()> {
     let partial = |path: &std::path::Path| {
         let mut name = path.as_os_str().to_owned();
         name.push(".partial");
@@ -568,9 +530,11 @@ fn check_color_paths(
         ("input", args.input.clone()),
         ("IFC", out.to_owned()),
         ("IFC partial", partial(out)),
-        ("color report", report.to_owned()),
-        ("color report partial", partial(report)),
     ];
+    if let Some(path) = &args.color_report {
+        paths.push(("color report", path.clone()));
+        paths.push(("color report partial", partial(path)));
+    }
     if let Some(path) = &args.takeoff_report {
         paths.push(("takeoff report", path.clone()));
         paths.push(("takeoff report partial", partial(path)));
@@ -598,7 +562,7 @@ fn check_color_paths(
         // unrelated file. Do not truncate it; use another output destination.
         if name.ends_with(" partial") && std::fs::symlink_metadata(path).is_ok() {
             anyhow::bail!(
-                "{name} already exists; choose an unused output path when using --color-report"
+                "{name} already exists; choose an unused output path when using --takeoff-report or --color-report"
             );
         }
         if std::fs::symlink_metadata(path).is_ok_and(|info| info.file_type().is_symlink()) {
@@ -607,7 +571,7 @@ fn check_color_paths(
             // this run, so fail closed if its destination cannot be checked.
             if std::fs::canonicalize(path).is_err() {
                 anyhow::bail!(
-                    "{name} must not be an unresolved symbolic link when using --color-report"
+                    "{name} must not be an unresolved symbolic link when using --takeoff-report or --color-report"
                 );
             }
         }
@@ -617,7 +581,7 @@ fn check_color_paths(
                 || normal(path).zip(normal(other)).is_some_and(|(a, b)| a == b)
             {
                 anyhow::bail!(
-                    "--color-report requires distinct paths: {name} conflicts with {other_name}"
+                    "--takeoff-report/--color-report require distinct paths: {name} conflicts with {other_name}"
                 );
             }
         }
