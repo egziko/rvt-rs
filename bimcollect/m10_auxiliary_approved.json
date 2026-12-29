@@ -1,0 +1,185 @@
+{
+  "walls-2019-function": [
+    {
+      "ifc_global_id": "0m8bGBKLXE9gBvUixzwHmK",
+      "element_id": "2462",
+      "qto_set": "Qto_WallBaseQuantities",
+      "field": "Length",
+      "method": "legacy_wall_native_closed_rectangle_plan_confirmed"
+    },
+    {
+      "ifc_global_id": "0m8bGBKLXE9gBvUixzwHmK",
+      "element_id": "2462",
+      "qto_set": "Qto_WallBaseQuantities",
+      "field": "GrossFootprintArea",
+      "method": "legacy_wall_native_closed_rectangle_plan_confirmed"
+    },
+    {
+      "ifc_global_id": "0m8bGBKLXE9gBvUixzwHmK",
+      "element_id": "2462",
+      "qto_set": "Qto_WallBaseQuantities",
+      "field": "GrossSideArea",
+      "method": "legacy_wall_native_closed_rectangle_plan_confirmed"
+    },
+    {
+      "ifc_global_id": "0m8bGBKLXE9gBvUixzwHmK",
+      "element_id": "2462",
+      "qto_set": "Qto_WallBaseQuantities",
+      "field": "GrossVolume",
+      "method": "legacy_wall_native_closed_rectangle_plan_confirmed"
+    }
+  ],
+  "walls-2019-parameters": [
+    {
+      "ifc_global_id": "2dl$OLqZX62Bxmq0KpreII",
+      "element_id": "2468",
+      "qto_set": "Qto_WallBaseQuantities",
+      "field": "Length",
+      "method": "legacy_wall_native_closed_rectangle_plan_confirmed"
+    },
+    {
+      "ifc_global_id": "2dl$OLqZX62Bxmq0KpreII",
+      "element_id": "2468",
+      "qto_set": "Qto_WallBaseQuantities",
+      "field": "GrossFootprintArea",
+      "method": "legacy_wall_native_closed_rectangle_plan_confirmed"
+    },
+    {
+      "ifc_global_id": "2dl$OLqZX62Bxmq0KpreII",
+      "element_id": "2468",
+      "qto_set": "Qto_WallBaseQuantities",
+      "field": "GrossSideArea",
+      "method": "legacy_wall_native_closed_rectangle_plan_confirmed"
+    },
+    {
+      "ifc_global_id": "2dl$OLqZX62Bxmq0KpreII",
+      "element_id": "2468",
+      "qto_set": "Qto_WallBaseQuantities",
+      "field": "GrossVolume",
+      "method": "legacy_wall_native_closed_rectangle_plan_confirmed"
+    }
+  ],
+  "rooms-lshape-2020": [
+    {
+      "ifc_global_id": "2o9LpZUzPBu8FAW0iEAfFl",
+      "element_id": "2472",
+      "qto_set": "Qto_WallBaseQuantities",
+      "field": "Length",
+      "method": "legacy_wall_native_closed_rectangle_plan_confirmed"
+    },
+    {
+      "ifc_global_id": "2o9LpZUzPBu8FAW0iEAfFl",
+      "element_id": "2472",
+      "qto_set": "Qto_WallBaseQuantities",
+      "field": "GrossFootprintArea",
+      "method": "legacy_wall_native_closed_rectangle_plan_confirmed"
+    },
+    {
+      "ifc_global_id": "2o9LpZUzPBu8FAW0iEAfFk",
+      "element_id": "2473",
+      "qto_set": "Qto_WallBaseQuantities",
+      "field": "Length",
+      "method": "legacy_wall_native_closed_rectangle_plan_confirmed"
+    },
+    {
+      "ifc_global_id": "2o9LpZUzPBu8FAW0iEAfFk",
+      "element_id": "2473",
+      "qto_set": "Qto_WallBaseQuantities",
+      "field": "GrossFootprintArea",
+      "method": "legacy_wall_native_closed_rectangle_plan_confirmed"
+    },
+    {
+      "ifc_global_id": "2o9LpZUzPBu8FAW0iEAfFj",
+      "element_id": "2474",
+      "qto_set": "Qto_WallBaseQuantities",
+      "field": "Length",
+      "method": "legacy_wall_native_closed_rectangle_plan_confirmed"
+    },
+    {
+      "ifc_global_id": "2o9LpZUzPBu8FAW0iEAfFj",
+      "element_id": "2474",
+      "qto_set": "Qto_WallBaseQuantities",
+      "field": "GrossFootprintArea",
+      "method": "legacy_wall_native_closed_rectangle_plan_confirmed"
+    },
+    {
+      "ifc_global_id": "2o9LpZUzPBu8FAW0iEAfFi",
+      "element_id": "2475",
+      "qto_set": "Qto_WallBaseQuantities",
+      "field": "Length",
+      "method": "legacy_wall_native_closed_rectangle_plan_confirmed"
+    },
+    {
+      "ifc_global_id": "2o9LpZUzPBu8FAW0iEAfFi",
+      "element_id": "2475",
+      "qto_set": "Qto_WallBaseQuantities",
+      "field": "GrossFootprintArea",
+      "method": "legacy_wall_native_closed_rectangle_plan_confirmed"
+    },
+    {
+      "ifc_global_id": "2o9LpZUzPBu8FAW0iEAfFh",
+      "element_id": "2476",
+      "qto_set": "Qto_WallBaseQuantities",
+      "field": "Length",
+      "method": "legacy_wall_native_closed_rectangle_plan_confirmed"
+    },
+    {
+      "ifc_global_id": "2o9LpZUzPBu8FAW0iEAfFh",
+      "element_id": "2476",
+      "qto_set": "Qto_WallBaseQuantities",
+      "field": "GrossFootprintArea",
+      "method": "legacy_wall_native_closed_rectangle_plan_confirmed"
+    },
+    {
+      "ifc_global_id": "2o9LpZUzPBu8FAW0iEAfFg",
+      "element_id": "2477",
+      "qto_set": "Qto_WallBaseQuantities",
+      "field": "Length",
+      "method": "legacy_wall_native_closed_rectangle_plan_confirmed"
+    },
+    {
+      "ifc_global_id": "2o9LpZUzPBu8FAW0iEAfFg",
+      "element_id": "2477",
+      "qto_set": "Qto_WallBaseQuantities",
+      "field": "GrossFootprintArea",
+      "method": "legacy_wall_native_closed_rectangle_plan_confirmed"
+    }
+  ],
+  "housing": [
+    {
+      "ifc_global_id": "3zsckKEIj38uoXrs9DnNJ4",
+      "element_id": "1457056",
+      "qto_set": "Qto_SlabBaseQuantities",
+      "field": "NetVolume",
+      "method": "native_level_cut_floor_closed_saved_prism_net_volume"
+    },
+    {
+      "ifc_global_id": "3zsckKEIj38uoXrs9DnNJ4",
+      "element_id": "1457056",
+      "qto_set": "Qto_SlabBaseQuantities",
+      "field": "Width",
+      "method": "revit2024_compound_floor_native_total_layer_thickness"
+    },
+    {
+      "ifc_global_id": "3zsckKEIj38uoXrs9DnNJ4",
+      "element_id": "1457056",
+      "qto_set": "Qto_SlabBaseQuantities",
+      "field": "Depth",
+      "method": "revit2024_level_compound_floor_last_native_layer_depth"
+    },
+    {
+      "ifc_global_id": "3zsckKEIj38uoXrs9DnNJ4",
+      "element_id": "1457056",
+      "qto_set": "Qto_SlabBaseQuantities",
+      "field": "GrossVolume",
+      "method": "revit2024_level_compound_floor_qto_area_times_last_layer_depth"
+    },
+    {
+      "ifc_global_id": "3zsckKEIj38uoXrs9DnNJ4",
+      "element_id": "1457056",
+      "qto_set": "Qto_SlabBaseQuantities",
+      "field": "Perimeter",
+      "method": "native_level_sketch_inner_voids_outer_perimeter"
+    }
+  ]
+}

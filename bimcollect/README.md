@@ -91,3 +91,13 @@ the optional takeoff remains a separate, review-only sidecar.
 ## Opt-in measured missing quantity recovery
 
 Use [quantity recovery](QUANTITY-RECOVERY.md) to add only independently supported missing IFC quantities and preserve method-level provenance. The default M3 report is unchanged.
+
+
+## M10: independently corroborated wall and floor quantities
+
+The opt-in converter adds bounded, source-verified legacy-wall and layered
+floor quantity recovery, plus separate native 2023 wall-location review
+evidence. It does not change export units or ordinary geometry.
+See [M10 quantity validation](benchmark-results/M10-QUANTITY-RESULTS.md),
+[reproduction](benchmark-results/M10-REPRODUCE.md), and
+[wall-location semantics and validation](benchmark-results/M10-WALL-LOCATION-REVIEW.md).

@@ -930,6 +930,13 @@ fn run_export_steps(
             control,
         )?;
         let mut evidence = super::bimcollect_takeoff::collect(&elements);
+        if options.recover_quantities && model.global_ids.revit_version == Some(2023) {
+            super::bimcollect_takeoff::collect_2023_wall_location_review(
+                rf,
+                &elements,
+                &mut evidence,
+            );
+        }
         if options.recover_quantities && model.global_ids.revit_version == Some(2024) {
             super::bimcollect_covering_recovery::collect_wall_type_widths(&elements, &mut evidence);
         }

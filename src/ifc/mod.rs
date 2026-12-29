@@ -82,6 +82,7 @@ use crate::Result;
 
 pub mod bimcollect_colors;
 mod bimcollect_covering_recovery;
+mod bimcollect_legacy_wall_recovery;
 mod bimcollect_opening_slab_recovery;
 mod bimcollect_panel_door_recovery;
 mod bimcollect_proxy_recovery;

@@ -463,6 +463,154 @@ fn native_wall_additional_proposals(model: &IfcModel) -> Vec<Proposal> {
     out
 }
 
+/// Opt-in legacy wall source proof, on an independent selected-ID mesh pass.
+/// Keep the normal geometry and all ordinary graphics options untouched.
+/// The measured release cohort consists of own one-layer rectangular walls;
+/// bound unsuccessful work rather than guess unsupported dimensions.
+fn collect_legacy_wall_quantity_evidence(rf: &mut crate::RevitFile, model: &mut IfcModel) {
+    use crate::research::native_quantity_auxiliary_faces::AuxiliaryKind;
+    use std::collections::{BTreeMap, BTreeSet};
+    let Some(release @ (2019 | 2020)) = model.global_ids.revit_version else {
+        return;
+    };
+    if model.native_wall_quantity_evidence.is_none() {
+        return;
+    }
+    let opened = super::saved_meshes::opened_hosts(&model.entities);
+    let categories = rf.walked_builtin_categories();
+    let mut tagged = BTreeMap::<u32, Vec<usize>>::new();
+    let mut qtos = BTreeMap::<usize, Vec<&PropertySet>>::new();
+    for (i, entity) in model.entities.iter().enumerate() {
+        if let IfcEntity::BuildingElement {
+            type_guid: Some(tag),
+            ..
+        } = entity
+            && let Ok(id) = tag.parse::<u32>()
+        {
+            tagged.entry(id).or_default().push(i);
+        }
+        if let IfcEntity::ElementPropertySet { element, set } = entity
+            && set.name == "Qto_WallBaseQuantities"
+        {
+            qtos.entry(*element).or_default().push(set);
+        }
+    }
+    let mut candidates = BTreeMap::<u32, usize>::new();
+    for (id, indices) in tagged {
+        let [index] = indices.as_slice() else {
+            continue;
+        };
+        if opened.contains(index) || model.body_pieces.contains_key(index) {
+            continue;
+        }
+        if categories.get(&id).copied().flatten()
+            != Some(crate::partition_element_records::OST_WALLS)
+        {
+            continue;
+        }
+        let IfcEntity::BuildingElement {
+            ifc_type,
+            extrusion: Some(body),
+            solid_shape: None,
+            representation_map_index: None,
+            property_set: Some(set),
+            ..
+        } = &model.entities[*index]
+        else {
+            continue;
+        };
+        if !matches!(ifc_type.as_str(), "IFCWALL" | "IFCWALLSTANDARDCASE")
+            || body.profile_override.is_some()
+        {
+            continue;
+        }
+        let mut class = set.properties.iter().filter(|p| p.name == "RevitClass");
+        if !matches!(class.next().map(|p| &p.value), Some(PropertyValue::Text(c)) if c == "SWall")
+            || class.next().is_some()
+        {
+            continue;
+        }
+        let Some(layers) = model.element_layers.get(&id) else {
+            continue;
+        };
+        if layers.stacked || layers.layers.len() != 1 {
+            continue;
+        }
+        let Some([qto]) = qtos.get(index).map(Vec::as_slice) else {
+            continue;
+        };
+        let fields = [
+            "Length",
+            "GrossFootprintArea",
+            "GrossSideArea",
+            "GrossVolume",
+        ];
+        if !fields[..if release == 2019 { 4 } else { 2 }]
+            .iter()
+            .any(|field| !qto.properties.iter().any(|p| p.name == *field))
+        {
+            continue;
+        }
+        candidates.insert(id, *index);
+        if candidates.len() > 256 {
+            return;
+        }
+    }
+    // Bound the extraordinary late independent scan: no arbitrary partial
+    // subset of large candidate cohorts is treated as complete.
+    if candidates.is_empty() {
+        return;
+    }
+    let options = crate::native_document::Options {
+        releases: 2019..=2020,
+        selected_ids: candidates.keys().map(|&id| u64::from(id)).collect(),
+        max_graph_values: crate::native_saved_scene::GRAPH_VALUES,
+        max_graph_objects: 1_000_000,
+        ..Default::default()
+    };
+    let mut values = BTreeMap::new();
+    let mut seen = BTreeSet::new();
+    let result = crate::native_saved_scene::extract_in_batches_with_recovery(
+        rf,
+        &options,
+        3,
+        &crate::control::WalkerControl::default(),
+        None,
+        crate::native_saved_scene::BatchPass {
+            quantity_auxiliary: Some((release, AuxiliaryKind::LegacyWallEnd)),
+            ..Default::default()
+        },
+        |element| {
+            let Ok(id) = u32::try_from(element.identity.element_id) else {
+                return Ok(());
+            };
+            if !seen.insert(id) {
+                values.remove(&id);
+                return Ok(());
+            }
+            if let Some(index) = candidates.get(&id)
+                && let Some(proof) = super::bimcollect_legacy_wall_recovery::read_native_plan(
+                    model,
+                    *index,
+                    id,
+                    &element.meshes,
+                    false,
+                )
+            {
+                values.insert(id, proof);
+            }
+            Ok(())
+        },
+    );
+    if result.is_ok()
+        && let Some(evidence) = model.native_wall_quantity_evidence.as_mut()
+    {
+        for (id, proof) in values {
+            evidence.entry(id).or_insert(proof);
+        }
+    }
+}
+
 pub(crate) fn recover(
     rf: &mut crate::RevitFile,
     model: &mut IfcModel,
@@ -544,6 +692,14 @@ pub(crate) fn recover(
             .into_iter()
             .filter(|p| !existing.contains(&(p.element, p.field))),
     );
+    let existing: std::collections::BTreeSet<_> =
+        proposals.iter().map(|p| (p.element, p.field)).collect();
+    collect_legacy_wall_quantity_evidence(rf, model);
+    proposals.extend(
+        super::bimcollect_legacy_wall_recovery::propose(model)
+            .into_iter()
+            .filter(|p| !existing.contains(&(p.element, p.field))),
+    );
     // Additional proposal producers are independent and do not write IFC.
     proposals.extend(super::bimcollect_opening_slab_recovery::propose(
         rf,
@@ -597,6 +753,15 @@ fn allowed(class: &str, p: &Proposal) -> bool {
             true
         }
         ("IFCWALL" | "IFCWALLSTANDARDCASE", "Qto_WallBaseQuantities", "NetVolume", "m3") => true,
+        (
+            "IFCWALL" | "IFCWALLSTANDARDCASE",
+            "Qto_WallBaseQuantities",
+            "GrossFootprintArea" | "GrossSideArea",
+            "m2",
+        )
+        | ("IFCWALL" | "IFCWALLSTANDARDCASE", "Qto_WallBaseQuantities", "GrossVolume", "m3") => {
+            p.method == "legacy_wall_native_closed_rectangle_plan_confirmed"
+        }
         (
             "IFCMEMBER",
             "Qto_MemberBaseQuantities",

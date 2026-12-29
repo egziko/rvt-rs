@@ -50,7 +50,10 @@ def audit_geometry(element, units):
         x,y = profile.XDim*factor, profile.YDim*factor
         if not math.isclose(length,x,rel_tol=1e-7,abs_tol=1e-7):
             return None
-        return {"Length":length,"GrossFootprintArea":x*y}
+        height = solid.Depth*factor
+        return {"Length":length,"GrossFootprintArea":x*y,
+                "GrossSideArea":x*height,
+                "GrossVolume":x*y*height}
     except (AttributeError, TypeError, ValueError, RuntimeError):
         return None
 

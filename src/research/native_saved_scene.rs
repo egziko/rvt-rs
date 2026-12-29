@@ -25,7 +25,7 @@ use std::sync::Mutex;
 /// that takes another field of these graphs must add it to the matching
 /// projection list: CI fails
 /// when the names differ (`tools/ci/saved-graphics-fields.py` holds the `m_`
-/// literals of the seven modules against this list), and Measure's
+/// literals against the field lists, including isolated opt-in quantity reads), and Measure's
 /// `ifc.sha256` of the 126 exports moves when it does not, on the routes an
 /// export reads. One reader depends on how many fields an object holds and not
 /// on a name, which that check cannot see: `default_representation` in
@@ -118,6 +118,8 @@ pub const SAVED_GRAPHICS_FIELDS: &[&str] = &[
 const SAVED_RENDERED_ASSET_FIELDS: &[&str] = &["m_eAssetType", "m_oAsset", "m_pEdges", "m_sName"];
 /// The style of a site family's model lines (#2424), added on that route alone.
 const SITE_LINE_FIELDS: &[&str] = &["m_categoryId"];
+/// Additional graph keys for isolated native quantity auxiliary-face witnesses.
+const QUANTITY_AUXILIARY_FIELDS: &[&str] = &["m_controlCommand", "m_id64"];
 
 fn saved_graphics_fields(_class: &str) -> Option<&'static [&'static str]> {
     Some(SAVED_GRAPHICS_FIELDS)
@@ -142,6 +144,20 @@ fn site_line_graphics_fields(_class: &str) -> Option<&'static [&'static str]> {
             .chain(SAVED_RENDERED_ASSET_FIELDS)
             .chain(SITE_LINE_FIELDS)
             .copied()
+            .collect()
+    }))
+}
+
+// Additional graph keys read only by the isolated quantity evidence batch.
+// Never enlarge the ordinary mesh projection or alter the normal decoder budget.
+fn quantity_graphics_fields(_class: &str) -> Option<&'static [&'static str]> {
+    static FIELDS: std::sync::OnceLock<Vec<&str>> = std::sync::OnceLock::new();
+    Some(FIELDS.get_or_init(|| {
+        SAVED_GRAPHICS_FIELDS
+            .iter()
+            .copied()
+            .chain(SITE_LINE_FIELDS.iter().copied())
+            .chain(QUANTITY_AUXILIARY_FIELDS.iter().copied())
             .collect()
     }))
 }
@@ -232,6 +248,11 @@ pub(crate) struct BatchPass<'a> {
     /// The owners whose curve-only branches are sampled for site model
     /// lines. None on every other read.
     pub site_marking_ids: Option<&'a BTreeSet<u64>>,
+    /// Independent raw retired/support-face evidence, never ordinary meshing.
+    pub quantity_auxiliary: Option<(
+        u32,
+        crate::research::native_quantity_auxiliary_faces::AuxiliaryKind,
+    )>,
 }
 /// What meshing an owner takes besides its records.
 struct MeshRun<'a> {
@@ -248,6 +269,10 @@ struct MeshRun<'a> {
     /// The owners whose curve-only branches are to be sampled for site
     /// model lines (#2424). None on every other read.
     site_marking_ids: Option<&'a BTreeSet<u64>>,
+    quantity_auxiliary: Option<(
+        u32,
+        crate::research::native_quantity_auxiliary_faces::AuxiliaryKind,
+    )>,
     recovery: Option<SavedMeshRecovery>,
     control: &'a WalkerControl,
     /// Owners meshed so far, counted under a lock so the reports stay in
@@ -271,7 +296,7 @@ fn mesh_elements(
         // here, before `build` calls the progress callback.
         let mut meshes =
             native_saved_mesh::recovery::with_recovery(run.recovery, || match &r.graph {
-                Some(g) => native_saved_mesh::graphics_impl(
+                Some(g) => native_saved_mesh::graphics_impl_with_auxiliary(
                     g,
                     &resolver,
                     run.detail_level,
@@ -279,6 +304,8 @@ fn mesh_elements(
                     run.include_filtered,
                     run.rendered_assets,
                     run.pre2023,
+                    run.quantity_auxiliary
+                        .map(|(release, kind)| (id, release, kind)),
                 ),
                 None => GraphicsMeshes::default(),
             });
@@ -593,6 +620,7 @@ fn extract_impl(
         rendered_assets: false,
         pre2023: file.layout_release()? < 2023,
         site_marking_ids: None,
+        quantity_auxiliary: None,
         recovery: None,
         control,
         done: &done,
@@ -847,7 +875,15 @@ pub(crate) fn extract_in_batches_with_recovery(
     opts.channels = BTreeSet::from([103]);
     opts.record_extras = true;
     let site_lines = pass.site_marking_ids.is_some_and(|ids| !ids.is_empty());
-    opts.graph_fields = Some(graphics_fields(pass.rendered_assets, site_lines));
+    ensure!(
+        pass.quantity_auxiliary.is_none() || (!pass.rendered_assets && !site_lines),
+        "quantity-only graphics cannot include rendered assets or site lines"
+    );
+    opts.graph_fields = Some(if pass.quantity_auxiliary.is_some() {
+        quantity_graphics_fields
+    } else {
+        graphics_fields(pass.rendered_assets, site_lines)
+    });
     // The pass walks the partitions once for each batch it reads. It inflates
     // them as it walks and the handle keeps no copy of them, which at this
     // stage was 36% to 43% of the largest files' peak resident memory (#1694).
@@ -941,6 +977,7 @@ pub(crate) fn extract_in_batches_with_recovery(
         rendered_assets: pass.rendered_assets,
         pre2023: file.layout_release()? < 2023,
         site_marking_ids: pass.site_marking_ids,
+        quantity_auxiliary: pass.quantity_auxiliary,
         recovery,
         control,
         done: &done,

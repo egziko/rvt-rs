@@ -465,6 +465,167 @@ pub(crate) fn collect(elements: &[DecodedElement]) -> NativeEvidence {
     evidence
 }
 
+/// Confirm two independently read location-line endpoints, not merely equal
+/// lengths. The endpoint order is immaterial; coordinates are model feet.
+/// This evidence is about the native location curve only, not a joined axis.
+fn confirmed_2023_location_length(
+    current: ([f64; 2], [f64; 2]),
+    framed: ([f64; 2], [f64; 2]),
+) -> Option<f64> {
+    const TOLERANCE_FEET: f64 = 1e-4;
+    let distance = |a: [f64; 2], b: [f64; 2]| (a[0] - b[0]).hypot(a[1] - b[1]);
+    if ![current.0, current.1, framed.0, framed.1]
+        .into_iter()
+        .flatten()
+        .all(f64::is_finite)
+    {
+        return None;
+    }
+    let near = |a, b| distance(a, b) <= TOLERANCE_FEET;
+    if !((near(current.0, framed.0) && near(current.1, framed.1))
+        || (near(current.0, framed.1) && near(current.1, framed.0)))
+    {
+        return None;
+    }
+    let length = distance(current.0, current.1);
+    (length.is_finite() && length > TOLERANCE_FEET).then_some(length)
+}
+
+/// Additional opt-in estimating review for Revit 2023. The legacy record
+/// body keeps its joined box representation on an orthogonal wall, so its
+/// usual centred-axis fields are intentionally absent. Read the current
+/// SWall's native location and independently framed partition line instead.
+/// Do not change the decoded fields, IFC body, default takeoff, or Qto. The
+/// same-save Revit 23 reference has location parameters and exported axes
+/// that differ after wall joins.
+pub(crate) fn collect_2023_wall_location_review(
+    rf: &mut crate::RevitFile,
+    elements: &[DecodedElement],
+    evidence: &mut NativeEvidence,
+) {
+    if !matches!(rf.layout_release(), Ok(2023))
+        || !rf
+            .basic_file_info()
+            .ok()
+            .is_some_and(|info| info.version == 2023)
+    {
+        return;
+    }
+    // Refuse duplicate IDs even if their existing evidence agrees. Match
+    // the selected system family's type to the current native SWall type.
+    let mut counts = BTreeMap::<u32, usize>::new();
+    for element in elements {
+        if let Some(id) = element.id {
+            *counts.entry(id).or_default() += 1;
+        }
+    }
+    let types: BTreeMap<u32, u32> = elements
+        .iter()
+        .filter(|element| {
+            element.class == "Wall"
+                && element.meets_confidence(DEFAULT_MIN_ELEMENT_CONFIDENCE)
+                && mvp::wall_layers_width_from_fields(&element.fields).is_some()
+        })
+        .filter_map(|element| {
+            let id = element.id?;
+            if counts.get(&id) != Some(&1) {
+                return None;
+            }
+            let one = |key: &str| {
+                let mut iter = element.fields.iter().filter(|(name, _)| name == key);
+                let value = &iter.next()?.1;
+                iter.next().is_none().then_some(value)
+            };
+            if !matches!(one(mvp::REVIT_CLASS_FIELD), Some(InstanceField::String(class)) if class == "SWall")
+                || !matches!(one(mvp::WALL_TYPE_CONFIRMED_FIELD), Some(InstanceField::Bool(true)))
+            {
+                return None;
+            }
+            let InstanceField::ElementId { id: type_id, .. } =
+                one(mvp::TYPE_ID_FIELD)?
+            else {
+                return None;
+            };
+            (*type_id > 0).then_some((id, *type_id))
+        })
+        .collect();
+    if types.is_empty() {
+        return;
+    }
+    let ids: BTreeSet<u32> = types.keys().copied().collect();
+    let native_ids: BTreeSet<u64> = ids.iter().map(|&id| u64::from(id)).collect();
+    let (Ok(native), Ok(lines), Ok(arcs)) = (
+        crate::native_walls::native_walls(rf, &native_ids),
+        crate::partition_beam_axes::scan_strict_wall_lines(rf, 2023, &ids),
+        crate::partition_compound_structure::scan_wall_arcs(rf, 2023, &ids),
+    ) else {
+        return;
+    };
+    for (id, type_id) in types {
+        if arcs.contains_key(&id) {
+            continue;
+        }
+        let Some(own) = native.get(&u64::from(id)) else {
+            continue;
+        };
+        if own.type_id != Some(u64::from(type_id)) || own.cross_section != Some(1) {
+            continue;
+        }
+        let Some(framed) = lines.get(&id) else {
+            continue;
+        };
+        let (a, b) = (framed.start(), framed.end());
+        let Some(length) =
+            confirmed_2023_location_length((own.start, own.end), ([a[0], a[1]], [b[0], b[1]]))
+        else {
+            continue;
+        };
+        if let Some(observation) = alternative(
+            "native_2023_own_location_curve_length",
+            "Length",
+            length * FT,
+            "m",
+            "current_swall_and_framed_partition_location_line_agreement",
+        ) {
+            // This name must remain distinct from every automatic recovery
+            // producer's accepted alternatives. The report also checks
+            // unique IFC tags and emits it only when Length is missing.
+            evidence.entry(id).or_default().push(observation);
+        }
+    }
+}
+
+#[cfg(test)]
+#[test]
+fn location_review_requires_matching_endpoints_not_just_length() {
+    let line = ([2., 3.], [2., 13.]);
+    assert_eq!(confirmed_2023_location_length(line, line), Some(10.));
+    assert_eq!(
+        confirmed_2023_location_length(line, (line.1, line.0)),
+        Some(10.)
+    );
+    assert_eq!(
+        confirmed_2023_location_length(line, ([3., 3.], [3., 13.])),
+        None
+    );
+    assert_eq!(
+        confirmed_2023_location_length(line, ([2., 4.], [2., 14.])),
+        None
+    );
+    assert_eq!(
+        confirmed_2023_location_length(line, ([2., 3.], [2., 13.01])),
+        None
+    );
+    assert_eq!(
+        confirmed_2023_location_length(line, ([f64::NAN, 3.], line.1)),
+        None
+    );
+    assert_eq!(
+        confirmed_2023_location_length((line.0, line.0), (line.0, line.0)),
+        None
+    );
+}
+
 fn push_opening_size(
     out: &mut Vec<Alternative>,
     dimensions: [f64; 2],

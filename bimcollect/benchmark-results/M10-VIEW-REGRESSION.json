@@ -1,0 +1,544 @@
+{
+  "schema": "bimcollect-rvt-m10-public-view-regression/1",
+  "all_passed": true,
+  "public_only": true,
+  "catalog_report": {
+    "all_passed": true,
+    "manifest_sha256": "8c9ed3d14d4c7877a02531beb0c0d9aee03ad65042993171b5d83bf9a936d903",
+    "candidate_binary_sha256": "40493e9eff64360f357bfd473e5ddb36bea036978e6622d9a459858a8fc43843",
+    "baseline_binary_sha256": "523da0ef7ad00297566bd1d4f966d4a1bc76d74918cdc63df1b7a90c981ea570",
+    "catalogs": 26,
+    "raw_and_versioned_exact_count": 52,
+    "schema_and_relationships_valid_count": 26,
+    "counts": {
+      "views": 1231,
+      "sheets": 248,
+      "viewports": 1161,
+      "viewer_frames": 975,
+      "view_ranges": 442,
+      "view_crops": 184,
+      "placed_viewports": 206,
+      "viewport_centers": 83,
+      "unrotated_center_formula_verified": 83,
+      "cameras": 44
+    },
+    "view_kinds": {
+      "plan": 442,
+      "section": 176,
+      "sheet": 248,
+      "three_d": 82,
+      "other": 13,
+      "schedule": 213,
+      "legend": 45,
+      "drafting": 12
+    },
+    "versioned_counts": {
+      "projected_crop_rectangles": 76,
+      "turned_crop_rectangles": 2,
+      "legacy_centers_withheld": 9,
+      "annotation_crop_margins_read": 20,
+      "plan_generated_level_ids_read": 333
+    },
+    "unsupported_source_refused": true,
+    "independent_api_reference_exact": true,
+    "api_checks": 371,
+    "results": {
+      "views-2020-api": {
+        "input_sha256": "9aa3021285710954e4f822085753c10ad7df598572f93571cd9f46f38886d60a",
+        "raw": {
+          "returncode": 0,
+          "stdout_sha256": "56a6874de6bfc59bf075c031d731c06ce98dc533b1baadf3ef60cb18fadb4912",
+          "stderr_bytes": 0
+        },
+        "versioned": {
+          "returncode": 0,
+          "stdout_sha256": "78d5e0116dcec417ba1d9c7b111c0a06734c348fc99ccfdd4b588da46e46791c",
+          "stderr_bytes": 0
+        },
+        "schema_valid": true,
+        "relationship_valid": true,
+        "census_exact": true,
+        "file_stdout_exact_existing_refused": true,
+        "input_aliases_refused": true
+      },
+      "housing": {
+        "input_sha256": "b0664857d29f1f1dd854b3170937f0f90b68d97c6c18b18d0ddcdc087d46421c",
+        "raw": {
+          "returncode": 0,
+          "stdout_sha256": "959b8629a15b3f64e4e595238299f481bda5c79d4d28058c4b5f220c08f8ffae",
+          "stderr_bytes": 0
+        },
+        "versioned": {
+          "returncode": 0,
+          "stdout_sha256": "9fa9c11b24b840837e6bc229adf453f1af58c1c555409c3f76dec996787df89a",
+          "stderr_bytes": 0
+        },
+        "schema_valid": true,
+        "relationship_valid": true,
+        "census_exact": true
+      },
+      "office": {
+        "input_sha256": "747120005b4b35c7cb66ec61158aab50ded95e052e172cb387b86cd15b31d906",
+        "raw": {
+          "returncode": 0,
+          "stdout_sha256": "9f51ca376ca65b6c4049ff4591b3a2769006cedea10ff85efa90c7f933d6df35",
+          "stderr_bytes": 0
+        },
+        "versioned": {
+          "returncode": 0,
+          "stdout_sha256": "a58b54748ea61ff9e836b8a651ce20e7709b02538fa05500e478768b20a4783a",
+          "stderr_bytes": 0
+        },
+        "schema_valid": true,
+        "relationship_valid": true,
+        "census_exact": true,
+        "file_stdout_exact_existing_refused": true
+      },
+      "01_Walls": {
+        "input_sha256": "c2c8bfab7df21f36b775e0f91b462374583d84c0e23f87cf1a73d0edca5d175a",
+        "raw": {
+          "returncode": 0,
+          "stdout_sha256": "70be21f9cb88661bd15876b6aee1e1e0d45222c4998529032e02906aea34f561",
+          "stderr_bytes": 0
+        },
+        "versioned": {
+          "returncode": 0,
+          "stdout_sha256": "c050fc72b48bdfadae5b3089b225c846009fcc1093a6be184270a121025e3f09",
+          "stderr_bytes": 0
+        },
+        "schema_valid": true,
+        "relationship_valid": true,
+        "census_exact": true
+      },
+      "04_Gable": {
+        "input_sha256": "10458f28339c5d06af2a919aa2e01a4e40005d5381e01c95cadbc3b8d588148a",
+        "raw": {
+          "returncode": 0,
+          "stdout_sha256": "662d4f44a94c6785e8cfd95820dcc4269f35b37b7de7dee162421f0fc65e071c",
+          "stderr_bytes": 0
+        },
+        "versioned": {
+          "returncode": 0,
+          "stdout_sha256": "92d2f8cc969e4577f4be442a60f532457b4d84187e679f1968e39e864b7ff24b",
+          "stderr_bytes": 0
+        },
+        "schema_valid": true,
+        "relationship_valid": true,
+        "census_exact": true
+      },
+      "12_Rooms_Door_Windows": {
+        "input_sha256": "24a0eabd4e91a7433a9760ad975f3ca1131fa29a4e2d721287541fee1dc7e3c7",
+        "raw": {
+          "returncode": 0,
+          "stdout_sha256": "7705a11d1a8d18e00727ca7af85f1cfe2eb50b26000d41a149dfb13dc35bf290",
+          "stderr_bytes": 0
+        },
+        "versioned": {
+          "returncode": 0,
+          "stdout_sha256": "0ec6dd52180deeb039d53b39e63bc402db465b037d35de6746d4d9a433c1c64f",
+          "stderr_bytes": 0
+        },
+        "schema_valid": true,
+        "relationship_valid": true,
+        "census_exact": true
+      },
+      "13_Rooms_Stairs": {
+        "input_sha256": "dec47104b7794ab3f78094842df8a88d121a598f7c7e94948828d062b7ac684a",
+        "raw": {
+          "returncode": 0,
+          "stdout_sha256": "7705a11d1a8d18e00727ca7af85f1cfe2eb50b26000d41a149dfb13dc35bf290",
+          "stderr_bytes": 0
+        },
+        "versioned": {
+          "returncode": 0,
+          "stdout_sha256": "0ec6dd52180deeb039d53b39e63bc402db465b037d35de6746d4d9a433c1c64f",
+          "stderr_bytes": 0
+        },
+        "schema_valid": true,
+        "relationship_valid": true,
+        "census_exact": true
+      },
+      "timber": {
+        "input_sha256": "7c82e16e973b9751333a69d589b0378f60cf19193d7072c1d424a04a3c1290ce",
+        "raw": {
+          "returncode": 0,
+          "stdout_sha256": "56f2b8f2902039e28485e932b7e13f63aea0cf331ddca4451788fe315751ec90",
+          "stderr_bytes": 0
+        },
+        "versioned": {
+          "returncode": 0,
+          "stdout_sha256": "a3954e3744336ee370bc5103776fdea204c13d816d12816e1d21a6c8de5ddec2",
+          "stderr_bytes": 0
+        },
+        "schema_valid": true,
+        "relationship_valid": true,
+        "census_exact": true
+      },
+      "18_WallJoins": {
+        "input_sha256": "e1a415e779f3f7bad21ba6ac7be9e1716ea6d2df1d130bfbea2247f031fba686",
+        "raw": {
+          "returncode": 0,
+          "stdout_sha256": "7705a11d1a8d18e00727ca7af85f1cfe2eb50b26000d41a149dfb13dc35bf290",
+          "stderr_bytes": 0
+        },
+        "versioned": {
+          "returncode": 0,
+          "stdout_sha256": "0ec6dd52180deeb039d53b39e63bc402db465b037d35de6746d4d9a433c1c64f",
+          "stderr_bytes": 0
+        },
+        "schema_valid": true,
+        "relationship_valid": true,
+        "census_exact": true
+      },
+      "RE1-Architecture": {
+        "input_sha256": "4a78bdd68e7f4dd7806060db07c222da9a810e20b3f303c17a443294b91c8ce4",
+        "raw": {
+          "returncode": 0,
+          "stdout_sha256": "315a5b5531908d353bf2f49998dd2367fea6fb8d9035a6b355c85c2abf82ecb7",
+          "stderr_bytes": 0
+        },
+        "versioned": {
+          "returncode": 0,
+          "stdout_sha256": "64330515c2d463d674f0f7c4dbdbbbeac58500ea60ae2e3af78a954fedf72c59",
+          "stderr_bytes": 0
+        },
+        "schema_valid": true,
+        "relationship_valid": true,
+        "census_exact": true
+      },
+      "RE1-Electrical": {
+        "input_sha256": "9875e765c9f47893808c47b845a8379b8777b92510e3e0284f763cb457c9630b",
+        "raw": {
+          "returncode": 0,
+          "stdout_sha256": "4278d18bae67cd6b1f246801320e90941ac5541df3679b92ae626b306e72255d",
+          "stderr_bytes": 0
+        },
+        "versioned": {
+          "returncode": 0,
+          "stdout_sha256": "825340bd4446482ae060134b977b5d035aaaa77cf9221b50a1cc7efb71a9e7d3",
+          "stderr_bytes": 0
+        },
+        "schema_valid": true,
+        "relationship_valid": true,
+        "census_exact": true
+      },
+      "RE1-Mechanical": {
+        "input_sha256": "d559720177aa0ec435133f804e7c45d60da2deb9d5585bb3d55f4830139c014b",
+        "raw": {
+          "returncode": 0,
+          "stdout_sha256": "e682b13c5c37ff5d593bebff4a76a02b0d18eca76528f2fd45ce2b24e2e77aa5",
+          "stderr_bytes": 0
+        },
+        "versioned": {
+          "returncode": 0,
+          "stdout_sha256": "336cfba49091ee2a8fdcb5a719fce84cbdb9ac13b82ef9f335bde5db61b7ed71",
+          "stderr_bytes": 0
+        },
+        "schema_valid": true,
+        "relationship_valid": true,
+        "census_exact": true
+      },
+      "14_Rooms_Stairs_endwithriserOFF": {
+        "input_sha256": "f799ab0e8804ab5cd3e004188ca51822f66c1530cba6b057af1e28b68318c8a5",
+        "raw": {
+          "returncode": 0,
+          "stdout_sha256": "7705a11d1a8d18e00727ca7af85f1cfe2eb50b26000d41a149dfb13dc35bf290",
+          "stderr_bytes": 0
+        },
+        "versioned": {
+          "returncode": 0,
+          "stdout_sha256": "0ec6dd52180deeb039d53b39e63bc402db465b037d35de6746d4d9a433c1c64f",
+          "stderr_bytes": 0
+        },
+        "schema_valid": true,
+        "relationship_valid": true,
+        "census_exact": true
+      },
+      "RE1-Plumbing": {
+        "input_sha256": "03689df2aa426031a216e65051b9f19d3265d6fe96884dd47373b17435f9e54c",
+        "raw": {
+          "returncode": 0,
+          "stdout_sha256": "1f0ce7e795a4ef2e1acc9bde6872fe4a74288b05f9f09945a06558b3ed123752",
+          "stderr_bytes": 0
+        },
+        "versioned": {
+          "returncode": 0,
+          "stdout_sha256": "0c5cb13882067206870c33b3439ec0b4c17a7a1b56c4a8971762854211a5c585",
+          "stderr_bytes": 0
+        },
+        "schema_valid": true,
+        "relationship_valid": true,
+        "census_exact": true
+      },
+      "15_Rooms_Stairs_NoRisers": {
+        "input_sha256": "650ed28b7894ccea2c0747c309860aae2cf927c47624474f5fd88e6ad6ac348f",
+        "raw": {
+          "returncode": 0,
+          "stdout_sha256": "7705a11d1a8d18e00727ca7af85f1cfe2eb50b26000d41a149dfb13dc35bf290",
+          "stderr_bytes": 0
+        },
+        "versioned": {
+          "returncode": 0,
+          "stdout_sha256": "0ec6dd52180deeb039d53b39e63bc402db465b037d35de6746d4d9a433c1c64f",
+          "stderr_bytes": 0
+        },
+        "schema_valid": true,
+        "relationship_valid": true,
+        "census_exact": true
+      },
+      "16_Rooms_Stairs_Monolithic": {
+        "input_sha256": "b8095380e20593317e7905023b1d616bf419e9bfdb987c8434e789c84efb1b6f",
+        "raw": {
+          "returncode": 0,
+          "stdout_sha256": "7705a11d1a8d18e00727ca7af85f1cfe2eb50b26000d41a149dfb13dc35bf290",
+          "stderr_bytes": 0
+        },
+        "versioned": {
+          "returncode": 0,
+          "stdout_sha256": "0ec6dd52180deeb039d53b39e63bc402db465b037d35de6746d4d9a433c1c64f",
+          "stderr_bytes": 0
+        },
+        "schema_valid": true,
+        "relationship_valid": true,
+        "census_exact": true
+      },
+      "17_Rooms_Stairs_Spiral": {
+        "input_sha256": "18040175103afcc6a57f9bf3e9ab4d7eadf112f9e39151318173aa39d9fe8099",
+        "raw": {
+          "returncode": 0,
+          "stdout_sha256": "7705a11d1a8d18e00727ca7af85f1cfe2eb50b26000d41a149dfb13dc35bf290",
+          "stderr_bytes": 0
+        },
+        "versioned": {
+          "returncode": 0,
+          "stdout_sha256": "0ec6dd52180deeb039d53b39e63bc402db465b037d35de6746d4d9a433c1c64f",
+          "stderr_bytes": 0
+        },
+        "schema_valid": true,
+        "relationship_valid": true,
+        "census_exact": true
+      },
+      "02_BIMcollab_Example_STR": {
+        "input_sha256": "8cd1f122e751c33ea69e6f16c23ed4cd572ded3d0d04dfab50aaf0973e38e193",
+        "raw": {
+          "returncode": 0,
+          "stdout_sha256": "855ad3abc3534b53a5cd8eb7ac035a050573a914b7f24c6dee54590014c1db25",
+          "stderr_bytes": 0
+        },
+        "versioned": {
+          "returncode": 0,
+          "stdout_sha256": "c67a17df196d1b56cd12c8d7660c914e6f6276885bdc398ec51eb8cc8b30d35a",
+          "stderr_bytes": 0
+        },
+        "schema_valid": true,
+        "relationship_valid": true,
+        "census_exact": true
+      },
+      "bimspeed-frigento-2020": {
+        "input_sha256": "e5b53d3d2832f0d6f3f63d54c84d406997b60ef340e0343689e488e2419069d9",
+        "raw": {
+          "returncode": 0,
+          "stdout_sha256": "f975d25efdd2d6936a26b1092a5180f7fa0e3b825f1cab51dfd9186e76ac8afa",
+          "stderr_bytes": 0
+        },
+        "versioned": {
+          "returncode": 0,
+          "stdout_sha256": "89478f3a1d9865da8d588e831a63e7175d0aa5f9b73b7baff79299018a323e3a",
+          "stderr_bytes": 0
+        },
+        "schema_valid": true,
+        "relationship_valid": true,
+        "census_exact": true
+      },
+      "rooms-lshape-2020": {
+        "input_sha256": "5273fe08428e3ff6836768bae71ead06679181658c4521cfed03ee2b706635fd",
+        "raw": {
+          "returncode": 0,
+          "stdout_sha256": "d6bc530e16e9df0c9b30a6f37d18d255c70a80359facf42870ab4ed5f1f013ee",
+          "stderr_bytes": 0
+        },
+        "versioned": {
+          "returncode": 0,
+          "stdout_sha256": "2c916198d02c85e377a4c66a8b9559be1dd94b546a53ba2bd919efe50417d2a7",
+          "stderr_bytes": 0
+        },
+        "schema_valid": true,
+        "relationship_valid": true,
+        "census_exact": true
+      },
+      "rvt-holdout-2022": {
+        "input_sha256": "59216547964bf69855fb14260cd52fa41c2d0e2ffba63c96ec4ca33d2307788f",
+        "raw": {
+          "returncode": 0,
+          "stdout_sha256": "3fb02afa575d36287d9948dde52c6e3d79bfbeb0a38d3b15140d8dd97bcf394f",
+          "stderr_bytes": 0
+        },
+        "versioned": {
+          "returncode": 0,
+          "stdout_sha256": "a52bd7f8971f1f5238ba0c371aeb5f8560bfde96bed3036357ea35c760075b6d",
+          "stderr_bytes": 0
+        },
+        "schema_valid": true,
+        "relationship_valid": true,
+        "census_exact": true
+      },
+      "rvt-holdout-office-2024": {
+        "input_sha256": "6f44f60f3997396f2058571fbabda766c8d71c7603c41710ad91f221a9280c7f",
+        "raw": {
+          "returncode": 0,
+          "stdout_sha256": "212eef6eaa4242ab8611384ffb04dfc795b7ed50e6b605b3b9d8ff6224dd2840",
+          "stderr_bytes": 0
+        },
+        "versioned": {
+          "returncode": 0,
+          "stdout_sha256": "2b09318958a92841a9d971bebd8fe40dc89acc8c6dccb970ca65cb949620ba8e",
+          "stderr_bytes": 0
+        },
+        "schema_valid": true,
+        "relationship_valid": true,
+        "census_exact": true
+      },
+      "walls-2019-function": {
+        "input_sha256": "5b63607016c4d8a748bbfbd0ae4d5b9a0af42419828b66d73ccd6981654bdfa5",
+        "raw": {
+          "returncode": 0,
+          "stdout_sha256": "9b169cfc0ed13a7d2330ee01360603be8a22fa9662c901bae977fcdf534346d1",
+          "stderr_bytes": 0
+        },
+        "versioned": {
+          "returncode": 0,
+          "stdout_sha256": "7dfda5720e9661ad45018fafcc920ae21ef5eec7a65b558c97a2ae20af54f53f",
+          "stderr_bytes": 0
+        },
+        "schema_valid": true,
+        "relationship_valid": true,
+        "census_exact": true
+      },
+      "walls-2019-parameters": {
+        "input_sha256": "1c84c751f59f8aea71fff17054f58dbb477a6367d52f99123ab956bcd00c29a5",
+        "raw": {
+          "returncode": 0,
+          "stdout_sha256": "9e1bb8a28e9f93c4fe26c4489963111f8ee1a0cf57213e2436c8408e50df99e0",
+          "stderr_bytes": 0
+        },
+        "versioned": {
+          "returncode": 0,
+          "stdout_sha256": "b75b741eec989a3a3b131dd6e59cad3f37c0a9c700a938def2ed0b7d3f8b109d",
+          "stderr_bytes": 0
+        },
+        "schema_valid": true,
+        "relationship_valid": true,
+        "census_exact": true
+      },
+      "rvt-holdout-2027": {
+        "input_sha256": "7d1301e1a924996ad56ace01ec30246cb8e26d355a38b2f70db526a01321ccca",
+        "raw": {
+          "returncode": 0,
+          "stdout_sha256": "d824682bf5d58e616a5fd9f841a3cde500503b6b0bc9d10cd30894b21e3a1ed6",
+          "stderr_bytes": 0
+        },
+        "versioned": {
+          "returncode": 0,
+          "stdout_sha256": "4646db4174561f817214e6f450a4080b446ce20627ca45704396c602b4be93ff",
+          "stderr_bytes": 0
+        },
+        "schema_valid": true,
+        "relationship_valid": true,
+        "census_exact": true
+      },
+      "rvt-holdout-office-2027": {
+        "input_sha256": "c1266621e6044daf1d1d6ff49b395c398287f26fca4374350db13bf74eaa3b4a",
+        "raw": {
+          "returncode": 0,
+          "stdout_sha256": "d68069c970097506b367bab829abb557f7a5bad86e2c98bfc5c8dc0044cc1875",
+          "stderr_bytes": 0
+        },
+        "versioned": {
+          "returncode": 0,
+          "stdout_sha256": "47df22ef17de172bc8a0d4499e759afc6bda52d511704237b7f54180938c10bc",
+          "stderr_bytes": 0
+        },
+        "schema_valid": true,
+        "relationship_valid": true,
+        "census_exact": true
+      }
+    },
+    "errors": {}
+  },
+  "preview_report": {
+    "all_passed": true,
+    "candidate_binary_sha256": "2756ee195cd1416ca911afe29b124a193b479444dbc56e97ce8d70654bbc594e",
+    "baseline_binary_sha256": "8f61b6d16e453f0b8cf170bc2b4ee8675ebe7c59c4e651e62c4874c0fd2841c0",
+    "manifest_sha256": "8c9ed3d14d4c7877a02531beb0c0d9aee03ad65042993171b5d83bf9a936d903",
+    "generic_svg_exact": true,
+    "generic": {
+      "sha256": "c50bc2c5cffb83b658c74c480a6bf2851675249671f25ecc0d5040315fe3563e",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "selected_previews_exact_count": 4,
+    "native_id_instances": 146,
+    "ifc_guid_instances": 146,
+    "segments": 1978,
+    "previews": {
+      "2563": {
+        "sha256": "80c9ba2d782c902f77aac72b79e01be9ec5d96cf24fcb84270aa61d981111bd4",
+        "stderr_sha256": "327c124807f27a86f6a1009202d0cb5bd1f3f31ac696562265baf622db5ec763",
+        "stdout_sha256": "62b13b9bcf3341c8b24e622e24bf15b2326930a37696cb705fbbe7a012345c5d",
+        "native_ids": 16,
+        "ifc_guids": 16,
+        "segments": 64,
+        "structure_valid": true
+      },
+      "2652": {
+        "sha256": "66edb85153b2120c655355432012b255350797aadf7105045af7af5dff5b7fec",
+        "stderr_sha256": "327c124807f27a86f6a1009202d0cb5bd1f3f31ac696562265baf622db5ec763",
+        "stdout_sha256": "d09cd6b1154593ba6cabf2d82198fe5d8d9bdf84ae6c97a2a829f47a89b62373",
+        "native_ids": 16,
+        "ifc_guids": 16,
+        "segments": 62,
+        "structure_valid": true
+      },
+      "2672": {
+        "sha256": "f8d4048d574b4945f6b4bedf069a04429b9702b5f189ba427c9f5913c06d7a09",
+        "stderr_sha256": "327c124807f27a86f6a1009202d0cb5bd1f3f31ac696562265baf622db5ec763",
+        "stdout_sha256": "1bc457190e73e9485d79c2f9b7ba14c431a1be86624ac0c62fd5a6aac66bcf54",
+        "native_ids": 11,
+        "ifc_guids": 11,
+        "segments": 39,
+        "structure_valid": true
+      },
+      "housing-695": {
+        "sha256": "536b8875ae13b577e370602b02178682890c31c538d6fd31e9870c6a9b783bac",
+        "stderr_sha256": "327c124807f27a86f6a1009202d0cb5bd1f3f31ac696562265baf622db5ec763",
+        "stdout_sha256": "3d252291c7c048ef4dee84cc91bac244e7ef7060542701785338890ccf8d467c",
+        "native_ids": 103,
+        "ifc_guids": 103,
+        "segments": 1813,
+        "structure_valid": true
+      }
+    },
+    "refusals": {
+      "2622": {
+        "exit_code": 1,
+        "no_artifact": true
+      },
+      "2594": {
+        "exit_code": 1,
+        "no_artifact": true
+      },
+      "2705": {
+        "exit_code": 1,
+        "no_artifact": true
+      },
+      "999999999": {
+        "exit_code": 1,
+        "no_artifact": true
+      }
+    },
+    "input_preserved": true,
+    "generator_reference_exact": true,
+    "errors": {},
+    "evidence_boundary": "Exact M9 public SVG hashes preserve previously independently measured cut geometry. Structural parse and generator API rerun here. No new claim of Revit view visibility or printed drawing fidelity; no IFC tessellation oracle rerun in this exact-hash regression."
+  }
+}

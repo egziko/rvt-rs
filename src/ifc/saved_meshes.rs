@@ -243,6 +243,7 @@ fn without_rendered_content(
         crate::native_saved_scene::BatchPass {
             rendered_assets: true,
             site_marking_ids: None,
+            quantity_auxiliary: None,
         },
         |element| {
             let meshes = &element.meshes;
@@ -1775,6 +1776,7 @@ fn attach_impl(
         crate::native_saved_scene::BatchPass {
             rendered_assets: false,
             site_marking_ids: Some(&site_marking_ids),
+            quantity_auxiliary: None,
         },
         |element| place(element, false),
     )?;
@@ -1797,6 +1799,7 @@ fn attach_impl(
             crate::native_saved_scene::BatchPass {
                 rendered_assets: true,
                 site_marking_ids: Some(&site_marking_ids),
+                quantity_auxiliary: None,
             },
             |element| {
                 let id = element.identity.element_id;

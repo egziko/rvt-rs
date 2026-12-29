@@ -663,6 +663,73 @@ pub fn scan_first_bounded_lines(
     )
 }
 
+/// Strict framed wall-line corroboration, used only for opt-in 2023
+/// review evidence. Unlike the default agreeing-copies reader, an unread
+/// candidate frame disqualifies the whole element. Never choose a later
+/// curve if the first curve tag is malformed, nor an arc or a sloped line.
+/// An unavailable partition/header census refuses all observations.
+pub(crate) fn scan_strict_wall_lines(
+    rf: &mut RevitFile,
+    revit_version: u32,
+    ids: &BTreeSet<u32>,
+) -> Result<BTreeMap<u32, BoundedLine>> {
+    if revit_version != 2023 {
+        return Ok(BTreeMap::new());
+    }
+    let Some(layout) = crate::partition_names::element_data_layout(revit_version) else {
+        return Ok(BTreeMap::new());
+    };
+    let header = layout.header;
+    let mut found = BTreeMap::<u32, BoundedLine>::new();
+    let mut refused = BTreeSet::<u32>::new();
+    for stream in rf.partition_stream_names() {
+        let Ok(inflated) = rf.inflated_partition(&stream) else {
+            return Ok(BTreeMap::new());
+        };
+        let buf = inflated.bytes();
+        let Ok(hits) = rf.header_hits(&stream, &header) else {
+            return Ok(BTreeMap::new());
+        };
+        for (index, &hit) in hits.iter().enumerate() {
+            let id_at = hit + header.len();
+            let Some(id) = layout.id_at(buf, id_at) else {
+                continue;
+            };
+            if !ids.contains(&id) {
+                continue;
+            }
+            let end = hits
+                .get(index + 1)
+                .copied()
+                .unwrap_or(buf.len())
+                .min(hit.saturating_add(BEAM_DATA_WINDOW))
+                .min(buf.len());
+            let line = buf.get(id_at + 8..end).and_then(|data| {
+                let at = memchr::memmem::find(data, &BOUNDED_LINE_TAG)?;
+                if bounded_arc_at(data, at).is_some() {
+                    return None;
+                }
+                let line = bounded_line_at(data, at)?;
+                (line.direction[2].abs() <= HORIZONTAL_EPS).then_some(line)
+            });
+            match line {
+                Some(line) if !refused.contains(&id) => {
+                    if found.get(&id).is_some_and(|prior| prior != &line) {
+                        refused.insert(id);
+                    } else {
+                        found.insert(id, line);
+                    }
+                }
+                _ => {
+                    refused.insert(id);
+                }
+            }
+        }
+    }
+    found.retain(|id, _| !refused.contains(id));
+    Ok(found)
+}
+
 /// A beam's location line (RE-428) in the element data of each id in `ids`:
 /// [`scan_first_bounded_lines`]'s, and, for a beam whose copies in several
 /// partitions disagree (an edit left its earlier state in an earlier partition,

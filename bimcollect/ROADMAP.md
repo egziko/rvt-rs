@@ -126,17 +126,31 @@ test VPS is authorized and accessible. See
 [test VPS integration](TEST-VPS-INTEGRATION.md). No production switching
 or deployment before an independent test acceptance decision.
 
-Maintain independent quantity research and source proof. M9 research
-identified the exact retired/unbounded native face metadata gates on
-2019/20 legacy walls and the layered housing floor. Scope any candidate
-exception to the measured native owner/class/release, exact graph
-provenance and complete native closed-shell proof; never silently discard
-unbounded/unsupported diagnostics. Potential 25 fields remain unpromoted
-until actual integrated CLI correctness and regression passes. Continue
-native per-view category/detail/template visibility and title-block
+M10 integrates the independently measured retired/support-face source
+classifier into opt-in 2019/20 rectangular wall and 2024 layered floor
+quantity recovery. The exceptional pass keeps raw unbounded-face counts
+and ordinary geometry/diagnostics intact; exact source owner, class,
+release and a complete native shell are required. The separately tagged
+2023 wall location-line review is not automatic IFC Qto.Length: the native
+location parameter and join-trimmed axis may differ. See
+[M10 quantity results](benchmark-results/M10-QUANTITY-RESULTS.md),
+[M10 reproduction](benchmark-results/M10-REPRODUCE.md), and
+[2023 wall location review](benchmark-results/M10-WALL-LOCATION-REVIEW.md).
+
+Next geometry priority: inspect the two public same-save sanitary-terminal
+faceted topology witnesses, then scope any recovery to exact measured
+symbol/instance topology and compare surface discrepancy, placement and
+mesh closure to the native reference. Keep the existing collapsed ruled
+surface safety gate and experimental Hermite recovery off globally.
+Explicitly distinguish assemblies whose parts carry geometry from true
+bounding-box fallbacks. For openings, preserve native nominal type and
+instance dimensions as review evidence; prove source uniqueness before
+deduplication, and do not equate nominal dimensions or geometric bounds
+with standard Qto without same-release reference evidence.
+Continue native per-view category/detail/template visibility and title-block
 metadata research, then accurate selected plans/sections/elevations and
 annotation drawing only with appropriate reference evidence. Actual printed
 sheet parity and full view-specific membership remain withheld.
-Optional parallel scans, writer sharing and per-face colors remain
-separate experiments. Private matched RVT/IFC acceptance is still
-deferred.
+Optional parallel scans, writer sharing, per-face colors and configurable
+IFC export units remain separate work. Preserve m/m²/m³ export defaults.
+Private matched RVT/IFC acceptance is still deferred.

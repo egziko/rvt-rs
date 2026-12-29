@@ -681,6 +681,289 @@ fn level_curved_saved_roof_perimeter(
     });
 }
 
+/// An existing flat plan and its explicit openings have all passed the
+/// cut-floor checks below, but its standard NetVolume is absent. The sketch
+/// and layers are not sufficient evidence that no additional join cuts it.
+/// Require an independent, complete native saved-graphics boundary too.
+struct CutFloorPending {
+    element: usize,
+    rings: Vec<Vec<(f64, f64)>>,
+    net_area: f64,
+    perimeter: f64,
+    thickness: f64,
+    extra: Vec<Proposal>,
+    origin: [f64; 3],
+    turn: f64,
+}
+
+// Revit's saved mesh has geometric noise at a much smaller scale than a
+// quantity comparison's tolerance. Do not let a missing cut such as a recess
+// pass merely because its volume is small relative to a large plate.
+const CUT_EDGE_TOL: f64 = 2e-4;
+fn cut_measure_agrees(a: f64, b: f64) -> bool {
+    positive(a).is_some() && positive(b).is_some() && (a - b).abs() <= 1e-4 * a.min(b)
+}
+
+/// Independently establish the actual native mesh of one through-hole
+/// prism. Each non-cap triangle must lie on one exact sketch edge and the
+/// combined triangle area on that edge must equal its full-depth face.
+/// The two horizontal caps and the closed, connected solid volume must
+/// also corroborate the plan. A recess, sloping cut, bevel, partial or
+/// unrelated body cannot satisfy all these independent checks.
+fn cut_floor_mesh_agrees(
+    vertices: &[[f64; 3]],
+    triangles: &[super::entities::BrepTriangle],
+    rings: &[Vec<(f64, f64)>],
+    net_area: f64,
+    bottom: f64,
+    thickness: f64,
+) -> Option<f64> {
+    use crate::vector_math::{cross, dot, sub};
+    if positive(net_area).is_none()
+        || positive(thickness).is_none()
+        || !bottom.is_finite()
+        || thickness <= 2. * CUT_EDGE_TOL
+        || vertices.is_empty()
+        || vertices.len() > 100_000
+        || triangles.len() > 200_000
+        || vertices
+            .iter()
+            .flatten()
+            .any(|v| !v.is_finite() || v.abs() > 1e7)
+    {
+        return None;
+    }
+    let top = bottom + thickness;
+    // Each ring was already proved simple with the holes strictly interior,
+    // disjoint, and matched one-to-one with explicit full-depth openings.
+    let edges: Vec<_> = rings
+        .iter()
+        .flat_map(|ring| {
+            let points = if ring.first() == ring.last() {
+                &ring[..ring.len().saturating_sub(1)]
+            } else {
+                ring.as_slice()
+            };
+            points.iter().copied().enumerate().map(move |(i, a)| {
+                let b = points[(i + 1) % points.len()];
+                (a, b, (b.0 - a.0).hypot(b.1 - a.1))
+            })
+        })
+        .collect();
+    if !(8..=2048).contains(&edges.len())
+        || edges
+            .iter()
+            .any(|(_, _, len)| !len.is_finite() || *len <= 2. * CUT_EDGE_TOL)
+    {
+        return None;
+    }
+    let on_edge = |p: [f64; 3], a: (f64, f64), b: (f64, f64), len: f64| {
+        let x = p[0] - a.0;
+        let y = p[1] - a.1;
+        let u = (b.0 - a.0) / len;
+        let v = (b.1 - a.1) / len;
+        let along = x * u + y * v;
+        (x * v - y * u).abs() <= CUT_EDGE_TOL
+            && along >= -CUT_EDGE_TOL
+            && along <= len + CUT_EDGE_TOL
+    };
+    let mut caps = [0.; 2];
+    let mut sides = vec![0.; edges.len()];
+    for &super::entities::BrepTriangle(a, b, c) in triangles {
+        let points = [
+            *vertices.get(a as usize)?,
+            *vertices.get(b as usize)?,
+            *vertices.get(c as usize)?,
+        ];
+        if points
+            .iter()
+            .any(|p| p[2] < bottom - CUT_EDGE_TOL || p[2] > top + CUT_EDGE_TOL)
+        {
+            return None;
+        }
+        let n = cross(sub(points[1], points[0]), sub(points[2], points[0]));
+        let area = dot(n, n).sqrt() * 0.5;
+        if !area.is_finite() {
+            return None;
+        }
+        if area < 1e-12 {
+            // Native tessellation can repeat a vertex at a region seam.
+            continue;
+        }
+        let cap = [bottom, top]
+            .into_iter()
+            .position(|z| points.iter().all(|p| (p[2] - z).abs() <= CUT_EDGE_TOL));
+        if let Some(cap) = cap {
+            caps[cap] += area;
+        } else {
+            let mut matching = edges
+                .iter()
+                .enumerate()
+                .filter(|(_, (a, b, len))| points.iter().all(|&p| on_edge(p, *a, *b, *len)));
+            let (i, _) = matching.next()?;
+            if matching.next().is_some() {
+                return None;
+            }
+            sides[i] += area;
+        }
+    }
+    if caps.iter().any(|&area| !cut_measure_agrees(area, net_area))
+        || sides
+            .iter()
+            .zip(&edges)
+            .any(|(&area, (_, _, len))| !cut_measure_agrees(area, len * thickness))
+    {
+        return None;
+    }
+    let (_, volume) = super::mesh_volume::closed_connected_mesh_surface(vertices, triangles)?;
+    cut_measure_agrees(volume, net_area * thickness).then_some(volume)
+}
+
+/// Native display primitives must be the slab's own full surfaces. The
+/// measured 2024 case is a single shell of the entire compound stack. Do
+/// not treat separately meshed layers, touching solids or material names
+/// as a proof of one complete solid.
+fn cut_floor_saved_volume(
+    pending: &CutFloorPending,
+    meshes: &crate::native_saved_mesh::GraphicsMeshes,
+) -> Option<f64> {
+    use super::entities::BrepTriangle;
+    if meshes.primitives.is_empty()
+        || meshes.has_collapsed_ruled_profile
+        || !matches!(meshes.unbounded_faces, 0 | 3)
+        || meshes.quantity_auxiliary_faces != meshes.unbounded_faces
+        || meshes.empty_trim_faces != 0
+        || meshes.excluded_rendered_assets != 0
+        || !meshes.diagnostics.is_empty()
+        || meshes
+            .primitives
+            .iter()
+            .any(|p| p.source_owner_id.is_some() || p.hidden || p.filtered)
+        || !super::mesh_volume::all_faces_flat(&meshes.primitives)
+    {
+        return None;
+    }
+    let (sin, cos) = (-pending.turn).sin_cos();
+    let mut vertices = Vec::new();
+    let mut triangles = Vec::new();
+    for p in &meshes.primitives {
+        if vertices.len() + p.vertices.len() > 100_000
+            || triangles.len() + p.triangles.len() > 200_000
+            || p.triangles
+                .iter()
+                .flatten()
+                .any(|&i| i as usize >= p.vertices.len())
+        {
+            return None;
+        }
+        let base = vertices.len() as u32;
+        vertices.extend(p.vertices.iter().map(|v| {
+            let (x, y) = (v[0] - pending.origin[0], v[1] - pending.origin[1]);
+            [
+                x * cos - y * sin,
+                x * sin + y * cos,
+                v[2] - pending.origin[2],
+            ]
+        }));
+        triangles.extend(
+            p.triangles
+                .iter()
+                .map(|t| BrepTriangle(base + t[0], base + t[1], base + t[2])),
+        );
+    }
+    cut_floor_mesh_agrees(
+        &vertices,
+        &triangles,
+        &pending.rings,
+        pending.net_area,
+        0.,
+        pending.thickness,
+    )
+}
+
+/// Read only the few unresolved, otherwise-proved candidates. This does
+/// not change emitted geometry, default source markers or saved-mesh
+/// diagnostics; if the native scene cannot be read, keep the omission.
+fn prove_pending_cut_floors(
+    rf: &mut crate::RevitFile,
+    mut pending: BTreeMap<u32, CutFloorPending>,
+    out: &mut Vec<Proposal>,
+) {
+    // A very large exceptional cohort is not measured by this narrow rule.
+    let categories = rf.walked_builtin_categories();
+    pending.retain(|id, _| {
+        categories.get(id).copied().flatten() == Some(crate::partition_element_records::OST_FLOORS)
+    });
+    if pending.is_empty() || pending.len() > 64 {
+        return;
+    }
+    let options = crate::native_document::Options {
+        selected_ids: pending.keys().map(|&id| u64::from(id)).collect(),
+        max_graph_values: crate::native_saved_scene::GRAPH_VALUES,
+        max_graph_objects: 1_000_000,
+        ..Default::default()
+    };
+    let mut seen = BTreeSet::new();
+    let mut volumes = BTreeMap::new();
+    let result = crate::native_saved_scene::extract_in_batches_with_recovery(
+        rf,
+        &options,
+        3,
+        &crate::control::WalkerControl::default(),
+        None,
+        crate::native_saved_scene::BatchPass {
+            quantity_auxiliary: Some((
+                2024, crate::research::native_quantity_auxiliary_faces::AuxiliaryKind::CompoundFloorSupport,
+            )),
+            ..Default::default()
+        },
+        |e| {
+            let Ok(id) = u32::try_from(e.identity.element_id) else {
+                return Ok(());
+            };
+            if !seen.insert(id) {
+                volumes.remove(&id);
+                return Ok(());
+            }
+            if let Some(proof) = pending.get(&id) {
+                let volume = cut_floor_saved_volume(proof, &e.meshes);
+                if let Some(volume) = volume {
+                    volumes.insert(id, volume);
+                }
+            }
+            Ok(())
+        },
+    );
+    if result.is_err() {
+        return;
+    }
+    for (id, volume) in volumes {
+        let Some(proof) = pending.remove(&id) else {
+            continue;
+        };
+        out.push(Proposal {
+            element: proof.element,
+            qto_set: SLAB_SET,
+            field: "NetVolume",
+            value: volume * FT * FT * FT,
+            unit: "m3",
+            method: "native_level_cut_floor_closed_saved_prism_net_volume",
+        });
+        out.push(Proposal {
+            element: proof.element,
+            qto_set: SLAB_SET,
+            field: "Perimeter",
+            value: proof.perimeter * FT,
+            unit: "m",
+            method: "native_level_sketch_inner_voids_outer_perimeter",
+        });
+        // Existing 2024 Width (total thickness), Depth (last layer)
+        // and GrossVolume (held area times last layer) semantics now
+        // have a proved direct level cut-floor body as well.
+        out.extend(proof.extra);
+    }
+}
+
 /// Prove a flat sketch's outer boundary remains uncut: its explicit voids
 /// match the same interior loops exactly, none reaches the outer boundary,
 /// and the held area and volume corroborate the prismatic net geometry.
@@ -695,6 +978,7 @@ fn level_cut_floor_outer_perimeter(
     qto: Option<&PropertySet>,
     native: &NativeEvidence,
     out: &mut Vec<Proposal>,
+    pending: &mut BTreeMap<u32, CutFloorPending>,
 ) {
     if !missing(qto, "Perimeter")
         || !matches!(predefined_type, Some("FLOOR" | "BASESLAB" | "LANDING"))
@@ -842,27 +1126,109 @@ fn level_cut_floor_outer_perimeter(
     if used.len() != voids.len() {
         return;
     }
-    let Some(alts) = native.get(&id) else { return };
-    let mut measured_area = alts.iter().filter(|a| {
+    let alts = native.get(&id);
+    let mut measured_area = alts.into_iter().flatten().filter(|a| {
         a.name == "flat_sketch_area_less_holes"
             && a.candidate_for == "GrossArea"
             && a.quantity.unit == "m2"
     });
-    if !measured_area
+    let legacy_area_verified = measured_area
         .next()
         .is_some_and(|a| agrees(a.quantity.value, net_area * FT * FT))
-        || measured_area.next().is_some()
-    {
-        return;
-    }
+        && measured_area.next().is_none();
+    // The old perimeter route still requires the unique measured alternate.
+    // A new missing-volume route can instead prove the exact native retained
+    // sketch against its own complete saved shell. A contradictory alternate
+    // (including wrong field/unit or duplicate) still fails closed.
+    let mut witnessed = alts
+        .into_iter()
+        .flatten()
+        .filter(|a| a.name == "flat_sketch_area_less_holes");
+    let compatible_area = witnessed.next().is_none_or(|a| {
+        a.candidate_for == "GrossArea"
+            && a.quantity.unit == "m2"
+            && a.quantity.source == "decoded_flat_floor_sketch"
+            && agrees(a.quantity.value, net_area * FT * FT)
+    }) && witnessed.next().is_none();
     let held = |field: &str| {
         let mut rows = qto?.properties.iter().filter(|p| p.name == field);
         let p = rows.next()?;
         rows.next().is_none().then_some(&p.value)
     };
-    if !matches!(held("GrossArea"),Some(PropertyValue::AreaSquareFeet(v)) if agrees(*v,net_area))
-        || !matches!(held("NetVolume"),Some(PropertyValue::VolumeCubicFeet(v)) if agrees(*v,net_area*thick))
+    if !matches!(held("GrossArea"),Some(PropertyValue::AreaSquareFeet(v)) if agrees(*v,net_area)) {
+        return;
+    }
+    if !matches!(held("NetVolume"),Some(PropertyValue::VolumeCubicFeet(v)) if agrees(*v,net_area*thick))
     {
+        // Unlike a contradictory pre-existing value, an
+        // absent one may be proved from the actual saved solid. Restrict to
+        // genuinely compound Floor records, with one unique native area
+        // witness and no shape edit, not a LANDING or roof subtype.
+        if missing(qto, "NetVolume")
+            && matches!(predefined_type, Some("FLOOR" | "BASESLAB"))
+            && (2..=16).contains(&layers.layers.len())
+            && agrees(body.height_feet, thick)
+            && compatible_area
+            && let Some(IfcEntity::BuildingElement {
+                property_set,
+                location_feet: Some(origin),
+                rotation_radians,
+                ..
+            }) = model.entities.get(element)
+            && source_property(property_set.as_ref(), "RevitClass") == Some("Floor")
+            && property_set.as_ref().is_some_and(|set| {
+                let unique = |name| set.properties.iter().filter(|p| p.name == name).count() == 1;
+                [
+                    "RevitClass",
+                    "BodySource",
+                    "ProfileSource",
+                    "ProfileResolved",
+                ]
+                .into_iter()
+                .all(unique)
+                    && set.properties.iter().any(|p| {
+                        p.name == "ProfileResolved"
+                            && matches!(p.value, PropertyValue::Boolean(true))
+                    })
+                    && !set
+                        .properties
+                        .iter()
+                        .any(|p| p.name == super::export_content::SLAB_SHAPE_REFUSAL_PROPERTY)
+            })
+            && origin.iter().all(|v| v.is_finite())
+            && rotation_radians.is_none_or(f64::is_finite)
+        {
+            let mut rings = vec![points.clone()];
+            rings.extend_from_slice(voids);
+            let mut extra = Vec::new();
+            compound_floor(
+                model,
+                element,
+                id,
+                predefined_type,
+                source,
+                profile,
+                Some(body),
+                qto,
+                &mut extra,
+            );
+            pending.insert(
+                id,
+                CutFloorPending {
+                    element,
+                    rings,
+                    net_area,
+                    perimeter,
+                    thickness: thick,
+                    extra,
+                    origin: *origin,
+                    turn: rotation_radians.unwrap_or(0.),
+                },
+            );
+        }
+        return;
+    }
+    if !legacy_area_verified {
         return;
     }
     out.push(Proposal {
@@ -1322,7 +1688,7 @@ fn source_property<'a>(set: Option<&'a PropertySet>, name: &str) -> Option<&'a s
 /// from reference Qto values; the physical outline can be measured from a
 /// corroborated native level uncut floor sketch (RE-235/294/298).
 pub(crate) fn propose(
-    rf: &crate::RevitFile,
+    rf: &mut crate::RevitFile,
     model: &IfcModel,
     native_dimensions: &NativeDimensionRead,
     native: &NativeEvidence,
@@ -1368,6 +1734,7 @@ pub(crate) fn propose(
         }
     }
     let mut out = Vec::new();
+    let mut pending_cut_floors = BTreeMap::new();
     for (element, entity) in model.entities.iter().enumerate() {
         let IfcEntity::BuildingElement {
             ifc_type,
@@ -1434,6 +1801,7 @@ pub(crate) fn propose(
                 qto,
                 native,
                 &mut out,
+                &mut pending_cut_floors,
             );
         } else if revit_version == 2024
             && representation_map_index.is_none()
@@ -1519,6 +1887,7 @@ pub(crate) fn propose(
             }
         }
     }
+    prove_pending_cut_floors(rf, pending_cut_floors, &mut out);
     out
 }
 
@@ -1591,6 +1960,128 @@ mod tests {
         let points = vec![(0., 0.), (4., 0.), (5., 1.), (4., 2.), (0., 2.), (-1., 1.)];
         let segments = [Line([0, 1]), Arc([1, 2, 3]), Line([3, 4]), Arc([4, 5, 0])];
         assert!(curved_tread(&points, &segments, 0.25).is_none());
+    }
+
+    fn voided_rectangular_shell(
+        bottom: f64,
+        top: f64,
+    ) -> (
+        Vec<Vec<(f64, f64)>>,
+        Vec<[f64; 3]>,
+        Vec<super::super::entities::BrepTriangle>,
+    ) {
+        use super::super::entities::BrepTriangle as T;
+        let rings = vec![
+            vec![(0., 0.), (8., 0.), (8., 6.), (0., 6.)],
+            vec![(3., 2.), (5., 2.), (5., 4.), (3., 4.)],
+        ];
+        let v: Vec<_> = [bottom, top]
+            .into_iter()
+            .flat_map(|z| rings.iter().flatten().map(move |&(x, y)| [x, y, z]))
+            .collect();
+        let mut t = Vec::new();
+        for i in 0..4u32 {
+            let j = (i + 1) % 4;
+            // top and bottom annular strips, outer and inner wall faces.
+            for [a, b, c] in [[i, j, j + 4], [i, j + 4, i + 4]] {
+                t.push(T(c, b, a));
+                t.push(T(a + 8, b + 8, c + 8));
+            }
+            t.extend([
+                T(i, j, j + 8),
+                T(i, j + 8, i + 8),
+                T(j + 4, i + 4, i + 12),
+                T(j + 4, i + 12, j + 12),
+            ]);
+        }
+        (rings, v, t)
+    }
+
+    #[test]
+    fn native_cut_floor_exact_closed_prism_rejects_other_cuts() {
+        let (rings, v, t) = voided_rectangular_shell(0., 2.);
+        let m = |v: &[[f64; 3]], t: &[super::super::entities::BrepTriangle]| {
+            cut_floor_mesh_agrees(v, t, &rings, 44., 0., 2.)
+        };
+        assert_eq!(m(&v, &t), Some(88.));
+        assert!(cut_floor_mesh_agrees(&v, &t, &rings, 48., 0., 2.).is_none());
+        assert!(cut_floor_mesh_agrees(&v, &t, &rings, 44., 0., 1.).is_none());
+        assert!(m(&v, &t[1..]).is_none());
+        let mut cut = v.clone();
+        cut[8][2] -= 0.1;
+        assert!(m(&cut, &t).is_none());
+        let shifted: Vec<_> = v.iter().map(|p| [p[0] + 0.05, p[1], p[2]]).collect();
+        assert!(m(&shifted, &t).is_none());
+        let mut duplicate = t.clone();
+        duplicate.push(t[0]);
+        assert!(m(&v, &duplicate).is_none());
+        let mut reverse = t.clone();
+        let super::super::entities::BrepTriangle(a, b, c) = reverse[0];
+        reverse[0] = super::super::entities::BrepTriangle(c, b, a);
+        assert!(m(&v, &reverse).is_none());
+        let mut wrong_hole = v.clone();
+        wrong_hole[4][0] += 0.05;
+        wrong_hole[12][0] += 0.05;
+        assert!(m(&wrong_hole, &t).is_none());
+    }
+
+    #[test]
+    fn native_cut_floor_requires_one_complete_own_saved_shell() {
+        use crate::native_saved_mesh::{GraphicsMeshes, Primitive};
+        use crate::vector_math::{cross, sub};
+        let (rings, _, _) = voided_rectangular_shell(0., 2.);
+        let proof = CutFloorPending {
+            element: 0,
+            rings,
+            net_area: 44.,
+            perimeter: 28.,
+            thickness: 2.,
+            extra: Vec::new(),
+            origin: [0.; 3],
+            turn: 0.,
+        };
+        let primitive_set = |lo, hi, style: i64| {
+            let (_, v, t) = voided_rectangular_shell(lo, hi);
+            t.into_iter()
+                .enumerate()
+                .map(|(i, super::super::entities::BrepTriangle(a, b, c))| {
+                    let points = vec![v[a as usize], v[b as usize], v[c as usize]];
+                    let normal = cross(sub(points[1], points[0]), sub(points[2], points[0]));
+                    Primitive {
+                        source_owner_id: None,
+                        object_index: i,
+                        face_tag: i as i64,
+                        render_style_id: style,
+                        material_id: Some(style),
+                        vertices: points,
+                        normals: vec![normal; 3],
+                        triangles: vec![[0, 1, 2]],
+                        hidden: false,
+                        filtered: false,
+                        regions: Vec::new(),
+                    }
+                })
+                .collect::<Vec<_>>()
+        };
+        let mut mesh = GraphicsMeshes {
+            primitives: primitive_set(0., 2., 1),
+            ..Default::default()
+        };
+        assert_eq!(cut_floor_saved_volume(&proof, &mesh), Some(88.));
+        let mut touching = GraphicsMeshes {
+            primitives: primitive_set(0., 0.5, 1),
+            ..Default::default()
+        };
+        touching.primitives.extend(primitive_set(0.5, 2., 2));
+        assert!(cut_floor_saved_volume(&proof, &touching).is_none());
+        mesh.primitives[0].hidden = true;
+        assert!(cut_floor_saved_volume(&proof, &mesh).is_none());
+        mesh.primitives[0].hidden = false;
+        mesh.primitives[0].source_owner_id = Some(9);
+        assert!(cut_floor_saved_volume(&proof, &mesh).is_none());
+        mesh.primitives[0].source_owner_id = None;
+        mesh.diagnostics.push("missing native face".into());
+        assert!(cut_floor_saved_volume(&proof, &mesh).is_none());
     }
 
     fn dim(field: &'static str, feet: f64, id: i64, instance: bool) -> NativeDimensionParameter {

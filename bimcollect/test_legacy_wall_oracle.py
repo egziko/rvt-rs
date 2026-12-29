@@ -36,7 +36,7 @@ def wall(*, length=5000., axis_length=5000., width=200., tilted=False, bent=Fals
 class LegacyWallOracleTest(unittest.TestCase):
     def test_direct_rectangle(self):
         f,e,u=wall()
-        self.assertEqual(audit_geometry(e,u),{"Length":5.,"GrossFootprintArea":1.})
+        self.assertEqual(audit_geometry(e,u),{"Length":5.,"GrossFootprintArea":1., "GrossSideArea":15., "GrossVolume":3.})
 
     def test_axis_body_disagreement(self):
         f,e,u=wall(axis_length=6000.)

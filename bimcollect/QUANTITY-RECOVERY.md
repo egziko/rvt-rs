@@ -24,6 +24,19 @@ Neither list appears in the default report.
 
 Methods enabled in this opt-in recovery path:
 
+- M10: independent native 2019/2020 rectangular wall and 2024 layered
+  floor shell evidence. A release-, class-, owner- and graph-scoped
+  classifier recognizes only the measured retired wall-end or floor
+  support-plane records; raw unbounded-face counts and ordinary graphics
+  status are not altered. All other unbounded/unknown geometry is refused.
+  The selected own native bounded faces must independently form a closed
+  complete supported shell, agreeing with retained dimensions/layers or
+  exact plan/voids and held area as appropriate. Only missing measured
+  standardized fields are proposed. The separate Revit 2023
+  `native_2023_own_location_curve_length` is a review alternative,
+  not standard Qto.Length and not the joined-axis length.
+  See [M10 review semantics](benchmark-results/M10-WALL-LOCATION-REVIEW.md)
+  and [M10 validation](benchmark-results/M10-QUANTITY-RESULTS.md).
 - True member cross-section from strict closed connected saved-mesh prism end
   planes projected normal to the native mullion axis; two end areas and closed
   volume must agree. The volume is a corroborating check, never divided by

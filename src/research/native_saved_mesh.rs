@@ -4319,6 +4319,10 @@ pub struct GraphicsMeshes {
     pub primitives: Vec<Primitive>,
     pub diagnostics: Vec<String>,
     pub unbounded_faces: usize,
+    /// Exact retired/support-face witnesses collected on an isolated, opt-in
+    /// quantity-only batch. Never change the public unbounded count or status.
+    #[serde(skip)]
+    pub quantity_auxiliary_faces: usize,
     /// Boundary-empty cutout records recognized by an observed saved profile.
     /// Their source records remain in the native graph; no surface is invented.
     #[serde(default)]
@@ -4424,6 +4428,37 @@ pub(crate) fn graphics_impl<'a>(
     rendered_assets: bool,
     pre2023: bool,
 ) -> GraphicsMeshes {
+    graphics_impl_with_auxiliary(
+        g,
+        resolver,
+        detail_level,
+        include_hidden,
+        include_filtered,
+        rendered_assets,
+        pre2023,
+        None,
+    )
+}
+
+/// Quantity-only graphics read. The witness is counted only at the actual
+/// unbounded-face branch of the same tessellation, never inferred from a
+/// post-hoc graph-wide count. All ordinary callers use the unchanged wrapper.
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn graphics_impl_with_auxiliary<'a>(
+    g: &'a ObjectGraph,
+    resolver: &dyn Fn(u64) -> Option<&'a ObjectGraph>,
+    detail_level: i64,
+    include_hidden: bool,
+    include_filtered: bool,
+    rendered_assets: bool,
+    pre2023: bool,
+    auxiliary: Option<(
+        u64,
+        u32,
+        crate::research::native_quantity_auxiliary_faces::AuxiliaryKind,
+    )>,
+) -> GraphicsMeshes {
+    use crate::research::native_quantity_auxiliary_faces::AuxiliaryFaceIndex;
     let selection = crate::native_graphics_traversal::select_graphics_impl(
         g,
         resolver,
@@ -4433,6 +4468,31 @@ pub(crate) fn graphics_impl<'a>(
         rendered_assets,
         pre2023,
     );
+    let auxiliary = auxiliary.filter(|(id, _, _)| {
+        !include_hidden
+            && !include_filtered
+            && !rendered_assets
+            && selection.selected.len() == 1
+            && selection.selected.first().is_some_and(|selected| {
+                selected.source_owner_id.is_none()
+                    && !selected.hidden
+                    && !selected.filtered
+                    && selected.path.first() == Some(&0)
+                    && g.objects
+                        .get(selected.object_index)
+                        .is_some_and(|o| o.class_name == "Geometry")
+            })
+            && g.objects.first().is_some_and(|root| {
+                root.class_name == "GElement"
+                    && match root.fields.get("m_elementId") {
+                        Some(value) => value.as_u64() == Some(*id),
+                        None => root.fields["m_GInfo"]["m_tag"].as_u64() == Some(*id),
+                    }
+            })
+    });
+    // Lazy: no graph-wide indexing for normal reads or selected bodies with
+    // no unbounded face. The graph is immutable and tracked owner is unique.
+    let mut auxiliary_index = None::<AuxiliaryFaceIndex<'a>>;
     let mut out = GraphicsMeshes {
         diagnostics: selection
             .diagnostics
@@ -4496,6 +4556,7 @@ pub(crate) fn graphics_impl<'a>(
                     }
                 };
                 let prior_unbounded = out.unbounded_faces;
+                let prior_auxiliary = out.quantity_auxiliary_faces;
                 let prior_empty_trim = out.empty_trim_faces;
                 for ptr in obj.fields["m_pFaces"]
                     .as_array()
@@ -4515,6 +4576,7 @@ pub(crate) fn graphics_impl<'a>(
                     {
                         if let Ok(meshes) = planar_corner::repair(g, index, oi) {
                             out.unbounded_faces = prior_unbounded;
+                            out.quantity_auxiliary_faces = prior_auxiliary;
                             out.empty_trim_faces = prior_empty_trim;
                             decoded = meshes.into_iter().map(primitive).collect();
                             break;
@@ -4547,6 +4609,15 @@ pub(crate) fn graphics_impl<'a>(
                                 out.empty_trim_faces += 1;
                             } else {
                                 out.unbounded_faces += 1;
+                                if let Some((_, release, kind)) = auxiliary
+                                    && selected.source_owner_id.is_none()
+                                    && auxiliary_index
+                                        .get_or_insert_with(|| AuxiliaryFaceIndex::new(g))
+                                        .witness(oi, fi, release, kind)
+                                        .is_some()
+                                {
+                                    out.quantity_auxiliary_faces += 1;
+                                }
                             }
                         }
                     }

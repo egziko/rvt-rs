@@ -33,6 +33,7 @@ READERS = (
     "src/research/native_parametric_mesh.rs",
     "src/research/native_parametric_surface.rs",
     "src/research/native_empty_faces.rs",
+    "src/research/native_quantity_auxiliary_faces.rs",
     "src/research/partition_instance_transforms.rs",
     LIST_MODULE,
 )
@@ -40,7 +41,10 @@ READERS = (
 # its identity (src/research/native_document.rs).
 DECODE_READS = {"m_id"}
 NAME = re.compile(r'"(m_[A-Za-z0-9_]+)"')
-LISTS = ("SAVED_GRAPHICS_FIELDS", "SAVED_RENDERED_ASSET_FIELDS", "SITE_LINE_FIELDS")
+LISTS = (
+    "SAVED_GRAPHICS_FIELDS", "SAVED_RENDERED_ASSET_FIELDS", "SITE_LINE_FIELDS",
+    "QUANTITY_AUXILIARY_FIELDS",
+)
 CONSTANT = re.compile(rf"(?:pub )?const ({'|'.join(LISTS)}): &\[&str\] = &\[(.*?)\];", re.S)
 
 
