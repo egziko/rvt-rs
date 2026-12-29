@@ -75,3 +75,32 @@ RSS, input SHA-256 and per-stage measurements. Model artifacts remain
 in the supplied local directory. Do not publish reports with private
 model names or hashes. The timing profile is available on native targets;
 the optional takeoff remains a separate, review-only sidecar.
+
+## Parser ablation (experimental branch only)
+
+The research binary exposes a per-native-pass ledger (timing, record
+selections, channel, caller and logical group bytes). Build once and
+benchmark the same executable with different explicit masks:
+
+```sh
+cargo build --locked --profile ci --features unstable-research --bin rvt-ifc
+python bimcollect/benchmark_ablation.py --binary target/ci/rvt-ifc \\
+  --out-dir /path/to/new-ablation --masks 0 15 2 13 16 0 -- /path/to/model.rvt
+```
+
+Bits: 1 = vectorized gzip marker scan; 2 = raw DEFLATE slice adapter;
+4 = dense class-tag array; 8 = diagnostic recount/STEP guard/worker changes;
+16 = native selection index and revision-route cache. Mask 0 selects
+the reference algorithms. Mask 15 selects the first experimental patch,
+and mask 16 selects only the new native index experiment. Mask 31 enables
+both. The benchmark sets `RVT_PERF_ABLATION` for each fresh process, fixes
+the timestamp, logs peak RSS/CPU time and fails if IFC, diagnostics or
+takeoff hashes change. The environment mask is only read by a build with
+`unstable-research`; the ordinary experimental build retains its
+previous default mask 15. The stable development branch remains separate.
+
+With that same research build, `--profile-native-passes` adds
+`rvt-native-pass:` JSON lines on stderr. A pass's reported inflated bytes
+are logical decoded group bytes traversed, including bytes from shared
+buffers, not proof of disk I/O or repeated decompression. Explicitly
+uncached passes are identifiable. The ledger stays local.

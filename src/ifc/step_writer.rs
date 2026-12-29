@@ -5886,6 +5886,7 @@ fn holds_non_finite(body: &str) -> bool {
     // of these three-byte substrings. Keep the full quote-aware validator
     // for a positive hit, including names containing these strings.
     if body.len() >= 32
+        && crate::perf_ablation::enabled(crate::perf_ablation::POST)
         && memchr::memmem::find(body.as_bytes(), b"NaN").is_none()
         && memchr::memmem::find(body.as_bytes(), b"inf").is_none()
     {

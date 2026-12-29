@@ -71,6 +71,10 @@ struct Args {
     /// Print one JSON line of stage timings to stderr (no model data).
     #[arg(long)]
     profile_timings: bool,
+    /// Log the native passes, timings and repeated selections for research builds.
+    #[cfg(feature = "unstable-research")]
+    #[arg(long)]
+    profile_native_passes: bool,
     /// Use the placeholder exporter (empty project body) instead of the
     /// document exporter. Mostly useful for testing the STEP writer.
     /// Kept as `--null` for backward compatibility with earlier versions.
@@ -366,12 +370,39 @@ fn run(args: Args) -> anyhow::Result<()> {
     let open_ms = profile_start.map(|t| t.elapsed().as_secs_f64() * 1000.0);
     let export_start = args.profile_timings.then(std::time::Instant::now);
     let quality_mode = ExportQualityMode::from(args.mode);
+    #[cfg(feature = "unstable-research")]
+    if args.profile_native_passes {
+        rvt::research::native_document::record_passes();
+    }
     let run = run_export_with_limits(
         &mut rf,
         &export_options(&args),
         walker_limits_from_args(&args),
     )?;
     let export_ms = export_start.map(|t| t.elapsed().as_secs_f64() * 1000.0);
+    #[cfg(feature = "unstable-research")]
+    if args.profile_native_passes {
+        let passes = rvt::research::native_document::take_passes();
+        for pass in passes {
+            eprintln!(
+                "rvt-native-pass: {}",
+                serde_json::json!({
+                    "kind": pass.kind,
+                    "caller": format!("{}:{}", pass.caller.file(), pass.caller.line()),
+                    "source": pass.value_source,
+                    "channels": pass.channels,
+                    "selected_ids": pass.selected_ids,
+                    "selected_classes": pass.selected_classes.len(),
+                    "selection": format!("{:016x}", pass.selection),
+                    "uncached": pass.uncached,
+                    "partitions": pass.partitions,
+                    "inflated_bytes": pass.inflated_bytes,
+                    "emitted": pass.emitted,
+                    "ms": pass.micros as f64 / 1000.0
+                })
+            );
+        }
+    }
     let mut profile = run.timings_ms;
     let model = run.model;
     let diagnostics = run.diagnostics;

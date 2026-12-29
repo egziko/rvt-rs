@@ -716,12 +716,26 @@ fn inflate_member_into(
     let body = data
         .get(body_start..)
         .ok_or_else(|| Error::Decompress("gzip header extends past input".into()))?;
+    // Keep both DEFLATE adapters in the research binary, with the same
+    // output bounds. The selected path is decided before the read loop.
+    let consumed = if crate::perf_ablation::enabled(crate::perf_ablation::SLICE) {
+        let mut decoder = DeflateDecoder::new(body);
+        inflate_bounded(&mut decoder, out, limits, offset)?;
+        decoder.total_in()
+    } else {
+        let mut decoder = flate2::read::DeflateDecoder::new(body);
+        inflate_bounded(&mut decoder, out, limits, offset)?;
+        decoder.total_in()
+    };
+    Ok(header_len + consumed as usize)
+}
+fn inflate_bounded(
+    decoder: &mut impl Read,
+    out: &mut Vec<u8>,
+    limits: InflateLimits,
+    offset: usize,
+) -> Result<()> {
     let base = out.len();
-    // Chunked read loop so we can enforce the cap deterministically.
-    // A byte slice already implements BufRead. Avoid the read:: adapter's
-    // extra allocated input buffer and compressed-byte copy for each member.
-    // The bounded output loop, raw-DEFLATE decoding and total_in stay the same.
-    let mut decoder = DeflateDecoder::new(body);
     let mut buf = [0u8; 8192];
     loop {
         let n = decoder
@@ -741,7 +755,7 @@ fn inflate_member_into(
         }
         out.extend_from_slice(&buf[..n]);
     }
-    Ok(header_len + decoder.total_in() as usize)
+    Ok(())
 }
 
 /// Inflate the DEFLATE stream that follows a gzip header starting at `offset`.
@@ -798,7 +812,12 @@ pub fn inflate_at_auto_with_limits(data: &[u8], limits: InflateLimits) -> Result
     // History we probed.
     // Single-member callers need only the first candidate. Searching the
     // remaining stream or allocating every offset does not change that choice.
-    let offset = memchr::memmem::find(data, &GZIP_MAGIC).unwrap_or(8);
+    let offset = if crate::perf_ablation::enabled(crate::perf_ablation::SCAN) {
+        memchr::memmem::find(data, &GZIP_MAGIC)
+    } else {
+        find_gzip_offsets(data).into_iter().next()
+    }
+    .unwrap_or(8);
     let out = inflate_at_with_limits(data, offset, limits)?;
     Ok((offset, out))
 }
@@ -809,7 +828,20 @@ pub fn find_gzip_offsets(data: &[u8]) -> Vec<usize> {
     // memmem finds non-overlapping matches in ascending order, exactly
     // the old scalar scan's behavior; gzip magic has no self-overlap.
     // Keep false positives: header/body validation is still done by callers.
-    memchr::memmem::find_iter(data, &GZIP_MAGIC).collect()
+    if crate::perf_ablation::enabled(crate::perf_ablation::SCAN) {
+        return memchr::memmem::find_iter(data, &GZIP_MAGIC).collect();
+    }
+    let mut hits = Vec::new();
+    let mut i = 0;
+    while i + 3 <= data.len() {
+        if data[i..i + 3] == GZIP_MAGIC {
+            hits.push(i);
+            i += 3;
+        } else {
+            i += 1;
+        }
+    }
+    hits
 }
 
 /// Inflate every GZIP chunk in `data`, concatenating the outputs,

@@ -192,6 +192,7 @@ pub mod object_graph;
 pub mod parse_mode;
 pub mod part_atom;
 pub mod partitions;
+mod perf_ablation;
 pub mod project_information;
 pub mod reader;
 pub mod redact;

@@ -873,6 +873,7 @@ fn run_export_steps(
     // Intermediate passes write model entities but do not read these counts.
     // A full diagnostics census visits all entities and property sets.
     let mut recount_needed = false;
+    let defer_recounts = crate::perf_ablation::enabled(crate::perf_ablation::POST);
     let mut decisions = result.decisions;
     let mut notes = Vec::new();
     // #1359: the rooms of an earlier phase, written because the last phase
@@ -930,7 +931,11 @@ fn run_export_steps(
     // RE-565: a wall's layers don't go on past a floor that covers its whole end. Before the
     // saved graphics, whose pass writes a wall's quantities by the height it's drawn with.
     if super::wall_columns::end_layers_at_floors(&mut model) > 0 {
-        recount_needed = true;
+        if defer_recounts {
+            recount_needed = true;
+        } else {
+            recount_exported(&mut diagnostics, &model);
+        }
     }
 
     finish_stage("pre_mesh_geometry");
@@ -965,7 +970,11 @@ fn run_export_steps(
         ) {
             Ok(report) => {
                 draw_nothing.extend(&report.draw_nothing);
-                recount_needed = true;
+                if defer_recounts {
+                    recount_needed = true;
+                } else {
+                    recount_exported(&mut diagnostics, &model);
+                }
                 if report.candidates > 0 {
                     notes.push(ExportNote::SavedMeshes {
                         scope,
@@ -993,7 +1002,11 @@ fn run_export_steps(
                 });
                 // #1645: the boxes the pass was to look at keep their body, and say why.
                 if note_not_offered(&mut model, "pass_failed") > 0 {
-                    recount_needed = true;
+                    if defer_recounts {
+                        recount_needed = true;
+                    } else {
+                        recount_exported(&mut diagnostics, &model);
+                    }
                 }
             }
         }
@@ -1008,7 +1021,11 @@ fn run_export_steps(
             "release_not_read"
         };
         if note_not_offered(&mut model, why) > 0 {
-            recount_needed = true;
+            if defer_recounts {
+                recount_needed = true;
+            } else {
+                recount_exported(&mut diagnostics, &model);
+            }
         }
     }
 
@@ -1017,7 +1034,11 @@ fn run_export_steps(
     if options.nested_parts && options.kind != ExportKind::Placeholder {
         match super::nested_parts::attach(rf, &mut model, &mut draw_nothing) {
             Ok(report) => {
-                recount_needed = true;
+                if defer_recounts {
+                    recount_needed = true;
+                } else {
+                    recount_exported(&mut diagnostics, &model);
+                }
                 notes.push(ExportNote::NestedParts {
                     wholes: report.wholes,
                     parts: report.parts,
@@ -1042,24 +1063,40 @@ fn run_export_steps(
             left_out,
             super::ClassesBy::Class,
         );
-        recount_needed = true;
+        if defer_recounts {
+            recount_needed = true;
+        } else {
+            recount_exported(&mut diagnostics, &model);
+        }
     }
 
     // #1635 (RE-509), RE-524: a railing or a toposolid the pass did not draw from
     // its mesh is written with no body rather than its record box.
     if withhold_railing_boxes(&mut model) + withhold_toposolid_boxes(rf, &mut model) > 0 {
-        recount_needed = true;
+        if defer_recounts {
+            recount_needed = true;
+        } else {
+            recount_exported(&mut diagnostics, &model);
+        }
     }
 
     // RE-565: a wall's layers don't go on past a floor that covers its whole end.
     if super::wall_columns::end_layers_at_floors(&mut model) > 0 {
-        recount_needed = true;
+        if defer_recounts {
+            recount_needed = true;
+        } else {
+            recount_exported(&mut diagnostics, &model);
+        }
     }
     // RE-522: a wall gives way to the columns joined to it. After the saved
     // meshes, which stand a wall of one layer where Revit cut it already.
     if let Some(columns) = rf.wall_columns() {
         if super::wall_columns::cut_walls_at_columns(&mut model, &columns) > 0 {
-            recount_needed = true;
+            if defer_recounts {
+                recount_needed = true;
+            } else {
+                recount_exported(&mut diagnostics, &model);
+            }
         }
     }
     // RE-558: an opening is the solid its door's or window's family cuts.
@@ -1068,13 +1105,21 @@ fn run_export_steps(
     }
     // RE-521: a wall's layers don't go on past an opening that takes its end.
     if super::wall_columns::end_layers_at_openings(&mut model) > 0 {
-        recount_needed = true;
+        if defer_recounts {
+            recount_needed = true;
+        } else {
+            recount_exported(&mut diagnostics, &model);
+        }
     }
 
     if options.family_extrusions && options.kind != ExportKind::Placeholder {
         match super::family_extrusions::attach_with_control(rf, &mut model, control) {
             Ok(report) => {
-                recount_needed = true;
+                if defer_recounts {
+                    recount_needed = true;
+                } else {
+                    recount_exported(&mut diagnostics, &model);
+                }
                 notes.push(ExportNote::FamilyExtrusions {
                     candidates: report.candidates,
                     replaced: report.replaced,
@@ -1138,7 +1183,11 @@ fn run_export_steps(
             Ok((report, local_only_values)) => {
                 // The sets are entities of the model: the counts follow them,
                 // as after every other step that changes the model.
-                recount_needed = true;
+                if defer_recounts {
+                    recount_needed = true;
+                } else {
+                    recount_exported(&mut diagnostics, &model);
+                }
                 diagnostics.revit_property_sets_local_only_values = Some(local_only_values);
                 notes.push(ExportNote::RevitPropertySets {
                     elements: report.elements,
@@ -1161,7 +1210,11 @@ fn run_export_steps(
     if options.revit_set_placement {
         match super::revit_set_placement::attach(rf, &mut model) {
             Ok(report) => {
-                recount_needed = true;
+                if defer_recounts {
+                    recount_needed = true;
+                } else {
+                    recount_exported(&mut diagnostics, &model);
+                }
                 notes.push(ExportNote::RevitSetPlacement {
                     elements: report.elements,
                     properties: report.properties,
@@ -1181,7 +1234,11 @@ fn run_export_steps(
     // every step above that sets or replaces a body.
     let flights = super::ramp_flights::attach(&mut model);
     if flights.written > 0 {
-        recount_needed = true;
+        if defer_recounts {
+            recount_needed = true;
+        } else {
+            recount_exported(&mut diagnostics, &model);
+        }
     }
     if flights.written > 0 || flights.left_out > 0 {
         notes.push(ExportNote::RampFlights {
@@ -1221,7 +1278,11 @@ fn run_export_steps(
         Ok(Some(read)) => {
             let report = super::multistory_stairs::attach(&mut model, &read);
             if report.copies > 0 {
-                recount_needed = true;
+                if defer_recounts {
+                    recount_needed = true;
+                } else {
+                    recount_exported(&mut diagnostics, &model);
+                }
             }
             // A file whose groups need no copy and leave nothing out has
             // nothing to say, and its diagnostics stay as they were.
@@ -1245,7 +1306,11 @@ fn run_export_steps(
 
     if options.no_base_quantities {
         let left_out = leave_out_base_quantities(&mut model);
-        recount_needed = true;
+        if defer_recounts {
+            recount_needed = true;
+        } else {
+            recount_exported(&mut diagnostics, &model);
+        }
         notes.push(ExportNote::BaseQuantities { left_out });
     }
 

@@ -347,10 +347,11 @@ fn mesh_elements(
             site_markings,
         })
     };
+    let post = crate::perf_ablation::enabled(crate::perf_ablation::POST);
     let build = |id: u64| -> Result<SavedElement> {
         run.control.check()?;
         let element = mesh(id);
-        if run.control.has_progress() {
+        if !post || run.control.has_progress() {
             let mut done = run.done.lock().unwrap_or_else(|e| e.into_inner());
             *done += 1;
             run.control
@@ -360,7 +361,11 @@ fn mesh_elements(
     };
     // No work is assigned to workers beyond the number of elements in this
     // batch. Avoid thread creation for singleton/tiny groups.
-    let worker_count = workers().min(ids.len());
+    let worker_count = if post {
+        workers().min(ids.len())
+    } else {
+        workers()
+    };
     if worker_count <= 1 {
         return ids.iter().map(|&id| build(id)).collect::<Result<Vec<_>>>();
     }

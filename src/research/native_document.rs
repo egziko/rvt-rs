@@ -901,6 +901,9 @@ pub struct RecordIndex {
     /// a walk that inflates the partition again inflates only the groups that
     /// hold the records it reads ([`Options::uncached_partitions`], #1694).
     group_starts: Vec<usize>,
+    /// Optional compact ID-ordered index, initialized only for small ID-only
+    /// selections; at most one million positions (8 MiB on 64-bit).
+    by_id: std::sync::OnceLock<Option<Vec<usize>>>,
 }
 
 thread_local! {
@@ -1194,15 +1197,27 @@ fn extract_records(
         .filter(|name| file.stream_size(name).is_some_and(|size| size > limit))
         .map(|name| name[11..].parse())
         .collect::<Result<_, _>>()?;
-    let selected: BTreeSet<_> = index
-        .identities
-        .keys()
-        .filter(|id| {
-            (options.selected_ids.is_empty() && options.selected_classes.is_empty())
-                || options.selected_ids.contains(id)
-        })
-        .copied()
-        .collect();
+    let fast_index = crate::perf_ablation::enabled(crate::perf_ablation::INDEX);
+    let selected: BTreeSet<_> = if fast_index
+        && (!options.selected_ids.is_empty() || !options.selected_classes.is_empty())
+    {
+        options
+            .selected_ids
+            .iter()
+            .filter(|id| index.identities.contains_key(id))
+            .copied()
+            .collect()
+    } else {
+        index
+            .identities
+            .keys()
+            .filter(|id| {
+                (options.selected_ids.is_empty() && options.selected_classes.is_empty())
+                    || options.selected_ids.contains(id)
+            })
+            .copied()
+            .collect()
+    };
     // A record is selected by its id or by the class its body's tag names.
     let is_selected = |id: u64, body: &[u8]| {
         selected.contains(&id)
@@ -1277,11 +1292,9 @@ fn extract_records(
     let mut wanted_groups: Option<BTreeSet<(u32, usize)>> = None;
     let walked: Option<BTreeSet<u32>> = record_index.as_ref().map(|record_index| {
         let mut groups = BTreeSet::new();
-        for (&(channel, id, partition, tag, _), &group) in
-            record_index.records.iter().zip(&record_index.group_starts)
-        {
+        let mut consider = |&(channel, id, partition, tag, _): &IndexedRecord, group: usize| {
             if !options.channels.contains(&channel) {
-                continue;
+                return;
             }
             let by_class = !options.selected_classes.is_empty()
                 && index.identities.contains_key(&id)
@@ -1291,6 +1304,40 @@ fn extract_records(
             if selected.contains(&id) || by_class {
                 holders.entry((channel, id)).or_default().insert(partition);
                 groups.insert((partition, group));
+            }
+        };
+        // The output of this scan is sets; order cannot change which record
+        // is current. Match all historical copies of every selected ID.
+        let small = fast_index
+            && options.selected_classes.is_empty()
+            && !selected.is_empty()
+            && selected.len().saturating_mul(16) < record_index.records.len();
+        let positions = if small {
+            record_index
+                .by_id
+                .get_or_init(|| {
+                    if record_index.records.len() > 1_000_000 {
+                        return None;
+                    }
+                    let mut positions: Vec<_> = (0..record_index.records.len()).collect();
+                    positions.sort_unstable_by_key(|&i| (record_index.records[i].1, i));
+                    Some(positions)
+                })
+                .as_deref()
+        } else {
+            None
+        };
+        if let Some(positions) = positions {
+            for id in &selected {
+                let start = positions.partition_point(|&i| record_index.records[i].1 < *id);
+                let end = positions.partition_point(|&i| record_index.records[i].1 <= *id);
+                for &i in &positions[start..end] {
+                    consider(&record_index.records[i], record_index.group_starts[i]);
+                }
+            }
+        } else {
+            for (record, &group) in record_index.records.iter().zip(&record_index.group_starts) {
+                consider(record, group);
             }
         }
         wanted_groups = options.uncached_partitions.then_some(groups);
@@ -1339,6 +1386,7 @@ fn extract_records(
             RecordIndex {
                 records,
                 group_starts,
+                by_id: Default::default(),
             },
         );
     }
@@ -1351,6 +1399,10 @@ fn extract_records(
     // on the handle once the walk is over.
     let record_sources = options.value_source.is_some() && file.recording_value_sources();
     let mut native_notes: Vec<(u32, ValueSource)> = Vec::new();
+    // Routes depend only on stored revision, increment table and the
+    // partition inventory for this pass. Cache successful routes, never
+    // errors; cap the extra entries for files with unusual histories.
+    let mut routes = std::collections::HashMap::<u32, u32>::new();
     for name in names {
         let partition: u32 = name[11..].parse()?;
         if walked
@@ -1395,11 +1447,21 @@ fn extract_records(
                         continue;
                     }
                     let identity = &index.identities[&id];
-                    let routed = native_index::route_episode(
-                        identity.stored_revision,
-                        increments,
-                        &present,
-                    )?;
+                    let episode = identity.stored_revision;
+                    let routed = if fast_index {
+                        if let Some(&routed) = routes.get(&episode) {
+                            routed
+                        } else {
+                            let routed =
+                                native_index::route_episode(episode, increments, &present)?;
+                            if routes.len() < 65_536 {
+                                routes.insert(episode, routed);
+                            }
+                            routed
+                        }
+                    } else {
+                        native_index::route_episode(episode, increments, &present)?
+                    };
                     if unread.contains(&routed) {
                         summary.routed_to_unread_partitions.insert(id);
                         continue;
