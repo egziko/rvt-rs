@@ -88,6 +88,7 @@ mod bimcollect_proxy_recovery;
 mod bimcollect_quantity_recovery;
 mod bimcollect_railing_recovery;
 mod bimcollect_rebated_frame_recovery;
+mod bimcollect_room_topology;
 mod bimcollect_space_recovery;
 pub mod bimcollect_takeoff;
 pub mod body_geometry;

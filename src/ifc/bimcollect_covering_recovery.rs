@@ -15,6 +15,9 @@ use crate::{
 };
 use std::collections::{BTreeMap, BTreeSet};
 
+#[path = "bimcollect_roofing_circle_mesh.rs"]
+mod roofing_circle_mesh;
+
 const FT: f64 = 0.3048;
 const QTO: &str = "Qto_CoveringBaseQuantities";
 const WALL_EVIDENCE: &str = "native_covering_wall_compound_type_width";
@@ -339,6 +342,57 @@ fn family_square_width(model: &IfcModel, element: usize, set: &PropertySet) -> O
     square_prism_width(vertices_feet, triangles, area).map(|side| side * FT)
 }
 
+/// GrossArea for an exported roofing family with several equal circular
+/// extrusion caps. Its physical profile area is invariant to which complete
+/// component the reference exporter names (RE-484).
+fn family_equal_circle_area(model: &IfcModel, element: usize, set: &PropertySet) -> Option<f64> {
+    if text(set, "RevitClass") != Some("FamilyInstance")
+        || text(set, "BodySource") != Some(super::saved_meshes::SAVED_MESH_BODY_SOURCE)
+        || model.body_pieces.contains_key(&element)
+        || model.opening_cuts.contains_key(&element)
+        || model.opening_solids.contains_key(&element)
+    {
+        return None;
+    }
+    let IfcEntity::BuildingElement {
+        predefined_type: Some(predefined),
+        representation_map_index: None,
+        solid_shape:
+            Some(super::entities::SolidShape::TriangulatedFaceSet {
+                vertices_feet,
+                triangles,
+            }),
+        host_element_index: None,
+        ..
+    } = model.entities.get(element)?
+    else {
+        return None;
+    };
+    if predefined != "ROOFING" {
+        return None;
+    }
+    let qtos: Vec<_> = model
+        .entities
+        .iter()
+        .filter_map(|e| match e {
+            IfcEntity::ElementPropertySet {
+                element: owner,
+                set,
+            } if *owner == element && set.name == QTO => Some(set),
+            _ => None,
+        })
+        .collect();
+    if qtos.len() > 1
+        || qtos
+            .first()
+            .is_some_and(|s| s.properties.iter().any(|p| p.name == "GrossArea"))
+    {
+        return None;
+    }
+    roofing_circle_mesh::invariant_circle_profile_area(vertices_feet, triangles)
+        .map(|area| area * FT * FT)
+}
+
 pub(super) fn propose(model: &IfcModel, native: &NativeEvidence) -> Vec<Proposal> {
     if model.global_ids.revit_version != Some(2024) {
         return Vec::new();
@@ -409,6 +463,18 @@ pub(super) fn propose(model: &IfcModel, native: &NativeEvidence) -> Vec<Proposal
                 })
             })
         };
+        if count == 1 {
+            if let Some(value) = family_equal_circle_area(model, element, set) {
+                out.push(Proposal {
+                    element,
+                    qto_set: QTO,
+                    field: "GrossArea",
+                    value,
+                    unit: "m2",
+                    method: "revit2024_native_equal_disjoint_circular_roofing_mesh_profile_area",
+                });
+            }
+        }
         if let Some((value, method)) = measured {
             out.push(Proposal {
                 element,

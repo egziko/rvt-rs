@@ -614,6 +614,7 @@ fn allowed(class: &str, p: &Proposal) -> bool {
         }
         ("IFCSLAB", "Qto_SlabBaseQuantities", "GrossArea", "m2") => true,
         ("IFCCOVERING", "Qto_CoveringBaseQuantities", "Width", "m")
+        | ("IFCCOVERING", "Qto_CoveringBaseQuantities", "GrossArea", "m2")
         | ("IFCSPACE", "Qto_SpaceBaseQuantities", "NetVolume" | "GrossVolume", "m3")
         | ("IFCSPACE", "Qto_SpaceBaseQuantities", "Height", "m")
         | (

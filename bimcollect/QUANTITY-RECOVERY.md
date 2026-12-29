@@ -73,9 +73,17 @@ Methods enabled in this opt-in recovery path:
   native wall compound-type thickness; one visible folded ceiling root
   requires proof of every native layer-depth body piece; square closed
   roofing-family footprints require matching held measured area.
+  A separate exact equal disjoint circular roofing mesh rule measures one
+  invariant circular profile area, only when every own closed cylinder has
+  the same native radius, matching rings and complete cap/side/volume
+  proof. No arbitrary selection or summing of alternative profile areas.
   Revit 2025 room floor/ceiling areas
   from corroborated unvoided prisms; independently closed native room
-  solid net volume when available. Native floor outline and bounded tiny-gap
+  solid net volume when available. A separate opt-in 2024 RoomElem
+  shifted planar face parser accepts only measured planar records and
+  one closed connected oriented manifold, exact source owner/envelope,
+  and bounded snap perturbation (<1e-4 relative). Unread/nonplanar
+  faces refuse. Native floor outline and bounded tiny-gap
   saved body corroborate complex room volumes. Closed circular family-space
   net volumes are measured tessellated solids with independently corroborated
   analytic circular section error within 0.1%. On Revit 2024 only, the same
@@ -85,7 +93,7 @@ Methods enabled in this opt-in recovery path:
   Legacy stored room prism
   height and volume are recovered only from matching actual native graph
   and body evidence. Gross room volume remains review-only.
-- Revit 2024/25 proxy NetSurfaceArea from actual planar native saved-mesh
+- Revit 2024/25/27 proxy NetSurfaceArea from actual planar native saved-mesh
   geometry and its independently held NetVolume. The mesh must be closed
   and edge-connected, or consist solely of provably separated closed
   components with non-overlapping bounding intervals. No nested, touching,

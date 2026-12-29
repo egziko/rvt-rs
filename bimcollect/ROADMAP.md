@@ -79,6 +79,28 @@ Upstream: [#421 record framing](https://github.com/DrunkOnJava/rvt-rs/issues/421
 - [ ] Document schema, supported versions, diagnostics, installation, limits and reproducibility; produce versioned testable CLI/library artifacts and a downstream adapter contract before any production pilot.
 - **Gate:** no unexplained identity or unit regressions, no unverified values silently made authoritative, agreed per-category acceptance thresholds and approved validation results. Only then consider a production integration, separate from this public fork. Review and publish release notes; no upstream PR without a deliberate decision.
 
+### Dedicated 2D views and sheets milestone (after native quantities)
+
+- [ ] Expose the existing unstable-research native view/sheet/viewport catalog
+  through a versioned sidecar or stable library API. Preserve view ElementId,
+  category/kind, scale, view/section plane, range, crop flags, template, sheet
+  identifier and membership, viewport details and measured placement.
+- [ ] Build native selected-view plan/section/elevation rendering from the
+  decoded view frame and linked actual model elements. Do not present the
+  current generic model-plan SVG as an exact Revit drawing.
+- [ ] Recover view-specific visibility, annotation text, dimensions, tags,
+  title blocks, sheet extents and turned or uncropped viewport placement from
+  actual native records. Unsupported or unresolved items stay explicit.
+- [ ] Compare the selected-view geometry, placement and sheet layout with
+  Revit API/PDF references on authorized paired examples; support linked
+  element IDs for 2D/3D navigation. No claims of plotted-sheet fidelity until
+  this acceptance gate passes.
+
+Existing [native catalog documentation](../docs/views.md) and
+`rvt-views`/`rvt-sheet` are useful starting points; the latter renders a
+generic plan outline, not the actual plotted sheet. This is a separate
+feature from quantity recovery and does not modify the default converter.
+
 ## KPI scoreboard (update after every tested commit)
 
 1. Element and type identity (matched/missing/extra/duplicate).
@@ -93,27 +115,27 @@ Initial target is high-confidence quantity extraction, not maximum coverage at a
 
 The fork was based on v0.31.0. Upstream is actively changing; re-check current issue status, relevant diffs, and release criteria before each milestone. Prefer small clean changes; integrate proven upstream fixes only after replaying fork regressions, rather than blind merges. Use [upstream issue tracker](https://github.com/DrunkOnJava/rvt-rs/issues), [upstream roadmap](https://github.com/DrunkOnJava/rvt-rs/blob/main/ROADMAP.md), and the checked-in clean-room evidence. Some issue bodies predate later fixes, so verify current behavior at the actual commit instead of treating old counts as current. Do not comment or assign work on upstream issues from this fork.
 
-**Next execution:** M7 adds independently measured opt-in quantities for
-unvoided circular family-space GrossVolume, native exact curved stair
-landing tread profiles, and single or provably separated closed planar
-proxy bodies. Explicit native whole-location versus trimmed-length
-semantics are now available as a read-only downstream review choice.
-See [M7 results](benchmark-results/M7-RECOVERY-RESULTS.md) and
-[reproduction](benchmark-results/M7-REPRODUCE.md); independently measured
-deferred leads are documented separately in [M7 deferred research](benchmark-results/M7-DEFERRED-RESEARCH.md).
-Prioritize (1) exact native legacy-wall source acceptance (eight measured
-one-layer rectangular walls across three public 2019/2020 controls,
-potential 16 fields but not yet integrated); (2) the additional narrowly
-observed shifted planar RoomElem face layout and bounded closed topology
-for three independently measured rooms; (3) verified proxy support for
-other RVT versions (the 2027 holdout indicates 36 eligible single/disjoint
-bodies, but the release gate remains unchanged); (4) native material-family
-extrusion orientation and the actual door exporter profile-selection
-semantics, not arbitrary last-record ordering; (5) remaining mullion join
-and cap-retention roles. Continue legacy identity and unsupported
-geometry work before a private pilot. The prior
-[pinned upstream comparison](benchmark-results/M6-UPSTREAM-PROBE-AGGREGATE.json)
-rules out a bulk upstream merge: prefer small targeted adaptations and
-independent regression. Optional parallel scans, writer-only sharing and
-per-face colors remain separate experiments. M8 private matched RVT/IFC
-acceptance testing is deferred until the user supplies files.
+**Next execution:** M8 adds independently measured opt-in 2024 native
+RoomElem closed-topology volumes, equal disjoint circular roofing profile
+areas, and Revit 2027 closed planar proxy surface areas across two pinned
+version controls. See [M8 results](benchmark-results/M8-RECOVERY-RESULTS.md)
+and [reproduction](benchmark-results/M8-REPRODUCE.md).
+Two trial producers for old wall rectangles and a compound cut floor are
+withheld: full physical native-shell witnesses exist but no new quantities
+were emitted in two actual integrated candidates. The exact refusal evidence
+is documented in [M8 deferred research](benchmark-results/M8-DEFERRED-RESEARCH.md).
+Investigate the old raw native mesh metadata and the three unbounded native
+cut-floor surfaces before another production recovery attempt.
+
+Prioritize the separate native 2D view and sheet catalog milestone alongside
+remaining quantity gaps. Expose existing view metadata and sheet/viewport
+relationships through a stable versioned interface, then expand to actual
+selected-view geometry and annotations with independent Revit/PDF
+validation. Continue targeted wall location/gross/net semantics, shifted
+room topology, material-layer and door source selection evidence, supported
+version controls, and large-file performance independently. Preserve the
+user's local/private RVT data; private matched acceptance remains deferred.
+No bulk upstream merge: the [M6 comparison](benchmark-results/M6-UPSTREAM-PROBE-AGGREGATE.json)
+established regressions from blanket synchronization. Optional parallel
+partition scans, writer sharing, and per-face colors remain separate
+experiments.

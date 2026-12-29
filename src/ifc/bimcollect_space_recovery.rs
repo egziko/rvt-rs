@@ -594,6 +594,132 @@ fn saved_space_body_proposals(model: &IfcModel, prior: &[Proposal]) -> Vec<Propo
     out
 }
 
+/// Only the specific Revit 2024 shifted planar topology recovery path,
+/// using the same native owner record as the existing saved-graphics pass.
+/// A native solid in another partition or a second solid is not accepted.
+fn shifted_room_proposals(
+    rf: &mut RevitFile,
+    model: &IfcModel,
+    streams: BTreeMap<String, BTreeSet<u64>>,
+    rooms: &BTreeMap<u64, usize>,
+    prior: &[Proposal],
+) -> Vec<Proposal> {
+    use super::bimcollect_room_topology::measure;
+    use crate::partition_room_boundaries as prb;
+    if model.global_ids.revit_version != Some(2024) {
+        return Vec::new();
+    }
+    let opened = super::saved_meshes::opened_hosts(&model.entities);
+    let mut out = Vec::new();
+    for (stream, ids) in streams {
+        let ids: BTreeSet<_> = ids
+            .into_iter()
+            .filter(|id| {
+                rooms.get(id).is_some_and(|element| {
+                    !prior.iter().any(|p| {
+                        p.element == *element && p.qto_set == SPACE && p.field == "NetVolume"
+                    })
+                })
+            })
+            .collect();
+        if ids.is_empty() {
+            continue;
+        }
+        let Ok(inflated) = rf.inflated_partition(&stream) else {
+            continue;
+        };
+        let bytes = inflated.bytes();
+        let headers = prb::solid_headers_for(bytes, &ids);
+        for id in ids {
+            let Some(&element) = rooms.get(&id) else {
+                continue;
+            };
+            let Some([header]) = headers.get(&id).map(Vec::as_slice) else {
+                continue;
+            };
+            // The direct 64-bit id + tag layout alone was measured.
+            if bytes.get(*header + 8..*header + 12) != Some(prb::ROOM_SOLID_TAG.as_slice()) {
+                continue;
+            }
+            let IfcEntity::BuildingElement {
+                ifc_type,
+                property_set: Some(set),
+                location_feet: Some(at),
+                rotation_radians,
+                extrusion: Some(body),
+                representation_map_index: None,
+                ..
+            } = &model.entities[element]
+            else {
+                continue;
+            };
+            let mut id_properties = set.properties.iter().filter(|p| p.name == "ElementId");
+            if ifc_type != "IFCSPACE"
+                || text_property(set, "SpaceKind") != Some("room")
+                || text_property(set, "RevitClass") != Some("RoomElem")
+                || text_property(set, "SourceStream") != Some(stream.as_str())
+                || !matches!(id_properties.next().map(|p|&p.value), Some(PropertyValue::Integer(v)) if u64::try_from(*v).ok()==Some(id))
+                || id_properties.next().is_some()
+                || !matches!(
+                    text_property(set, "SpaceOutlineSource"),
+                    Some(
+                        "record_box"
+                            | "stored_solid"
+                            | "stored_solid_faces"
+                            | "stored_solid_approximate"
+                            | "stored_solid_edges"
+                    )
+                )
+                || rotation_radians.unwrap_or(0.).abs() > 1e-10
+                || model.body_pieces.contains_key(&element)
+                || opened.contains(&element)
+                || ![body.width_feet, body.depth_feet, body.height_feet]
+                    .into_iter()
+                    .all(positive)
+                || !at.iter().all(|v| v.is_finite())
+            {
+                continue;
+            }
+            let bbox = [
+                at[0] - body.width_feet / 2.,
+                at[1] - body.depth_feet / 2.,
+                at[2],
+                at[0] + body.width_feet / 2.,
+                at[1] + body.depth_feet / 2.,
+                at[2] + body.height_feet,
+            ];
+            let Some(native) = prb::solid_topology_shifted_planar(bytes, *header) else {
+                continue;
+            };
+            let Some(m) = measure(&native) else {
+                continue;
+            };
+            // The actual record envelope is an independent ownership and
+            // placement corroboration, never the source of the quantity.
+            // A room's retained ceiling may stop below its unbounded height.
+            let tol = 0.0025;
+            if [0, 1, 2, 3, 4]
+                .into_iter()
+                .any(|i| (m.bbox[i] - bbox[i]).abs() > tol)
+                || m.bbox[5] > bbox[5] + tol
+                || !positive(m.bbox[5] - m.bbox[2])
+                || m.bound > 1e-4 * m.volume
+            {
+                continue;
+            }
+            out.push(Proposal {
+                element,
+                qto_set: SPACE,
+                field: "NetVolume",
+                value: m.volume * FT * FT * FT,
+                unit: "m3",
+                method: "revit_2024_native_room_shifted_planar_closed_topology_volume",
+            });
+        }
+    }
+    out
+}
+
 pub(super) fn propose(rf: &mut RevitFile, model: &IfcModel) -> Vec<Proposal> {
     let version = model.global_ids.revit_version.unwrap_or(0);
     // RE-294 and RE-296 were measured on these releases. Restrict recovery
@@ -818,6 +944,7 @@ pub(super) fn propose(rf: &mut RevitFile, model: &IfcModel) -> Vec<Proposal> {
         max_graph_objects: 1_000_000,
         ..Options::default()
     };
+    let mut raw_streams = BTreeMap::<String, BTreeSet<u64>>::new();
     if let Ok(scene) = extract_at_detail(rf, &options, 3) {
         let mut counts = BTreeMap::<u64, usize>::new();
         for native in &scene.elements {
@@ -825,15 +952,25 @@ pub(super) fn propose(rf: &mut RevitFile, model: &IfcModel) -> Vec<Proposal> {
         }
         for native in &scene.elements {
             let id = native.identity.element_id;
-            if native.id != id
-                || counts.get(&id) != Some(&1)
-                || native.status != "decoded_saved_graphics"
-            {
+            if native.id != id || counts.get(&id) != Some(&1) {
                 continue;
             }
             let Some(&element) = rooms.get(&id) else {
                 continue;
             };
+            if version == 2024 {
+                if let Some(stream) = native
+                    .source
+                    .get("stream")
+                    .and_then(|v| v.as_str())
+                    .filter(|s| !s.is_empty())
+                {
+                    raw_streams.entry(stream.to_owned()).or_default().insert(id);
+                }
+            }
+            if native.status != "decoded_saved_graphics" {
+                continue;
+            }
             let Some(volume) = one_connected_volume(&native.meshes) else {
                 continue;
             };
@@ -848,6 +985,8 @@ pub(super) fn propose(rf: &mut RevitFile, model: &IfcModel) -> Vec<Proposal> {
         }
     }
     let extra = saved_space_body_proposals(model, &out);
+    out.extend(extra);
+    let extra = shifted_room_proposals(rf, model, raw_streams, &rooms, &out);
     out.extend(extra);
     out
 }

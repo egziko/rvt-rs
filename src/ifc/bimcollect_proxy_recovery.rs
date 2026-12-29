@@ -1,4 +1,4 @@
-//! Revit 2024/25 proxy faces: when the existing native saved-mesh pass
+//! Revit 2024/25/27 proxy faces: when the existing native saved-mesh pass
 //! established that every actual face is planar and wrote a NetVolume from
 //! the closed mesh, independently measure the same solid's surface. This is
 //! not a box-area estimate and does not synthesize surfaces for proxy meshes
@@ -16,7 +16,7 @@ const FT: f64 = 0.3048;
 const QTO: &str = "Qto_BuildingElementProxyQuantities";
 
 pub(super) fn propose(model: &IfcModel) -> Vec<Proposal> {
-    if !matches!(model.global_ids.revit_version, Some(2024 | 2025)) {
+    if !matches!(model.global_ids.revit_version, Some(2024 | 2025 | 2027)) {
         return Vec::new();
     }
     let mut sets = BTreeMap::<usize, Vec<&PropertySet>>::new();

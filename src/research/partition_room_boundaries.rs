@@ -1329,6 +1329,59 @@ fn face_record_index(buf: &[u8], at: usize) -> Option<(u32, bool)> {
 /// the element that follows it out: their indices start again from
 /// [`FIRST_FACE_INDEX`].
 pub fn solid_topology(buf: &[u8], header: usize) -> Option<SolidTopology> {
+    solid_topology_impl(buf, header, false)
+}
+
+/// Opt-in quantity-only decoding of the measured Revit 2024 shifted planar
+/// face layout. The ordinary room-outline path intentionally stays unchanged.
+/// At least one newly readable shifted face must exist.
+pub(crate) fn solid_topology_shifted_planar(buf: &[u8], header: usize) -> Option<SolidTopology> {
+    solid_topology_impl(buf, header, true)
+}
+
+fn shifted_planar_face_at(buf: &[u8], at: usize) -> Option<RoomFace> {
+    let end = at.checked_add(176)?;
+    let b = buf.get(at..end)?;
+    if b[..4] != FACE_TAG
+        || le_bytes::u32_at(b, 4)? == 0
+        || le_bytes::u16_at(b, 8)? != UNREAD_FACE_MARK
+        || b[87] != 1
+        || b[160..172] != [0xff; 12]
+    {
+        return None;
+    }
+    let uv_box = read_f64s(b, 22)?;
+    let origin = read_f64s(b, 88)?;
+    let u = read_f64s(b, 112)?;
+    let v = read_f64s(b, 136)?;
+    let face = RoomFace {
+        uv_box,
+        origin,
+        u,
+        v,
+        cylinder: None,
+    };
+    valid_quantity_plane(&face).then_some(face)
+}
+
+fn valid_quantity_plane(face: &RoomFace) -> bool {
+    let dot = |a: [f64; 3], b: [f64; 3]| a.iter().zip(b).map(|(x, y)| x * y).sum::<f64>();
+    face.cylinder.is_none()
+        && face
+            .origin
+            .iter()
+            .chain(&face.uv_box)
+            .chain(&face.u)
+            .chain(&face.v)
+            .all(|v| v.is_finite() && v.abs() < 1e8)
+        && face.uv_box[0] < face.uv_box[2]
+        && face.uv_box[1] < face.uv_box[3]
+        && (dot(face.u, face.u) - 1.0).abs() < UNIT_EPS
+        && (dot(face.v, face.v) - 1.0).abs() < UNIT_EPS
+        && dot(face.u, face.v).abs() < UNIT_EPS
+}
+
+fn solid_topology_impl(buf: &[u8], header: usize, shifted_planar: bool) -> Option<SolidTopology> {
     let start = solid_start(buf, header)?;
     let (count, list_end) = solid_list(buf, start)?;
     let window_end = buf.len().min(start.checked_add(SOLID_RECORDS_WINDOW)?);
@@ -1336,6 +1389,7 @@ pub fn solid_topology(buf: &[u8], header: usize) -> Option<SolidTopology> {
     let last = FIRST_FACE_INDEX.checked_add(u32::try_from(count).ok()?)?;
     let mut faces: BTreeMap<u32, Option<RoomFace>> = BTreeMap::new();
     let mut first_face = None;
+    let mut shifted_count = 0;
     for offset in memchr::memmem::find_iter(region, &FACE_TAG) {
         let at = list_end + offset;
         let Some((index, readable)) = face_record_index(buf, at) else {
@@ -1345,12 +1399,27 @@ pub fn solid_topology(buf: &[u8], header: usize) -> Option<SolidTopology> {
         if !(FIRST_FACE_INDEX..last).contains(&index) || faces.contains_key(&index) {
             break;
         }
-        faces.insert(index, if readable { face_at(buf, at) } else { None });
+        let face = if readable {
+            let face = face_at(buf, at);
+            if shifted_planar
+                && (buf.get(at + FACE_LEN..at + FACE_LEN + 12) != Some(&[0xff; 12][..])
+                    || !face.as_ref().is_some_and(valid_quantity_plane))
+            {
+                return None;
+            }
+            face
+        } else if shifted_planar {
+            shifted_count += 1;
+            Some(shifted_planar_face_at(buf, at)?)
+        } else {
+            None
+        };
+        faces.insert(index, face);
         if faces.len() == count {
             break;
         }
     }
-    if faces.len() != count {
+    if faces.len() != count || shifted_planar && shifted_count == 0 {
         return None;
     }
     let first_face = first_face?;
@@ -1615,4 +1684,41 @@ pub fn edge_outline_of_solids_at(
         }
     }
     found.map(|profile| (profile, used))
+}
+
+#[cfg(test)]
+mod shifted_room_face_tests {
+    use super::*;
+    #[test]
+    fn shifted_planar_layout_is_opt_in_only_and_requires_exact_trailer() {
+        let mut b = vec![0; 12 + 12 + 6 + 113 + 176];
+        b[8..12].copy_from_slice(&ROOM_SOLID_TAG);
+        b[12..16].copy_from_slice(&SOLID_LIST_TAG);
+        b[16..20].copy_from_slice(&1u32.to_le_bytes());
+        b[20..24].copy_from_slice(&4u32.to_le_bytes());
+        let at = 30;
+        b[at..at + 4].copy_from_slice(&EDGE_TAG);
+        b[at + 4..at + 8].copy_from_slice(&4u32.to_le_bytes());
+        b[at + 8..at + 12].copy_from_slice(&4u32.to_le_bytes());
+        let at = 30 + 113;
+        b[at..at + 4].copy_from_slice(&FACE_TAG);
+        b[at + 4..at + 8].copy_from_slice(&1u32.to_le_bytes());
+        b[at + 8..at + 10].copy_from_slice(&UNREAD_FACE_MARK.to_le_bytes());
+        b[at + 10..at + 12].copy_from_slice(&4u16.to_le_bytes());
+        let mut vals = |off: usize, v: &[f64]| {
+            for (i, f) in v.iter().enumerate() {
+                b[at + off + i * 8..at + off + i * 8 + 8].copy_from_slice(&f.to_le_bytes())
+            }
+        };
+        vals(22, &[0., 0., 1., 1.]);
+        vals(88, &[0., 0., 0.]);
+        vals(112, &[1., 0., 0.]);
+        vals(136, &[0., 1., 0.]);
+        b[at + 87] = 1;
+        b[at + 160..at + 172].fill(0xff);
+        assert!(solid_topology(&b, 0).unwrap().faces[&4].is_none());
+        assert!(solid_topology_shifted_planar(&b, 0).unwrap().faces[&4].is_some());
+        b[at + 170] = 0;
+        assert!(solid_topology_shifted_planar(&b, 0).is_none());
+    }
 }
