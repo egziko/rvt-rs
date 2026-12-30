@@ -331,3 +331,30 @@ the test VPS approval/rollback boundary and existing export units.
   shapes. Keep reference-dependent geometry and quantity accuracy separate.
 
 [M16 results](benchmark-results/M16-RESULTS.md).
+
+### M17 — actual MEP fallback review and native interfaces
+
+- [x] Inventory 4,856 emitted MEP occurrences across seven public models:
+  87 true independent record boxes, 12 model-local native type groups.
+- [x] Explicit pinned 2024 mixed WC lab: two existing box approximations
+  replaced by 976 source-authored triangles each; two native placements,
+  all 12,664 Qto associations and every unrelated representation preserved,
+  takeoff/colors exact. Review only, not a closed surface or default feature.
+- [x] Native topology/source-edge witness: 505 raw pointer-span identities,
+  30 reciprocal analytic edge identities per WC; 42 of 78 boundary chains
+  differ, so prioritize native shared stations over welding.
+- [x] Both actual Autodesk urinal fallbacks: 52 source faces and 124 exact
+  reciprocal edges/860 placed triangles each. Plane/cylinder junction
+  evidence strengthened; no whole-reference validation or gate widening.
+- [x] Cross-release RE1 diagnostic and independent native connector pose:
+  410 exact matched IFC connector identities, 224 independent source
+  frames in both exports and 199 reciprocal exported links.
+- [ ] Next: 15 Hermite-only sink occurrences across two types, with exact
+  source and same-save Office reference. Preserve original trim stations
+  and distinguish 41 mixed Hermite/trim failures.
+- [ ] Next: analytic source-edge subdivision parity on the two WC
+  placements, and native-authored open facet leaf limitations. No generic
+  tolerance relaxation, speculative closed-body quantities or default
+  production promotion before independent acceptance.
+
+[M17 results](benchmark-results/M17-RESULTS.md).

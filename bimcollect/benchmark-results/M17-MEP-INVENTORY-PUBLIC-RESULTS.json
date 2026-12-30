@@ -1,0 +1,1275 @@
+{
+ "actual_box_fallback_candidates": 87,
+ "all_28_artifact_hashes_match_m15": true,
+ "audit_sha256": "ef4f9f735743e4549b9d14f852a80f9ac3055d16864a8f1b94719e4609f9b44b",
+ "base_commit": "f4a106893a2c74675d162d85bc02b34bd9fcd88f",
+ "classifications": {
+  "assembly_claim_unverified": 0,
+  "assembly_parts_drawn": 0,
+  "box_assembly_unverified": 0,
+  "box_partial_profile": 0,
+  "box_profile_unverified": 0,
+  "explicit_ifc_box_body": 0,
+  "invalid_or_empty_body": 0,
+  "missing_body": 0,
+  "record_box_body": 87,
+  "review_only_shape": 0,
+  "source_declared_shape": 4769,
+  "unclassified_body_source": 0
+ },
+ "default_binary_sha256": "d377ceef1a41bd0bfb55620f0049e8b05903db62c21bc1faed24df23ddaf28b9",
+ "fallback_by_ifc_class": {
+  "IfcBuildingElementProxy": 2,
+  "IfcFlowTerminal": 2,
+  "IfcSanitaryTerminal": 83
+ },
+ "fallback_by_source_refusal": {
+  "collapsed ruled profile outside the measured duct fittings": 2,
+  "partial: a trim loop does not close in the surface's parameters; a trim loop is open or crosses itself; disconnected parametric trim in model coordinates; unsupported surface HermiteSurf": 5,
+  "partial: a trim loop does not close in the surface's parameters; disconnected UV boundary; disconnected parametric trim in model coordinates; unsupported surface HermiteSurf": 15,
+  "partial: a trim loop is open or crosses itself; unsupported surface HermiteSurf": 21,
+  "partial: malformed ruled-surface edge is connected to face ####": 19,
+  "partial: malformed ruled-surface edge is connected to face ###; malformed ruled-surface edge is connected to face ####; unsupported parametric profile curve GNurbSpline": 1,
+  "partial: unsupported faceted topology": 2,
+  "partial: unsupported parametric profile curve GNurbSpline": 7,
+  "partial: unsupported surface HermiteSurf": 15
+ },
+ "fallback_model_local_native_type_groups": 12,
+ "fallback_rows_with_exact_native_type_id": 87,
+ "fallback_rows_with_usable_unique_instance_identity": 87,
+ "ifc_modified": false,
+ "ifcopenshell_version": "0.9.0.post1",
+ "limitations": [
+  "Native type grouping is by exact emitted Other.Type Id within each model, not an independent raw-RVT type graph witness.",
+  "Distinct type groups must not be merged across different source RVTs. Public labels and counts only, no raw native type IDs or per-occurrence geometry.",
+  "Output denominator is emitted MEP occurrences, not all native MEP records.",
+  "RE1 mechanical/plumbing source-declared shapes are candidate good controls, not native accuracy-certified bodies.",
+  "An independent native IFC source comparison and source geometry proof are separate tasks."
+ ],
+ "mode": "read_only_emitted_mep_inventory",
+ "public_model_count": 7,
+ "public_models": {
+  "architecture": {
+   "actual_box_fallback_candidates": 0,
+   "aggregate_relation_errors": {},
+   "all_four_artifact_sha256_match_m15": true,
+   "artifact_sha256": {
+    "colors.json": "846fe68d91bbbb8b2a385b59ab3d02e9abeae9941b4d119f677aec8e2bd39cbc",
+    "diagnostics.json": "f718f0142b1b78e6dcb9482d8e7776c9b2d1809ea9fe60ec39b380cc7ee5ee77",
+    "model.ifc": "b522c618dbb77dad94890aa206736a8587fd624a91b1ade82801aeaa85afcf00",
+    "takeoff.json": "b957942ec226aac61b98e60229a176e933665baf804be0696f29bad4f3743908"
+   },
+   "body_leaf_type_occurrences": {
+    "IfcTriangulatedFaceSet": 7
+   },
+   "body_source_observations": {
+    "saved_graphics_mesh": 7
+   },
+   "by_ifc_class": {
+    "IfcFlowTerminal": {
+     "source_declared_shape": 7
+    }
+   },
+   "by_native_category": {
+    "Plumbing Fixtures": {
+     "source_declared_shape": 7
+    }
+   },
+   "by_saved_mesh_refusal": {},
+   "by_scope_basis_nonexclusive": {
+    "exact_native_category": {
+     "source_declared_shape": 7
+    },
+    "ifc_distribution_element": {
+     "source_declared_shape": 7
+    }
+   },
+   "classifications": {
+    "assembly_claim_unverified": 0,
+    "assembly_parts_drawn": 0,
+    "box_assembly_unverified": 0,
+    "box_partial_profile": 0,
+    "box_profile_unverified": 0,
+    "explicit_ifc_box_body": 0,
+    "invalid_or_empty_body": 0,
+    "missing_body": 0,
+    "record_box_body": 0,
+    "review_only_shape": 0,
+    "source_declared_shape": 7,
+    "unclassified_body_source": 0
+   },
+   "diagnostic_export_decision_log_bounded": {
+    "cap_per_reason": 5000,
+    "dropped": 0,
+    "recorded_entries": 6
+   },
+   "errors": {},
+   "fallback_model_local_native_type_id_groups": 0,
+   "fallback_native_type_groups_multiple_class_or_label_groups": 0,
+   "fallback_rows_with_exact_native_type_id": 0,
+   "fallback_rows_with_usable_unique_instance_identity": 0,
+   "fallback_unique_named_family_type_class_groups": 0,
+   "limitations": [
+    "No IFC geometry, RVT data, source facet, native port location or quantity is changed or certified.",
+    "Source-declared geometry is not proof of complete, connected, reference-accurate geometry.",
+    "Bounding rectangle sweeps alone do not prove fallback; only explicit source/profile/refusal or IfcBoundingBox in Body does.",
+    "An assembly claim with a represented descendant is separated from independent shape candidates; this does not prove all parts are represented.",
+    "IfcDistributionPort, spaces, type objects, native omitted elements and unclassified proxies are outside scope.",
+    "Takeoff does not contain every IFC class; absence of a row is not proof of missing geometry.",
+    "Diagnostic export decisions are bounded samples, joined only by unique occurrence Tag and exact IFC class; absence is not evidence of no refusal.",
+    "Type grouping uses the unique positive decimal Other.Type Id property within this IFC, not a guessed family-name match."
+   ],
+   "other_observations": {
+    "body_representation_present": 7,
+    "takeoff_row_absent_or_unmatched": 7
+   },
+   "public_model_local_type_groups": [],
+   "representation_routes": {
+    "direct_leaf_occurrences": 7
+   },
+   "saved_mesh_refusal_observations": {},
+   "schema": "IFC4",
+   "schema_version": 1,
+   "scope": "emitted IfcElement occurrences; IFC distribution class, exact native MEP category/class, or explicit MEP-parts container",
+   "selected_occurrences": 7,
+   "source_declared_shape_occurrences": 7,
+   "source_public_rvt": {
+    "bytes": 6627328,
+    "name": "RE1-Architecture.rvt",
+    "sha256": "4a78bdd68e7f4dd7806060db07c222da9a810e20b3f303c17a443294b91c8ce4",
+    "source": "https://github.com/Drshelden/IFC-ECS/tree/9e8b37175a0fba1397f7011aeee917fe52de7623/data/RE1"
+   },
+   "source_shape_accuracy_proven": false,
+   "status": "pass",
+   "swept_profile_type_occurrences": {},
+   "warnings": {}
+  },
+  "autodesk": {
+   "actual_box_fallback_candidates": 2,
+   "aggregate_relation_errors": {},
+   "all_four_artifact_sha256_match_m15": true,
+   "artifact_sha256": {
+    "colors.json": "8c16b2e35ac18f9161cb42648d40945a68f6666ad648efaa895a4be1e9d21f35",
+    "diagnostics.json": "c63462e96e3f2b0018d4c645cc4ec4b59a9e0532195484fa1dc98ba137676919",
+    "model.ifc": "c04015106fea368a2f434d4ee6c7b6af0f16dd4183e182dd369af3e2586eaeac",
+    "takeoff.json": "66a19d2d6727106d8a6c93f28958aedbd30b0bd00590886bff95065e97aca2a2"
+   },
+   "body_leaf_type_occurrences": {
+    "IfcExtrudedAreaSolid": 1217,
+    "IfcTriangulatedFaceSet": 2914
+   },
+   "body_source_observations": {
+    "native_duct_line": 724,
+    "partition_element_record_bbox": 2,
+    "partition_pipe_axis": 491,
+    "saved_graphics_mesh": 2914
+   },
+   "by_ifc_class": {
+    "IfcAirTerminal": {
+     "source_declared_shape": 309
+    },
+    "IfcBuildingElementProxy": {
+     "source_declared_shape": 563
+    },
+    "IfcCableCarrierFitting": {
+     "source_declared_shape": 14
+    },
+    "IfcCableCarrierSegment": {
+     "source_declared_shape": 20
+    },
+    "IfcDuctFitting": {
+     "source_declared_shape": 935
+    },
+    "IfcDuctSegment": {
+     "source_declared_shape": 837
+    },
+    "IfcFireSuppressionTerminal": {
+     "source_declared_shape": 6
+    },
+    "IfcFlowTerminal": {
+     "record_box_body": 2,
+     "source_declared_shape": 9
+    },
+    "IfcLightFixture": {
+     "source_declared_shape": 410
+    },
+    "IfcPipeFitting": {
+     "source_declared_shape": 535
+    },
+    "IfcPipeSegment": {
+     "source_declared_shape": 491
+    }
+   },
+   "by_native_category": {
+    "Air Terminals": {
+     "source_declared_shape": 309
+    },
+    "Conduit Fittings": {
+     "source_declared_shape": 14
+    },
+    "Conduits": {
+     "source_declared_shape": 20
+    },
+    "Duct Fittings": {
+     "source_declared_shape": 935
+    },
+    "Ducts": {
+     "source_declared_shape": 724
+    },
+    "Electrical Equipment": {
+     "source_declared_shape": 29
+    },
+    "Electrical Fixtures": {
+     "source_declared_shape": 424
+    },
+    "Flex Ducts": {
+     "source_declared_shape": 113
+    },
+    "Lighting Devices": {
+     "source_declared_shape": 63
+    },
+    "Lighting Fixtures": {
+     "source_declared_shape": 410
+    },
+    "Mechanical Equipment": {
+     "source_declared_shape": 47
+    },
+    "Pipe Fittings": {
+     "source_declared_shape": 535
+    },
+    "Pipes": {
+     "source_declared_shape": 491
+    },
+    "Plumbing Fixtures": {
+     "record_box_body": 2,
+     "source_declared_shape": 9
+    },
+    "Sprinklers": {
+     "source_declared_shape": 6
+    }
+   },
+   "by_saved_mesh_refusal": {
+    "collapsed ruled profile outside the measured duct fittings": {
+     "record_box_body": 2
+    }
+   },
+   "by_scope_basis_nonexclusive": {
+    "exact_native_category": {
+     "record_box_body": 2,
+     "source_declared_shape": 4129
+    },
+    "ifc_distribution_element": {
+     "record_box_body": 2,
+     "source_declared_shape": 3566
+    }
+   },
+   "classifications": {
+    "assembly_claim_unverified": 0,
+    "assembly_parts_drawn": 0,
+    "box_assembly_unverified": 0,
+    "box_partial_profile": 0,
+    "box_profile_unverified": 0,
+    "explicit_ifc_box_body": 0,
+    "invalid_or_empty_body": 0,
+    "missing_body": 0,
+    "record_box_body": 2,
+    "review_only_shape": 0,
+    "source_declared_shape": 4129,
+    "unclassified_body_source": 0
+   },
+   "diagnostic_export_decision_log_bounded": {
+    "cap_per_reason": 5000,
+    "dropped": 2063,
+    "recorded_entries": 1155
+   },
+   "errors": {},
+   "fallback_model_local_native_type_id_groups": 1,
+   "fallback_native_type_groups_multiple_class_or_label_groups": 0,
+   "fallback_rows_with_exact_native_type_id": 2,
+   "fallback_rows_with_usable_unique_instance_identity": 2,
+   "fallback_unique_named_family_type_class_groups": 1,
+   "limitations": [
+    "No IFC geometry, RVT data, source facet, native port location or quantity is changed or certified.",
+    "Source-declared geometry is not proof of complete, connected, reference-accurate geometry.",
+    "Bounding rectangle sweeps alone do not prove fallback; only explicit source/profile/refusal or IfcBoundingBox in Body does.",
+    "An assembly claim with a represented descendant is separated from independent shape candidates; this does not prove all parts are represented.",
+    "IfcDistributionPort, spaces, type objects, native omitted elements and unclassified proxies are outside scope.",
+    "Takeoff does not contain every IFC class; absence of a row is not proof of missing geometry.",
+    "Diagnostic export decisions are bounded samples, joined only by unique occurrence Tag and exact IFC class; absence is not evidence of no refusal.",
+    "Type grouping uses the unique positive decimal Other.Type Id property within this IFC, not a guessed family-name match."
+   ],
+   "other_observations": {
+    "body_representation_present": 4131,
+    "diagnostic_body_decision_rows": 4,
+    "diagnostic_body_decisions_matched_tag_class": 2,
+    "takeoff_row_absent_or_unmatched": 2240,
+    "takeoff_rows_matched_guid": 1891
+   },
+   "public_model_local_type_groups": [
+    {
+     "all_instance_identities_usable": true,
+     "ifc_class": "IfcFlowTerminal",
+     "occurrences": 2,
+     "public_family_label": "M_Urinal - Wall Hung",
+     "public_type_label": "20 mm Flush Valve",
+     "source_refusals": {
+      "collapsed ruled profile outside the measured duct fittings": 2
+     }
+    }
+   ],
+   "representation_routes": {
+    "direct_leaf_occurrences": 1854,
+    "mapped_item_occurrences": 2277,
+    "mapped_leaf_occurrences": 2277
+   },
+   "saved_mesh_refusal_observations": {
+    "collapsed ruled profile outside the measured duct fittings": 2
+   },
+   "schema": "IFC4",
+   "schema_version": 1,
+   "scope": "emitted IfcElement occurrences; IFC distribution class, exact native MEP category/class, or explicit MEP-parts container",
+   "selected_occurrences": 4131,
+   "source_declared_shape_occurrences": 4129,
+   "source_public_rvt": {
+    "bytes": 30797824,
+    "name": "rmebasicsampleproject.rvt",
+    "sha256": "5b2331579140cc621d23b5642d24b2b7bbb6727e26610156962909d725e44e6a",
+    "source": "https://revit.downloads.autodesk.com/download/2023RVT_RTM/Docs/InProd/rmebasicsampleproject.rvt"
+   },
+   "source_shape_accuracy_proven": false,
+   "status": "pass",
+   "swept_profile_type_occurrences": {
+    "IfcCircleProfileDef": 500,
+    "IfcRectangleProfileDef": 717
+   },
+   "warnings": {}
+  },
+  "electrical": {
+   "actual_box_fallback_candidates": 2,
+   "aggregate_relation_errors": {},
+   "all_four_artifact_sha256_match_m15": true,
+   "artifact_sha256": {
+    "colors.json": "490ddaaba45ba784b673ca170f2b7081fa2258ff59816838f980b30b505764df",
+    "diagnostics.json": "3679d75c8227db079d14cdb55a708f5e46ee632eba5e60f5a2c9a443cfa8ad7e",
+    "model.ifc": "e863861e1ed77159f56c31f3282d35bff3499bf5ac56132f2171c832dff25d50",
+    "takeoff.json": "819f483a71fbfab10658a54e9fe47d59e11f27522b13eaf52c291a5e9f6319cd"
+   },
+   "body_leaf_type_occurrences": {
+    "IfcExtrudedAreaSolid": 2,
+    "IfcTriangulatedFaceSet": 47
+   },
+   "body_source_observations": {
+    "partition_element_record_bbox": 2,
+    "saved_graphics_mesh": 47
+   },
+   "by_ifc_class": {
+    "IfcAlarm": {
+     "source_declared_shape": 5
+    },
+    "IfcBuildingElementProxy": {
+     "record_box_body": 2,
+     "source_declared_shape": 28
+    },
+    "IfcElectricAppliance": {
+     "source_declared_shape": 2
+    },
+    "IfcLightFixture": {
+     "source_declared_shape": 12
+    }
+   },
+   "by_native_category": {
+    "Electrical Equipment": {
+     "record_box_body": 2,
+     "source_declared_shape": 1
+    },
+    "Electrical Fixtures": {
+     "source_declared_shape": 15
+    },
+    "Lighting Devices": {
+     "source_declared_shape": 12
+    },
+    "Lighting Fixtures": {
+     "source_declared_shape": 12
+    },
+    "unknown_or_other_category": {
+     "source_declared_shape": 7
+    }
+   },
+   "by_saved_mesh_refusal": {
+    "partial: malformed ruled-surface edge is connected to face ###; malformed ruled-surface edge is connected to face ####; unsupported parametric profile curve GNurbSpline": {
+     "record_box_body": 1
+    },
+    "partial: unsupported parametric profile curve GNurbSpline": {
+     "record_box_body": 1
+    }
+   },
+   "by_scope_basis_nonexclusive": {
+    "exact_native_category": {
+     "record_box_body": 2,
+     "source_declared_shape": 40
+    },
+    "ifc_distribution_element": {
+     "source_declared_shape": 19
+    }
+   },
+   "classifications": {
+    "assembly_claim_unverified": 0,
+    "assembly_parts_drawn": 0,
+    "box_assembly_unverified": 0,
+    "box_partial_profile": 0,
+    "box_profile_unverified": 0,
+    "explicit_ifc_box_body": 0,
+    "invalid_or_empty_body": 0,
+    "missing_body": 0,
+    "record_box_body": 2,
+    "review_only_shape": 0,
+    "source_declared_shape": 47,
+    "unclassified_body_source": 0
+   },
+   "diagnostic_export_decision_log_bounded": {
+    "cap_per_reason": 5000,
+    "dropped": 0,
+    "recorded_entries": 45
+   },
+   "errors": {},
+   "fallback_model_local_native_type_id_groups": 2,
+   "fallback_native_type_groups_multiple_class_or_label_groups": 0,
+   "fallback_rows_with_exact_native_type_id": 2,
+   "fallback_rows_with_usable_unique_instance_identity": 2,
+   "fallback_unique_named_family_type_class_groups": 2,
+   "limitations": [
+    "No IFC geometry, RVT data, source facet, native port location or quantity is changed or certified.",
+    "Source-declared geometry is not proof of complete, connected, reference-accurate geometry.",
+    "Bounding rectangle sweeps alone do not prove fallback; only explicit source/profile/refusal or IfcBoundingBox in Body does.",
+    "An assembly claim with a represented descendant is separated from independent shape candidates; this does not prove all parts are represented.",
+    "IfcDistributionPort, spaces, type objects, native omitted elements and unclassified proxies are outside scope.",
+    "Takeoff does not contain every IFC class; absence of a row is not proof of missing geometry.",
+    "Diagnostic export decisions are bounded samples, joined only by unique occurrence Tag and exact IFC class; absence is not evidence of no refusal.",
+    "Type grouping uses the unique positive decimal Other.Type Id property within this IFC, not a guessed family-name match."
+   ],
+   "other_observations": {
+    "body_representation_present": 49,
+    "diagnostic_body_decision_rows": 4,
+    "diagnostic_body_decisions_matched_tag_class": 2,
+    "takeoff_row_absent_or_unmatched": 19,
+    "takeoff_rows_matched_guid": 30
+   },
+   "public_model_local_type_groups": [
+    {
+     "all_instance_identities_usable": true,
+     "ifc_class": "IfcBuildingElementProxy",
+     "occurrences": 1,
+     "public_family_label": "260900-BAS",
+     "public_type_label": "Default",
+     "source_refusals": {
+      "partial: malformed ruled-surface edge is connected to face ###; malformed ruled-surface edge is connected to face ####; unsupported parametric profile curve GNurbSpline": 1
+     }
+    },
+    {
+     "all_instance_identities_usable": true,
+     "ifc_class": "IfcBuildingElementProxy",
+     "occurrences": 1,
+     "public_family_label": "284621-FirePanel",
+     "public_type_label": "Default",
+     "source_refusals": {
+      "partial: unsupported parametric profile curve GNurbSpline": 1
+     }
+    }
+   ],
+   "representation_routes": {
+    "direct_leaf_occurrences": 13,
+    "mapped_item_occurrences": 36,
+    "mapped_leaf_occurrences": 36
+   },
+   "saved_mesh_refusal_observations": {
+    "partial: malformed ruled-surface edge is connected to face ###; malformed ruled-surface edge is connected to face ####; unsupported parametric profile curve GNurbSpline": 1,
+    "partial: unsupported parametric profile curve GNurbSpline": 1
+   },
+   "schema": "IFC4",
+   "schema_version": 1,
+   "scope": "emitted IfcElement occurrences; IFC distribution class, exact native MEP category/class, or explicit MEP-parts container",
+   "selected_occurrences": 49,
+   "source_declared_shape_occurrences": 47,
+   "source_public_rvt": {
+    "bytes": 13438976,
+    "name": "RE1-Electrical.rvt",
+    "sha256": "9875e765c9f47893808c47b845a8379b8777b92510e3e0284f763cb457c9630b",
+    "source": "https://github.com/Drshelden/IFC-ECS/tree/9e8b37175a0fba1397f7011aeee917fe52de7623/data/RE1"
+   },
+   "source_shape_accuracy_proven": false,
+   "status": "pass",
+   "swept_profile_type_occurrences": {
+    "IfcRectangleProfileDef": 2
+   },
+   "warnings": {}
+  },
+  "housing": {
+   "actual_box_fallback_candidates": 29,
+   "aggregate_relation_errors": {},
+   "all_four_artifact_sha256_match_m15": true,
+   "artifact_sha256": {
+    "colors.json": "a64c02a67698c5a8d044c4b2b0d6164f58eae6c4a8590831c21e2c1950850211",
+    "diagnostics.json": "9cc3b90f4b4e1daa7e7ef880e7ad249b5be1bd1800dbecfb2f3894c85a8f4f63",
+    "model.ifc": "886c5ba5dcf4c9c3452e5d23e1e096fbf9fe8518e0596c373f9eee8fb1f262d7",
+    "takeoff.json": "76596f8ed56e7fe659a9a12378500f99107a1d2cc6713f470ac44f4b528f315b"
+   },
+   "body_leaf_type_occurrences": {
+    "IfcExtrudedAreaSolid": 29,
+    "IfcTriangulatedFaceSet": 73
+   },
+   "body_source_observations": {
+    "partition_element_record_bbox": 29,
+    "saved_graphics_mesh": 73
+   },
+   "by_ifc_class": {
+    "IfcElectricAppliance": {
+     "source_declared_shape": 41
+    },
+    "IfcFlowSegment": {
+     "source_declared_shape": 3
+    },
+    "IfcSanitaryTerminal": {
+     "record_box_body": 29,
+     "source_declared_shape": 14
+    },
+    "IfcSolarDevice": {
+     "source_declared_shape": 1
+    },
+    "IfcWasteTerminal": {
+     "source_declared_shape": 14
+    }
+   },
+   "by_native_category": {
+    "Electrical Equipment": {
+     "source_declared_shape": 41
+    },
+    "Plumbing Fixtures": {
+     "record_box_body": 29,
+     "source_declared_shape": 28
+    },
+    "unknown_or_other_category": {
+     "source_declared_shape": 4
+    }
+   },
+   "by_saved_mesh_refusal": {
+    "partial: a trim loop does not close in the surface's parameters; a trim loop is open or crosses itself; disconnected parametric trim in model coordinates; unsupported surface HermiteSurf": {
+     "record_box_body": 5
+    },
+    "partial: a trim loop is open or crosses itself; unsupported surface HermiteSurf": {
+     "record_box_body": 11
+    },
+    "partial: unsupported parametric profile curve GNurbSpline": {
+     "record_box_body": 6
+    },
+    "partial: unsupported surface HermiteSurf": {
+     "record_box_body": 7
+    }
+   },
+   "by_scope_basis_nonexclusive": {
+    "exact_native_category": {
+     "record_box_body": 29,
+     "source_declared_shape": 69
+    },
+    "ifc_distribution_element": {
+     "record_box_body": 29,
+     "source_declared_shape": 73
+    }
+   },
+   "classifications": {
+    "assembly_claim_unverified": 0,
+    "assembly_parts_drawn": 0,
+    "box_assembly_unverified": 0,
+    "box_partial_profile": 0,
+    "box_profile_unverified": 0,
+    "explicit_ifc_box_body": 0,
+    "invalid_or_empty_body": 0,
+    "missing_body": 0,
+    "record_box_body": 29,
+    "review_only_shape": 0,
+    "source_declared_shape": 73,
+    "unclassified_body_source": 0
+   },
+   "diagnostic_export_decision_log_bounded": {
+    "cap_per_reason": 5000,
+    "dropped": 0,
+    "recorded_entries": 321
+   },
+   "errors": {},
+   "fallback_model_local_native_type_id_groups": 4,
+   "fallback_native_type_groups_multiple_class_or_label_groups": 0,
+   "fallback_rows_with_exact_native_type_id": 29,
+   "fallback_rows_with_usable_unique_instance_identity": 29,
+   "fallback_unique_named_family_type_class_groups": 4,
+   "limitations": [
+    "No IFC geometry, RVT data, source facet, native port location or quantity is changed or certified.",
+    "Source-declared geometry is not proof of complete, connected, reference-accurate geometry.",
+    "Bounding rectangle sweeps alone do not prove fallback; only explicit source/profile/refusal or IfcBoundingBox in Body does.",
+    "An assembly claim with a represented descendant is separated from independent shape candidates; this does not prove all parts are represented.",
+    "IfcDistributionPort, spaces, type objects, native omitted elements and unclassified proxies are outside scope.",
+    "Takeoff does not contain every IFC class; absence of a row is not proof of missing geometry.",
+    "Diagnostic export decisions are bounded samples, joined only by unique occurrence Tag and exact IFC class; absence is not evidence of no refusal.",
+    "Type grouping uses the unique positive decimal Other.Type Id property within this IFC, not a guessed family-name match."
+   ],
+   "other_observations": {
+    "body_representation_present": 102,
+    "diagnostic_body_decision_rows": 58,
+    "diagnostic_body_decisions_matched_tag_class": 29,
+    "takeoff_row_absent_or_unmatched": 102
+   },
+   "public_model_local_type_groups": [
+    {
+     "all_instance_identities_usable": true,
+     "ifc_class": "IfcSanitaryTerminal",
+     "occurrences": 11,
+     "public_family_label": "Suihku 1",
+     "public_type_label": "SU-1",
+     "source_refusals": {
+      "partial: a trim loop is open or crosses itself; unsupported surface HermiteSurf": 11
+     }
+    },
+    {
+     "all_instance_identities_usable": true,
+     "ifc_class": "IfcSanitaryTerminal",
+     "occurrences": 7,
+     "public_family_label": "Allas",
+     "public_type_label": "PA-1",
+     "source_refusals": {
+      "partial: unsupported surface HermiteSurf": 7
+     }
+    },
+    {
+     "all_instance_identities_usable": true,
+     "ifc_class": "IfcSanitaryTerminal",
+     "occurrences": 6,
+     "public_family_label": "seinäwc-istuin",
+     "public_type_label": "WC-2",
+     "source_refusals": {
+      "partial: unsupported parametric profile curve GNurbSpline": 6
+     }
+    },
+    {
+     "all_instance_identities_usable": true,
+     "ifc_class": "IfcSanitaryTerminal",
+     "occurrences": 5,
+     "public_family_label": "Allas LE",
+     "public_type_label": "PA-2.LE",
+     "source_refusals": {
+      "partial: a trim loop does not close in the surface's parameters; a trim loop is open or crosses itself; disconnected parametric trim in model coordinates; unsupported surface HermiteSurf": 5
+     }
+    }
+   ],
+   "representation_routes": {
+    "direct_leaf_occurrences": 41,
+    "mapped_item_occurrences": 61,
+    "mapped_leaf_occurrences": 61
+   },
+   "saved_mesh_refusal_observations": {
+    "partial: a trim loop does not close in the surface's parameters; a trim loop is open or crosses itself; disconnected parametric trim in model coordinates; unsupported surface HermiteSurf": 5,
+    "partial: a trim loop is open or crosses itself; unsupported surface HermiteSurf": 11,
+    "partial: unsupported parametric profile curve GNurbSpline": 6,
+    "partial: unsupported surface HermiteSurf": 7
+   },
+   "schema": "IFC4",
+   "schema_version": 1,
+   "scope": "emitted IfcElement occurrences; IFC distribution class, exact native MEP category/class, or explicit MEP-parts container",
+   "selected_occurrences": 102,
+   "source_declared_shape_occurrences": 73,
+   "source_public_rvt": {
+    "bytes": 99500032,
+    "name": "ARK_NordicLCA_Housing_Concrete_As-Built.rvt",
+    "sha256": "b0664857d29f1f1dd854b3170937f0f90b68d97c6c18b18d0ddcdc087d46421c",
+    "source": "research/bim4lca-measure.tsv (pinned BIM4LCA source)"
+   },
+   "source_shape_accuracy_proven": false,
+   "status": "pass",
+   "swept_profile_type_occurrences": {
+    "IfcRectangleProfileDef": 29
+   },
+   "warnings": {}
+  },
+  "mechanical": {
+   "actual_box_fallback_candidates": 0,
+   "aggregate_relation_errors": {},
+   "all_four_artifact_sha256_match_m15": true,
+   "artifact_sha256": {
+    "colors.json": "1429d22f9ee1eb4f0ea769d133566e98a4c42872ecaa78f0636c112c283d2a03",
+    "diagnostics.json": "8f6a06f6d130a0520583aa73712362c4a8b32b21fe74d1f081dcdfd937623c18",
+    "model.ifc": "539df14777ffa07bb958966ca13d69c745cede24161f3a6bee196aee6333113c",
+    "takeoff.json": "fb88c17d0852b7befb91fc002ac5922b838bd05af6c4e497f7808e11f6b23401"
+   },
+   "body_leaf_type_occurrences": {
+    "IfcExtrudedAreaSolid": 31,
+    "IfcTriangulatedFaceSet": 43
+   },
+   "body_source_observations": {
+    "native_duct_line": 25,
+    "partition_pipe_axis": 6,
+    "saved_graphics_mesh": 43
+   },
+   "by_ifc_class": {
+    "IfcAirTerminal": {
+     "source_declared_shape": 7
+    },
+    "IfcBuildingElementProxy": {
+     "source_declared_shape": 1
+    },
+    "IfcDuctFitting": {
+     "source_declared_shape": 32
+    },
+    "IfcDuctSegment": {
+     "source_declared_shape": 25
+    },
+    "IfcPipeFitting": {
+     "source_declared_shape": 3
+    },
+    "IfcPipeSegment": {
+     "source_declared_shape": 6
+    }
+   },
+   "by_native_category": {
+    "Air Terminals": {
+     "source_declared_shape": 7
+    },
+    "Duct Fittings": {
+     "source_declared_shape": 32
+    },
+    "Ducts": {
+     "source_declared_shape": 25
+    },
+    "Mechanical Equipment": {
+     "source_declared_shape": 1
+    },
+    "Pipe Fittings": {
+     "source_declared_shape": 3
+    },
+    "Pipes": {
+     "source_declared_shape": 6
+    }
+   },
+   "by_saved_mesh_refusal": {},
+   "by_scope_basis_nonexclusive": {
+    "exact_native_category": {
+     "source_declared_shape": 74
+    },
+    "ifc_distribution_element": {
+     "source_declared_shape": 73
+    }
+   },
+   "classifications": {
+    "assembly_claim_unverified": 0,
+    "assembly_parts_drawn": 0,
+    "box_assembly_unverified": 0,
+    "box_partial_profile": 0,
+    "box_profile_unverified": 0,
+    "explicit_ifc_box_body": 0,
+    "invalid_or_empty_body": 0,
+    "missing_body": 0,
+    "record_box_body": 0,
+    "review_only_shape": 0,
+    "source_declared_shape": 74,
+    "unclassified_body_source": 0
+   },
+   "diagnostic_export_decision_log_bounded": {
+    "cap_per_reason": 5000,
+    "dropped": 0,
+    "recorded_entries": 26
+   },
+   "errors": {},
+   "fallback_model_local_native_type_id_groups": 0,
+   "fallback_native_type_groups_multiple_class_or_label_groups": 0,
+   "fallback_rows_with_exact_native_type_id": 0,
+   "fallback_rows_with_usable_unique_instance_identity": 0,
+   "fallback_unique_named_family_type_class_groups": 0,
+   "limitations": [
+    "No IFC geometry, RVT data, source facet, native port location or quantity is changed or certified.",
+    "Source-declared geometry is not proof of complete, connected, reference-accurate geometry.",
+    "Bounding rectangle sweeps alone do not prove fallback; only explicit source/profile/refusal or IfcBoundingBox in Body does.",
+    "An assembly claim with a represented descendant is separated from independent shape candidates; this does not prove all parts are represented.",
+    "IfcDistributionPort, spaces, type objects, native omitted elements and unclassified proxies are outside scope.",
+    "Takeoff does not contain every IFC class; absence of a row is not proof of missing geometry.",
+    "Diagnostic export decisions are bounded samples, joined only by unique occurrence Tag and exact IFC class; absence is not evidence of no refusal.",
+    "Type grouping uses the unique positive decimal Other.Type Id property within this IFC, not a guessed family-name match."
+   ],
+   "other_observations": {
+    "body_representation_present": 74,
+    "takeoff_row_absent_or_unmatched": 42,
+    "takeoff_rows_matched_guid": 32
+   },
+   "public_model_local_type_groups": [],
+   "representation_routes": {
+    "direct_leaf_occurrences": 52,
+    "mapped_item_occurrences": 22,
+    "mapped_leaf_occurrences": 22
+   },
+   "saved_mesh_refusal_observations": {},
+   "schema": "IFC4",
+   "schema_version": 1,
+   "scope": "emitted IfcElement occurrences; IFC distribution class, exact native MEP category/class, or explicit MEP-parts container",
+   "selected_occurrences": 74,
+   "source_declared_shape_occurrences": 74,
+   "source_public_rvt": {
+    "bytes": 3379200,
+    "name": "RE1-Mechanical.rvt",
+    "sha256": "d559720177aa0ec435133f804e7c45d60da2deb9d5585bb3d55f4830139c014b",
+    "source": "https://github.com/Drshelden/IFC-ECS/tree/9e8b37175a0fba1397f7011aeee917fe52de7623/data/RE1"
+   },
+   "source_shape_accuracy_proven": false,
+   "status": "pass",
+   "swept_profile_type_occurrences": {
+    "IfcCircleProfileDef": 6,
+    "IfcRectangleProfileDef": 25
+   },
+   "warnings": {}
+  },
+  "office": {
+   "actual_box_fallback_candidates": 54,
+   "aggregate_relation_errors": {},
+   "all_four_artifact_sha256_match_m15": true,
+   "artifact_sha256": {
+    "colors.json": "271546429cabc916973070c0a6760fb98320dd64417223d688803f0832f88f61",
+    "diagnostics.json": "8f81c8ec94d7b5792817d06db05d9113b097ca3cd45f2b216e542bf0d38b24fc",
+    "model.ifc": "f9fcd8e7163ab2932af06fb9aa1626550ed6a0dd49a0829fc0e92ac144e73499",
+    "takeoff.json": "56ae6c03f1e1a17caec71244d0bc1717e4b7b7348b6102fe8500e3639a6a2e18"
+   },
+   "body_leaf_type_occurrences": {
+    "IfcExtrudedAreaSolid": 66,
+    "IfcTriangulatedFaceSet": 304
+   },
+   "body_source_observations": {
+    "partition_element_record_bbox": 54,
+    "partition_pipe_axis": 12,
+    "saved_graphics_mesh": 304
+   },
+   "by_ifc_class": {
+    "IfcAirTerminal": {
+     "source_declared_shape": 1
+    },
+    "IfcElectricAppliance": {
+     "source_declared_shape": 51
+    },
+    "IfcFireSuppressionTerminal": {
+     "source_declared_shape": 40
+    },
+    "IfcFlowTerminal": {
+     "source_declared_shape": 1
+    },
+    "IfcLightFixture": {
+     "source_declared_shape": 43
+    },
+    "IfcPipeSegment": {
+     "source_declared_shape": 12
+    },
+    "IfcSanitaryTerminal": {
+     "record_box_body": 54,
+     "source_declared_shape": 90
+    },
+    "IfcWasteTerminal": {
+     "source_declared_shape": 78
+    }
+   },
+   "by_native_category": {
+    "Electrical Equipment": {
+     "source_declared_shape": 52
+    },
+    "Lighting Fixtures": {
+     "source_declared_shape": 43
+    },
+    "Pipes": {
+     "source_declared_shape": 12
+    },
+    "Plumbing Fixtures": {
+     "record_box_body": 39,
+     "source_declared_shape": 169
+    },
+    "unknown_or_other_category": {
+     "record_box_body": 15,
+     "source_declared_shape": 40
+    }
+   },
+   "by_saved_mesh_refusal": {
+    "partial: a trim loop does not close in the surface's parameters; disconnected UV boundary; disconnected parametric trim in model coordinates; unsupported surface HermiteSurf": {
+     "record_box_body": 15
+    },
+    "partial: a trim loop is open or crosses itself; unsupported surface HermiteSurf": {
+     "record_box_body": 10
+    },
+    "partial: malformed ruled-surface edge is connected to face ####": {
+     "record_box_body": 19
+    },
+    "partial: unsupported faceted topology": {
+     "record_box_body": 2
+    },
+    "partial: unsupported surface HermiteSurf": {
+     "record_box_body": 8
+    }
+   },
+   "by_scope_basis_nonexclusive": {
+    "exact_native_category": {
+     "record_box_body": 39,
+     "source_declared_shape": 276
+    },
+    "ifc_distribution_element": {
+     "record_box_body": 54,
+     "source_declared_shape": 316
+    }
+   },
+   "classifications": {
+    "assembly_claim_unverified": 0,
+    "assembly_parts_drawn": 0,
+    "box_assembly_unverified": 0,
+    "box_partial_profile": 0,
+    "box_profile_unverified": 0,
+    "explicit_ifc_box_body": 0,
+    "invalid_or_empty_body": 0,
+    "missing_body": 0,
+    "record_box_body": 54,
+    "review_only_shape": 0,
+    "source_declared_shape": 316,
+    "unclassified_body_source": 0
+   },
+   "diagnostic_export_decision_log_bounded": {
+    "cap_per_reason": 5000,
+    "dropped": 0,
+    "recorded_entries": 2945
+   },
+   "errors": {},
+   "fallback_model_local_native_type_id_groups": 5,
+   "fallback_native_type_groups_multiple_class_or_label_groups": 0,
+   "fallback_rows_with_exact_native_type_id": 54,
+   "fallback_rows_with_usable_unique_instance_identity": 54,
+   "fallback_unique_named_family_type_class_groups": 5,
+   "limitations": [
+    "No IFC geometry, RVT data, source facet, native port location or quantity is changed or certified.",
+    "Source-declared geometry is not proof of complete, connected, reference-accurate geometry.",
+    "Bounding rectangle sweeps alone do not prove fallback; only explicit source/profile/refusal or IfcBoundingBox in Body does.",
+    "An assembly claim with a represented descendant is separated from independent shape candidates; this does not prove all parts are represented.",
+    "IfcDistributionPort, spaces, type objects, native omitted elements and unclassified proxies are outside scope.",
+    "Takeoff does not contain every IFC class; absence of a row is not proof of missing geometry.",
+    "Diagnostic export decisions are bounded samples, joined only by unique occurrence Tag and exact IFC class; absence is not evidence of no refusal.",
+    "Type grouping uses the unique positive decimal Other.Type Id property within this IFC, not a guessed family-name match."
+   ],
+   "other_observations": {
+    "body_representation_present": 370,
+    "diagnostic_body_decision_rows": 108,
+    "diagnostic_body_decisions_matched_tag_class": 54,
+    "takeoff_row_absent_or_unmatched": 358,
+    "takeoff_rows_matched_guid": 12
+   },
+   "public_model_local_type_groups": [
+    {
+     "all_instance_identities_usable": true,
+     "ifc_class": "IfcSanitaryTerminal",
+     "occurrences": 19,
+     "public_family_label": "IDO Glow washbasin 11461_11561",
+     "public_type_label": "PA-4",
+     "source_refusals": {
+      "partial: malformed ruled-surface edge is connected to face ####": 19
+     }
+    },
+    {
+     "all_instance_identities_usable": true,
+     "ifc_class": "IfcSanitaryTerminal",
+     "occurrences": 15,
+     "public_family_label": "Sense_Public_allas",
+     "public_type_label": "PA-3.LE",
+     "source_refusals": {
+      "partial: a trim loop does not close in the surface's parameters; disconnected UV boundary; disconnected parametric trim in model coordinates; unsupported surface HermiteSurf": 15
+     }
+    },
+    {
+     "all_instance_identities_usable": true,
+     "ifc_class": "IfcSanitaryTerminal",
+     "occurrences": 10,
+     "public_family_label": "Shower_columns_15486",
+     "public_type_label": "SU-1",
+     "source_refusals": {
+      "partial: a trim loop is open or crosses itself; unsupported surface HermiteSurf": 10
+     }
+    },
+    {
+     "all_instance_identities_usable": true,
+     "ifc_class": "IfcSanitaryTerminal",
+     "occurrences": 8,
+     "public_family_label": "Pesuallas",
+     "public_type_label": "PA-2",
+     "source_refusals": {
+      "partial: unsupported surface HermiteSurf": 8
+     }
+    },
+    {
+     "all_instance_identities_usable": true,
+     "exact_existing_m11_wc_target_pair_confirmed": true,
+     "ifc_class": "IfcSanitaryTerminal",
+     "occurrences": 2,
+     "public_family_label": "76115-01",
+     "public_type_label": "WC-2",
+     "source_refusals": {
+      "partial: unsupported faceted topology": 2
+     }
+    }
+   ],
+   "representation_routes": {
+    "direct_leaf_occurrences": 89,
+    "mapped_item_occurrences": 281,
+    "mapped_leaf_occurrences": 281
+   },
+   "saved_mesh_refusal_observations": {
+    "partial: a trim loop does not close in the surface's parameters; disconnected UV boundary; disconnected parametric trim in model coordinates; unsupported surface HermiteSurf": 15,
+    "partial: a trim loop is open or crosses itself; unsupported surface HermiteSurf": 10,
+    "partial: malformed ruled-surface edge is connected to face ####": 19,
+    "partial: unsupported faceted topology": 2,
+    "partial: unsupported surface HermiteSurf": 8
+   },
+   "schema": "IFC4",
+   "schema_version": 1,
+   "scope": "emitted IfcElement occurrences; IFC distribution class, exact native MEP category/class, or explicit MEP-parts container",
+   "selected_occurrences": 370,
+   "source_declared_shape_occurrences": 316,
+   "source_public_rvt": {
+    "bytes": 64622592,
+    "name": "ARK_NordicLCA_Office_Concrete_As-Built.rvt",
+    "sha256": "747120005b4b35c7cb66ec61158aab50ded95e052e172cb387b86cd15b31d906",
+    "source": "research/bim4lca-measure.tsv (pinned BIM4LCA source)"
+   },
+   "source_shape_accuracy_proven": false,
+   "status": "pass_with_warnings",
+   "swept_profile_type_occurrences": {
+    "IfcCircleProfileDef": 12,
+    "IfcRectangleProfileDef": 54
+   },
+   "warnings": {
+    "missing_or_nonunique_tag": 40
+   }
+  },
+  "plumbing": {
+   "actual_box_fallback_candidates": 0,
+   "aggregate_relation_errors": {},
+   "all_four_artifact_sha256_match_m15": true,
+   "artifact_sha256": {
+    "colors.json": "cdb6e0e3b115ec73b66b0bb1e7f28a4c90d2a546dfe0b0d24689ef1a635577b3",
+    "diagnostics.json": "6d21862ee466172bfa6a4c283a26d4968d2484e42b94df8df8dbe8f469a1643a",
+    "model.ifc": "7961df0578507a5113a6da34b77fc1ceb5f4c7cd2ce71da0af0fd20b0738a8d9",
+    "takeoff.json": "cf9d0f3a796f334bb04075a5b1cbccd9cb71a9ea74c8d297b9add24a47051b11"
+   },
+   "body_leaf_type_occurrences": {
+    "IfcExtrudedAreaSolid": 63,
+    "IfcTriangulatedFaceSet": 60
+   },
+   "body_source_observations": {
+    "partition_pipe_axis": 63,
+    "saved_graphics_mesh": 60
+   },
+   "by_ifc_class": {
+    "IfcFlowTerminal": {
+     "source_declared_shape": 6
+    },
+    "IfcPipeFitting": {
+     "source_declared_shape": 54
+    },
+    "IfcPipeSegment": {
+     "source_declared_shape": 63
+    }
+   },
+   "by_native_category": {
+    "Pipe Fittings": {
+     "source_declared_shape": 54
+    },
+    "Pipes": {
+     "source_declared_shape": 63
+    },
+    "Plumbing Fixtures": {
+     "source_declared_shape": 6
+    }
+   },
+   "by_saved_mesh_refusal": {},
+   "by_scope_basis_nonexclusive": {
+    "exact_native_category": {
+     "source_declared_shape": 123
+    },
+    "ifc_distribution_element": {
+     "source_declared_shape": 123
+    }
+   },
+   "classifications": {
+    "assembly_claim_unverified": 0,
+    "assembly_parts_drawn": 0,
+    "box_assembly_unverified": 0,
+    "box_partial_profile": 0,
+    "box_profile_unverified": 0,
+    "explicit_ifc_box_body": 0,
+    "invalid_or_empty_body": 0,
+    "missing_body": 0,
+    "record_box_body": 0,
+    "review_only_shape": 0,
+    "source_declared_shape": 123,
+    "unclassified_body_source": 0
+   },
+   "diagnostic_export_decision_log_bounded": {
+    "cap_per_reason": 5000,
+    "dropped": 0,
+    "recorded_entries": 29
+   },
+   "errors": {},
+   "fallback_model_local_native_type_id_groups": 0,
+   "fallback_native_type_groups_multiple_class_or_label_groups": 0,
+   "fallback_rows_with_exact_native_type_id": 0,
+   "fallback_rows_with_usable_unique_instance_identity": 0,
+   "fallback_unique_named_family_type_class_groups": 0,
+   "limitations": [
+    "No IFC geometry, RVT data, source facet, native port location or quantity is changed or certified.",
+    "Source-declared geometry is not proof of complete, connected, reference-accurate geometry.",
+    "Bounding rectangle sweeps alone do not prove fallback; only explicit source/profile/refusal or IfcBoundingBox in Body does.",
+    "An assembly claim with a represented descendant is separated from independent shape candidates; this does not prove all parts are represented.",
+    "IfcDistributionPort, spaces, type objects, native omitted elements and unclassified proxies are outside scope.",
+    "Takeoff does not contain every IFC class; absence of a row is not proof of missing geometry.",
+    "Diagnostic export decisions are bounded samples, joined only by unique occurrence Tag and exact IFC class; absence is not evidence of no refusal.",
+    "Type grouping uses the unique positive decimal Other.Type Id property within this IFC, not a guessed family-name match."
+   ],
+   "other_observations": {
+    "body_representation_present": 123,
+    "takeoff_row_absent_or_unmatched": 60,
+    "takeoff_rows_matched_guid": 63
+   },
+   "public_model_local_type_groups": [],
+   "representation_routes": {
+    "direct_leaf_occurrences": 100,
+    "mapped_item_occurrences": 23,
+    "mapped_leaf_occurrences": 23
+   },
+   "saved_mesh_refusal_observations": {},
+   "schema": "IFC4",
+   "schema_version": 1,
+   "scope": "emitted IfcElement occurrences; IFC distribution class, exact native MEP category/class, or explicit MEP-parts container",
+   "selected_occurrences": 123,
+   "source_declared_shape_occurrences": 123,
+   "source_public_rvt": {
+    "bytes": 3481600,
+    "name": "RE1-Plumbing.rvt",
+    "sha256": "03689df2aa426031a216e65051b9f19d3265d6fe96884dd47373b17435f9e54c",
+    "source": "https://github.com/Drshelden/IFC-ECS/tree/9e8b37175a0fba1397f7011aeee917fe52de7623/data/RE1"
+   },
+   "source_shape_accuracy_proven": false,
+   "status": "pass",
+   "swept_profile_type_occurrences": {
+    "IfcCircleProfileDef": 63
+   },
+   "warnings": {}
+  }
+ },
+ "schema_version": 1,
+ "selected_occurrences": 4856,
+ "source_date_epoch": 946684800,
+ "source_declared_shape_occurrences": 4769,
+ "source_shape_accuracy_certified": false,
+ "unit_tests": 19,
+ "office_public_reference_identity_body_presence": {
+  "role": "Public native reference identity/body-item presence only; not a surface, placement, topology or typed quantity comparison",
+  "reference_public_ifc": {
+   "name": "ARK_NordicLCA_Office_Concrete_As-Built_Revit.ifc",
+   "bytes": 83761311,
+   "sha256": "b2f530eba8b4424c4542b98e9a2c7bbcc726367f21b2740f3074e4a6ce917382",
+   "schema": "IFC4",
+   "exporter": "Autodesk Revit 24.0.5.432 (ENU) - IFC 24.0.5.432",
+   "coordinate_reference": "Project Base Point oriented in True North; ProjectSite Internal (header observation; world pose not compared)"
+  },
+  "generated_office_fallback_occurrences": 54,
+  "reference_guid_matches": 54,
+  "reference_exact_tag_class_matches": 54,
+  "resolved_reference_body_item_graphs": 54,
+  "missing_reference_guid": 0,
+  "reference_identity_mismatch": 0,
+  "missing_or_invalid_reference_body": 0,
+  "per_public_type_group": [
+   {
+    "public_family_label": "IDO Glow washbasin 11461_11561",
+    "public_type_label": "PA-4",
+    "exact_identity_matches": 19,
+    "resolved_reference_body_item_graphs": 19,
+    "leaf_type_occurrences_by_owner": {
+     "IfcPolygonalFaceSet": 19
+    }
+   },
+   {
+    "public_family_label": "Sense_Public_allas",
+    "public_type_label": "PA-3.LE",
+    "exact_identity_matches": 15,
+    "resolved_reference_body_item_graphs": 15,
+    "leaf_type_occurrences_by_owner": {
+     "IfcPolygonalFaceSet": 15
+    }
+   },
+   {
+    "public_family_label": "Shower_columns_15486",
+    "public_type_label": "SU-1",
+    "exact_identity_matches": 10,
+    "resolved_reference_body_item_graphs": 10,
+    "leaf_type_occurrences_by_owner": {
+     "IfcPolygonalFaceSet": 10,
+     "IfcTriangulatedFaceSet": 10
+    }
+   },
+   {
+    "public_family_label": "Pesuallas",
+    "public_type_label": "PA-2",
+    "exact_identity_matches": 8,
+    "resolved_reference_body_item_graphs": 8,
+    "leaf_type_occurrences_by_owner": {
+     "IfcPolygonalFaceSet": 8,
+     "IfcTriangulatedFaceSet": 8
+    }
+   },
+   {
+    "public_family_label": "76115-01",
+    "public_type_label": "WC-2",
+    "exact_identity_matches": 2,
+    "resolved_reference_body_item_graphs": 2,
+    "leaf_type_occurrences_by_owner": {
+     "IfcPolygonalFaceSet": 2
+    }
+   }
+  ],
+  "native_reference_geometry_fidelity_certified": false,
+  "native_reference_world_pose_compared": false,
+  "native_reference_quantities_compared": false
+ },
+ "office_actual_explicit_review_inventory": {
+  "role": "Separate explicit opt-in review conversion of the two pinned public WC occurrences only; no --recover-quantities. Not part of the 87 default baseline fallback denominator.",
+  "candidate_binary_sha256": "6e68916190b8d597d519ffdc6bc8f7361bdf52f2b7addb42e3cad4a6efd9ad8c",
+  "public_source_rvt_sha256": "747120005b4b35c7cb66ec61158aab50ded95e052e172cb387b86cd15b31d906",
+  "source_date_epoch": 946684800,
+  "off": {
+   "selected_occurrences": 370,
+   "record_box_body": 54,
+   "review_only_shape": 0,
+   "source_declared_shape": 316,
+   "fallback_model_local_native_type_groups": 5,
+   "identity_provenance_errors": 0,
+   "missing_or_nonunique_tag_warnings": 40,
+   "artifact_sha256": {
+    "model.ifc": "2344baffc1d0df1e9f11b8466f622859176cd0db0a41eb003f2ff5393b3ddf0c",
+    "diagnostics.json": "9ce3041617d9e2e04be19cb38ac11eb8c9256282c0082c7bd120474cd47013c4",
+    "takeoff.json": "cb438fb91afea1d651174366cbada8bd94cefb83849510d26661bba3fe23d549",
+    "colors.json": "271546429cabc916973070c0a6760fb98320dd64417223d688803f0832f88f61"
+   }
+  },
+  "on": {
+   "selected_occurrences": 370,
+   "record_box_body": 52,
+   "review_only_shape": 2,
+   "source_declared_shape": 316,
+   "fallback_model_local_native_type_groups": 4,
+   "identity_provenance_errors": 0,
+   "missing_or_nonunique_tag_warnings": 40,
+   "artifact_sha256": {
+    "model.ifc": "66398f4774b4d048391178ddda027796c6e49a488e3ca2a81663d4e3b009f4cd",
+    "diagnostics.json": "244f1481182e0773a7e133be88bec8968f0192685c6f6890fd38ab57002afa86",
+    "takeoff.json": "cb438fb91afea1d651174366cbada8bd94cefb83849510d26661bba3fe23d549",
+    "colors.json": "271546429cabc916973070c0a6760fb98320dd64417223d688803f0832f88f61"
+   }
+  },
+  "exact_existing_wc_target_pair_review_only_count": 2,
+  "all_other_refusal_counts_unchanged": true,
+  "source_native_geometry_accuracy_certified": false,
+  "detailed_delta_artifact": "benchmark-results/M17-MEP-INVENTORY-REVIEW-DELTA.json"
+ }
+}

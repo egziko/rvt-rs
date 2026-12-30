@@ -1,0 +1,186 @@
+{
+  "analytic_sha256": "1a958be268f7c6cd978530be171c272f0577ef9e000d27459b72a841f0bde085",
+  "base_commit": "f4a106893a2c74675d162d85bc02b34bd9fcd88f",
+  "chain_audit_sha256": "1a10c70fc76e7239518054e6395a0d7d77b4ad3b2052f8a4e970d9afda453cb1",
+  "continuous_surface_bound_certified": false,
+  "ifc_or_geometry_modified": false,
+  "input_rvt_sha256": "747120005b4b35c7cb66ec61158aab50ded95e052e172cb387b86cd15b31d906",
+  "native_topology_sha256": "779f15f0b4791062787c532edcf656853a09e46fad3ec7413bc848b19319f678",
+  "occurrences": [
+    {
+      "counts": {
+        "both_unique_boundary_chains": 78,
+        "different_quantized_chain": 42,
+        "different_station_counts": 36,
+        "exact_same_quantized_chain": 36,
+        "source_intervals": 78
+      },
+      "max_sampled_chain_discrepancy_mm": 0.09127027052045114,
+      "root": 1414271,
+      "top_differences": [
+        [
+          0.09127027052045114,
+          251,
+          45,
+          60,
+          6,
+          5,
+          4
+        ],
+        [
+          0.09125569886876544,
+          253,
+          48,
+          60,
+          6,
+          5,
+          4
+        ],
+        [
+          0.09124662769499527,
+          253,
+          48,
+          60,
+          1,
+          5,
+          4
+        ],
+        [
+          0.0911814933737141,
+          251,
+          45,
+          60,
+          1,
+          5,
+          4
+        ],
+        [
+          0.08885420582390709,
+          251,
+          45,
+          60,
+          3,
+          5,
+          3
+        ],
+        [
+          0.08866818310676862,
+          253,
+          48,
+          60,
+          4,
+          5,
+          3
+        ],
+        [
+          0.0886584013449552,
+          253,
+          48,
+          60,
+          3,
+          5,
+          4
+        ],
+        [
+          0.08864369265195195,
+          251,
+          45,
+          60,
+          4,
+          5,
+          4
+        ]
+      ]
+    },
+    {
+      "counts": {
+        "both_unique_boundary_chains": 78,
+        "different_quantized_chain": 42,
+        "different_station_counts": 36,
+        "exact_same_quantized_chain": 36,
+        "source_intervals": 78
+      },
+      "max_sampled_chain_discrepancy_mm": 0.09127027052045109,
+      "root": 2607843,
+      "top_differences": [
+        [
+          0.09127027052045109,
+          251,
+          45,
+          60,
+          1,
+          5,
+          4
+        ],
+        [
+          0.09125569886876572,
+          253,
+          48,
+          60,
+          1,
+          5,
+          4
+        ],
+        [
+          0.09124662769499532,
+          253,
+          48,
+          60,
+          6,
+          5,
+          4
+        ],
+        [
+          0.0911814933737141,
+          251,
+          45,
+          60,
+          6,
+          5,
+          4
+        ],
+        [
+          0.08885420582390709,
+          251,
+          45,
+          60,
+          4,
+          5,
+          3
+        ],
+        [
+          0.08866818310676862,
+          253,
+          48,
+          60,
+          3,
+          5,
+          3
+        ],
+        [
+          0.08865840134495553,
+          253,
+          48,
+          60,
+          4,
+          5,
+          4
+        ],
+        [
+          0.0886436926519523,
+          251,
+          45,
+          60,
+          3,
+          5,
+          4
+        ]
+      ]
+    }
+  ],
+  "position_quantization_ft": 0.000001,
+  "scope": "two placements of one WC family; exact raw source-edge identities; quantized mesh boundary diagnostic only",
+  "solid_closure_certified": false,
+  "source_edge_audit_sha256": "aff5b1d82640cf199134034200ab254818d453d8a98e18767282fb68b34afc9e",
+  "synthetic_tests_passed": 5
+}

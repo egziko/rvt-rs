@@ -1,0 +1,821 @@
+{
+  "all_public_fixture_review_artifacts": {
+    "off": {
+      "colors.json": "271546429cabc916973070c0a6760fb98320dd64417223d688803f0832f88f61",
+      "diagnostics.json": "9ce3041617d9e2e04be19cb38ac11eb8c9256282c0082c7bd120474cd47013c4",
+      "model.ifc": "2344baffc1d0df1e9f11b8466f622859176cd0db0a41eb003f2ff5393b3ddf0c",
+      "takeoff.json": "cb438fb91afea1d651174366cbada8bd94cefb83849510d26661bba3fe23d549"
+    },
+    "on": {
+      "colors.json": "271546429cabc916973070c0a6760fb98320dd64417223d688803f0832f88f61",
+      "diagnostics.json": "244f1481182e0773a7e133be88bec8968f0192685c6f6890fd38ab57002afa86",
+      "model.ifc": "66398f4774b4d048391178ddda027796c6e49a488e3ca2a81663d4e3b009f4cd",
+      "takeoff.json": "cb438fb91afea1d651174366cbada8bd94cefb83849510d26661bba3fe23d549"
+    }
+  },
+  "base_commit": "f4a106893a2c74675d162d85bc02b34bd9fcd88f",
+  "candidate_binary_sha256": "6e68916190b8d597d519ffdc6bc8f7361bdf52f2b7addb42e3cad4a6efd9ad8c",
+  "candidate_ifc_sha256": "66398f4774b4d048391178ddda027796c6e49a488e3ca2a81663d4e3b009f4cd",
+  "code_pins": {
+    "bimcollect/audit_m17_polygon_support.py": "2c4b4e66e709494454959264f4aa3ec2bf1258ff9028c5b05941ee871ef008a4",
+    "bimcollect/audit_m17_wc_review.py": "a862561822e56c8a07c78a934c271e7945d2b7b73df6334115e65018dfc130be",
+    "bimcollect/test_audit_m17_polygon_support.py": "b1650fa4cacfd7d67de2a8870a2e7baa542a8837f14e0e25035b5b13760ee4ed",
+    "bimcollect/test_audit_m17_wc_review.py": "8b199204f9a29eee02c3f56a9b5888310b6b3e4b65c3803cd92ac8d43be3c54b"
+  },
+  "colors_byte_identical": true,
+  "default_binary_sha256": "d377ceef1a41bd0bfb55620f0049e8b05903db62c21bc1faed24df23ddaf28b9",
+  "diagnostic_position_sensitive_path_delta_by_top_level": {
+    "decoded": 3,
+    "export_decisions": 6017,
+    "exported": 4
+  },
+  "diagnostic_position_sensitive_path_delta_count": 6024,
+  "diagnostic_position_sensitive_path_delta_not_semantic_count": true,
+  "exact_m15_recovery_baseline_ifc_sha256": "f9fcd8e7163ab2932af06fb9aa1626550ed6a0dd49a0829fc0e92ac144e73499",
+  "frames": {
+    "baseline": {
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "registration_fitted": false,
+      "rotation": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "unit_scale_to_metre": 1.0
+    },
+    "candidate": {
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "registration_fitted": false,
+      "rotation": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "unit_scale_to_metre": 1.0
+    },
+    "reference": {
+      "origin_m": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "registration_fitted": false,
+      "rotation": [
+        [
+          0.7623286790906053,
+          -0.647190068709319,
+          0.0
+        ],
+        [
+          0.647190068709319,
+          0.7623286790906053,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "unit_scale_to_metre": 0.001
+    }
+  },
+  "ifcopenshell_version": "0.9.0.post1",
+  "limitations": [
+    "Two placements of one measured family only, not two independent families.",
+    "Whole body sampled distances use the actual reference tessellation, not an analytic native oracle.",
+    "Complete leaf polygon support and direct IFC/source triangle correspondence are numerical continuous bounds on compared surfaces, not closure or full native geometry truth.",
+    "Independent kernel snaps/omits individual facets; separate diagnostic tolerance does not weaken strict direct writer match.",
+    "No new standard IFC quantities or solid volume claim."
+  ],
+  "max_writer_continuous_source_correspondence_bound_mm": 0.0008946091965123602,
+  "probe_binary_sha256": "e4bd4029da2aff6c2e8c7659069a699ade796e14c817e13fd5d975a5b9f3ec2d",
+  "production_default_changed": false,
+  "python_tests_passed": 36,
+  "reference_ifc_sha256": "b2f530eba8b4424c4542b98e9a2c7bbcc726367f21b2740f3074e4a6ce917382",
+  "reference_native_geometry_fidelity_certified": false,
+  "rows": [
+    {
+      "baseline": {
+        "area_relative_delta": 0.14205281840481487,
+        "candidate": {
+          "area_sqft": 16.387074093592744,
+          "bad_oriented_edges": 0,
+          "closed_edge_incidence": true,
+          "degenerate_facets": 0,
+          "duplicate_facets": 0,
+          "triangles": 12
+        },
+        "candidate_sample_count": 38,
+        "candidate_to_ref_mm": 346.38171188866613,
+        "candidate_vertex_count": 8,
+        "candidate_vertices_to_ref_mm": 346.38171188866613,
+        "ref_to_candidate_mm": 182.0537269230044,
+        "reference": {
+          "area_sqft": 14.34878827800777,
+          "bad_oriented_edges": 144,
+          "closed_edge_incidence": false,
+          "degenerate_facets": 0,
+          "duplicate_facets": 0,
+          "triangles": 530
+        },
+        "reference_sample_count": 1724,
+        "reference_vertex_count": 327,
+        "reference_vertices_to_candidate_mm": 182.0537019426956,
+        "solid_volume_certified": false,
+        "world_bounds_max_delta_mm": 99.99960155310892,
+        "worst_sample_mm": 346.38171188866613
+      },
+      "baseline_source_marker": {
+        "body_source": "partition_element_record_bbox",
+        "element_quantity_sets": 0,
+        "recorded_mesh_refusal": "partial: unsupported faceted topology"
+      },
+      "candidate_direct_surface": {
+        "area_relative_delta": 0.0007817530473954726,
+        "candidate": {
+          "area_sqft": 14.360005486970534,
+          "bad_oriented_edges": 444,
+          "closed_edge_incidence": false,
+          "degenerate_facets": 13,
+          "duplicate_facets": 0,
+          "triangles": 976
+        },
+        "candidate_sample_count": 3256,
+        "candidate_to_ref_mm": 7.180398077695919,
+        "candidate_vertex_count": 623,
+        "candidate_vertices_to_ref_mm": 1.1882048900455535,
+        "ref_to_candidate_mm": 7.789522277371984,
+        "reference": {
+          "area_sqft": 14.34878827800777,
+          "bad_oriented_edges": 144,
+          "closed_edge_incidence": false,
+          "degenerate_facets": 0,
+          "duplicate_facets": 0,
+          "triangles": 530
+        },
+        "reference_sample_count": 1724,
+        "reference_vertex_count": 327,
+        "reference_vertices_to_candidate_mm": 0.0008066811463902166,
+        "solid_volume_certified": false,
+        "world_bounds_max_delta_mm": 0.0004983062847941256,
+        "worst_sample_mm": 7.789522277371984
+      },
+      "candidate_kernel_surface": {
+        "area_relative_delta": 0.0007817426285732232,
+        "candidate": {
+          "area_sqft": 14.360005337473062,
+          "bad_oriented_edges": 408,
+          "closed_edge_incidence": false,
+          "degenerate_facets": 0,
+          "duplicate_facets": 0,
+          "triangles": 940
+        },
+        "candidate_sample_count": 3162,
+        "candidate_to_ref_mm": 7.17354482296593,
+        "candidate_vertex_count": 608,
+        "candidate_vertices_to_ref_mm": 1.1882048900455535,
+        "ref_to_candidate_mm": 7.789524826202218,
+        "reference": {
+          "area_sqft": 14.34878827800777,
+          "bad_oriented_edges": 144,
+          "closed_edge_incidence": false,
+          "degenerate_facets": 0,
+          "duplicate_facets": 0,
+          "triangles": 530
+        },
+        "reference_sample_count": 1724,
+        "reference_vertex_count": 327,
+        "reference_vertices_to_candidate_mm": 0.0008066811463902166,
+        "solid_volume_certified": false,
+        "world_bounds_max_delta_mm": 0.0004983062847941256,
+        "worst_sample_mm": 7.789524826202218
+      },
+      "candidate_source_marker": {
+        "element_quantity_sets": 0,
+        "exact_source_owner_hashes": true,
+        "explicit_review_only": true,
+        "native_authored_carriers": 1
+      },
+      "direct_authored_leaf_reference_continuous_upper_mm": 0.0008801074228342313,
+      "direct_authored_leaf_source_correspondence": {
+        "complete_correspondence": true,
+        "continuous_surface_correspondence_upper_mm": 0.0008246793049308603,
+        "left_ambiguous_candidates": 0,
+        "left_triangles": 390,
+        "left_unmatched": 0,
+        "matched": 390,
+        "matched_corner_max_mm": 0.0008246793049308603,
+        "orientation_preserved": true,
+        "right_triangles": 390,
+        "right_unmatched": 0
+      },
+      "direct_ifc_source_correspondence": {
+        "complete_correspondence": true,
+        "continuous_surface_correspondence_upper_mm": 0.0008673134964207169,
+        "left_ambiguous_candidates": 4,
+        "left_triangles": 976,
+        "left_unmatched": 0,
+        "matched": 976,
+        "matched_corner_max_mm": 0.0008673134964207169,
+        "orientation_preserved": true,
+        "right_triangles": 976,
+        "right_unmatched": 0
+      },
+      "direct_ifc_source_topology": {
+        "boundary_edges": 425,
+        "closed_solid_certified": false,
+        "duplicate_position_facets": 0,
+        "exact_dyadic_zero_area_triangles": 13,
+        "exact_position_bad_oriented_edges": 432,
+        "identical_position_edge_occurrences": 13,
+        "nonmanifold_edges": 7,
+        "same_winding_two_use_edges": 0,
+        "triangles": 976
+      },
+      "guid": "3jzuKaCoj7duM8YUpx6QEY",
+      "kernel_vs_direct_correspondence": {
+        "all_direct_ifc_duplicate_position_group_members": 0,
+        "all_direct_ifc_serialized_zero_area_triangles": 13,
+        "all_kernel_triangles_oriented_subset_matched": true,
+        "complete_correspondence": false,
+        "continuous_surface_correspondence_upper_mm": null,
+        "kernel_only_diagnostic_corner_bound_mm": 0.01,
+        "kernel_vs_direct_sampled_surface_max_mm": 0.00067668709152445,
+        "left_ambiguous_candidates": 0,
+        "left_triangles": 940,
+        "left_unmatched": 0,
+        "matched": 940,
+        "matched_corner_max_mm": 0.00728010989416954,
+        "orientation_preserved": false,
+        "right_triangles": 976,
+        "right_unmatched": 36,
+        "strict_writer_bound_matched_kernel_triangles": 899,
+        "strict_writer_corner_bound_mm": 0.003048,
+        "unmeshed_direct_ifc_exact_dyadic_zeros": 13,
+        "unmeshed_direct_ifc_total_sampled_facet_area_mm2": 3.5959783249963406,
+        "unmeshed_direct_ifc_triangles": 36,
+        "unmeshed_ifc_duplicate_position_group_members": 0,
+        "unmeshed_ifc_nonzero_not_duplicate_group_members": 23,
+        "unmeshed_ifc_serialized_exact_zero_triangles": 13
+      },
+      "native_whole_body_closed_solid_certified": false,
+      "reference_item_triangles": {
+        "83290": 140,
+        "83464": 390
+      },
+      "reference_source_marker": {
+        "element_quantity_sets": 0
+      },
+      "reference_topology_exact_positions": {
+        "boundary_edges": 144,
+        "closed_solid_certified": false,
+        "duplicate_position_facets": 0,
+        "exact_dyadic_zero_area_triangles": 0,
+        "exact_position_bad_oriented_edges": 144,
+        "identical_position_edge_occurrences": 0,
+        "nonmanifold_edges": 0,
+        "same_winding_two_use_edges": 0,
+        "triangles": 530
+      },
+      "source_authored_leaf_reference_polygon_support": {
+        "closed_solid_certified": false,
+        "complete_polygon_support": true,
+        "failures": {},
+        "kernel_corner_max_ft": 6.07087979554246e-14,
+        "kernel_corner_max_mm": 1.850404161681342e-11,
+        "kernel_matched_triangles": 390,
+        "kernel_opposite_polygon_winding_triangles": 0,
+        "kernel_total_triangles": 390,
+        "max_reference_plane_offset_ft": 8.863089107080668e-08,
+        "max_reference_plane_offset_mm": 2.701469559838188e-05,
+        "numerical_continuous_surface_upper_ft": 1.8185078052287058e-07,
+        "numerical_continuous_surface_upper_mm": 5.542811790337096e-05,
+        "polygon_size_histogram": {
+          "15": 1,
+          "18": 2,
+          "19": 2,
+          "3": 77,
+          "36": 2,
+          "4": 80,
+          "5": 2
+        },
+        "polygons_with_exact_2d_partition_support": 166,
+        "reference_polygons": 166,
+        "reference_vertices": 255,
+        "source_corner_max_ft": 4.258165316419389e-08,
+        "source_corner_max_mm": 1.29788878844463e-05,
+        "source_matched_triangles": 390,
+        "source_opposite_polygon_winding_triangles": 0,
+        "source_total_triangles": 390,
+        "unique_kernel_vertex_bijection": true,
+        "unique_source_vertex_bijection": true
+      },
+      "source_authored_leaf_reference_sampled": {
+        "area_relative_delta": -2.9868876816330214e-08,
+        "candidate": {
+          "area_sqft": 11.071514031234141,
+          "bad_oriented_edges": 144,
+          "closed_edge_incidence": false,
+          "degenerate_facets": 0,
+          "duplicate_facets": 0,
+          "triangles": 390
+        },
+        "candidate_sample_count": 1302,
+        "candidate_to_ref_mm": 1.2978886677485935e-05,
+        "candidate_vertex_count": 255,
+        "candidate_vertices_to_ref_mm": 1.2978886677485935e-05,
+        "ref_to_candidate_mm": 1.276991172608731e-05,
+        "reference": {
+          "area_sqft": 11.07151436192784,
+          "bad_oriented_edges": 144,
+          "closed_edge_incidence": false,
+          "degenerate_facets": 0,
+          "duplicate_facets": 0,
+          "triangles": 390
+        },
+        "reference_sample_count": 1302,
+        "reference_vertex_count": 255,
+        "reference_vertices_to_candidate_mm": 1.276991172608731e-05,
+        "solid_volume_certified": false,
+        "world_bounds_max_delta_mm": 1.0776520412036916e-05,
+        "worst_sample_mm": 1.2978886677485935e-05
+      },
+      "source_authored_leaf_reference_triangle_bijection": {
+        "complete_correspondence": false,
+        "continuous_surface_correspondence_upper_mm": null,
+        "left_ambiguous_candidates": 0,
+        "left_triangles": 390,
+        "left_unmatched": 196,
+        "matched": 194,
+        "matched_corner_max_mm": 1.2978886677485935e-05,
+        "orientation_preserved": false,
+        "right_triangles": 390,
+        "right_unmatched": 196
+      },
+      "source_authored_leaf_reference_triangle_winding": {
+        "complete_correspondence": false,
+        "continuous_surface_correspondence_upper_mm": null,
+        "left_ambiguous_candidates": 0,
+        "left_triangles": 390,
+        "left_unmatched": 196,
+        "matched": 194,
+        "matched_corner_max_mm": 1.2978886677485935e-05,
+        "orientation_preserved": false,
+        "right_triangles": 390,
+        "right_unmatched": 196
+      },
+      "source_ordinary_surface": {
+        "area_relative_delta": 0.0034227084316351686,
+        "candidate": {
+          "area_sqft": 3.2884910691452798,
+          "bad_oriented_edges": 305,
+          "closed_edge_incidence": false,
+          "degenerate_facets": 12,
+          "duplicate_facets": 0,
+          "triangles": 586
+        },
+        "candidate_sample_count": 2108,
+        "candidate_to_ref_mm": 7.180429681845655,
+        "candidate_vertex_count": 451,
+        "candidate_vertices_to_ref_mm": 1.187885818228561,
+        "ref_to_candidate_mm": 7.789547026506421,
+        "reference": {
+          "area_sqft": 3.277273916079935,
+          "bad_oriented_edges": 0,
+          "closed_edge_incidence": true,
+          "degenerate_facets": 0,
+          "duplicate_facets": 0,
+          "triangles": 140
+        },
+        "reference_sample_count": 422,
+        "reference_vertex_count": 72,
+        "reference_vertices_to_candidate_mm": 8.662937034387142e-12,
+        "solid_volume_certified": false,
+        "world_bounds_max_delta_mm": 1.0828671292983927e-11,
+        "worst_sample_mm": 7.789547026506421
+      },
+      "source_raw_whole": {
+        "area_relative_delta": 0.0007817261049731794,
+        "candidate": {
+          "area_sqft": 14.360005100379421,
+          "bad_oriented_edges": 449,
+          "closed_edge_incidence": false,
+          "degenerate_facets": 12,
+          "duplicate_facets": 0,
+          "triangles": 976
+        },
+        "candidate_sample_count": 3410,
+        "candidate_to_ref_mm": 7.180429681845655,
+        "candidate_vertex_count": 706,
+        "candidate_vertices_to_ref_mm": 1.187885818228561,
+        "ref_to_candidate_mm": 7.789547026506421,
+        "reference": {
+          "area_sqft": 14.34878827800777,
+          "bad_oriented_edges": 144,
+          "closed_edge_incidence": false,
+          "degenerate_facets": 0,
+          "duplicate_facets": 0,
+          "triangles": 530
+        },
+        "reference_sample_count": 1724,
+        "reference_vertex_count": 327,
+        "reference_vertices_to_candidate_mm": 1.0934278813269792e-05,
+        "solid_volume_certified": false,
+        "world_bounds_max_delta_mm": 1.6927812112044194e-06,
+        "worst_sample_mm": 7.789547026506421
+      },
+      "tag": 1414271
+    },
+    {
+      "baseline": {
+        "area_relative_delta": 0.14205281840480244,
+        "candidate": {
+          "area_sqft": 16.387074093592744,
+          "bad_oriented_edges": 0,
+          "closed_edge_incidence": true,
+          "degenerate_facets": 0,
+          "duplicate_facets": 0,
+          "triangles": 12
+        },
+        "candidate_sample_count": 38,
+        "candidate_to_ref_mm": 346.3814519156147,
+        "candidate_vertex_count": 8,
+        "candidate_vertices_to_ref_mm": 346.3814519156147,
+        "ref_to_candidate_mm": 182.05383505778673,
+        "reference": {
+          "area_sqft": 14.348788278007927,
+          "bad_oriented_edges": 144,
+          "closed_edge_incidence": false,
+          "degenerate_facets": 0,
+          "duplicate_facets": 0,
+          "triangles": 530
+        },
+        "reference_sample_count": 1724,
+        "reference_vertex_count": 327,
+        "reference_vertices_to_candidate_mm": 182.0538100774801,
+        "solid_volume_certified": false,
+        "world_bounds_max_delta_mm": 99.99988488992364,
+        "worst_sample_mm": 346.3814519156147
+      },
+      "baseline_source_marker": {
+        "body_source": "partition_element_record_bbox",
+        "element_quantity_sets": 0,
+        "recorded_mesh_refusal": "partial: unsupported faceted topology"
+      },
+      "candidate_direct_surface": {
+        "area_relative_delta": 0.0007817530961538033,
+        "candidate": {
+          "area_sqft": 14.360005487670314,
+          "bad_oriented_edges": 444,
+          "closed_edge_incidence": false,
+          "degenerate_facets": 13,
+          "duplicate_facets": 0,
+          "triangles": 976
+        },
+        "candidate_sample_count": 3256,
+        "candidate_to_ref_mm": 7.1803989660588226,
+        "candidate_vertex_count": 623,
+        "candidate_vertices_to_ref_mm": 1.1881423169061207,
+        "ref_to_candidate_mm": 7.789513422285191,
+        "reference": {
+          "area_sqft": 14.348788278007927,
+          "bad_oriented_edges": 144,
+          "closed_edge_incidence": false,
+          "degenerate_facets": 0,
+          "duplicate_facets": 0,
+          "triangles": 530
+        },
+        "reference_sample_count": 1724,
+        "reference_vertex_count": 327,
+        "reference_vertices_to_candidate_mm": 0.0007005353719407924,
+        "solid_volume_certified": false,
+        "world_bounds_max_delta_mm": 0.0004983062847941256,
+        "worst_sample_mm": 7.789513422285191
+      },
+      "candidate_kernel_surface": {
+        "area_relative_delta": 0.0007817426773317759,
+        "candidate": {
+          "area_sqft": 14.360005338172844,
+          "bad_oriented_edges": 408,
+          "closed_edge_incidence": false,
+          "degenerate_facets": 0,
+          "duplicate_facets": 0,
+          "triangles": 940
+        },
+        "candidate_sample_count": 3162,
+        "candidate_to_ref_mm": 7.17354571132882,
+        "candidate_vertex_count": 608,
+        "candidate_vertices_to_ref_mm": 1.1881423169061207,
+        "ref_to_candidate_mm": 7.789515971110112,
+        "reference": {
+          "area_sqft": 14.348788278007927,
+          "bad_oriented_edges": 144,
+          "closed_edge_incidence": false,
+          "degenerate_facets": 0,
+          "duplicate_facets": 0,
+          "triangles": 530
+        },
+        "reference_sample_count": 1724,
+        "reference_vertex_count": 327,
+        "reference_vertices_to_candidate_mm": 0.0007005353719407924,
+        "solid_volume_certified": false,
+        "world_bounds_max_delta_mm": 0.0004983062847941256,
+        "worst_sample_mm": 7.789515971110112
+      },
+      "candidate_source_marker": {
+        "element_quantity_sets": 0,
+        "exact_source_owner_hashes": true,
+        "explicit_review_only": true,
+        "native_authored_carriers": 1
+      },
+      "direct_authored_leaf_reference_continuous_upper_mm": 0.0008647316044836152,
+      "direct_authored_leaf_source_correspondence": {
+        "complete_correspondence": true,
+        "continuous_surface_correspondence_upper_mm": 0.0008093034867293571,
+        "left_ambiguous_candidates": 0,
+        "left_triangles": 390,
+        "left_unmatched": 0,
+        "matched": 390,
+        "matched_corner_max_mm": 0.0008093034867293571,
+        "orientation_preserved": true,
+        "right_triangles": 390,
+        "right_unmatched": 0
+      },
+      "direct_ifc_source_correspondence": {
+        "complete_correspondence": true,
+        "continuous_surface_correspondence_upper_mm": 0.0008946091965123602,
+        "left_ambiguous_candidates": 4,
+        "left_triangles": 976,
+        "left_unmatched": 0,
+        "matched": 976,
+        "matched_corner_max_mm": 0.0008946091965123602,
+        "orientation_preserved": true,
+        "right_triangles": 976,
+        "right_unmatched": 0
+      },
+      "direct_ifc_source_topology": {
+        "boundary_edges": 425,
+        "closed_solid_certified": false,
+        "duplicate_position_facets": 0,
+        "exact_dyadic_zero_area_triangles": 13,
+        "exact_position_bad_oriented_edges": 432,
+        "identical_position_edge_occurrences": 13,
+        "nonmanifold_edges": 7,
+        "same_winding_two_use_edges": 0,
+        "triangles": 976
+      },
+      "guid": "2T7gRjEFvBgRaNLZHAfFno",
+      "kernel_vs_direct_correspondence": {
+        "all_direct_ifc_duplicate_position_group_members": 0,
+        "all_direct_ifc_serialized_zero_area_triangles": 13,
+        "all_kernel_triangles_oriented_subset_matched": true,
+        "complete_correspondence": false,
+        "continuous_surface_correspondence_upper_mm": null,
+        "kernel_only_diagnostic_corner_bound_mm": 0.01,
+        "kernel_vs_direct_sampled_surface_max_mm": 0.0006766870915249787,
+        "left_ambiguous_candidates": 0,
+        "left_triangles": 940,
+        "left_unmatched": 0,
+        "matched": 940,
+        "matched_corner_max_mm": 0.00728010989416954,
+        "orientation_preserved": false,
+        "right_triangles": 976,
+        "right_unmatched": 36,
+        "strict_writer_bound_matched_kernel_triangles": 899,
+        "strict_writer_corner_bound_mm": 0.003048,
+        "unmeshed_direct_ifc_exact_dyadic_zeros": 13,
+        "unmeshed_direct_ifc_total_sampled_facet_area_mm2": 3.524861827298254,
+        "unmeshed_direct_ifc_triangles": 36,
+        "unmeshed_ifc_duplicate_position_group_members": 0,
+        "unmeshed_ifc_nonzero_not_duplicate_group_members": 23,
+        "unmeshed_ifc_serialized_exact_zero_triangles": 13
+      },
+      "native_whole_body_closed_solid_certified": false,
+      "reference_item_triangles": {
+        "372615": 140,
+        "372786": 390
+      },
+      "reference_source_marker": {
+        "element_quantity_sets": 0
+      },
+      "reference_topology_exact_positions": {
+        "boundary_edges": 144,
+        "closed_solid_certified": false,
+        "duplicate_position_facets": 0,
+        "exact_dyadic_zero_area_triangles": 0,
+        "exact_position_bad_oriented_edges": 144,
+        "identical_position_edge_occurrences": 0,
+        "nonmanifold_edges": 0,
+        "same_winding_two_use_edges": 0,
+        "triangles": 530
+      },
+      "source_authored_leaf_reference_polygon_support": {
+        "closed_solid_certified": false,
+        "complete_polygon_support": true,
+        "failures": {},
+        "kernel_corner_max_ft": 6.703246762680666e-14,
+        "kernel_corner_max_mm": 2.043149613265067e-11,
+        "kernel_matched_triangles": 390,
+        "kernel_opposite_polygon_winding_triangles": 0,
+        "kernel_total_triangles": 390,
+        "max_reference_plane_offset_ft": 8.863087685995197e-08,
+        "max_reference_plane_offset_mm": 2.701469126691336e-05,
+        "numerical_continuous_surface_upper_ft": 1.8185078003365516e-07,
+        "numerical_continuous_surface_upper_mm": 5.54281177542581e-05,
+        "polygon_size_histogram": {
+          "15": 1,
+          "18": 2,
+          "19": 2,
+          "3": 77,
+          "36": 2,
+          "4": 80,
+          "5": 2
+        },
+        "polygons_with_exact_2d_partition_support": 166,
+        "reference_polygons": 166,
+        "reference_vertices": 255,
+        "source_corner_max_ft": 4.25816610839051e-08,
+        "source_corner_max_mm": 1.2978890298374274e-05,
+        "source_matched_triangles": 390,
+        "source_opposite_polygon_winding_triangles": 0,
+        "source_total_triangles": 390,
+        "unique_kernel_vertex_bijection": true,
+        "unique_source_vertex_bijection": true
+      },
+      "source_authored_leaf_reference_sampled": {
+        "area_relative_delta": -2.9868885920159016e-08,
+        "candidate": {
+          "area_sqft": 11.071514031234143,
+          "bad_oriented_edges": 144,
+          "closed_edge_incidence": false,
+          "degenerate_facets": 0,
+          "duplicate_facets": 0,
+          "triangles": 390
+        },
+        "candidate_sample_count": 1302,
+        "candidate_to_ref_mm": 1.2978890298368492e-05,
+        "candidate_vertex_count": 255,
+        "candidate_vertices_to_ref_mm": 1.2978890298368492e-05,
+        "ref_to_candidate_mm": 1.2769920885816263e-05,
+        "reference": {
+          "area_sqft": 11.071514361927942,
+          "bad_oriented_edges": 144,
+          "closed_edge_incidence": false,
+          "degenerate_facets": 0,
+          "duplicate_facets": 0,
+          "triangles": 390
+        },
+        "reference_sample_count": 1302,
+        "reference_vertex_count": 255,
+        "reference_vertices_to_candidate_mm": 1.2769920885816263e-05,
+        "solid_volume_certified": false,
+        "world_bounds_max_delta_mm": 1.0776520412036916e-05,
+        "worst_sample_mm": 1.2978890298368492e-05
+      },
+      "source_authored_leaf_reference_triangle_bijection": {
+        "complete_correspondence": false,
+        "continuous_surface_correspondence_upper_mm": null,
+        "left_ambiguous_candidates": 0,
+        "left_triangles": 390,
+        "left_unmatched": 232,
+        "matched": 158,
+        "matched_corner_max_mm": 1.2978890298368492e-05,
+        "orientation_preserved": false,
+        "right_triangles": 390,
+        "right_unmatched": 232
+      },
+      "source_authored_leaf_reference_triangle_winding": {
+        "complete_correspondence": false,
+        "continuous_surface_correspondence_upper_mm": null,
+        "left_ambiguous_candidates": 0,
+        "left_triangles": 390,
+        "left_unmatched": 232,
+        "matched": 158,
+        "matched_corner_max_mm": 1.2978890298368492e-05,
+        "orientation_preserved": false,
+        "right_triangles": 390,
+        "right_unmatched": 232
+      },
+      "source_ordinary_surface": {
+        "area_relative_delta": 0.0034227084316211798,
+        "candidate": {
+          "area_sqft": 3.2884910691452838,
+          "bad_oriented_edges": 305,
+          "closed_edge_incidence": false,
+          "degenerate_facets": 12,
+          "duplicate_facets": 0,
+          "triangles": 586
+        },
+        "candidate_sample_count": 2134,
+        "candidate_to_ref_mm": 7.1804296818456965,
+        "candidate_vertex_count": 461,
+        "candidate_vertices_to_ref_mm": 1.1878858182186063,
+        "ref_to_candidate_mm": 7.789547026505894,
+        "reference": {
+          "area_sqft": 3.2772739160799844,
+          "bad_oriented_edges": 0,
+          "closed_edge_incidence": true,
+          "degenerate_facets": 0,
+          "duplicate_facets": 0,
+          "triangles": 140
+        },
+        "reference_sample_count": 422,
+        "reference_vertex_count": 72,
+        "reference_vertices_to_candidate_mm": 9.115012911120602e-12,
+        "solid_volume_certified": false,
+        "world_bounds_max_delta_mm": 8.662937034387142e-12,
+        "worst_sample_mm": 7.789547026505894
+      },
+      "source_raw_whole": {
+        "area_relative_delta": 0.0007817261049625213,
+        "candidate": {
+          "area_sqft": 14.360005100379425,
+          "bad_oriented_edges": 449,
+          "closed_edge_incidence": false,
+          "degenerate_facets": 12,
+          "duplicate_facets": 0,
+          "triangles": 976
+        },
+        "candidate_sample_count": 3436,
+        "candidate_to_ref_mm": 7.1804296818456965,
+        "candidate_vertex_count": 716,
+        "candidate_vertices_to_ref_mm": 1.1878858182186063,
+        "ref_to_candidate_mm": 7.789547026505894,
+        "reference": {
+          "area_sqft": 14.348788278007927,
+          "bad_oriented_edges": 144,
+          "closed_edge_incidence": false,
+          "degenerate_facets": 0,
+          "duplicate_facets": 0,
+          "triangles": 530
+        },
+        "reference_sample_count": 1724,
+        "reference_vertex_count": 327,
+        "reference_vertices_to_candidate_mm": 1.09342773470558e-05,
+        "solid_volume_certified": false,
+        "world_bounds_max_delta_mm": 1.6927812112044194e-06,
+        "worst_sample_mm": 7.789547026505894
+      },
+      "tag": 2607843
+    }
+  ],
+  "same_binary_off_ifc_sha256": "2344baffc1d0df1e9f11b8466f622859176cd0db0a41eb003f2ff5393b3ddf0c",
+  "schema_version": 1,
+  "scope": "two selected placements of one exact Nordic same-save WC family; visual review only",
+  "semantic_gate": {
+    "all_quantity_sets_exact": true,
+    "exact_globalids_and_metadata": 13742,
+    "exact_placements": 13742,
+    "exact_representation_outside_recovered": 13740,
+    "negative_unchanged": 0,
+    "only_allowed_target_psets_changed": true,
+    "products": 13742,
+    "quantity_associations_exact": 12664,
+    "recovered": 2,
+    "relations_exact": true,
+    "type_objects_exact": true,
+    "units_context_exact": true
+  },
+  "source_probe_sha256": "3a8643d9271b259de22d4025113b0e6aa5913dbfdd83057ae01a39319e7fdf1b",
+  "source_rvt_sha256": "747120005b4b35c7cb66ec61158aab50ded95e052e172cb387b86cd15b31d906",
+  "standard_quantity_values_promoted": false,
+  "status": "actual isolated public fixture visual review passed independent raw source, polygon support and output semantic gates",
+  "takeoff_byte_identical": true,
+  "whole_body_closed_solid_certified": false,
+  "worst_baseline_sample_mm": 346.38171188866613,
+  "worst_candidate_direct_sample_mm": 7.789522277371984,
+  "worst_candidate_kernel_sample_mm": 7.789524826202218
+}

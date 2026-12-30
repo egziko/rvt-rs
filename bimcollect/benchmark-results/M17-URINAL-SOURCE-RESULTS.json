@@ -1,0 +1,133 @@
+{
+  "base_commit": "f4a106893a2c74675d162d85bc02b34bd9fcd88f",
+  "decision": "source graph and measured plane/cylinder chord witness improved; prior whole-body comparison remains unresolved; no admission, geometry edit or Qto",
+  "default_decoder_changed": false,
+  "feature_rlib_sha256": "7331e442e7328c22f21664761b1c668e6fa0f10cf98691e0cc93cc38433b157c",
+  "generated_baseline": {
+    "elements": {
+      "419137": {
+        "body_item": "IfcMappedItem",
+        "body_source": "saved_graphics_mesh",
+        "ifc_class": "IfcDuctFitting",
+        "representation_type": "MappedRepresentation"
+      },
+      "543319": {
+        "body_item": "IfcExtrudedAreaSolid",
+        "body_source": "partition_element_record_bbox",
+        "ifc_class": "IfcFlowTerminal",
+        "rectangle_profile_and_depth": [
+          0.445,
+          0.45,
+          0.661863
+        ],
+        "refusal": "collapsed ruled profile outside the measured duct fittings",
+        "representation_type": "SweptSolid"
+      },
+      "593903": {
+        "body_item": "IfcExtrudedAreaSolid",
+        "body_source": "partition_element_record_bbox",
+        "ifc_class": "IfcFlowTerminal",
+        "rectangle_profile_and_depth": [
+          0.445,
+          0.45,
+          0.661863
+        ],
+        "refusal": "collapsed ruled profile outside the measured duct fittings",
+        "representation_type": "SweptSolid"
+      }
+    },
+    "ifc_sha256": "c04015106fea368a2f434d4ee6c7b6af0f16dd4183e182dd369af3e2586eaeac",
+    "length_unit": "m",
+    "reference_geometry_accuracy_certified": false
+  },
+  "geometry_modified": false,
+  "measured_feature_cli_sha256": "6e68916190b8d597d519ffdc6bc8f7361bdf52f2b7addb42e3cad4a6efd9ad8c",
+  "native_reference_ifc_available": false,
+  "prior_native_reference_sample_discrepancy_mm": 0.720662,
+  "probe_binary_sha256": "a922a1c6742fe8816909fc9b9c0709dcfc7a9b8ba854364b32cad14c9c3029c3",
+  "probe_sha256": "c41d12c856dc92a3416caa3a5102da453c79dcaac841a2f0d484b52e4e44b158",
+  "roots": {
+    "419137": {
+      "exact_empty_carriers": 1,
+      "faces": 30,
+      "local_triangles": 612,
+      "loops": 30,
+      "max_rigid_placement_residual_mm": 0,
+      "native_edge_class_pairs": {
+        "Plane / Plane": 12,
+        "Plane / RuledSurf": 36
+      },
+      "nonempty_native_carriers": 3,
+      "placed_face_parts": 30,
+      "placed_triangles": 612,
+      "reciprocal_edges": 48,
+      "reference_geometry_accuracy_certified": false,
+      "solid_or_qto_certified": false
+    },
+    "543319": {
+      "complete_native_plane_cylinder_edges": 40,
+      "exact_empty_carriers": 1,
+      "faces": 52,
+      "local_triangles": 860,
+      "loops": 54,
+      "matched_opposite_segments": 320,
+      "max_coverage_param_residual": 1.277143987129847e-14,
+      "max_native_two_side_sample_gap_mm": 1.1827133071987644e-11,
+      "max_numeric_analytic_chord_bound_mm": 0.29199757523589237,
+      "max_rigid_placement_residual_mm": 0,
+      "native_edge_class_pairs": {
+        "CylSurf / CylSurf": 8,
+        "CylSurf / Plane": 40,
+        "Plane / Plane": 64,
+        "Plane / RuledSurf": 12
+      },
+      "nonempty_native_carriers": 5,
+      "placed_face_parts": 52,
+      "placed_triangles": 860,
+      "raw_native_edge_samples": 264,
+      "reciprocal_edges": 124,
+      "reference_geometry_accuracy_certified": false,
+      "solid_or_qto_certified": false
+    },
+    "593903": {
+      "complete_native_plane_cylinder_edges": 40,
+      "exact_empty_carriers": 1,
+      "faces": 52,
+      "local_triangles": 860,
+      "loops": 54,
+      "matched_opposite_segments": 320,
+      "max_coverage_param_residual": 1.277143987129847e-14,
+      "max_native_two_side_sample_gap_mm": 1.1827133071987644e-11,
+      "max_numeric_analytic_chord_bound_mm": 0.29199757523589237,
+      "max_rigid_placement_residual_mm": 0,
+      "native_edge_class_pairs": {
+        "CylSurf / CylSurf": 8,
+        "CylSurf / Plane": 40,
+        "Plane / Plane": 64,
+        "Plane / RuledSurf": 12
+      },
+      "nonempty_native_carriers": 5,
+      "placed_face_parts": 52,
+      "placed_triangles": 860,
+      "raw_native_edge_samples": 264,
+      "reciprocal_edges": 124,
+      "reference_geometry_accuracy_certified": false,
+      "solid_or_qto_certified": false
+    }
+  },
+  "source": {
+    "bytes": 30797824,
+    "kind": "source",
+    "layout": 2023,
+    "saved": 2023,
+    "schema_sha256": "bce7907bbb970c0e4fa6bfea3f0683898a494f1a75b44b543043bc98babfaa95",
+    "source_sha256": "5b2331579140cc621d23b5642d24b2b7bbb6727e26610156962909d725e44e6a"
+  },
+  "source_only": true,
+  "source_sha256": {
+    "bimcollect/audit_m17_urinal_topology.py": "a3fc9634100019882c04c450ac4e8e5a1cfa0b2ac68e6f6e19b528d3f58ddabd",
+    "bimcollect/test_audit_m17_urinal_topology.py": "6b5ccc6d9cd07f572e4899ca0ba5e550050ddd05bb93abfe3f889286952f46d4",
+    "probes/examples/probe_m17_urinal_topology.rs": "74cafdc98e314e791a7f576d9895bca053e81513653dccd5527fb8eb5f5a27e1"
+  },
+  "synthetic_tests_passed": 16
+}

@@ -1,0 +1,154 @@
+{
+  "actual_controls": {
+    "default-original": {
+      "colors.json": "271546429cabc916973070c0a6760fb98320dd64417223d688803f0832f88f61",
+      "diagnostics.json": "9ce3041617d9e2e04be19cb38ac11eb8c9256282c0082c7bd120474cd47013c4",
+      "model.ifc": "2344baffc1d0df1e9f11b8466f622859176cd0db0a41eb003f2ff5393b3ddf0c",
+      "takeoff.json": "cb438fb91afea1d651174366cbada8bd94cefb83849510d26661bba3fe23d549"
+    },
+    "v1/off": {
+      "colors.json": "271546429cabc916973070c0a6760fb98320dd64417223d688803f0832f88f61",
+      "diagnostics.json": "9ce3041617d9e2e04be19cb38ac11eb8c9256282c0082c7bd120474cd47013c4",
+      "model.ifc": "2344baffc1d0df1e9f11b8466f622859176cd0db0a41eb003f2ff5393b3ddf0c",
+      "takeoff.json": "cb438fb91afea1d651174366cbada8bd94cefb83849510d26661bba3fe23d549"
+    },
+    "v1/on-no-ids": {
+      "colors.json": "271546429cabc916973070c0a6760fb98320dd64417223d688803f0832f88f61",
+      "diagnostics.json": "9ce3041617d9e2e04be19cb38ac11eb8c9256282c0082c7bd120474cd47013c4",
+      "model.ifc": "2344baffc1d0df1e9f11b8466f622859176cd0db0a41eb003f2ff5393b3ddf0c",
+      "takeoff.json": "cb438fb91afea1d651174366cbada8bd94cefb83849510d26661bba3fe23d549"
+    },
+    "v2/off": {
+      "colors.json": "271546429cabc916973070c0a6760fb98320dd64417223d688803f0832f88f61",
+      "diagnostics.json": "9ce3041617d9e2e04be19cb38ac11eb8c9256282c0082c7bd120474cd47013c4",
+      "model.ifc": "2344baffc1d0df1e9f11b8466f622859176cd0db0a41eb003f2ff5393b3ddf0c",
+      "takeoff.json": "cb438fb91afea1d651174366cbada8bd94cefb83849510d26661bba3fe23d549"
+    },
+    "v2/on-no-ids": {
+      "colors.json": "271546429cabc916973070c0a6760fb98320dd64417223d688803f0832f88f61",
+      "diagnostics.json": "9ce3041617d9e2e04be19cb38ac11eb8c9256282c0082c7bd120474cd47013c4",
+      "model.ifc": "2344baffc1d0df1e9f11b8466f622859176cd0db0a41eb003f2ff5393b3ddf0c",
+      "takeoff.json": "cb438fb91afea1d651174366cbada8bd94cefb83849510d26661bba3fe23d549"
+    }
+  },
+  "all_20_disabled_or_no_ids_artifact_hashes_equal": true,
+  "audit_sha256": "85ccf1b7e1699e7387b960b3d2e0fa459d44402e4e1ff6bc5320b5b99846b85b",
+  "base_commit": "f4a106893a2c74675d162d85bc02b34bd9fcd88f",
+  "binary_sha256": {
+    "default": "d377ceef1a41bd0bfb55620f0049e8b05903db62c21bc1faed24df23ddaf28b9",
+    "v1_refusal": "34163b5b385dab3f932a97d46aec62fc724b7df38a00858c9e044cae7843f5a1",
+    "v2_review": "6e68916190b8d597d519ffdc6bc8f7361bdf52f2b7addb42e3cad4a6efd9ad8c"
+  },
+  "default_production_source_changed": false,
+  "flags": [
+    "--mode",
+    "geometry",
+    "--revit-property-sets",
+    "--diagnostics",
+    "diagnostics.json",
+    "--takeoff-report",
+    "takeoff.json",
+    "--color-report",
+    "colors.json",
+    "--element-provenance",
+    "--export-decisions"
+  ],
+  "ifcopenshell_version": "0.9.0.post1",
+  "independent_python_tests": 18,
+  "native_geometry_accuracy_certified": false,
+  "native_material_fidelity_certified": false,
+  "pinned_reference_ifc_sha256": "b2f530eba8b4424c4542b98e9a2c7bbcc726367f21b2740f3074e4a6ce917382",
+  "pinned_source_rvt_sha256": "747120005b4b35c7cb66ec61158aab50ded95e052e172cb387b86cd15b31d906",
+  "quantity_promotion": false,
+  "scope": "two exact Nordic office WC placements of one family, isolated native visual review only",
+  "source_date_epoch": 946684800,
+  "v1_delta_reconstructs_original_three_patched_source_files_byte_exact": true,
+  "v1_failed_closed_independent_oracle": {
+    "actual_geometry_changes": 0,
+    "all_quantity_sets_exact": true,
+    "all_relationships_types_units_context_exact": true,
+    "baseline_ifc_sha256": "2344baffc1d0df1e9f11b8466f622859176cd0db0a41eb003f2ff5393b3ddf0c",
+    "exact_product_placement_representation_count": 13742,
+    "exact_qto_associations": 12664,
+    "exact_takeoff_colors": true,
+    "exact_visual_graph_counts": {
+      "IfcIndexedColourMap": 0,
+      "IfcIndexedTextureMap": 0,
+      "IfcMaterialDefinition": 1093,
+      "IfcMaterialDefinitionRepresentation": 814,
+      "IfcPresentationLayerAssignment": 0,
+      "IfcPresentationStyle": 814,
+      "IfcRelAssociatesMaterial": 778,
+      "IfcStyledItem": 814
+    },
+    "only_two_exact_refusal_diagnostic_reasons_changed": true,
+    "only_two_target_refusal_psets_changed": true,
+    "v1_ifc_sha256": "af70ecf0d23da7d50cb369a88167b8c972a7bf8e0ef2a31ccc76c0e42d003fdb"
+  },
+  "v1_original_patch_sha256": "e7c600004492fb9928effd284d9c6128ee10d649f8ed6c4128599fce34c4d8ad",
+  "v1_refusal_delta_patch_sha256": "bd92564709859822e694fc778c2ba4693be61fe9f369de14a2e802ae73c0b37a",
+  "v1_requested_artifacts_sha256": {
+    "colors.json": "271546429cabc916973070c0a6760fb98320dd64417223d688803f0832f88f61",
+    "diagnostics.json": "2107543aa6482d89d85670292edeede88683b413da653eef51f2f4a83ebdcd8e",
+    "model.ifc": "af70ecf0d23da7d50cb369a88167b8c972a7bf8e0ef2a31ccc76c0e42d003fdb",
+    "takeoff.json": "cb438fb91afea1d651174366cbada8bd94cefb83849510d26661bba3fe23d549"
+  },
+  "v2_actual_visual_review_independent_oracle": {
+    "all_allowed_review_flags_exact": true,
+    "all_quantity_sets_exact": true,
+    "asserted_closed_body_count": 0,
+    "baseline_ifc_sha256": "2344baffc1d0df1e9f11b8466f622859176cd0db0a41eb003f2ff5393b3ddf0c",
+    "box_bodies_after": 67,
+    "box_bodies_before": 69,
+    "byte_exact_sidecars": {
+      "colors.json": "271546429cabc916973070c0a6760fb98320dd64417223d688803f0832f88f61",
+      "takeoff.json": "cb438fb91afea1d651174366cbada8bd94cefb83849510d26661bba3fe23d549"
+    },
+    "candidate_ifc_sha256": "66398f4774b4d048391178ddda027796c6e49a488e3ca2a81663d4e3b009f4cd",
+    "direct_unique_body_count": 2,
+    "exact_globalids_and_metadata": 13742,
+    "exact_placements": 13742,
+    "exact_representation_outside_recovered": 13740,
+    "exact_two_target_diagnostic_delta_only": true,
+    "native_geometry_accuracy_certified": false,
+    "negative_unchanged": 0,
+    "no_new_quantities": true,
+    "only_allowed_target_psets_changed": true,
+    "pinned_source_sha256": "747120005b4b35c7cb66ec61158aab50ded95e052e172cb387b86cd15b31d906",
+    "products": 13742,
+    "quantity_associations_exact": 12664,
+    "recovered": 2,
+    "relations_exact": true,
+    "review_only": true,
+    "reviewed_bodies": 2,
+    "selected_frame_source_entries_removed": 2,
+    "style_material_graph_counts_exact": {
+      "IfcIndexedColourMap": 0,
+      "IfcIndexedTextureMap": 0,
+      "IfcMaterialDefinition": 1093,
+      "IfcMaterialDefinitionRepresentation": 814,
+      "IfcPresentationLayerAssignment": 0,
+      "IfcPresentationStyle": 814,
+      "IfcRelAssociatesMaterial": 778,
+      "IfcStyledItem": 814
+    },
+    "target_body_decisions_removed": 4,
+    "total_candidate_serialized_triangles": 1952,
+    "type_objects_exact": true,
+    "units_context_exact": true
+  },
+  "v2_patch_sha256": "e3fce010b14b0950df1e522a3bf639049a1fea847f3e8dcc78d50a9dfbc7347c",
+  "v2_requested_artifacts_sha256": {
+    "colors.json": "271546429cabc916973070c0a6760fb98320dd64417223d688803f0832f88f61",
+    "diagnostics.json": "244f1481182e0773a7e133be88bec8968f0192685c6f6890fd38ab57002afa86",
+    "model.ifc": "66398f4774b4d048391178ddda027796c6e49a488e3ca2a81663d4e3b009f4cd",
+    "takeoff.json": "cb438fb91afea1d651174366cbada8bd94cefb83849510d26661bba3fe23d549"
+  },
+  "wrong_release_negative": {
+    "exit_code": 1,
+    "feature_binary": "v1_refusal",
+    "fixture": "RE1-Mechanical.rvt",
+    "ifc_created": false,
+    "source_sha256": "d559720177aa0ec435133f804e7c45d60da2deb9d5585bb3d55f4830139c014b"
+  }
+}

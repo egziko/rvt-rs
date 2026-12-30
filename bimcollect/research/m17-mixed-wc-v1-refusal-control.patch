@@ -1,0 +1,107 @@
+--- a/src/research/native_saved_scene.rs
++++ b/src/research/native_saved_scene.rs
+@@ -292,13 +292,6 @@
+ pub(crate) const M17_WC_SYMBOL_OWNER: u64 = 1414247;
+ pub(crate) const M17_WC_SYMBOL_SHA: &str =
+     "88f52aef1f9859363a30e796828984f016aefeaf6a0d8ba54f729f90ede2f6c6";
+-pub(crate) fn m17_wc_analytic_owner(id: u64) -> Option<(u64, &'static str)> {
+-    match id {
+-        1414271 => Some((1414255, "ca6af8ab66fd41c7582280e48750fb048f8e867a45ca5243081a2adc8af3b4ed")),
+-        2607843 => Some((1415139, "0e21af07aea9263aada8c854ab17b8972957b7c9e12ccb2816d1e3faaa357e91")),
+-        _ => None,
+-    }
+-}
+ pub(crate) fn m17_wc_root_sha(id: u64) -> Option<&'static str> {
+     match id {
+         1414271 => Some("1214d52876a09b6900908b4096c9103186c51c6dac393821de869d6e0aeee7bd"),
+@@ -339,10 +332,7 @@
+                 || (m17_wc_root_sha(id).is_some_and(|sha| r.source.body_sha256 == sha)
+                     && records.get(M17_WC_SYMBOL_OWNER).is_some_and(|owner|
+                         complete_owner(owner, M17_WC_SYMBOL_OWNER)
+-                        && owner.source.body_sha256 == M17_WC_SYMBOL_SHA)
+-                    && m17_wc_analytic_owner(id).is_some_and(|(owner_id, sha)|
+-                        records.get(owner_id).is_some_and(|owner|
+-                            complete_owner(owner, owner_id) && owner.source.body_sha256 == sha))));
++                        && owner.source.body_sha256 == M17_WC_SYMBOL_SHA)));
+         // The review lane only resolves exact complete current symbol owners.
+         // On the ordinary route the resolver remains exactly the previous one.
+         let resolver = |id: u64| {
+--- a/src/ifc/saved_meshes.rs
++++ b/src/ifc/saved_meshes.rs
+@@ -226,16 +226,11 @@
+ // hashes and selected primitive structure are checked independently of the CLI
+ // request. The existing pure-facet 2026 route remains unchanged.
+ fn m17_mixed_wc_review(e: &crate::native_saved_scene::SavedElement) -> bool {
+-    use crate::native_saved_scene::{m17_wc_root_sha, m17_wc_analytic_owner, M17_WC_SYMBOL_OWNER, M17_WC_SYMBOL_SHA};
+-    let Some((analytic_owner, analytic_sha)) = m17_wc_analytic_owner(e.identity.element_id) else {
+-        return false;
+-    };
++    use crate::native_saved_scene::{m17_wc_root_sha, M17_WC_SYMBOL_OWNER, M17_WC_SYMBOL_SHA};
+     if !crate::native_saved_scene::m17_wc_review_requested()
+         || !m17_wc_root_sha(e.identity.element_id)
+             .is_some_and(|sha| e.source["body_sha256"].as_str() == Some(sha))
+-        || e.referenced_graph_sources.len() != 2
+-        || e.referenced_graph_sources.get(&analytic_owner)
+-            .and_then(|v| v["body_sha256"].as_str()) != Some(analytic_sha)
++        || e.referenced_graph_sources.len() != 1
+         || e.referenced_graph_sources.get(&M17_WC_SYMBOL_OWNER)
+             .and_then(|v| v["body_sha256"].as_str()) != Some(M17_WC_SYMBOL_SHA)
+         || !e.meshes.m12_review_faceted_surface
+@@ -243,23 +238,19 @@
+         || e.meshes.primitives.len() != 13
+         || e.meshes.unbounded_faces != 0
+         || e.meshes.has_collapsed_ruled_profile
+-        || e.meshes.diagnostics.len() != 1
++        || e.meshes.diagnostics.len() > 1
+         || !e.meshes.diagnostics.iter().all(|d|
+             d.ends_with(crate::native_graphics_traversal::NESTED_DETAIL_FILTER_DIAGNOSTIC))
+     {
+         return false;
+     }
+     let mut native = 0;
++    let mut analytic_count = 0;
+     let mut tags = BTreeSet::new();
+-    let exact_ordinary: &[(i64, usize, usize)] = if e.identity.element_id == 1414271 {
+-        &[(19,117,115),(29,13,11),(32,14,12),(35,85,30),(38,61,22),(42,61,22),
+-          (45,151,56),(48,151,56),(51,61,22),(54,61,22),(58,202,70),(60,438,148)]
+-    } else {
+-        &[(19,117,115),(29,13,11),(32,14,12),(35,85,30),(38,60,22),(42,59,22),
+-          (45,150,56),(48,150,56),(51,59,22),(54,61,22),(58,202,70),(60,438,148)]
+-    };
++    let mut owners = BTreeSet::new();
+     for p in &e.meshes.primitives {
+-        if p.hidden || p.filtered || !p.regions.is_empty()
++        if p.source_owner_id != Some(M17_WC_SYMBOL_OWNER)
++            || p.hidden || p.filtered || !p.regions.is_empty()
+             || p.vertices.is_empty() || p.triangles.is_empty()
+             || p.vertices.len() > 10_000 || p.triangles.len() > 10_000
+             || !p.vertices.iter().flatten().all(|x| x.is_finite())
+@@ -269,20 +260,20 @@
+             return false;
+         }
+         if p.object_index == 63 {
+-            if p.source_owner_id != Some(M17_WC_SYMBOL_OWNER)
+-                || p.vertices.len() != 255 || p.triangles.len() != 390 {
++            if p.vertices.len() != 255 || p.triangles.len() != 390 {
+                 return false;
+             }
+             native += 1;
+         } else {
+-            if p.source_owner_id != Some(analytic_owner) || p.object_index != 114
+-                || !tags.insert(p.face_tag)
+-                || !exact_ordinary.contains(&(p.face_tag, p.vertices.len(), p.triangles.len())) {
++            if p.face_tag < 0 || !tags.insert(p.face_tag) {
+                 return false;
+             }
+-        }
+-    }
+-    native == 1 && tags.len() == 12
++            owners.insert(p.object_index);
++            analytic_count += p.triangles.len();
++        }
++    }
++    native == 1 && tags.len() == 12 && owners.len() == 1
++        && matches!(analytic_count, 550 | 586)
+ }
+ 
+ #[cfg(test)]

@@ -170,3 +170,14 @@ The seven-source aggregate is in [M15 results](benchmark-results/M15-RESULTS.md)
   explicit source-supported cylinder grid cases.
 
 See [M16 results](benchmark-results/M16-RESULTS.md).
+
+## M17: MEP shape review and interface diagnostics
+
+- [MEP fallback inventory](M17-MEP-INVENTORY.md).
+- [Pinned mixed WC visual review](M17-MIXED-WC-REVIEW.md),
+  [same-save reference comparison](M17-WC-REFERENCE-REVIEW.md) and
+  [semantic/visual/quantity gate](M17-MIXED-SEMANTICS.md).
+- [Native urinal topology](M17-URINAL-SOURCE-TOPOLOGY.md).
+- [Native connector interface audit](M17-MEP-INTERFACES.md).
+
+See [M17 results](benchmark-results/M17-RESULTS.md).

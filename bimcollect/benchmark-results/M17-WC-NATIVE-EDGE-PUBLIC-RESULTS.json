@@ -1,0 +1,933 @@
+{
+  "analytic_sha256": "1a958be268f7c6cd978530be171c272f0577ef9e000d27459b72a841f0bde085",
+  "caveat": "Native graph closure is not mesh closure or solid/quantity proof. Evaluation uses binary64 Python trig; distances and thresholds are diagnostics, not weld or repair rules.",
+  "ifc_or_geometry_modified": false,
+  "input_rvt_sha256": "747120005b4b35c7cb66ec61158aab50ded95e052e172cb387b86cd15b31d906",
+  "native_topology_sha256": "779f15f0b4791062787c532edcf656853a09e46fad3ec7413bc848b19319f678",
+  "occurrences": [
+    {
+      "analytic_mesh_edge_census": {
+        "bad_oriented_edges": 305,
+        "one_use_edges": 298,
+        "over_two_use_edges": 6,
+        "quantized_positions_1e6_ft": true,
+        "repeated_position_triangles": 12,
+        "solid_closure_certified": false
+      },
+      "bit_identical_xyz_in_python_evaluation": 2,
+      "both_adjacent_faces_have_vertex_within_1e6_ft": 108,
+      "edge_measurements": [
+        {
+          "classes": [
+            "Plane",
+            "CylSurf"
+          ],
+          "edge": 231,
+          "face_tags": [
+            19,
+            54
+          ],
+          "max_same_face_nearest_vertex_mm": 1.0676875748720726e-11,
+          "max_side_eval_difference_mm": 1.06788463259865e-11,
+          "stored_sample_count": 3
+        },
+        {
+          "classes": [
+            "Plane",
+            "CylSurf"
+          ],
+          "edge": 232,
+          "face_tags": [
+            19,
+            51
+          ],
+          "max_same_face_nearest_vertex_mm": 2.12802376399367e-11,
+          "max_side_eval_difference_mm": 1.982723226733749e-12,
+          "stored_sample_count": 3
+        },
+        {
+          "classes": [
+            "Plane",
+            "CylSurf"
+          ],
+          "edge": 233,
+          "face_tags": [
+            19,
+            48
+          ],
+          "max_same_face_nearest_vertex_mm": 3.6320467675668906e-12,
+          "max_side_eval_difference_mm": 1.120800990967967e-12,
+          "stored_sample_count": 6
+        },
+        {
+          "classes": [
+            "Plane",
+            "CylSurf"
+          ],
+          "edge": 234,
+          "face_tags": [
+            19,
+            45
+          ],
+          "max_same_face_nearest_vertex_mm": 2.098055063015636e-12,
+          "max_side_eval_difference_mm": 1.0424916840035299e-12,
+          "stored_sample_count": 6
+        },
+        {
+          "classes": [
+            "Plane",
+            "CylSurf"
+          ],
+          "edge": 235,
+          "face_tags": [
+            19,
+            42
+          ],
+          "max_same_face_nearest_vertex_mm": 2.1659986143205157e-12,
+          "max_side_eval_difference_mm": 2.118693947747353e-12,
+          "stored_sample_count": 3
+        },
+        {
+          "classes": [
+            "Plane",
+            "CylSurf"
+          ],
+          "edge": 236,
+          "face_tags": [
+            19,
+            38
+          ],
+          "max_same_face_nearest_vertex_mm": 1.1527388332764583e-11,
+          "max_side_eval_difference_mm": 1.1500336402748551e-11,
+          "stored_sample_count": 3
+        },
+        {
+          "classes": [
+            "Plane",
+            "Plane"
+          ],
+          "edge": 237,
+          "face_tags": [
+            19,
+            29
+          ],
+          "max_same_face_nearest_vertex_mm": 1.105194477249662e-11,
+          "max_side_eval_difference_mm": 3.383959779057477e-14,
+          "stored_sample_count": 2
+        },
+        {
+          "classes": [
+            "Plane",
+            "CylSurf"
+          ],
+          "edge": 238,
+          "face_tags": [
+            19,
+            35
+          ],
+          "max_same_face_nearest_vertex_mm": 2.1550935886772665e-11,
+          "max_side_eval_difference_mm": 1.5599283812355713e-13,
+          "stored_sample_count": 3
+        },
+        {
+          "classes": [
+            "Plane",
+            "Plane"
+          ],
+          "edge": 239,
+          "face_tags": [
+            19,
+            32
+          ],
+          "max_same_face_nearest_vertex_mm": 2.4899328051490748e-11,
+          "max_side_eval_difference_mm": 0,
+          "stored_sample_count": 2
+        },
+        {
+          "classes": [
+            "CylSurf",
+            "Plane"
+          ],
+          "edge": 248,
+          "face_tags": [
+            38,
+            29
+          ],
+          "max_same_face_nearest_vertex_mm": 1.061549854712494e-11,
+          "max_side_eval_difference_mm": 3.264249762676312e-12,
+          "stored_sample_count": 2
+        },
+        {
+          "classes": [
+            "Plane",
+            "CylSurf"
+          ],
+          "edge": 240,
+          "face_tags": [
+            29,
+            58
+          ],
+          "max_same_face_nearest_vertex_mm": 3.6865846231773427e-11,
+          "max_side_eval_difference_mm": 1.0700819766207983e-11,
+          "stored_sample_count": 3
+        },
+        {
+          "classes": [
+            "Plane",
+            "CylSurf"
+          ],
+          "edge": 241,
+          "face_tags": [
+            29,
+            35
+          ],
+          "max_same_face_nearest_vertex_mm": 4.0126229680852604e-11,
+          "max_side_eval_difference_mm": 7.997178342788581e-13,
+          "stored_sample_count": 2
+        },
+        {
+          "classes": [
+            "CylSurf",
+            "Plane"
+          ],
+          "edge": 245,
+          "face_tags": [
+            35,
+            32
+          ],
+          "max_same_face_nearest_vertex_mm": 9.315313562905845e-12,
+          "max_side_eval_difference_mm": 2.3050802765995974e-11,
+          "stored_sample_count": 2
+        },
+        {
+          "classes": [
+            "Plane",
+            "CylSurf"
+          ],
+          "edge": 242,
+          "face_tags": [
+            32,
+            58
+          ],
+          "max_same_face_nearest_vertex_mm": 1.7954928335786026e-12,
+          "max_side_eval_difference_mm": 3.7984854311568975e-13,
+          "stored_sample_count": 3
+        },
+        {
+          "classes": [
+            "Plane",
+            "CylSurf"
+          ],
+          "edge": 243,
+          "face_tags": [
+            32,
+            54
+          ],
+          "max_same_face_nearest_vertex_mm": 1.0936526626296e-11,
+          "max_side_eval_difference_mm": 1.3648783434180339e-11,
+          "stored_sample_count": 2
+        },
+        {
+          "classes": [
+            "CylSurf",
+            "CylSurf"
+          ],
+          "edge": 244,
+          "face_tags": [
+            35,
+            58
+          ],
+          "max_same_face_nearest_vertex_mm": 2.3172595805946664e-11,
+          "max_side_eval_difference_mm": 9.638821993024625e-12,
+          "stored_sample_count": 7
+        },
+        {
+          "classes": [
+            "CylSurf",
+            "CylSurf"
+          ],
+          "edge": 250,
+          "face_tags": [
+            42,
+            38
+          ],
+          "max_same_face_nearest_vertex_mm": 1.1452191848768844e-11,
+          "max_side_eval_difference_mm": 1.0898241978928665e-11,
+          "stored_sample_count": 2
+        },
+        {
+          "classes": [
+            "CylSurf",
+            "CylSurf"
+          ],
+          "edge": 246,
+          "face_tags": [
+            38,
+            60
+          ],
+          "max_same_face_nearest_vertex_mm": 1.1452191848768844e-11,
+          "max_side_eval_difference_mm": 1.5443698793260808e-11,
+          "stored_sample_count": 4
+        },
+        {
+          "classes": [
+            "CylSurf",
+            "CylSurf"
+          ],
+          "edge": 247,
+          "face_tags": [
+            38,
+            58
+          ],
+          "max_same_face_nearest_vertex_mm": 3.50759306589245e-11,
+          "max_side_eval_difference_mm": 1.081787954371161e-11,
+          "stored_sample_count": 3
+        },
+        {
+          "classes": [
+            "CylSurf",
+            "CylSurf"
+          ],
+          "edge": 252,
+          "face_tags": [
+            45,
+            42
+          ],
+          "max_same_face_nearest_vertex_mm": 0,
+          "max_side_eval_difference_mm": 2.215137073054495e-12,
+          "stored_sample_count": 2
+        },
+        {
+          "classes": [
+            "CylSurf",
+            "CylSurf"
+          ],
+          "edge": 249,
+          "face_tags": [
+            42,
+            60
+          ],
+          "max_same_face_nearest_vertex_mm": 0,
+          "max_side_eval_difference_mm": 1.1422769139484919e-11,
+          "stored_sample_count": 5
+        },
+        {
+          "classes": [
+            "CylSurf",
+            "CylSurf"
+          ],
+          "edge": 254,
+          "face_tags": [
+            48,
+            45
+          ],
+          "max_same_face_nearest_vertex_mm": 0,
+          "max_side_eval_difference_mm": 1.09978692819368e-12,
+          "stored_sample_count": 2
+        },
+        {
+          "classes": [
+            "CylSurf",
+            "CylSurf"
+          ],
+          "edge": 251,
+          "face_tags": [
+            45,
+            60
+          ],
+          "max_same_face_nearest_vertex_mm": 0,
+          "max_side_eval_difference_mm": 1.1752088432611845e-11,
+          "stored_sample_count": 9
+        },
+        {
+          "classes": [
+            "CylSurf",
+            "CylSurf"
+          ],
+          "edge": 256,
+          "face_tags": [
+            51,
+            48
+          ],
+          "max_same_face_nearest_vertex_mm": 0,
+          "max_side_eval_difference_mm": 1.0291911874043533e-12,
+          "stored_sample_count": 2
+        },
+        {
+          "classes": [
+            "CylSurf",
+            "CylSurf"
+          ],
+          "edge": 253,
+          "face_tags": [
+            48,
+            60
+          ],
+          "max_same_face_nearest_vertex_mm": 0,
+          "max_side_eval_difference_mm": 1.0653307879968697e-11,
+          "stored_sample_count": 9
+        },
+        {
+          "classes": [
+            "CylSurf",
+            "CylSurf"
+          ],
+          "edge": 259,
+          "face_tags": [
+            54,
+            51
+          ],
+          "max_same_face_nearest_vertex_mm": 0,
+          "max_side_eval_difference_mm": 2.1308201170581053e-12,
+          "stored_sample_count": 2
+        },
+        {
+          "classes": [
+            "CylSurf",
+            "CylSurf"
+          ],
+          "edge": 255,
+          "face_tags": [
+            51,
+            60
+          ],
+          "max_same_face_nearest_vertex_mm": 0,
+          "max_side_eval_difference_mm": 2.143411984443268e-12,
+          "stored_sample_count": 5
+        },
+        {
+          "classes": [
+            "CylSurf",
+            "CylSurf"
+          ],
+          "edge": 257,
+          "face_tags": [
+            54,
+            58
+          ],
+          "max_same_face_nearest_vertex_mm": 0,
+          "max_side_eval_difference_mm": 1.3493048988944105e-11,
+          "stored_sample_count": 3
+        },
+        {
+          "classes": [
+            "CylSurf",
+            "CylSurf"
+          ],
+          "edge": 258,
+          "face_tags": [
+            54,
+            60
+          ],
+          "max_same_face_nearest_vertex_mm": 0,
+          "max_side_eval_difference_mm": 1.9046613933959763e-12,
+          "stored_sample_count": 4
+        },
+        {
+          "classes": [
+            "CylSurf",
+            "CylSurf"
+          ],
+          "edge": 260,
+          "face_tags": [
+            58,
+            60
+          ],
+          "max_same_face_nearest_vertex_mm": 0,
+          "max_side_eval_difference_mm": 2.0303758674344865e-13,
+          "stored_sample_count": 4
+        }
+      ],
+      "external_carrier_edges": 0,
+      "max_native_side_eval_difference_mm": 2.3050802765995974e-11,
+      "max_same_face_nearest_vertex_mm": 4.0126229680852604e-11,
+      "mismatched_edges": 0,
+      "native_boundary_edges": 0,
+      "native_edges": 30,
+      "native_faces": 12,
+      "native_loops": 12,
+      "paired_local_evaluations_within_1e6_ft": 108,
+      "paired_original_uv_samples": 108,
+      "reciprocal_native_edges": 30,
+      "root": 1414271,
+      "source_component_face_counts": [
+        12
+      ],
+      "source_graph_reciprocal_closed": true,
+      "source_owner": 1414255,
+      "source_owner_sha256": "ca6af8ab66fd41c7582280e48750fb048f8e867a45ca5243081a2adc8af3b4ed"
+    },
+    {
+      "analytic_mesh_edge_census": {
+        "bad_oriented_edges": 305,
+        "one_use_edges": 298,
+        "over_two_use_edges": 6,
+        "quantized_positions_1e6_ft": true,
+        "repeated_position_triangles": 12,
+        "solid_closure_certified": false
+      },
+      "bit_identical_xyz_in_python_evaluation": 2,
+      "both_adjacent_faces_have_vertex_within_1e6_ft": 108,
+      "edge_measurements": [
+        {
+          "classes": [
+            "Plane",
+            "Plane"
+          ],
+          "edge": 239,
+          "face_tags": [
+            19,
+            32
+          ],
+          "max_same_face_nearest_vertex_mm": 2.1043638945550093e-11,
+          "max_side_eval_difference_mm": 0,
+          "stored_sample_count": 2
+        },
+        {
+          "classes": [
+            "Plane",
+            "CylSurf"
+          ],
+          "edge": 238,
+          "face_tags": [
+            19,
+            35
+          ],
+          "max_same_face_nearest_vertex_mm": 2.4992622058225137e-11,
+          "max_side_eval_difference_mm": 1.5599283812355713e-13,
+          "stored_sample_count": 3
+        },
+        {
+          "classes": [
+            "Plane",
+            "Plane"
+          ],
+          "edge": 237,
+          "face_tags": [
+            19,
+            29
+          ],
+          "max_same_face_nearest_vertex_mm": 2.154434608517711e-11,
+          "max_side_eval_difference_mm": 3.383959779057477e-14,
+          "stored_sample_count": 2
+        },
+        {
+          "classes": [
+            "Plane",
+            "CylSurf"
+          ],
+          "edge": 236,
+          "face_tags": [
+            19,
+            38
+          ],
+          "max_same_face_nearest_vertex_mm": 1.1527388332764583e-11,
+          "max_side_eval_difference_mm": 1.1500336402748551e-11,
+          "stored_sample_count": 3
+        },
+        {
+          "classes": [
+            "Plane",
+            "CylSurf"
+          ],
+          "edge": 235,
+          "face_tags": [
+            19,
+            42
+          ],
+          "max_same_face_nearest_vertex_mm": 2.4462542024559793e-11,
+          "max_side_eval_difference_mm": 2.118693947747353e-12,
+          "stored_sample_count": 3
+        },
+        {
+          "classes": [
+            "Plane",
+            "CylSurf"
+          ],
+          "edge": 234,
+          "face_tags": [
+            19,
+            45
+          ],
+          "max_same_face_nearest_vertex_mm": 2.804402436244882e-12,
+          "max_side_eval_difference_mm": 1.0424916840035299e-12,
+          "stored_sample_count": 6
+        },
+        {
+          "classes": [
+            "Plane",
+            "CylSurf"
+          ],
+          "edge": 233,
+          "face_tags": [
+            19,
+            48
+          ],
+          "max_same_face_nearest_vertex_mm": 3.6320467675668906e-12,
+          "max_side_eval_difference_mm": 1.120800990967967e-12,
+          "stored_sample_count": 6
+        },
+        {
+          "classes": [
+            "Plane",
+            "CylSurf"
+          ],
+          "edge": 232,
+          "face_tags": [
+            19,
+            51
+          ],
+          "max_same_face_nearest_vertex_mm": 2.12802376399367e-11,
+          "max_side_eval_difference_mm": 1.982723226733749e-12,
+          "stored_sample_count": 3
+        },
+        {
+          "classes": [
+            "Plane",
+            "CylSurf"
+          ],
+          "edge": 231,
+          "face_tags": [
+            19,
+            54
+          ],
+          "max_same_face_nearest_vertex_mm": 1.1440236660511683e-11,
+          "max_side_eval_difference_mm": 1.06788463259865e-11,
+          "stored_sample_count": 3
+        },
+        {
+          "classes": [
+            "Plane",
+            "CylSurf"
+          ],
+          "edge": 241,
+          "face_tags": [
+            29,
+            35
+          ],
+          "max_same_face_nearest_vertex_mm": 8.459899447643693e-13,
+          "max_side_eval_difference_mm": 7.997178342788581e-13,
+          "stored_sample_count": 2
+        },
+        {
+          "classes": [
+            "Plane",
+            "CylSurf"
+          ],
+          "edge": 240,
+          "face_tags": [
+            29,
+            58
+          ],
+          "max_same_face_nearest_vertex_mm": 3.688548756806296e-11,
+          "max_side_eval_difference_mm": 1.0700819766207983e-11,
+          "stored_sample_count": 3
+        },
+        {
+          "classes": [
+            "CylSurf",
+            "Plane"
+          ],
+          "edge": 248,
+          "face_tags": [
+            38,
+            29
+          ],
+          "max_same_face_nearest_vertex_mm": 3.8306222916345227e-11,
+          "max_side_eval_difference_mm": 3.264249762676312e-12,
+          "stored_sample_count": 2
+        },
+        {
+          "classes": [
+            "Plane",
+            "CylSurf"
+          ],
+          "edge": 243,
+          "face_tags": [
+            32,
+            54
+          ],
+          "max_same_face_nearest_vertex_mm": 1.0107126525389396e-11,
+          "max_side_eval_difference_mm": 1.3648783434180339e-11,
+          "stored_sample_count": 2
+        },
+        {
+          "classes": [
+            "Plane",
+            "CylSurf"
+          ],
+          "edge": 242,
+          "face_tags": [
+            32,
+            58
+          ],
+          "max_same_face_nearest_vertex_mm": 2.3172595805946664e-11,
+          "max_side_eval_difference_mm": 3.7984854311568975e-13,
+          "stored_sample_count": 3
+        },
+        {
+          "classes": [
+            "CylSurf",
+            "Plane"
+          ],
+          "edge": 245,
+          "face_tags": [
+            35,
+            32
+          ],
+          "max_same_face_nearest_vertex_mm": 1.843637064978404e-12,
+          "max_side_eval_difference_mm": 2.3050802765995974e-11,
+          "stored_sample_count": 2
+        },
+        {
+          "classes": [
+            "CylSurf",
+            "CylSurf"
+          ],
+          "edge": 244,
+          "face_tags": [
+            35,
+            58
+          ],
+          "max_same_face_nearest_vertex_mm": 3.6865846231773427e-11,
+          "max_side_eval_difference_mm": 9.638821993024625e-12,
+          "stored_sample_count": 7
+        },
+        {
+          "classes": [
+            "CylSurf",
+            "CylSurf"
+          ],
+          "edge": 247,
+          "face_tags": [
+            38,
+            58
+          ],
+          "max_same_face_nearest_vertex_mm": 0,
+          "max_side_eval_difference_mm": 1.081787954371161e-11,
+          "stored_sample_count": 3
+        },
+        {
+          "classes": [
+            "CylSurf",
+            "CylSurf"
+          ],
+          "edge": 246,
+          "face_tags": [
+            38,
+            60
+          ],
+          "max_same_face_nearest_vertex_mm": 0,
+          "max_side_eval_difference_mm": 1.5443698793260808e-11,
+          "stored_sample_count": 4
+        },
+        {
+          "classes": [
+            "CylSurf",
+            "CylSurf"
+          ],
+          "edge": 250,
+          "face_tags": [
+            42,
+            38
+          ],
+          "max_same_face_nearest_vertex_mm": 0,
+          "max_side_eval_difference_mm": 1.0898241978928665e-11,
+          "stored_sample_count": 2
+        },
+        {
+          "classes": [
+            "CylSurf",
+            "CylSurf"
+          ],
+          "edge": 249,
+          "face_tags": [
+            42,
+            60
+          ],
+          "max_same_face_nearest_vertex_mm": 0,
+          "max_side_eval_difference_mm": 1.1422769139484919e-11,
+          "stored_sample_count": 5
+        },
+        {
+          "classes": [
+            "CylSurf",
+            "CylSurf"
+          ],
+          "edge": 252,
+          "face_tags": [
+            45,
+            42
+          ],
+          "max_same_face_nearest_vertex_mm": 0,
+          "max_side_eval_difference_mm": 2.215137073054495e-12,
+          "stored_sample_count": 2
+        },
+        {
+          "classes": [
+            "CylSurf",
+            "CylSurf"
+          ],
+          "edge": 251,
+          "face_tags": [
+            45,
+            60
+          ],
+          "max_same_face_nearest_vertex_mm": 0,
+          "max_side_eval_difference_mm": 1.1752088432611845e-11,
+          "stored_sample_count": 9
+        },
+        {
+          "classes": [
+            "CylSurf",
+            "CylSurf"
+          ],
+          "edge": 254,
+          "face_tags": [
+            48,
+            45
+          ],
+          "max_same_face_nearest_vertex_mm": 0,
+          "max_side_eval_difference_mm": 1.09978692819368e-12,
+          "stored_sample_count": 2
+        },
+        {
+          "classes": [
+            "CylSurf",
+            "CylSurf"
+          ],
+          "edge": 253,
+          "face_tags": [
+            48,
+            60
+          ],
+          "max_same_face_nearest_vertex_mm": 0,
+          "max_side_eval_difference_mm": 1.0653307879968697e-11,
+          "stored_sample_count": 9
+        },
+        {
+          "classes": [
+            "CylSurf",
+            "CylSurf"
+          ],
+          "edge": 256,
+          "face_tags": [
+            51,
+            48
+          ],
+          "max_same_face_nearest_vertex_mm": 0,
+          "max_side_eval_difference_mm": 1.0291911874043533e-12,
+          "stored_sample_count": 2
+        },
+        {
+          "classes": [
+            "CylSurf",
+            "CylSurf"
+          ],
+          "edge": 255,
+          "face_tags": [
+            51,
+            60
+          ],
+          "max_same_face_nearest_vertex_mm": 0,
+          "max_side_eval_difference_mm": 2.143411984443268e-12,
+          "stored_sample_count": 5
+        },
+        {
+          "classes": [
+            "CylSurf",
+            "CylSurf"
+          ],
+          "edge": 259,
+          "face_tags": [
+            54,
+            51
+          ],
+          "max_same_face_nearest_vertex_mm": 0,
+          "max_side_eval_difference_mm": 2.1308201170581053e-12,
+          "stored_sample_count": 2
+        },
+        {
+          "classes": [
+            "CylSurf",
+            "CylSurf"
+          ],
+          "edge": 258,
+          "face_tags": [
+            54,
+            60
+          ],
+          "max_same_face_nearest_vertex_mm": 0,
+          "max_side_eval_difference_mm": 1.9046613933959763e-12,
+          "stored_sample_count": 4
+        },
+        {
+          "classes": [
+            "CylSurf",
+            "CylSurf"
+          ],
+          "edge": 257,
+          "face_tags": [
+            54,
+            58
+          ],
+          "max_same_face_nearest_vertex_mm": 1.1131118927023277e-12,
+          "max_side_eval_difference_mm": 1.3493048988944105e-11,
+          "stored_sample_count": 3
+        },
+        {
+          "classes": [
+            "CylSurf",
+            "CylSurf"
+          ],
+          "edge": 260,
+          "face_tags": [
+            58,
+            60
+          ],
+          "max_same_face_nearest_vertex_mm": 0,
+          "max_side_eval_difference_mm": 2.0303758674344865e-13,
+          "stored_sample_count": 4
+        }
+      ],
+      "external_carrier_edges": 0,
+      "max_native_side_eval_difference_mm": 2.3050802765995974e-11,
+      "max_same_face_nearest_vertex_mm": 3.8306222916345227e-11,
+      "mismatched_edges": 0,
+      "native_boundary_edges": 0,
+      "native_edges": 30,
+      "native_faces": 12,
+      "native_loops": 12,
+      "paired_local_evaluations_within_1e6_ft": 108,
+      "paired_original_uv_samples": 108,
+      "reciprocal_native_edges": 30,
+      "root": 2607843,
+      "source_component_face_counts": [
+        12
+      ],
+      "source_graph_reciprocal_closed": true,
+      "source_owner": 1415139,
+      "source_owner_sha256": "0e21af07aea9263aada8c854ab17b8972957b7c9e12ccb2816d1e3faaa357e91"
+    }
+  ],
+  "scope": "two placements of one WC family: separate analytic owners, one shared authored facet owner",
+  "base_commit": "f4a106893a2c74675d162d85bc02b34bd9fcd88f",
+  "topology_probe_binary_sha256": "86ffc7d754588648e3ea605f9f4c4e8330cbca6dc47e893853993f8a7efeacdd",
+  "pointer_witness_counts": {
+    "total": 505,
+    "schema_external_same_owner_unique_token": 408,
+    "schema_owning_exact_graph_edge": 73,
+    "null": 24
+  },
+  "pointer_witnesses_by_owner": {
+    "1414247": 1,
+    "1414255": 252,
+    "1415139": 252
+  },
+  "faceted_probe_exact_m11_sha256": "3a8643d9271b259de22d4025113b0e6aa5913dbfdd83057ae01a39319e7fdf1b",
+  "code_sha256": {
+    "bimcollect/audit_m17_wc_native_edges.py": "aff5b1d82640cf199134034200ab254818d453d8a98e18767282fb68b34afc9e",
+    "probes/examples/probe_m17_wc_native_topology.rs": "7a2297ebe702c4d5f05328760a57584143261560f1cbdf6506e144d6533197ba"
+  },
+  "synthetic_tests": 7
+}

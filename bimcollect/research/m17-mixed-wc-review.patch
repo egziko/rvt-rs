@@ -1,0 +1,198 @@
+--- a/src/research/native_saved_scene.rs
++++ b/src/research/native_saved_scene.rs
+@@ -283,6 +283,30 @@
+     done: &'a Mutex<u64>,
+     total: u64,
+ }
++// M17 laboratory fixture scope: explicit request, exact current source-owner hashes,
++// and independent externally pinned input/reference. Never enabled in a default build.
++pub(crate) fn m17_wc_review_requested() -> bool {
++    cfg!(feature = "unstable-research")
++        && std::env::var("RVT_M17_MIXED_WC_REVIEW").as_deref() == Ok("1")
++}
++pub(crate) const M17_WC_SYMBOL_OWNER: u64 = 1414247;
++pub(crate) const M17_WC_SYMBOL_SHA: &str =
++    "88f52aef1f9859363a30e796828984f016aefeaf6a0d8ba54f729f90ede2f6c6";
++pub(crate) fn m17_wc_analytic_owner(id: u64) -> Option<(u64, &'static str)> {
++    match id {
++        1414271 => Some((1414255, "ca6af8ab66fd41c7582280e48750fb048f8e867a45ca5243081a2adc8af3b4ed")),
++        2607843 => Some((1415139, "0e21af07aea9263aada8c854ab17b8972957b7c9e12ccb2816d1e3faaa357e91")),
++        _ => None,
++    }
++}
++pub(crate) fn m17_wc_root_sha(id: u64) -> Option<&'static str> {
++    match id {
++        1414271 => Some("1214d52876a09b6900908b4096c9103186c51c6dac393821de869d6e0aeee7bd"),
++        2607843 => Some("ed1c9e50adac369c542a4b44bafa1c9a0550706e0d5d07760cfea947292beaca"),
++        _ => None,
++    }
++}
++
+ /// Mesh each of `ids`, in turn or spread over the cores, and return the
+ /// elements in the order of `ids`.
+ fn mesh_elements(
+@@ -306,10 +330,19 @@
+                     .and_then(|g| g.objects.first())
+                     .is_some_and(|o| o.class_name == "GElement")
+         };
+-        let review = run
++        let requested = run
+             .m12_review_faceted_ids
+             .is_some_and(|ids| ids.contains(&id))
+             && complete_owner(r, id);
++        let review = requested
++            && (!m17_wc_review_requested()
++                || (m17_wc_root_sha(id).is_some_and(|sha| r.source.body_sha256 == sha)
++                    && records.get(M17_WC_SYMBOL_OWNER).is_some_and(|owner|
++                        complete_owner(owner, M17_WC_SYMBOL_OWNER)
++                        && owner.source.body_sha256 == M17_WC_SYMBOL_SHA)
++                    && m17_wc_analytic_owner(id).is_some_and(|(owner_id, sha)|
++                        records.get(owner_id).is_some_and(|owner|
++                            complete_owner(owner, owner_id) && owner.source.body_sha256 == sha))));
+         // The review lane only resolves exact complete current symbol owners.
+         // On the ordinary route the resolver remains exactly the previous one.
+         let resolver = |id: u64| {
+--- a/src/ifc/export_pipeline.rs
++++ b/src/ifc/export_pipeline.rs
+@@ -861,6 +861,14 @@
+     }
+     if !options.review_faceted_ids.is_empty() {
+         let ids: BTreeSet<_> = options.review_faceted_ids.iter().copied().collect();
++        let m17 = crate::native_saved_scene::m17_wc_review_requested();
++        let release = rf.basic_file_info()?.version;
++        let layout = rf.layout_release()?;
++        let measured_layout = if m17 {
++            ids == BTreeSet::from([1414271, 2607843]) && release == 2024 && layout == 2024
++        } else {
++            release == 2026 && layout == 2026
++        };
+         if ids.len() != options.review_faceted_ids.len()
+             || ids.contains(&0)
+             || ids.len() > 64
+@@ -873,11 +881,14 @@
+             || options.family_extrusions
+             || options.site_lines
+             || options.nested_parts
+-            || rf.basic_file_info()?.version != 2026
+-            || rf.layout_release()? != 2026
++            || !measured_layout
+         {
+             return Err(crate::Error::InvalidInput(
+-                "visual faceted review requires 1–64 unique positive native IDs, a 2026 document with 2026 layout and ordinary saved graphics; incompatible with recovery, family extrusions, nested parts or site lines".into()));
++                if m17 {
++                    "M17 mixed WC laboratory review requires both exact measured public native IDs, a 2024 document with 2024 layout and ordinary saved graphics; incompatible with quantity recovery, family extrusions, nested parts or site lines"
++                } else {
++                    "visual faceted review requires 1–64 unique positive native IDs, a 2026 document with 2026 layout and ordinary saved graphics; incompatible with recovery, family extrusions, nested parts or site lines"
++                }.into()));
+         }
+     }
+     let stops = crate::budget::Notes::open();
+--- a/src/ifc/saved_meshes.rs
++++ b/src/ifc/saved_meshes.rs
+@@ -220,6 +220,69 @@
+             .diagnostics
+             .iter()
+             .all(|d| d.ends_with(crate::native_graphics_traversal::NESTED_DETAIL_FILTER_DIAGNOSTIC))
++}
++
++// Narrow opt-in laboratory scope. Exact current native root and shared owner
++// hashes and selected primitive structure are checked independently of the CLI
++// request. The existing pure-facet 2026 route remains unchanged.
++fn m17_mixed_wc_review(e: &crate::native_saved_scene::SavedElement) -> bool {
++    use crate::native_saved_scene::{m17_wc_root_sha, m17_wc_analytic_owner, M17_WC_SYMBOL_OWNER, M17_WC_SYMBOL_SHA};
++    let Some((analytic_owner, analytic_sha)) = m17_wc_analytic_owner(e.identity.element_id) else {
++        return false;
++    };
++    if !crate::native_saved_scene::m17_wc_review_requested()
++        || !m17_wc_root_sha(e.identity.element_id)
++            .is_some_and(|sha| e.source["body_sha256"].as_str() == Some(sha))
++        || e.referenced_graph_sources.len() != 2
++        || e.referenced_graph_sources.get(&analytic_owner)
++            .and_then(|v| v["body_sha256"].as_str()) != Some(analytic_sha)
++        || e.referenced_graph_sources.get(&M17_WC_SYMBOL_OWNER)
++            .and_then(|v| v["body_sha256"].as_str()) != Some(M17_WC_SYMBOL_SHA)
++        || !e.meshes.m12_review_faceted_surface
++        || e.meshes.m12_review_faceted_carriers != 1
++        || e.meshes.primitives.len() != 13
++        || e.meshes.unbounded_faces != 0
++        || e.meshes.has_collapsed_ruled_profile
++        || e.meshes.diagnostics.len() != 1
++        || !e.meshes.diagnostics.iter().all(|d|
++            d.ends_with(crate::native_graphics_traversal::NESTED_DETAIL_FILTER_DIAGNOSTIC))
++    {
++        return false;
++    }
++    let mut native = 0;
++    let mut tags = BTreeSet::new();
++    let exact_ordinary: &[(i64, usize, usize)] = if e.identity.element_id == 1414271 {
++        &[(19,117,115),(29,13,11),(32,14,12),(35,85,30),(38,61,22),(42,61,22),
++          (45,151,56),(48,151,56),(51,61,22),(54,61,22),(58,202,70),(60,438,148)]
++    } else {
++        &[(19,117,115),(29,13,11),(32,14,12),(35,85,30),(38,60,22),(42,59,22),
++          (45,150,56),(48,150,56),(51,59,22),(54,61,22),(58,202,70),(60,438,148)]
++    };
++    for p in &e.meshes.primitives {
++        if p.hidden || p.filtered || !p.regions.is_empty()
++            || p.vertices.is_empty() || p.triangles.is_empty()
++            || p.vertices.len() > 10_000 || p.triangles.len() > 10_000
++            || !p.vertices.iter().flatten().all(|x| x.is_finite())
++            || !p.normals.iter().flatten().all(|x| x.is_finite())
++            || !p.triangles.iter().flatten().all(|&i| (i as usize) < p.vertices.len())
++        {
++            return false;
++        }
++        if p.object_index == 63 {
++            if p.source_owner_id != Some(M17_WC_SYMBOL_OWNER)
++                || p.vertices.len() != 255 || p.triangles.len() != 390 {
++                return false;
++            }
++            native += 1;
++        } else {
++            if p.source_owner_id != Some(analytic_owner) || p.object_index != 114
++                || !tags.insert(p.face_tag)
++                || !exact_ordinary.contains(&(p.face_tag, p.vertices.len(), p.triangles.len())) {
++                return false;
++            }
++        }
++    }
++    native == 1 && tags.len() == 12
+ }
+ 
+ #[cfg(test)]
+@@ -1410,10 +1473,12 @@
+             // not one meshed analytic face or guessed trim. Empty native
+             // geometry carriers produce no primitives and do not add a surface.
+             let pure = m12_pure_faceted_review(&element.meshes);
++            let mixed = release == 2024
++                && category == Some(crate::partition_element_records::OST_PLUMBING_FIXTURES)
++                && m17_mixed_wc_review(&element);
+             if !allowed
+                 || rendered
+-                || release != 2026
+-                || !pure
++                || !(mixed || (release == 2026 && pure))
+                 || !m12_review_faceted_ids.contains(&element.identity.element_id)
+                 || element.meshes.unbounded_faces != 0
+                 || why.is_some()
+@@ -1438,6 +1503,7 @@
+                 return Ok(());
+             };
+             if !matches!(ifc_type.as_str(), "IFCSANITARYTERMINAL" | "IFCFURNITURE")
++                || (mixed && ifc_type.as_str() != "IFCSANITARYTERMINAL")
+                 || set.name != "RvtElementRecordGeometry"
+                 || !is_replaceable_box(ifc_type, &set.properties)
+             {
+@@ -1470,8 +1536,11 @@
+             set.properties.push(Property {
+                 name: "GeometryReviewPolicy".into(),
+                 value: PropertyValue::Text(
+-                    "M12 source-selected surface review only; not proven closed; no new quantities"
+-                        .into(),
++                    if mixed {
++                        "M17 pinned mixed native sanitary surface review only; not proven closed; no new quantities"
++                    } else {
++                        "M12 source-selected surface review only; not proven closed; no new quantities"
++                    }.into(),
+                 ),
+             });
+             // Provenance is useful to a viewer but never a quantity witness.

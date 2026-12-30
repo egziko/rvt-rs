@@ -1,0 +1,151 @@
+{
+  "base_commit": "f4a106893a2c74675d162d85bc02b34bd9fcd88f",
+  "scope": "Read-only inventory of actual explicit two-occurrence Office WC review conversion. Same flags except review switch/IDs, no --recover-quantities. Candidate shapes intentionally classified review-only, not source-complete.",
+  "candidate_binary_sha256": "6e68916190b8d597d519ffdc6bc8f7361bdf52f2b7addb42e3cad4a6efd9ad8c",
+  "audit_sha256": "ef4f9f735743e4549b9d14f852a80f9ac3055d16864a8f1b94719e4609f9b44b",
+  "public_source_rvt_sha256": "747120005b4b35c7cb66ec61158aab50ded95e052e172cb387b86cd15b31d906",
+  "source_date_epoch": 946684800,
+  "off": {
+    "status": "pass_with_warnings",
+    "selected_occurrences": 370,
+    "actual_box_fallback_candidates": 54,
+    "source_declared_shape_occurrences": 316,
+    "classifications": {
+      "assembly_claim_unverified": 0,
+      "assembly_parts_drawn": 0,
+      "box_assembly_unverified": 0,
+      "box_partial_profile": 0,
+      "box_profile_unverified": 0,
+      "explicit_ifc_box_body": 0,
+      "invalid_or_empty_body": 0,
+      "missing_body": 0,
+      "record_box_body": 54,
+      "review_only_shape": 0,
+      "source_declared_shape": 316,
+      "unclassified_body_source": 0
+    },
+    "errors": {},
+    "warnings": {
+      "missing_or_nonunique_tag": 40
+    },
+    "artifact_sha256": {
+      "model.ifc": "2344baffc1d0df1e9f11b8466f622859176cd0db0a41eb003f2ff5393b3ddf0c",
+      "diagnostics.json": "9ce3041617d9e2e04be19cb38ac11eb8c9256282c0082c7bd120474cd47013c4",
+      "takeoff.json": "cb438fb91afea1d651174366cbada8bd94cefb83849510d26661bba3fe23d549",
+      "colors.json": "271546429cabc916973070c0a6760fb98320dd64417223d688803f0832f88f61"
+    },
+    "by_ifc_class": {
+      "IfcAirTerminal": {
+        "source_declared_shape": 1
+      },
+      "IfcElectricAppliance": {
+        "source_declared_shape": 51
+      },
+      "IfcFireSuppressionTerminal": {
+        "source_declared_shape": 40
+      },
+      "IfcFlowTerminal": {
+        "source_declared_shape": 1
+      },
+      "IfcLightFixture": {
+        "source_declared_shape": 43
+      },
+      "IfcPipeSegment": {
+        "source_declared_shape": 12
+      },
+      "IfcSanitaryTerminal": {
+        "record_box_body": 54,
+        "source_declared_shape": 90
+      },
+      "IfcWasteTerminal": {
+        "source_declared_shape": 78
+      }
+    },
+    "fallback_model_local_native_type_id_groups": 5,
+    "fallback_rows_with_exact_native_type_id": 54,
+    "saved_mesh_refusal_observations": {
+      "partial: a trim loop does not close in the surface's parameters; disconnected UV boundary; disconnected parametric trim in model coordinates; unsupported surface HermiteSurf": 15,
+      "partial: a trim loop is open or crosses itself; unsupported surface HermiteSurf": 10,
+      "partial: malformed ruled-surface edge is connected to face ####": 19,
+      "partial: unsupported faceted topology": 2,
+      "partial: unsupported surface HermiteSurf": 8
+    }
+  },
+  "on": {
+    "status": "pass_with_warnings",
+    "selected_occurrences": 370,
+    "actual_box_fallback_candidates": 52,
+    "source_declared_shape_occurrences": 316,
+    "classifications": {
+      "assembly_claim_unverified": 0,
+      "assembly_parts_drawn": 0,
+      "box_assembly_unverified": 0,
+      "box_partial_profile": 0,
+      "box_profile_unverified": 0,
+      "explicit_ifc_box_body": 0,
+      "invalid_or_empty_body": 0,
+      "missing_body": 0,
+      "record_box_body": 52,
+      "review_only_shape": 2,
+      "source_declared_shape": 316,
+      "unclassified_body_source": 0
+    },
+    "errors": {},
+    "warnings": {
+      "missing_or_nonunique_tag": 40
+    },
+    "artifact_sha256": {
+      "model.ifc": "66398f4774b4d048391178ddda027796c6e49a488e3ca2a81663d4e3b009f4cd",
+      "diagnostics.json": "244f1481182e0773a7e133be88bec8968f0192685c6f6890fd38ab57002afa86",
+      "takeoff.json": "cb438fb91afea1d651174366cbada8bd94cefb83849510d26661bba3fe23d549",
+      "colors.json": "271546429cabc916973070c0a6760fb98320dd64417223d688803f0832f88f61"
+    },
+    "by_ifc_class": {
+      "IfcAirTerminal": {
+        "source_declared_shape": 1
+      },
+      "IfcElectricAppliance": {
+        "source_declared_shape": 51
+      },
+      "IfcFireSuppressionTerminal": {
+        "source_declared_shape": 40
+      },
+      "IfcFlowTerminal": {
+        "source_declared_shape": 1
+      },
+      "IfcLightFixture": {
+        "source_declared_shape": 43
+      },
+      "IfcPipeSegment": {
+        "source_declared_shape": 12
+      },
+      "IfcSanitaryTerminal": {
+        "record_box_body": 52,
+        "review_only_shape": 2,
+        "source_declared_shape": 90
+      },
+      "IfcWasteTerminal": {
+        "source_declared_shape": 78
+      }
+    },
+    "fallback_model_local_native_type_id_groups": 4,
+    "fallback_rows_with_exact_native_type_id": 52,
+    "saved_mesh_refusal_observations": {
+      "partial: a trim loop does not close in the surface's parameters; disconnected UV boundary; disconnected parametric trim in model coordinates; unsupported surface HermiteSurf": 15,
+      "partial: a trim loop is open or crosses itself; unsupported surface HermiteSurf": 10,
+      "partial: malformed ruled-surface edge is connected to face ####": 19,
+      "partial: unsupported surface HermiteSurf": 8
+    }
+  },
+  "exact_existing_wc_target_pair_review_only_count": 2,
+  "delta": {
+    "record_box_body": -2,
+    "review_only_shape": 2,
+    "source_declared_shape": 0,
+    "selected_occurrences": 0,
+    "remaining_fallback_type_groups": -1,
+    "remaining_source_refusal_counts_unchanged_except_target_faceted_topology": true
+  },
+  "source_native_geometry_accuracy_certified": false,
+  "quantity_validation_scope": "Inventory checks provenance and identity only; see separate review lab semantic and native-reference audits for actual geometry and quantity verification."
+}

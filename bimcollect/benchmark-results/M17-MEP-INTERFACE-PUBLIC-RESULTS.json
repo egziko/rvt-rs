@@ -1,0 +1,1121 @@
+{
+  "base_commit": "f4a106893a2c74675d162d85bc02b34bd9fcd88f",
+  "binary_sha256": {
+    "default": "d377ceef1a41bd0bfb55620f0049e8b05903db62c21bc1faed24df23ddaf28b9",
+    "m17-port-bvh": "e8156cb4a72a90f256f9fef8448d639973f5d0f73711516f77f949766db359e3",
+    "probe_m17_mep_frames": "c250da4516ceb8d84409f1eb78745d93e0ec40a38af0862e379f8ba322d49692",
+    "probe_m17_mep_site": "f84eb41cd3a03554dfda3cb86dd36af8cf81c3b84c9c14140d69c25988ce8ec7",
+    "rvt_mep_network_ports": "add517c28eb9da179dfeda3871ac986bc220aa2ec3af883e196cbeaa05700316"
+  },
+  "explicit_omission_control": {
+    "candidate_export_decision": "element_skipped:element_record_family_type_draws_nothing",
+    "fixture": "plumbing",
+    "native_missing_both_ifc_endpoints": 2,
+    "native_reciprocal_links_not_emitted_due_to_tank_endpoint_absence": 2,
+    "public_native_tank_owner": "442378",
+    "reference_export_omission_reason_established": false,
+    "related_candidate_only_pipe_endpoints": 2
+  },
+  "ifcopenshell_version": "0.9.0.post1",
+  "model_count": 2,
+  "native_shape_accuracy_certified": false,
+  "no_production_change": true,
+  "public_models": {
+    "mechanical": {
+      "body_diagnostics": {
+        "reference_fitting_or_terminal_owners_identity_bound": 42,
+        "sampled_cross_release_body_diagnostic": 42
+      },
+      "body_distance_kind": "all unique meshed vertices to opposite triangle surface, not continuous Hausdorff; coarse native IFC faceting can differ",
+      "body_results_by_candidate_body_source": {
+        "saved_graphics_mesh": {
+          "candidate_to_reference_m": {
+            "max": 0.006385567059719252,
+            "measured": 42,
+            "median": 4.979397418124593e-07,
+            "threshold": 0.003,
+            "within_threshold": 39
+          },
+          "extent_error_m": {
+            "max": 0.0006405034848171454,
+            "measured": 42,
+            "median": 4.493963388085831e-07,
+            "threshold": 0.003,
+            "within_threshold": 42
+          },
+          "geometry_measured": 42,
+          "owners": 42,
+          "reference_to_candidate_m": {
+            "max": 0.006112355279055942,
+            "measured": 42,
+            "median": 4.979397651714671e-07,
+            "threshold": 0.003,
+            "within_threshold": 39
+          }
+        }
+      },
+      "candidate_connections": {
+        "duplicate_connection_pairs": 0,
+        "emitted_unique_connections": 73,
+        "exact_native_reciprocal": 73,
+        "ifc_connects_ports_relations": 73,
+        "native_reciprocal_both_ifc_ports_available": 73,
+        "native_reciprocal_endpoint_omitted": 0,
+        "native_reciprocal_missing_ifc_link_with_both_ports": 0,
+        "without_native_reciprocal": 0
+      },
+      "candidate_ifc_sha256": "539df14777ffa07bb958966ca13d69c745cede24161f3a6bee196aee6333113c",
+      "candidate_keys_in_native": 150,
+      "candidate_port_keys_without_native_connector": 0,
+      "candidate_ports": {
+        "identity_bound_ports": 150,
+        "ifc_ports": 150,
+        "usable_placement": 150
+      },
+      "declared_z": {
+        "max": 0.0,
+        "measured": 150,
+        "median": 0.0,
+        "threshold": 0.001,
+        "within_threshold": 150
+      },
+      "exact_native_port_matches_both": 150,
+      "flow_matches": 150,
+      "flow_normalized_axis": {
+        "max": 0.0,
+        "measured": 150,
+        "median": 0.0,
+        "threshold": 0.001,
+        "within_threshold": 150
+      },
+      "frame": {
+        "candidate_site": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "candidate_unit_scale_to_m": 1.0,
+        "candidate_wcs": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "declared_site_frames_agree": true,
+        "native_site": [
+          [
+            1.0,
+            -0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "native_site_matches_candidate": true,
+        "native_site_matches_reference": true,
+        "reference_site": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "reference_unit_scale_to_m": 0.001,
+        "reference_wcs": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "registration_fitted": false,
+        "source_frame_comparison_admitted": true
+      },
+      "geometry_accuracy_certified": false,
+      "ifc_connection_pairs_in_both": 73,
+      "independent_native_family_connector_pose": {
+        "candidate": {
+          "centres": {
+            "max": 7.929605908915361e-07,
+            "measured": 88,
+            "median": 4.979397729578052e-07,
+            "threshold": 0.003,
+            "within_threshold": 88
+          },
+          "flow_normalized_outward_axis": {
+            "max": 1.2662553230672325e-14,
+            "measured": 88,
+            "median": 3.2254167040941475e-15,
+            "threshold": 0.001,
+            "within_threshold": 88
+          },
+          "unsigned_axis": {
+            "max": 1.2662553230672325e-14,
+            "measured": 88,
+            "median": 3.2254167040941475e-15,
+            "threshold": 0.001,
+            "within_threshold": 88
+          }
+        },
+        "limitations": "source connector frame of drawing symbol; placed IFC connection can deliberately use mating segment endpoint; no Qto/shape certification",
+        "matched_frames_without_geometry_registration": true,
+        "native_pose_source_sha256": "a480771e8695764762355422ebef1e5bbc0d45565aaaf5ab92cffee200252a05",
+        "native_pose_witnesses": 88,
+        "reference": {
+          "centres": {
+            "max": 2.909652033552213e-13,
+            "measured": 88,
+            "median": 1.549228615839163e-14,
+            "threshold": 0.003,
+            "within_threshold": 88
+          },
+          "flow_normalized_outward_axis": {
+            "max": 1.2662553230672325e-14,
+            "measured": 88,
+            "median": 3.2254167040941475e-15,
+            "threshold": 0.001,
+            "within_threshold": 88
+          },
+          "unsigned_axis": {
+            "max": 1.2662553230672325e-14,
+            "measured": 88,
+            "median": 3.2254167040941475e-15,
+            "threshold": 0.001,
+            "within_threshold": 88
+          }
+        },
+        "selected_family_owners": 43,
+        "unavailable_ifc_pose": {},
+        "withheld_source": {}
+      },
+      "m14_independent_native_reread": {
+        "all_reciprocal_connections_verified": true,
+        "all_reported_source_refs_verified": true,
+        "flow_memberships_outside_independent_typed_owner_scope": 0,
+        "independent_native_system_records": 5,
+        "independent_native_type1_directed_refs": 184,
+        "independent_only_refs_withheld_or_unread": 0,
+        "reported_native_type1_directed_refs": 184,
+        "verified_circuit_member_element_observations": 0,
+        "verified_flow_memberships": 149
+      },
+      "m14_independent_report_audit": {
+        "adjacency_components_verified": 1,
+        "exact_circuit_memberships_verified": 0,
+        "exact_connectors": 166,
+        "exact_owners": 93,
+        "flow_memberships_verified": 149,
+        "negative_controls_refused": [
+          "wrong_source_hash",
+          "wrong_owner_route",
+          "duplicate_owner",
+          "wrong_connector_manager_token",
+          "duplicate_port",
+          "forged_reciprocity",
+          "forged_flow_system"
+        ],
+        "one_sided_connections_verified": 0,
+        "reciprocal_connections_verified": 73,
+        "source_digest_verified": true,
+        "unresolved_connections": 38,
+        "unresolved_memberships": 0
+      },
+      "matching_native_ifc_connection_pairs_in_both": 73,
+      "native_frame_probe_counts": {
+        "family_owner_records": 43,
+        "selected_drawn_symbols": 15,
+        "selected_family_owners": 43,
+        "withheld": {}
+      },
+      "native_network_sha256": "0105cb71a0875624df5d032f52dbc22ef606ab2dd856f4395f2479258da2cb99",
+      "native_physical_endpoints": 150,
+      "native_reciprocal_connections": 73,
+      "native_selected_coverage": true,
+      "native_site_sha256": "f92c6817f76c63c58ec9e0e45a03d60e97cc8155022bc2d40d40141ed5809b04",
+      "omission_evidence": {
+        "candidate_diagnostics_sha256": "8f6a06f6d130a0520583aa73712362c4a8b32b21fe74d1f081dcdfd937623c18",
+        "candidate_only_native_physical_endpoints": 0,
+        "candidate_reported_omission_reasons_by_owner_count": {},
+        "native_owners_with_endpoints_absent_both_ifcs": 0,
+        "native_physical_endpoints_absent_both_ifcs": 0,
+        "reference_only_native_physical_endpoints": 0
+      },
+      "only_candidate_ifc_connections": 0,
+      "only_reference_ifc_connections": 0,
+      "port_results_by_reference_class": {
+        "IfcBuildingElementProxy": {
+          "declared_z": {
+            "max": 0.0,
+            "measured": 6,
+            "median": 0.0,
+            "threshold": 0.001,
+            "within_threshold": 6
+          },
+          "flow_matches": 6,
+          "flow_normalized_axis": {
+            "max": 0.0,
+            "measured": 6,
+            "median": 0.0,
+            "threshold": 0.001,
+            "within_threshold": 6
+          },
+          "ports": 6,
+          "site_local_centres": {
+            "max": 5.093059567925175e-07,
+            "measured": 6,
+            "median": 5.093059458776845e-07,
+            "threshold": 0.003,
+            "within_threshold": 6
+          },
+          "unsigned_axis_line": {
+            "max": 0.0,
+            "measured": 6,
+            "median": 0.0,
+            "threshold": 0.001,
+            "within_threshold": 6
+          },
+          "world_centres": {
+            "max": 5.093059567925175e-07,
+            "measured": 6,
+            "median": 5.093059458776845e-07,
+            "threshold": 0.003,
+            "within_threshold": 6
+          }
+        },
+        "IfcFlowFitting": {
+          "declared_z": {
+            "max": 0.0,
+            "measured": 75,
+            "median": 0.0,
+            "threshold": 0.001,
+            "within_threshold": 75
+          },
+          "flow_matches": 75,
+          "flow_normalized_axis": {
+            "max": 0.0,
+            "measured": 75,
+            "median": 0.0,
+            "threshold": 0.001,
+            "within_threshold": 75
+          },
+          "ports": 75,
+          "site_local_centres": {
+            "max": 7.929606082997149e-07,
+            "measured": 75,
+            "median": 4.871827031676118e-07,
+            "threshold": 0.003,
+            "within_threshold": 75
+          },
+          "unsigned_axis_line": {
+            "max": 0.0,
+            "measured": 75,
+            "median": 0.0,
+            "threshold": 0.001,
+            "within_threshold": 75
+          },
+          "world_centres": {
+            "max": 7.929606082997149e-07,
+            "measured": 75,
+            "median": 4.871827031676118e-07,
+            "threshold": 0.003,
+            "within_threshold": 75
+          }
+        },
+        "IfcFlowSegment": {
+          "declared_z": {
+            "max": 0.0,
+            "measured": 62,
+            "median": 0.0,
+            "threshold": 0.001,
+            "within_threshold": 62
+          },
+          "flow_matches": 62,
+          "flow_normalized_axis": {
+            "max": 0.0,
+            "measured": 62,
+            "median": 0.0,
+            "threshold": 0.001,
+            "within_threshold": 62
+          },
+          "ports": 62,
+          "site_local_centres": {
+            "max": 9.012939673328387e-07,
+            "measured": 62,
+            "median": 5.093028899130885e-07,
+            "threshold": 0.003,
+            "within_threshold": 62
+          },
+          "unsigned_axis_line": {
+            "max": 0.0,
+            "measured": 62,
+            "median": 0.0,
+            "threshold": 0.001,
+            "within_threshold": 62
+          },
+          "world_centres": {
+            "max": 9.012939673328387e-07,
+            "measured": 62,
+            "median": 5.093028899130885e-07,
+            "threshold": 0.003,
+            "within_threshold": 62
+          }
+        },
+        "IfcFlowTerminal": {
+          "declared_z": {
+            "max": 0.0,
+            "measured": 7,
+            "median": 0.0,
+            "threshold": 0.001,
+            "within_threshold": 7
+          },
+          "flow_matches": 7,
+          "flow_normalized_axis": {
+            "max": 0.0,
+            "measured": 7,
+            "median": 0.0,
+            "threshold": 0.001,
+            "within_threshold": 7
+          },
+          "ports": 7,
+          "site_local_centres": {
+            "max": 5.206258524024115e-07,
+            "measured": 7,
+            "median": 3.6644990056381796e-07,
+            "threshold": 0.003,
+            "within_threshold": 7
+          },
+          "unsigned_axis_line": {
+            "max": 0.0,
+            "measured": 7,
+            "median": 0.0,
+            "threshold": 0.001,
+            "within_threshold": 7
+          },
+          "world_centres": {
+            "max": 5.206258524024115e-07,
+            "measured": 7,
+            "median": 3.6644990056381796e-07,
+            "threshold": 0.003,
+            "within_threshold": 7
+          }
+        }
+      },
+      "port_roll_comparison": "not measured; no symmetric cross-section or in-plane rotation assumed",
+      "pose_unavailable_matches": 0,
+      "reference_connections": {
+        "duplicate_connection_pairs": 0,
+        "emitted_unique_connections": 73,
+        "exact_native_reciprocal": 73,
+        "ifc_connects_ports_relations": 73,
+        "native_reciprocal_both_ifc_ports_available": 73,
+        "native_reciprocal_endpoint_omitted": 0,
+        "native_reciprocal_missing_ifc_link_with_both_ports": 0,
+        "without_native_reciprocal": 0
+      },
+      "reference_ifc_application": "Autodesk Revit 26.2.0.20 (ENU) - IFC 26.2.0.20",
+      "reference_ifc_description": [
+        "ViewDefinition [CoordinationView_V2.0]",
+        "RevitIdentifiers [ContentGUID: 8e3a6372-9efb-429f-bf1c-76959e2df519, VersionGUID: 55a9d2de-3210-41cc-9a7a-4c1f50e025f2, NumberOfSaves: 80]",
+        "CoordinateReference [CoordinateBase: Shared Coordinates]"
+      ],
+      "reference_ifc_element_quantities": 0,
+      "reference_ifc_sha256": "9e56cf7246ce86ef73646dd588a1efb8a4756e5e102b30e28b3b58577a454db0",
+      "reference_keys_in_native": 150,
+      "reference_port_keys_without_native_connector": 0,
+      "reference_ports": {
+        "identity_bound_ports": 150,
+        "ifc_ports": 150,
+        "usable_placement": 150
+      },
+      "same_save_reference_claimed": false,
+      "saved_rvt_release": 2025,
+      "site_local_centres": {
+        "max": 9.012939673328387e-07,
+        "measured": 150,
+        "median": 5.007543468460351e-07,
+        "threshold": 0.003,
+        "within_threshold": 150
+      },
+      "source_rvt_sha256": "d559720177aa0ec435133f804e7c45d60da2deb9d5585bb3d55f4830139c014b",
+      "standard_quantity_oracle": false,
+      "status": "cross_release_diagnostic_only",
+      "unsigned_axis_line": {
+        "max": 0.0,
+        "measured": 150,
+        "median": 0.0,
+        "threshold": 0.001,
+        "within_threshold": 150
+      },
+      "world_centres": {
+        "max": 9.012939673328387e-07,
+        "measured": 150,
+        "median": 5.007543468460351e-07,
+        "threshold": 0.003,
+        "within_threshold": 150
+      }
+    },
+    "plumbing": {
+      "body_diagnostics": {
+        "reference_fitting_or_terminal_owners_identity_bound": 60,
+        "sampled_cross_release_body_diagnostic": 60
+      },
+      "body_distance_kind": "all unique meshed vertices to opposite triangle surface, not continuous Hausdorff; coarse native IFC faceting can differ",
+      "body_results_by_candidate_body_source": {
+        "saved_graphics_mesh": {
+          "candidate_to_reference_m": {
+            "max": 0.010525249471034993,
+            "measured": 60,
+            "median": 0.00264708314846104,
+            "threshold": 0.003,
+            "within_threshold": 46
+          },
+          "extent_error_m": {
+            "max": 0.0025173315893525228,
+            "measured": 60,
+            "median": 7.423722436783464e-07,
+            "threshold": 0.003,
+            "within_threshold": 60
+          },
+          "geometry_measured": 60,
+          "owners": 60,
+          "reference_to_candidate_m": {
+            "max": 0.00525101097153184,
+            "measured": 60,
+            "median": 9.747709454601476e-07,
+            "threshold": 0.003,
+            "within_threshold": 56
+          }
+        }
+      },
+      "candidate_connections": {
+        "duplicate_connection_pairs": 0,
+        "emitted_unique_connections": 126,
+        "exact_native_reciprocal": 126,
+        "ifc_connects_ports_relations": 126,
+        "native_reciprocal_both_ifc_ports_available": 126,
+        "native_reciprocal_endpoint_omitted": 2,
+        "native_reciprocal_missing_ifc_link_with_both_ports": 0,
+        "without_native_reciprocal": 0
+      },
+      "candidate_ifc_sha256": "7961df0578507a5113a6da34b77fc1ceb5f4c7cd2ce71da0af0fd20b0738a8d9",
+      "candidate_keys_in_native": 262,
+      "candidate_port_keys_without_native_connector": 0,
+      "candidate_ports": {
+        "identity_bound_ports": 262,
+        "ifc_ports": 262,
+        "usable_placement": 262
+      },
+      "declared_z": {
+        "max": 1.2999999999176124e-05,
+        "measured": 260,
+        "median": 0.0,
+        "threshold": 0.001,
+        "within_threshold": 260
+      },
+      "exact_native_port_matches_both": 260,
+      "flow_matches": 260,
+      "flow_normalized_axis": {
+        "max": 1.2999999999176124e-05,
+        "measured": 260,
+        "median": 0.0,
+        "threshold": 0.001,
+        "within_threshold": 260
+      },
+      "frame": {
+        "candidate_site": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "candidate_unit_scale_to_m": 1.0,
+        "candidate_wcs": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "declared_site_frames_agree": true,
+        "native_site": [
+          [
+            1.0,
+            -0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "native_site_matches_candidate": true,
+        "native_site_matches_reference": true,
+        "reference_site": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "reference_unit_scale_to_m": 0.001,
+        "reference_wcs": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "registration_fitted": false,
+        "source_frame_comparison_admitted": true
+      },
+      "geometry_accuracy_certified": false,
+      "ifc_connection_pairs_in_both": 126,
+      "independent_native_family_connector_pose": {
+        "candidate": {
+          "centres": {
+            "max": 1.110126387313901e-06,
+            "measured": 136,
+            "median": 5.315713432111254e-07,
+            "threshold": 0.003,
+            "within_threshold": 136
+          },
+          "flow_normalized_outward_axis": {
+            "max": 1.2999999999176124e-05,
+            "measured": 136,
+            "median": 1.615572707977103e-15,
+            "threshold": 0.001,
+            "within_threshold": 136
+          },
+          "unsigned_axis": {
+            "max": 1.2999999999176124e-05,
+            "measured": 136,
+            "median": 1.615572707977103e-15,
+            "threshold": 0.001,
+            "within_threshold": 136
+          }
+        },
+        "limitations": "source connector frame of drawing symbol; placed IFC connection can deliberately use mating segment endpoint; no Qto/shape certification",
+        "matched_frames_without_geometry_registration": true,
+        "native_pose_source_sha256": "3794f847dd204f1f7c20138a1725e17b8e3b66fcd088b4f16d700ed40a6de055",
+        "native_pose_witnesses": 138,
+        "reference": {
+          "centres": {
+            "max": 3.0303942115370766e-06,
+            "measured": 136,
+            "median": 1.3157079705517741e-14,
+            "threshold": 0.003,
+            "within_threshold": 136
+          },
+          "flow_normalized_outward_axis": {
+            "max": 1.1019615302138443e-05,
+            "measured": 136,
+            "median": 1.5543122344752192e-15,
+            "threshold": 0.001,
+            "within_threshold": 136
+          },
+          "unsigned_axis": {
+            "max": 1.1019615302138443e-05,
+            "measured": 136,
+            "median": 1.5543122344752192e-15,
+            "threshold": 0.001,
+            "within_threshold": 136
+          }
+        },
+        "selected_family_owners": 61,
+        "unavailable_ifc_pose": {
+          "candidate_unavailable": 2,
+          "reference_unavailable": 2
+        },
+        "withheld_source": {}
+      },
+      "m14_independent_native_reread": {
+        "all_reciprocal_connections_verified": true,
+        "all_reported_source_refs_verified": true,
+        "flow_memberships_outside_independent_typed_owner_scope": 0,
+        "independent_native_system_records": 8,
+        "independent_native_type1_directed_refs": 348,
+        "independent_only_refs_withheld_or_unread": 0,
+        "reported_native_type1_directed_refs": 348,
+        "verified_circuit_member_element_observations": 0,
+        "verified_flow_memberships": 263
+      },
+      "m14_independent_report_audit": {
+        "adjacency_components_verified": 1,
+        "exact_circuit_memberships_verified": 0,
+        "exact_connectors": 291,
+        "exact_owners": 146,
+        "flow_memberships_verified": 263,
+        "negative_controls_refused": [
+          "wrong_source_hash",
+          "wrong_owner_route",
+          "duplicate_owner",
+          "wrong_connector_manager_token",
+          "duplicate_port",
+          "forged_reciprocity",
+          "forged_flow_system"
+        ],
+        "one_sided_connections_verified": 0,
+        "reciprocal_connections_verified": 128,
+        "source_digest_verified": true,
+        "unresolved_connections": 92,
+        "unresolved_memberships": 0
+      },
+      "matching_native_ifc_connection_pairs_in_both": 126,
+      "native_frame_probe_counts": {
+        "family_owner_records": 61,
+        "selected_drawn_symbols": 21,
+        "selected_family_owners": 61,
+        "withheld": {}
+      },
+      "native_network_sha256": "522aa9e915490baa44429a664c2967bdc11fcd2156ab400f8d9868b12ac7489e",
+      "native_physical_endpoints": 264,
+      "native_reciprocal_connections": 128,
+      "native_selected_coverage": true,
+      "native_site_sha256": "ec667b925f3188a945453945bb5ebcafcb3771177e27a101fad12d219f201dc7",
+      "omission_evidence": {
+        "candidate_diagnostics_sha256": "6d21862ee466172bfa6a4c283a26d4968d2484e42b94df8df8dbe8f469a1643a",
+        "candidate_only_native_physical_endpoints": 2,
+        "candidate_reported_omission_reasons_by_owner_count": {
+          "element_skipped:element_record_family_type_draws_nothing": 1
+        },
+        "native_owners_with_endpoints_absent_both_ifcs": 1,
+        "native_physical_endpoints_absent_both_ifcs": 2,
+        "reference_only_native_physical_endpoints": 0
+      },
+      "only_candidate_ifc_connections": 0,
+      "only_reference_ifc_connections": 0,
+      "port_results_by_reference_class": {
+        "IfcFlowFitting": {
+          "declared_z": {
+            "max": 1.2999999999176124e-05,
+            "measured": 118,
+            "median": 0.0,
+            "threshold": 0.001,
+            "within_threshold": 118
+          },
+          "flow_matches": 118,
+          "flow_normalized_axis": {
+            "max": 1.2999999999176124e-05,
+            "measured": 118,
+            "median": 0.0,
+            "threshold": 0.001,
+            "within_threshold": 118
+          },
+          "ports": 118,
+          "site_local_centres": {
+            "max": 1.1101263931066123e-06,
+            "measured": 118,
+            "median": 5.469288637919739e-07,
+            "threshold": 0.003,
+            "within_threshold": 118
+          },
+          "unsigned_axis_line": {
+            "max": 1.2999999999176124e-05,
+            "measured": 118,
+            "median": 0.0,
+            "threshold": 0.001,
+            "within_threshold": 118
+          },
+          "world_centres": {
+            "max": 1.1101263931066123e-06,
+            "measured": 118,
+            "median": 5.469288637919739e-07,
+            "threshold": 0.003,
+            "within_threshold": 118
+          }
+        },
+        "IfcFlowSegment": {
+          "declared_z": {
+            "max": 4.812683672586127e-07,
+            "measured": 124,
+            "median": 0.0,
+            "threshold": 0.001,
+            "within_threshold": 124
+          },
+          "flow_matches": 124,
+          "flow_normalized_axis": {
+            "max": 4.812683672586127e-07,
+            "measured": 124,
+            "median": 0.0,
+            "threshold": 0.001,
+            "within_threshold": 124
+          },
+          "ports": 124,
+          "site_local_centres": {
+            "max": 9.411423227465207e-07,
+            "measured": 124,
+            "median": 4.328261895075592e-07,
+            "threshold": 0.003,
+            "within_threshold": 124
+          },
+          "unsigned_axis_line": {
+            "max": 4.812683672586127e-07,
+            "measured": 124,
+            "median": 0.0,
+            "threshold": 0.001,
+            "within_threshold": 124
+          },
+          "world_centres": {
+            "max": 9.411423227465207e-07,
+            "measured": 124,
+            "median": 4.328261895075592e-07,
+            "threshold": 0.003,
+            "within_threshold": 124
+          }
+        },
+        "IfcFlowTerminal": {
+          "declared_z": {
+            "max": 1.1039230606114132e-05,
+            "measured": 18,
+            "median": 0.0,
+            "threshold": 0.001,
+            "within_threshold": 18
+          },
+          "flow_matches": 18,
+          "flow_normalized_axis": {
+            "max": 1.1039230606114132e-05,
+            "measured": 18,
+            "median": 0.0,
+            "threshold": 0.001,
+            "within_threshold": 18
+          },
+          "ports": 18,
+          "site_local_centres": {
+            "max": 3.5192030780695406e-06,
+            "measured": 18,
+            "median": 6.411261324766439e-07,
+            "threshold": 0.003,
+            "within_threshold": 18
+          },
+          "unsigned_axis_line": {
+            "max": 1.1039230606114132e-05,
+            "measured": 18,
+            "median": 0.0,
+            "threshold": 0.001,
+            "within_threshold": 18
+          },
+          "world_centres": {
+            "max": 3.5192030780695406e-06,
+            "measured": 18,
+            "median": 6.411261324766439e-07,
+            "threshold": 0.003,
+            "within_threshold": 18
+          }
+        }
+      },
+      "port_roll_comparison": "not measured; no symmetric cross-section or in-plane rotation assumed",
+      "pose_unavailable_matches": 0,
+      "reference_connections": {
+        "duplicate_connection_pairs": 0,
+        "emitted_unique_connections": 126,
+        "exact_native_reciprocal": 126,
+        "ifc_connects_ports_relations": 126,
+        "native_reciprocal_both_ifc_ports_available": 126,
+        "native_reciprocal_endpoint_omitted": 2,
+        "native_reciprocal_missing_ifc_link_with_both_ports": 0,
+        "without_native_reciprocal": 0
+      },
+      "reference_ifc_application": "Autodesk Revit 26.2.0.20 (ENU) - IFC 26.2.0.20",
+      "reference_ifc_description": [
+        "ViewDefinition [CoordinationView_V2.0]",
+        "RevitIdentifiers [ContentGUID: af1d2146-7871-4ac9-b750-4cdd847cb873, VersionGUID: 60de6092-8f31-4c53-a959-af586cd872f0, NumberOfSaves: 63]",
+        "CoordinateReference [CoordinateBase: Shared Coordinates]"
+      ],
+      "reference_ifc_element_quantities": 0,
+      "reference_ifc_sha256": "294490b222632509779910345f27a4eeda3645956138a593298c241495f7b8b6",
+      "reference_keys_in_native": 260,
+      "reference_port_keys_without_native_connector": 0,
+      "reference_ports": {
+        "identity_bound_ports": 260,
+        "ifc_ports": 260,
+        "usable_placement": 260
+      },
+      "same_save_reference_claimed": false,
+      "saved_rvt_release": 2025,
+      "site_local_centres": {
+        "max": 3.5192030780695406e-06,
+        "measured": 260,
+        "median": 4.716109086609103e-07,
+        "threshold": 0.003,
+        "within_threshold": 260
+      },
+      "source_rvt_sha256": "03689df2aa426031a216e65051b9f19d3265d6fe96884dd47373b17435f9e54c",
+      "standard_quantity_oracle": false,
+      "status": "cross_release_diagnostic_only",
+      "unsigned_axis_line": {
+        "max": 1.2999999999176124e-05,
+        "measured": 260,
+        "median": 0.0,
+        "threshold": 0.001,
+        "within_threshold": 260
+      },
+      "world_centres": {
+        "max": 3.5192030780695406e-06,
+        "measured": 260,
+        "median": 4.716109086609103e-07,
+        "threshold": 0.003,
+        "within_threshold": 260
+      }
+    }
+  },
+  "python_unit_tests": 18,
+  "rust_native_frame_unit_tests": 4,
+  "same_save_reference_claimed": false,
+  "selected_public_body_controls": [
+    {
+      "body_diagnostic": {
+        "candidate_body_source": "saved_graphics_mesh",
+        "candidate_bound_ports": 2,
+        "candidate_class": "IfcDuctFitting",
+        "candidate_triangles": 36,
+        "candidate_vertices_to_reference_surface_max_m": 5.093060017789714e-07,
+        "reference_bound_ports": 2,
+        "reference_class": "IfcFlowFitting",
+        "reference_triangles": 36,
+        "reference_vertices_to_candidate_surface_max_m": 7.929606024969886e-07,
+        "status": "sampled_cross_release_body_diagnostic",
+        "world_extent_endpoint_error_m": 6.475800944372168e-07
+      },
+      "family_label": "Rect Duct Transition - Angle",
+      "full_native_shape_accuracy_certified": false,
+      "max_port_axis_difference": 0.0,
+      "max_port_centre_error_m": 7.929606082997149e-07,
+      "port_count": 2,
+      "public_fixture": "mechanical",
+      "public_owner_tag": "434968"
+    },
+    {
+      "body_diagnostic": {
+        "candidate_body_source": "saved_graphics_mesh",
+        "candidate_bound_ports": 2,
+        "candidate_class": "IfcPipeFitting",
+        "candidate_triangles": 1188,
+        "candidate_vertices_to_reference_surface_max_m": 0.006385567059719252,
+        "reference_bound_ports": 2,
+        "reference_class": "IfcFlowFitting",
+        "reference_triangles": 172,
+        "reference_vertices_to_candidate_surface_max_m": 0.006112355279055942,
+        "status": "sampled_cross_release_body_diagnostic",
+        "world_extent_endpoint_error_m": 0.0006402693842488816
+      },
+      "family_label": "Closet Bend Reducing",
+      "full_native_shape_accuracy_certified": false,
+      "max_port_axis_difference": 0.0,
+      "max_port_centre_error_m": 7.047819599861769e-07,
+      "port_count": 2,
+      "public_fixture": "mechanical",
+      "public_owner_tag": "442037"
+    }
+  ],
+  "source_code_sha256": {
+    "bimcollect/audit_m17_mep_interfaces.py": "ad3fd96c38b605e1d98b06c1d9281739a678d402df9bc189a06e37c8d0d6d447",
+    "bimcollect/research/m13_surface_distance_bvh.cpp": "d0b60be16e766950327b5554b9a3de73445c938bcb9b3b19684edc2a6869d0d7",
+    "bimcollect/test_audit_m17_mep_interfaces.py": "1224d3cdbfd936c6a75e2eb4d8f45456a1616343a6f6a2fd15184630cefad495",
+    "probes/examples/probe_m17_mep_frames.rs": "89ae37de491a27c041cc0a183f7416f237b15c08dc2e0ffba5c290f9d03d5fab",
+    "probes/examples/probe_m17_mep_site.rs": "fb779c99c2055c296ba37034180825f88de079a0d0d5a375f73ffef72f7308de",
+    "probes/examples/rvt_mep_network.rs": "4b1d847ad92a37a58be2c92a6826c647bcdf13fb7618f3d292e6b4130c7d3948"
+  },
+  "standard_quantity_oracle": false,
+  "status": "read-only diagnostic: cross-release IFC and independent saved native source family connector frames",
+  "summary": {
+    "all_exact_matched_port_axes_within_1e_3_vector_difference": true,
+    "all_exact_matched_port_centres_within_3mm": true,
+    "all_exact_matched_port_flow_directions_equal": true,
+    "exact_native_pair_matches_both_ifcs": 410,
+    "exact_native_reciprocal_links_in_both_ifcs": 199,
+    "native_family_pose_witnesses": 226,
+    "native_family_pose_witnesses_present_in_both_ifcs": 224,
+    "native_reciprocal_links_total": 201,
+    "paired_fit_or_terminal_approximate_box_bodies": 0,
+    "paired_fitting_terminal_bodies_measured": 102,
+    "reference_ifc_element_quantities": 0
+  }
+}
