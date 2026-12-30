@@ -5,6 +5,9 @@ Standalone tools:
 - [RVT to Excel](RVT-EXCEL.md): direct native `.xlsx` inventory and parameters,
   optional generated element/room schedules and separately labeled IFC takeoff
   evidence. No Revit installation required.
+- [RVT revision comparison](RVT-REVISION.md): compare same-lineage saved
+  documents by exact native identity, with observed record changes and
+  compatible standard quantity deltas in an XLSX workbook.
 - [RVT plan extractor](RVT-PLANS.md): list saved plans, select exact native view
   IDs, and export supported crop-bounded 2D cut previews as SVG with a JSON
   manifest. It reports unsupported and incomplete views instead of inventing
