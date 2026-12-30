@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "scope": "Exact selected raw record envelope and current native draw pose, 15 pinned public same-save sink occurrences. Raw record envelope is not visible-body extent.",
+  "exact_selected_raw_frames_verified": 15,
+  "unique_current_native_draw_poses_verified": 15,
+  "max_actual_ifc_to_native_raw_record_box_mm": 0.0007383396111890761,
+  "native_raw_record_draw_origin_z_equal_all": true,
+  "raw_record_lower_z_excess_mm": 780,
+  "source_pose_axes_agree_native_product_axes_max_vector_delta": 1.5020670874942237e-7,
+  "raw_source_draw_and_ifc_product_origin_semantics_may_differ": true,
+  "full_source_visible_body_extent_certified": false,
+  "no_corrected_box_or_quantity_promoted": true,
+  "models": {
+    "office": {
+      "model": "office",
+      "source_rvt_sha256": "747120005b4b35c7cb66ec61158aab50ded95e052e172cb387b86cd15b31d906",
+      "source_probe_sha256": "8b89f8d026491f5d3e485af1d86d9091c6fb37231167ee20c3b9ac373632a523",
+      "baseline_ifc_sha256": "2344baffc1d0df1e9f11b8466f622859176cd0db0a41eb003f2ff5393b3ddf0c",
+      "reference_ifc_sha256": "b2f530eba8b4424c4542b98e9a2c7bbcc726367f21b2740f3074e4a6ce917382",
+      "raw_record_exact_box_occurrences": 8,
+      "raw_box_preceding_symbol_refs_matching_emitted_type_ids": 4,
+      "unique_native_draw_pose_occurrences": 8,
+      "raw_box_all_frames_range": [
+        1,
+        1
+      ],
+      "raw_box_placed_frames_range": [
+        1,
+        1
+      ],
+      "exact_selected_byte_location_verified_against_export": true,
+      "raw_box_to_actual_ifc_max_mm_range": [
+        0.00042034332532239207,
+        0.0007383396111890761
+      ],
+      "raw_record_lower_z_minus_native_body_mm_range": [
+        -780.0000000000045,
+        -779.9999999999959
+      ],
+      "raw_record_upper_z_minus_native_body_mm_range": [
+        -0.0002081913065921981,
+        0
+      ],
+      "source_draw_origin_z_minus_raw_box_lower_z_mm_range": [
+        0,
+        0
+      ],
+      "source_draw_origin_z_minus_native_visible_body_lower_z_mm_range": [
+        -780.0000000000045,
+        -779.9999999999959
+      ],
+      "source_draw_origin_vs_native_ifc_product_origin_mm_range": [
+        817.6522088450927,
+        1027.6841190752
+      ],
+      "source_draw_axes_vs_native_ifc_product_axis_max_vector_delta_range": [
+        2.657342648584953e-15,
+        1.5020670874942237e-7
+      ],
+      "source_visible_body_bound_certified": false,
+      "corrected_box_promoted": false,
+      "no_registration_fitted": true,
+      "quantity_changes": false
+    },
+    "housing": {
+      "model": "housing",
+      "source_rvt_sha256": "b0664857d29f1f1dd854b3170937f0f90b68d97c6c18b18d0ddcdc087d46421c",
+      "source_probe_sha256": "f2fbb6e661dbb5085c11716eb4eddd7bd04489aa2a6a71b55489d8e60c8ff6b7",
+      "baseline_ifc_sha256": "b4444f1d5f3fd04d565a25d10daf4f8ad4dbf4c3f06a87708468df4bc350fa96",
+      "reference_ifc_sha256": "0b501ab5222724ebab7cad7b94ea132c07dc517588f946f77e51b6f43ec6a883",
+      "raw_record_exact_box_occurrences": 7,
+      "raw_box_preceding_symbol_refs_matching_emitted_type_ids": 1,
+      "unique_native_draw_pose_occurrences": 7,
+      "raw_box_all_frames_range": [
+        2,
+        3
+      ],
+      "raw_box_placed_frames_range": [
+        2,
+        3
+      ],
+      "exact_selected_byte_location_verified_against_export": true,
+      "raw_box_to_actual_ifc_max_mm_range": [
+        0.0005386993814568086,
+        0.0005560992976484158
+      ],
+      "raw_record_lower_z_minus_native_body_mm_range": [
+        -780.0000000002818,
+        -779.9999999999873
+      ],
+      "raw_record_upper_z_minus_native_body_mm_range": [
+        -2.8587692213477566e-10,
+        8.662937034387142e-12
+      ],
+      "source_draw_origin_z_minus_raw_box_lower_z_mm_range": [
+        0,
+        0
+      ],
+      "source_draw_origin_z_minus_native_visible_body_lower_z_mm_range": [
+        -780.0000000002818,
+        -779.9999999999873
+      ],
+      "source_draw_origin_vs_native_ifc_product_origin_mm_range": [
+        840.8768941867409,
+        877.0862483864231
+      ],
+      "source_draw_axes_vs_native_ifc_product_axis_max_vector_delta_range": [
+        7.424518516325548e-15,
+        2.842170943040401e-14
+      ],
+      "source_visible_body_bound_certified": false,
+      "corrected_box_promoted": false,
+      "no_registration_fitted": true,
+      "quantity_changes": false
+    }
+  }
+}
+

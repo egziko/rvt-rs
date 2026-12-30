@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "source_face_only": true,
+  "pinned_reference_body_identity_verified_by_m18_oracle": true,
+  "explicit_native_carrier_source_pose": true,
+  "distinct_owner_faces": 7,
+  "source_face_triangles_total": 5033,
+  "source_to_native_reference_max_sampled_mm": 0.14366810782930065,
+  "native_reference_to_source_full_body_score_not_meaningful": true,
+  "whole_body_validated": false,
+  "continuous_reference_error_bound_certified": false,
+  "fitted_registration": false,
+  "geometry_or_quantities_changed": false,
+  "models": {
+    "office": {
+      "scope": "office",
+      "source_rvt_sha256": "747120005b4b35c7cb66ec61158aab50ded95e052e172cb387b86cd15b31d906",
+      "native_ref_sha256": "b2f530eba8b4424c4542b98e9a2c7bbcc726367f21b2740f3074e4a6ce917382",
+      "exact_distinct_current_owner_face_comparisons": 5,
+      "one_exact_occurrence_per_owner": true,
+      "total_source_face_triangles": 3595,
+      "source_face_samples_range": [
+        2219,
+        2219
+      ],
+      "source_to_native_reference_whole_max_sampled_mm_range": [
+        0.14364501204461302,
+        0.14366810782930065
+      ],
+      "source_to_native_reference_main_triangulated_leaf_max_sampled_mm_range": [
+        0.14364501204461302,
+        0.14366810782930065
+      ],
+      "native_reference_to_source_full_body_score_not_meaningful": true,
+      "whole_body_validated": false,
+      "continuous_reference_error_bound_certified": false,
+      "fitted_registration": false,
+      "ifc_or_quantities_changed": false
+    },
+    "housing": {
+      "scope": "housing",
+      "source_rvt_sha256": "b0664857d29f1f1dd854b3170937f0f90b68d97c6c18b18d0ddcdc087d46421c",
+      "native_ref_sha256": "0b501ab5222724ebab7cad7b94ea132c07dc517588f946f77e51b6f43ec6a883",
+      "exact_distinct_current_owner_face_comparisons": 2,
+      "one_exact_occurrence_per_owner": true,
+      "total_source_face_triangles": 1438,
+      "source_face_samples_range": [
+        2219,
+        2219
+      ],
+      "source_to_native_reference_whole_max_sampled_mm_range": [
+        0.14365870747926876,
+        0.14366020463026216
+      ],
+      "source_to_native_reference_main_triangulated_leaf_max_sampled_mm_range": [
+        0.14365870747926876,
+        0.14366020463026216
+      ],
+      "native_reference_to_source_full_body_score_not_meaningful": true,
+      "whole_body_validated": false,
+      "continuous_reference_error_bound_certified": false,
+      "fitted_registration": false,
+      "ifc_or_quantities_changed": false
+    }
+  },
+  "raw_source_face_regenerated_in_independent_reference_test": true
+}
+

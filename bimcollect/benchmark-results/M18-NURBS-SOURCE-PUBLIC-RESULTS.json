@@ -1,0 +1,65 @@
+{
+  "housing": {
+    "actual_ifc_body_replacements": 0,
+    "direct_face_transitions": {
+      "nurbs_lost_pass": 0,
+      "nurbs_new_pass": 231,
+      "nurbs_pass_trial": 231,
+      "nurbs_profile_faces": 280,
+      "other_lost_pass": 0,
+      "other_new_pass": 119
+    },
+    "direct_trial_face_refusals": {
+      "a trim loop does not close in the surface's parameters": 21,
+      "disconnected UV boundary": 7,
+      "disconnected parametric trim in model coordinates": 133,
+      "shared curved edge leaves adjacent plane": 21,
+      "shared edge surface samples disagree": 7
+    },
+    "evaluated_samples": 1076,
+    "max_derivative_error_ft_per_parameter": 2.1555135413770285e-13,
+    "max_point_error_mm": 4.5432101838642035e-13,
+    "max_scaled_derivative_error": 2.1555135413770285e-13,
+    "numeric_pass_profiles": 148,
+    "partial_graphics_primitives": 189,
+    "partial_graphics_triangles": 109907,
+    "raw_control_reconstruction_profiles": 0,
+    "refusals": {},
+    "roots_with_diagnostics": 7,
+    "source_roots": 7,
+    "switch_off_control_sha256": "7bc6a9451f65e222146747926c4691d3ccbbed9ea3af3d69aaf41237f006c99e",
+    "unique_selected_native_profiles": 148
+  },
+  "office": {
+    "actual_ifc_body_replacements": 0,
+    "direct_face_transitions": {
+      "nurbs_lost_pass": 0,
+      "nurbs_new_pass": 243,
+      "nurbs_pass_trial": 243,
+      "nurbs_profile_faces": 298,
+      "other_lost_pass": 0,
+      "other_new_pass": 131
+    },
+    "direct_trial_face_refusals": {
+      "a trim loop does not close in the surface's parameters": 24,
+      "disconnected UV boundary": 8,
+      "disconnected parametric trim in model coordinates": 151,
+      "shared curved edge leaves adjacent plane": 20,
+      "shared edge surface samples disagree": 7,
+      "surface coordinates outside envelope": 2
+    },
+    "evaluated_samples": 2328,
+    "max_derivative_error_ft_per_parameter": 2.088762048676103e-13,
+    "max_point_error_mm": 4.4283351537572586e-13,
+    "max_scaled_derivative_error": 2.088762048676103e-13,
+    "numeric_pass_profiles": 328,
+    "partial_graphics_primitives": 216,
+    "partial_graphics_triangles": 125608,
+    "raw_control_reconstruction_profiles": 0,
+    "refusals": {},
+    "roots_with_diagnostics": 8,
+    "source_roots": 8,
+    "switch_off_control_sha256": "5262a7840c86a9110b7828e99f4d9df4e5c86f24511c5b02641a58660cbe783a",
+    "unique_selected_native_profiles": 328
+  }
+}

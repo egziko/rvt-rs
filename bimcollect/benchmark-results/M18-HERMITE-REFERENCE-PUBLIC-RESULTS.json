@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "scope": "Pinned public Nordic same-save exact Hermite-only sink baseline boxes, two model-local types. Finite sample geometry comparison only; reference tessellation not an analytic surface/volume oracle.",
+  "reference_ifcopenshell_version": "0.9.0.post1",
+  "matched_public_occurrences": 15,
+  "reference_full_body_leaf_census_verified": true,
+  "no_registration_fitted": true,
+  "source_native_solid_certified": false,
+  "quantity_changes": false,
+  "new_candidate_compared": false,
+  "models": {
+    "office": {
+      "rvt_sha256": "747120005b4b35c7cb66ec61158aab50ded95e052e172cb387b86cd15b31d906",
+      "reference_sha256": "b2f530eba8b4424c4542b98e9a2c7bbcc726367f21b2740f3074e4a6ce917382",
+      "exact_previous_default_sha256": "f9fcd8e7163ab2932af06fb9aa1626550ed6a0dd49a0829fc0e92ac144e73499",
+      "no_recovery_baseline_sha256": "2344baffc1d0df1e9f11b8466f622859176cd0db0a41eb003f2ff5393b3ddf0c",
+      "matched_unique_GUID_tag_class": 8,
+      "model_local_types": 1,
+      "exact_hermite_only_box_occurrences": 8,
+      "baseline_kernel_triangles_total": 96,
+      "native_reference_kernel_triangles_total": 89294,
+      "reference_leaf_count_census": {
+        "3": 1,
+        "5": 7
+      },
+      "reference_triangle_count_range": [
+        10033,
+        11325
+      ],
+      "source_box_to_native_reference_sampled_max_mm_range": [
+        832.6096991208595,
+        839.5510287301612
+      ],
+      "native_reference_to_source_box_sampled_max_mm_range": [
+        180.4441778528065,
+        180.44510178224988
+      ],
+      "bounds_max_delta_mm_range": [
+        779.9999999999959,
+        779.9999999999959
+      ],
+      "reference_bad_exact_position_oriented_edges_range": [
+        1719,
+        1726
+      ],
+      "reference_with_nonzero_bad_oriented_edges": 8,
+      "frames": {
+        "baseline": {
+          "explicit_project_aggregated_horizontal_site": true,
+          "length_unit_scale_to_metre": 1,
+          "registration_fitted": false
+        },
+        "reference": {
+          "explicit_project_aggregated_horizontal_site": true,
+          "length_unit_scale_to_metre": 0.001,
+          "registration_fitted": false
+        }
+      },
+      "placement_and_bounds": {
+        "method": "Independent raw reference used-index vertices transformed through exact mapped items, product placement, SI units and project-aggregated site; baseline actual IFC kernel bounds. No fitting.",
+        "raw_reference_body_leaf_scope_complete": true,
+        "box_lower_z_minus_reference_mm_range": [
+          -779.9999999999959,
+          -779.9999999999959
+        ],
+        "box_upper_z_minus_reference_mm_range": [
+          -0.00042034332532239207,
+          0.000058486944431024314
+        ],
+        "box_z_extent_minus_reference_mm_range": [
+          779.9995796566706,
+          780.0000584869404
+        ],
+        "box_z_center_minus_reference_mm_range": [
+          -390.0002101716606,
+          -389.9999707565214
+        ],
+        "max_abs_horizontal_extent_delta_mm_range": [
+          3.8840837988507704,
+          149.9999999999919
+        ],
+        "site_relative_product_origin_delta_mm_range": [
+          818.9653610588593,
+          868.911362012977
+        ],
+        "site_relative_product_axis_vector_difference_max_range": [
+          0,
+          2.0000000000000036
+        ],
+        "product_origin_and_axes_may_follow_different_local_frame_conventions": true,
+        "source_pose_certified": false,
+        "surface_distance_shape_only": false
+      }
+    },
+    "housing": {
+      "rvt_sha256": "b0664857d29f1f1dd854b3170937f0f90b68d97c6c18b18d0ddcdc087d46421c",
+      "reference_sha256": "0b501ab5222724ebab7cad7b94ea132c07dc517588f946f77e51b6f43ec6a883",
+      "exact_previous_default_sha256": "886c5ba5dcf4c9c3452e5d23e1e096fbf9fe8518e0596c373f9eee8fb1f262d7",
+      "no_recovery_baseline_sha256": "b4444f1d5f3fd04d565a25d10daf4f8ad4dbf4c3f06a87708468df4bc350fa96",
+      "matched_unique_GUID_tag_class": 7,
+      "model_local_types": 1,
+      "exact_hermite_only_box_occurrences": 7,
+      "baseline_kernel_triangles_total": 84,
+      "native_reference_kernel_triangles_total": 79275,
+      "reference_leaf_count_census": {
+        "5": 7
+      },
+      "reference_triangle_count_range": [
+        11325,
+        11325
+      ],
+      "source_box_to_native_reference_sampled_max_mm_range": [
+        839.5508108939051,
+        839.5509618458194
+      ],
+      "native_reference_to_source_box_sampled_max_mm_range": [
+        180.44436033274823,
+        180.44437773266876
+      ],
+      "bounds_max_delta_mm_range": [
+        779.9999999999873,
+        780.0000000002905
+      ],
+      "reference_bad_exact_position_oriented_edges_range": [
+        1719,
+        1719
+      ],
+      "reference_with_nonzero_bad_oriented_edges": 7,
+      "frames": {
+        "baseline": {
+          "explicit_project_aggregated_horizontal_site": true,
+          "length_unit_scale_to_metre": 1,
+          "registration_fitted": false
+        },
+        "reference": {
+          "explicit_project_aggregated_horizontal_site": true,
+          "length_unit_scale_to_metre": 0.001,
+          "registration_fitted": false
+        }
+      },
+      "placement_and_bounds": {
+        "method": "Independent raw reference used-index vertices transformed through exact mapped items, product placement, SI units and project-aggregated site; baseline actual IFC kernel bounds. No fitting.",
+        "raw_reference_body_leaf_scope_complete": true,
+        "box_lower_z_minus_reference_mm_range": [
+          -780.0000000002905,
+          -779.9999999999873
+        ],
+        "box_upper_z_minus_reference_mm_range": [
+          -0.0004203436198622512,
+          -0.000420343316659455
+        ],
+        "box_z_extent_minus_reference_mm_range": [
+          779.9995796566619,
+          779.9995796566793
+        ],
+        "box_z_center_minus_reference_mm_range": [
+          -390.0002101719552,
+          -390.000210171652
+        ],
+        "max_abs_horizontal_extent_delta_mm_range": [
+          3.8840837988724277,
+          3.8840837988724277
+        ],
+        "site_relative_product_origin_delta_mm_range": [
+          868.9111678998863,
+          868.911374017462
+        ],
+        "site_relative_product_axis_vector_difference_max_range": [
+          2,
+          2
+        ],
+        "product_origin_and_axes_may_follow_different_local_frame_conventions": true,
+        "source_pose_certified": false,
+        "surface_distance_shape_only": false
+      }
+    }
+  }
+}
+

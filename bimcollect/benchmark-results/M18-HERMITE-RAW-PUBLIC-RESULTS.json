@@ -1,0 +1,193 @@
+{
+  "isolated_pole_face_experiment": {
+    "analytic_exact_arithmetic_scope": "native binary64 nodes interpreted as rationals, canonical three-edge UV polygon with exact clipped-grid continuation",
+    "limitations": [
+      "two adjacent ruled faces not source-evaluated here",
+      "no IFC geometry or Qto emitted",
+      "actual mesh coordinates and orientation verified numerically; exact sag applies canonical clipped UV polygon, not any rounded output corner"
+    ],
+    "models": [
+      {
+        "distinct_current_owner_pole_faces": 5,
+        "source_roots_with_exactly_one_selected_visible_pole_carrier": 8,
+        "source_sha": "747120005b4b35c7cb66ec61158aab50ded95e052e172cb387b86cd15b31d906"
+      },
+      {
+        "distinct_current_owner_pole_faces": 2,
+        "source_roots_with_exactly_one_selected_visible_pole_carrier": 7,
+        "source_sha": "b0664857d29f1f1dd854b3170937f0f90b68d97c6c18b18d0ddcdc087d46421c"
+      }
+    ],
+    "range_of_per_owner_numeric_results": {
+      "minimum_positive_triangle_area_ft2": [
+        5.786013631046342e-12,
+        5.7860136317536635e-12
+      ],
+      "minimum_triangle_corner_normal_dot": [
+        0.8963978929513972,
+        0.8963978929517843
+      ],
+      "source_face_clipped_grid_sag_exact_bound_ft": [
+        0.00048630729932741654,
+        0.0004863072993274417
+      ]
+    },
+    "shared_pole_face_proof": {
+      "actual_source_face_triangles": 719,
+      "actual_source_face_vertices": 406,
+      "exact_constant_boundary": true,
+      "exact_limit_x_abs_bound": 4.928841627670515e-09,
+      "exact_limit_z_abs_bound": 1.2705143665142745e-07,
+      "exact_positive_limit_y_lower": 1.891595688833681e-06,
+      "exact_shared_limit_at_native_v_knot": true,
+      "exact_uv_polygon_area_covered": true,
+      "first_order_limit_angle_conservative_deg": 3.9911688923371393,
+      "intrinsic_pole_zero_triangles_omitted": 15,
+      "max_trim_uv_boundary_canonicalization": 3.552713678800501e-15,
+      "nominal_grid_pieces_u": [
+        6,
+        6,
+        5
+      ],
+      "nominal_grid_pieces_v": [
+        3,
+        4
+      ],
+      "upper_trim_v_max": 1.0092764231806828
+    },
+    "source_face_only": true,
+    "total_experimental_source_face_triangles": 5033,
+    "whole_body_validated": false
+  },
+  "mode": "source_only_raw_hermite_topology_and_single_face_lab",
+  "no_ifc_or_quantity_changes": true,
+  "public_models": {
+    "housing": {
+      "constructed_flag_counts": {
+        "True": 36
+      },
+      "default_parametric_results": {
+        "a trim loop does not close in the surface's parameters": 8,
+        "a trim loop is open or crosses itself": 4,
+        "decoded": 6,
+        "disconnected parametric trim in model coordinates": 18
+      },
+      "distinct_carrier_source_counts": {
+        "grid_spans_crossing_internal_knots": 0,
+        "grids_estimated": 10,
+        "hermite_edges_nonpaired": 2,
+        "hermite_raw_field_spans": 616,
+        "hermite_reciprocal_edges": 146,
+        "hermite_uv_samples": 956,
+        "native_trim_joins": 182,
+        "paired_samples": 530,
+        "paired_samples_over_1e6_ft": 126,
+        "undefined_or_refused_normals": 4,
+        "unsupported_neighbor_samples": 210
+      },
+      "layout_release": 2024,
+      "limitations": [
+        "native graph reciprocity is not mesh closure",
+        "path bound uses floating point Bezier coefficients, not interval arithmetic",
+        "nearest loop orientation is diagnostic, not an authorization to rewrite trim",
+        "comparison to source edge samples only, not reference IFC fidelity",
+        "no quantity or geometry changes"
+      ],
+      "maxima_ft_except_normal": {
+        "nominal_grid_hessian_estimate_ft": 0.00039961870720538374,
+        "normal_error": 6.516714260893943e-13,
+        "paired_edge_gap_ft": 0.0001299095824030299,
+        "point_error_ft": 2.234280737922546e-15,
+        "trim_join_gap_ft": 8.05036405979736e-05,
+        "trim_path_upper_estimate_ft": 8.05036405980942e-05
+      },
+      "raw_face_refusals_by_reason": {},
+      "root_count": 7,
+      "root_count_with_selected_hermite_carrier": 7,
+      "saved_release": 2024,
+      "schema_sha256": "0bfb947b3c9a0cec2ea9692873e3b0325f1c9387caaffddbce4cc2509e77cf21",
+      "source_sha256": "b0664857d29f1f1dd854b3170937f0f90b68d97c6c18b18d0ddcdc087d46421c",
+      "successful_raw_resolver_calls_not_unique_spans": {
+        "external": 3356,
+        "null": 228,
+        "owning": 2102
+      },
+      "trim_join_counts": {
+        "large_uv_jump_endpoints_coincident": 2,
+        "large_uv_jump_short_arc_estimate": 2,
+        "model_space_open_gt_1e7_ft": 38,
+        "normalized_uv_jump_gt_1e4": 22
+      },
+      "unique_carrier_totals": {
+        "distinct_owner_carriers": 6,
+        "hermite_surfaces": 36,
+        "raw_face_refusals": 0,
+        "resolved_native_faces": 220
+      }
+    },
+    "office": {
+      "constructed_flag_counts": {
+        "True": 86
+      },
+      "default_parametric_results": {
+        "a trim loop does not close in the surface's parameters": 18,
+        "a trim loop is open or crosses itself": 8,
+        "decoded": 15,
+        "disconnected parametric trim in model coordinates": 45
+      },
+      "distinct_carrier_source_counts": {
+        "grid_spans_crossing_internal_knots": 0,
+        "grids_estimated": 23,
+        "hermite_edges_nonpaired": 5,
+        "hermite_raw_field_spans": 1476,
+        "hermite_reciprocal_edges": 349,
+        "hermite_uv_samples": 2313,
+        "native_trim_joins": 437,
+        "paired_samples": 1279,
+        "paired_samples_over_1e6_ft": 310,
+        "undefined_or_refused_normals": 10,
+        "unsupported_neighbor_samples": 506
+      },
+      "layout_release": 2024,
+      "limitations": [
+        "native graph reciprocity is not mesh closure",
+        "path bound uses floating point Bezier coefficients, not interval arithmetic",
+        "nearest loop orientation is diagnostic, not an authorization to rewrite trim",
+        "comparison to source edge samples only, not reference IFC fidelity",
+        "no quantity or geometry changes"
+      ],
+      "maxima_ft_except_normal": {
+        "nominal_grid_hessian_estimate_ft": 0.00039961870720538374,
+        "normal_error": 6.516685038065922e-13,
+        "paired_edge_gap_ft": 0.0001299095824030148,
+        "point_error_ft": 2.2671395712616936e-15,
+        "trim_join_gap_ft": 8.05036405979736e-05,
+        "trim_path_upper_estimate_ft": 8.05036405980942e-05
+      },
+      "raw_face_refusals_by_reason": {},
+      "root_count": 8,
+      "root_count_with_selected_hermite_carrier": 8,
+      "saved_release": 2024,
+      "schema_sha256": "0bfb947b3c9a0cec2ea9692873e3b0325f1c9387caaffddbce4cc2509e77cf21",
+      "source_sha256": "747120005b4b35c7cb66ec61158aab50ded95e052e172cb387b86cd15b31d906",
+      "successful_raw_resolver_calls_not_unique_spans": {
+        "external": 7794,
+        "null": 535,
+        "owning": 2871
+      },
+      "trim_join_counts": {
+        "large_uv_jump_endpoints_coincident": 5,
+        "large_uv_jump_short_arc_estimate": 5,
+        "model_space_open_gt_1e7_ft": 95,
+        "normalized_uv_jump_gt_1e4": 55
+      },
+      "unique_carrier_totals": {
+        "distinct_owner_carriers": 14,
+        "hermite_surfaces": 86,
+        "raw_face_refusals": 0,
+        "resolved_native_faces": 515
+      }
+    }
+  },
+  "unit_tests_passed": 8
+}

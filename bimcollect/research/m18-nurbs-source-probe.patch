@@ -1,0 +1,313 @@
+--- a/src/research/native_parametric_surface.rs
++++ b/src/research/native_parametric_surface.rs
+@@ -121,6 +121,112 @@
+         .saturating_sub(1)
+         .min(nodes.len() - 2);
+     (nodes[i], nodes[i + 1])
++}
++
++
++// M18 direct-source laboratory only: neither an environment variable alone
++// nor a normal IFC export can enter this lane. The caller must explicitly use
++// the feature-only direct probe wrapper; scope is local to the calling thread.
++#[cfg(feature = "unstable-research")]
++std::thread_local! {
++    static M18_NURBS_SOURCE_PROBE: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
++}
++fn m18_nurbs_source_enabled() -> bool {
++    #[cfg(feature = "unstable-research")]
++    { M18_NURBS_SOURCE_PROBE.get() }
++    #[cfg(not(feature = "unstable-research"))]
++    { false }
++}
++#[cfg(feature = "unstable-research")]
++pub fn m18_with_nurbs_source_probe<T>(f: impl FnOnce() -> T) -> T {
++    if std::env::var("RVT_M18_DIRECT_NURBS_PROBE").as_deref() != Ok("1") {
++        return f();
++    }
++    M18_NURBS_SOURCE_PROBE.with(|slot| {
++        struct Restore<'a>(&'a std::cell::Cell<bool>, bool);
++        impl Drop for Restore<'_> {
++            fn drop(&mut self) {
++                self.0.set(self.1);
++            }
++        }
++        let _restore = Restore(slot, slot.replace(true));
++        f()
++    })
++}
++#[cfg(feature = "unstable-research")]
++pub fn m18_nurbs_profile_witness(g: &ObjectGraph, index: usize) -> Result<serde_json::Value> {
++    ensure!(m18_nurbs_source_enabled(), "M18 source probe scope is not active");
++    let curve=Curve::read(g,index)?;
++    let Curve::Nurbs { degree, knots, control, range } = &curve else {
++        anyhow::bail!("not a GNurbSpline profile")
++    };
++    // Every source knot and partial active span, plus both adjacent one-sided
++    // interiors. The local-only homogeneous controls allow an independent
++    // SciPy rational evaluator; no inferred knots or profile fitting.
++    let mut times = vec![range[0],range[1]];
++    for pair in knots.windows(2) {
++        let lo=pair[0].max(range[0]);
++        let hi=pair[1].min(range[1]);
++        if hi>lo {
++            times.extend([lo,hi,lo+(hi-lo)*1e-6,lo+(hi-lo)*0.5,hi-(hi-lo)*1e-6]);
++        }
++    }
++    times.sort_by(f64::total_cmp);
++    times.dedup_by(|a,b|a.to_bits()==b.to_bits());
++    ensure!(times.len() <= 24580, "M18 source probe sample budget");
++    let samples=times.into_iter().map(|t| {
++        let point=curve.eval(t);
++        let derivative=curve.derivative(t);
++        ensure!(point.iter().chain(derivative.iter()).all(|v|v.is_finite()),
++            "nonfinite GNurbSpline position or derivative");
++        Ok(serde_json::json!({"t":t,"point":point,"derivative":derivative}))
++    }).collect::<Result<Vec<_>>>()?;
++    Ok(serde_json::json!({"degree":degree,"knots":knots,"homogeneous_control":control,
++                         "range":range,"samples":samples}))
++}
++
++/// The point of a saved `GNurbSpline` (RE-311) at `t` and how fast it moves
++/// there, both in homogeneous coordinates, by de Boor's algorithm. `control`
++/// holds more than `degree` points and `knots` their count plus `degree + 1`,
++/// never falling (a clamped spline repeats its end knots), as [`Curve::read`]
++/// checks. The knot span is found by halving, for the reason
++/// [`spline_segment`] gives.
++fn nurbs_homogeneous(degree: usize, knots: &[f64], control: &[[f64; 4]], t: f64) -> [[f64; 4]; 2] {
++    let n = control.len();
++    // The last knot at or before `t`, kept within the curve's domain
++    // `knots[degree]..knots[n]`.
++    let span = knots[..n]
++        .partition_point(|knot| *knot <= t)
++        .saturating_sub(1)
++        .clamp(degree, n - 1);
++    let mut d = control[span - degree..=span].to_vec();
++    let mut speed = [0.; 4];
++    for r in 1..=degree {
++        if r == degree {
++            // The last two points, one step before they meet, give the derivative.
++            let width = knots[span + 1] - knots[span];
++            if width > 1e-300 {
++                speed = std::array::from_fn(|k| {
++                    (d[degree][k] - d[degree - 1][k]) * degree as f64 / width
++                });
++            }
++        }
++        for j in (r..=degree).rev() {
++            let i = span - degree + j;
++            let denominator = knots[i + degree - r + 1] - knots[i];
++            // A repeated knot leaves a span of no length, which takes no share.
++            let a = if denominator < 1e-300 {
++                0.
++            } else {
++                (t - knots[i]) / denominator
++            };
++            let previous = d[j - 1];
++            for (value, before) in d[j].iter_mut().zip(previous) {
++                *value = (1. - a) * before + a * *value;
++            }
++        }
++    }
++    [d[degree], speed]
+ }
+ 
+ #[derive(Debug, Clone)]
+@@ -156,6 +262,14 @@
+         nodes: Vec<SplineNode>,
+         range: [f64; 2],
+     },
++    /// Revit's `GNurbSpline` (RE-311): a rational B-spline of degree 1 to 5,
++    /// its control points held as `(w x, w y, w z, w)`.
++    Nurbs {
++        degree: usize,
++        knots: Vec<f64>,
++        control: Vec<[f64; 4]>,
++        range: [f64; 2],
++    },
+ }
+ 
+ impl Curve {
+@@ -254,6 +368,57 @@
+                     "spline range outside its nodes"
+                 );
+                 Ok(Self::Hermite { nodes, range })
++            }
++            "GNurbSpline" => {
++                ensure!(m18_nurbs_source_enabled(), "unsupported parametric profile curve GNurbSpline");
++                let degree = o.fields["m_Degree"].as_u64().context("spline degree")?;
++                ensure!((1..=5).contains(&degree), "unsupported spline degree");
++                let degree = degree as usize;
++                // A closed spline is unmeasured, so it is refused.
++                ensure!(
++                    o.fields["m_Closed"].as_bool() == Some(false),
++                    "closed spline profile is unmeasured"
++                );
++                let knots = o.fields["m_Knots"]
++                    .as_array()
++                    .context("spline knots")?
++                    .iter()
++                    .map(|k| k.as_f64().filter(|k| k.is_finite()).context("spline knot"))
++                    .collect::<Result<Vec<_>>>()?;
++                let points = o.fields["m_ctrlPoints"]
++                    .as_array()
++                    .context("spline control points")?;
++                ensure!(points.len() <= 4096, "M18 spline control budget");
++                let mut control = Vec::with_capacity(points.len());
++                for c in points {
++                    let q = p(&c["m_Point"], "spline control point")?;
++                    let w = c["m_w"].as_f64().context("spline weight")?;
++                    ensure!(w.is_finite() && w > 0., "invalid spline weight");
++                    let h=[q[0] * w, q[1] * w, q[2] * w, w];
++                    ensure!(h.iter().all(|x|x.is_finite()), "nonfinite homogeneous spline control");
++                    control.push(h);
++                }
++                ensure!(
++                    control.len() > degree && knots.len() == control.len() + degree + 1,
++                    "spline knot count"
++                );
++                ensure!(
++                    knots.windows(2).all(|w| w[1] >= w[0]),
++                    "spline knots decrease"
++                );
++                let range = range(&o.fields["m_endParams"], "spline range")?;
++                ensure!(
++                    knots[degree] < knots[degree+1]
++                        && knots[control.len()-1] < knots[control.len()]
++                        && range[0] >= knots[degree] && range[1] <= knots[control.len()],
++                    "spline range outside its knots"
++                );
++                Ok(Self::Nurbs {
++                    degree,
++                    knots,
++                    control,
++                    range,
++                })
+             }
+             name => bail!("unsupported parametric profile curve {name}"),
+         }
+@@ -303,6 +468,18 @@
+                         + h11 * d * b.tangent[k]
+                 })
+             }
++            Self::Nurbs {
++                degree,
++                knots,
++                control,
++                range,
++            } => {
++                let t = t.clamp(range[0], range[1]);
++                // The weight is a sum of positive weights with shares that
++                // sum to one, so it is never zero.
++                let [h, _] = nurbs_homogeneous(*degree, knots, control, t);
++                [h[0] / h[3], h[1] / h[3], h[2] / h[3]]
++            }
+         }
+     }
+     /// The parameter range.
+@@ -312,7 +489,8 @@
+             Self::Line { range, .. }
+             | Self::Arc { range, .. }
+             | Self::Ellipse { range, .. }
+-            | Self::Hermite { range, .. } => *range,
++            | Self::Hermite { range, .. }
++            | Self::Nurbs { range, .. } => *range,
+         }
+     }
+     fn derivative(&self, t: f64) -> Point {
+@@ -341,13 +519,23 @@
+                         + h11 * b.tangent[k]
+                 })
+             }
++            Self::Nurbs {
++                degree,
++                knots,
++                control,
++                range,
++            } => {
++                let t = t.clamp(range[0], range[1]);
++                let [h, speed] = nurbs_homogeneous(*degree, knots, control, t);
++                std::array::from_fn(|k| (speed[k] - speed[3] * h[k] / h[3]) / h[3])
++            }
+         }
+     }
+     /// How many equal parameter steps between `lo` and `hi` hold a spline's
+     /// chord error to `chord` feet (one for any other curve): by the largest
+     /// second difference of 64 samples, at most 128 (`SPLINE_STEP_CAP`).
+     pub fn spline_steps(&self, lo: f64, hi: f64, chord: f64) -> usize {
+-        if !matches!(self, Self::Hermite { .. }) {
++        if !matches!(self, Self::Hermite { .. } | Self::Nurbs { .. }) {
+             return 1;
+         }
+         const SAMPLES: usize = 64;
+--- a/src/research/native_parametric_mesh.rs
++++ b/src/research/native_parametric_mesh.rs
+@@ -1413,7 +1413,7 @@
+             // A spline profile (RE-311) is cut into the equal steps its largest
+             // second difference asks for, and a step around the axis takes the
+             // farthest the profile reaches.
+-            Curve::Hermite { .. } => {
++            Curve::Hermite { .. } | Curve::Nurbs { .. } => {
+                 let steps = profile.spline_steps(min[1], max[1], CHORD);
+                 let speed = profile.speed(min[1], max[1]);
+                 (
+@@ -1488,7 +1488,9 @@
+                             Curve::Ellipse { x_len, y_len, .. } => {
+                                 ((r[1] - r[0]).abs() / angular(x_len.max(*y_len))).ceil()
+                             }
+-                            Curve::Hermite { .. } => c.spline_steps(r[0], r[1], CHORD) as f64,
++                            Curve::Hermite { .. } | Curve::Nurbs { .. } => {
++                                c.spline_steps(r[0], r[1], CHORD) as f64
++                            }
+                         };
+                         (chord, steps)
+                     };
+@@ -1521,7 +1523,9 @@
+                         Curve::Ellipse { x_len, y_len, .. } => {
+                             ((r[1] - r[0]).abs() / angular(x_len.max(*y_len))).ceil()
+                         }
+-                        Curve::Hermite { .. } => c.spline_steps(r[0], r[1], CHORD) as f64,
++                        Curve::Hermite { .. } | Curve::Nurbs { .. } => {
++                            c.spline_steps(r[0], r[1], CHORD) as f64
++                        }
+                     }
+                 };
+                 let corner = |u: f64, v: f64| surface.evaluate(u, v);
+--- a/probes/examples/probe_m18_hermite_recovery.rs
++++ b/probes/examples/probe_m18_hermite_recovery.rs
+@@ -18,6 +18,9 @@
+     ["m_id", "m_id64"].iter().find_map(|k| v.get(k).and_then(identifier))
+ }
+ fn main() -> Result<()> {
++    rvt::research::native_parametric_surface::m18_with_nurbs_source_probe(run)
++}
++fn run() -> Result<()> {
+     let args: Vec<_> = std::env::args().skip(1).collect();
+     ensure!(args.len() >= 2, "usage: MODEL.rvt ID...");
+     let roots = args[1..].iter().map(|s| s.parse::<u64>())
+@@ -58,6 +61,7 @@
+             && r.diagnostic.is_none() && r.source.body_sha256.len()==64)
+         .and_then(|r|r.graph.as_ref()).filter(|g|
+             g.objects.first().is_some_and(|o|o.class_name=="GElement"));
++    let mut witnessed_nurbs_profiles=BTreeSet::new();
+     for root in roots {
+         let rr = records.get(&root).context("missing root graphics record")?;
+         let graph=resolver(root).context("missing complete current root graph")?;
+@@ -122,6 +126,16 @@
+                         Ok(Some(ci)) => {
+                             let curve=g.objects.get(ci).context("missing profile object")?;
+                             if curve.class_name=="GNurbSpline" {
++                                if std::env::var("RVT_M18_DIRECT_NURBS_PROBE").as_deref()==Ok("1")
++                                    && witnessed_nurbs_profiles.insert((owner,ci)) {
++                                    let w=rvt::research::native_parametric_surface::m18_nurbs_profile_witness(g,ci);
++                                    // Raw source controls and numerical samples stay local.
++                                    // The aggregate scorer publishes counts and errors only.
++                                    println!("{}",json!({"kind":"nurbs_witness","owner":owner,
++                                       "owner_sha":r.source.body_sha256,"curve_index":ci,
++                                       "witness":w.as_ref().ok(),
++                                       "error":w.as_ref().err().map(|e|format!("{e:#}"))}));
++                                }
+                                 let degree=curve.fields["m_Degree"].as_u64().and_then(|v|usize::try_from(v).ok());
+                                 let closed=curve.fields["m_Closed"].as_bool();
+                                 let knots=curve.fields["m_Knots"].as_array()
+

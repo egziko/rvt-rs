@@ -1,0 +1,317 @@
+{
+  "auditor_sha256": "0d825db7c7b6c681881f6364aa9b2a10ce9baf2f446a8b89573bb2a2a6669bf0",
+  "base_commit": "f1e90b151ff09351e1f9a7269aae7e5937ef5ceb",
+  "default_binary_sha256": "d377ceef1a41bd0bfb55620f0049e8b05903db62c21bc1faed24df23ddaf28b9",
+  "default_flags": [
+    "--mode",
+    "geometry",
+    "--revit-property-sets",
+    "--diagnostics",
+    "diagnostics.json",
+    "--takeoff-report",
+    "takeoff.json",
+    "--recover-quantities",
+    "--color-report",
+    "colors.json",
+    "--element-provenance",
+    "--export-decisions"
+  ],
+  "default_unchanged": true,
+  "models": {
+    "housing": {
+      "default_baseline_inventory": {
+        "baseline_ifc_sha256": "886c5ba5dcf4c9c3452e5d23e1e096fbf9fe8518e0596c373f9eee8fb1f262d7",
+        "direct_extruded_record_boxes": 7,
+        "exact_same_save_identity_targets": 7,
+        "native_geometry_accuracy_certified": false,
+        "pinned_reference_sha256": "0b501ab5222724ebab7cad7b94ea132c07dc517588f946f77e51b6f43ec6a883",
+        "pinned_source_sha256": "b0664857d29f1f1dd854b3170937f0f90b68d97c6c18b18d0ddcdc087d46421c",
+        "products": 1770,
+        "quantity_associations": 1353,
+        "review_recovery_claimed": false,
+        "scope": "housing"
+      },
+      "default_pinned_artifact_sha256": {
+        "colors.json": "a64c02a67698c5a8d044c4b2b0d6164f58eae6c4a8590831c21e2c1950850211",
+        "diagnostics.json": "9cc3b90f4b4e1daa7e7ef880e7ad249b5be1bd1800dbecfb2f3894c85a8f4f63",
+        "model.ifc": "886c5ba5dcf4c9c3452e5d23e1e096fbf9fe8518e0596c373f9eee8fb1f262d7",
+        "takeoff.json": "76596f8ed56e7fe659a9a12378500f99107a1d2cc6713f470ac44f4b528f315b"
+      },
+      "upstream_switch_observation": {
+        "added_products": 0,
+        "added_quantity_associations": 0,
+        "all_four_artifacts_exact": false,
+        "all_other_step_lines_byte_exact": true,
+        "all_quantity_associations_exact": true,
+        "all_quantity_sets_exact": true,
+        "baseline_artifact_sha256": {
+          "colors.json": "a64c02a67698c5a8d044c4b2b0d6164f58eae6c4a8590831c21e2c1950850211",
+          "diagnostics.json": "ad2a295cdcdc2a0d077f523f9de7616063c008022f9bfc4f865e33e2cbff0194",
+          "model.ifc": "b4444f1d5f3fd04d565a25d10daf4f8ad4dbf4c3f06a87708468df4bc350fa96",
+          "takeoff.json": "a5209f524cb662a383f2d9bd3d2edbbafe5de1269882829932eb8c8a9cf93b96"
+        },
+        "byte_identical_artifacts": 2,
+        "changed_existing_quantity_associations": 0,
+        "changed_placements": 0,
+        "changed_product_metadata": 0,
+        "changed_refusal_owner_classes": {
+          "IfcSanitaryTerminal": 23
+        },
+        "diagnostic_exported_diff_keys": [
+          "saved_mesh_refusals"
+        ],
+        "diagnostic_saved_mesh_refusals_baseline": {
+          "not_a_candidate: whole_drawn_by_its_parts": 7,
+          "partial: a trim loop does not close in the surface's parameters; a trim loop is open or crosses itself; disconnected parametric trim in model coordinates; unsupported surface HermiteSurf": 5,
+          "partial: a trim loop is open or crosses itself; unsupported surface HermiteSurf": 11,
+          "partial: disconnected parametric trim in model coordinates": 7,
+          "partial: unsupported parametric profile curve GNurbSpline": 6,
+          "partial: unsupported surface HermiteSurf": 7
+        },
+        "diagnostic_saved_mesh_refusals_switch": {
+          "not_a_candidate: whole_drawn_by_its_parts": 7,
+          "partial: Hermite surface outside the coordinated repair scope; cone face not above its apex; disconnected parametric trim in model coordinates; noncollapsed degenerate parametric triangle; periodic HermiteSurf is unmeasured": 5,
+          "partial: Hermite surface outside the coordinated repair scope; disconnected parametric trim in model coordinates; unsupported parametric profile curve GNurbSpline": 7,
+          "partial: a trim loop does not close in the surface's parameters": 11,
+          "partial: disconnected parametric trim in model coordinates": 7,
+          "partial: unsupported parametric profile curve GNurbSpline": 6
+        },
+        "diagnostic_top_level_diff_keys": [
+          "export_decisions",
+          "exported"
+        ],
+        "exact_direct_product_fields": true,
+        "exact_header": true,
+        "exact_ifc_refusal_to_diagnostic_transition_count": 23,
+        "exact_project_context_units": true,
+        "exact_relationships": true,
+        "exact_root_identity_classes": true,
+        "exact_saved_mesh_refusal_only_step_line_changes": 23,
+        "exact_target_non_body_rep_metadata": true,
+        "exact_target_universe": 7,
+        "exact_type_objects": true,
+        "lost_products": 0,
+        "native_geometry_accuracy_certified": false,
+        "non_target_pset_association_changes": 16,
+        "non_target_representation_changes": 0,
+        "non_target_representation_changes_by_class": {},
+        "only_saved_mesh_refusal_psets_changed": true,
+        "pinned_reference_sha256": "0b501ab5222724ebab7cad7b94ea132c07dc517588f946f77e51b6f43ec6a883",
+        "pinned_source_sha256": "b0664857d29f1f1dd854b3170937f0f90b68d97c6c18b18d0ddcdc087d46421c",
+        "products": 1770,
+        "quantity_associations": 1257,
+        "quantity_promotion_authorized": false,
+        "quantity_roots": 1257,
+        "removed_quantity_associations": 0,
+        "scope": "housing",
+        "target_pset_association_changes": 7,
+        "target_refusal_counts": {
+          "partial: Hermite surface outside the coordinated repair scope; disconnected parametric trim in model coordinates; unsupported parametric profile curve GNurbSpline": 7
+        },
+        "target_representation_changes": 0,
+        "target_review_body_source_counts": {
+          "partition_element_record_bbox": 7
+        },
+        "upstream_global_switch_not_admitted": true,
+        "upstream_switch_artifact_sha256": {
+          "colors.json": "a64c02a67698c5a8d044c4b2b0d6164f58eae6c4a8590831c21e2c1950850211",
+          "diagnostics.json": "824e640f34f7d238086e8e677cfa7f6c2008b051a297e95a739ab75ff3fd2b51",
+          "model.ifc": "7a9ba009ba72caa59be80a6e3119e5aa269b6d2e047cb355d721c36366088f1e",
+          "takeoff.json": "a5209f524cb662a383f2d9bd3d2edbbafe5de1269882829932eb8c8a9cf93b96"
+        },
+        "visual_graph_counts": {
+          "IfcIndexedColourMap": 0,
+          "IfcIndexedTextureMap": 0,
+          "IfcMaterialDefinition": 383,
+          "IfcMaterialDefinitionRepresentation": 167,
+          "IfcPresentationLayerAssignment": 0,
+          "IfcPresentationStyle": 167,
+          "IfcRelAssociatesMaterial": 529,
+          "IfcStyledItem": 167
+        },
+        "visual_graph_equal_by_class": {
+          "IfcIndexedColourMap": true,
+          "IfcIndexedTextureMap": true,
+          "IfcMaterialDefinition": true,
+          "IfcMaterialDefinitionRepresentation": true,
+          "IfcPresentationLayerAssignment": true,
+          "IfcPresentationStyle": true,
+          "IfcRelAssociatesMaterial": true,
+          "IfcStyledItem": true
+        }
+      }
+    },
+    "office": {
+      "default_baseline_inventory": {
+        "baseline_ifc_sha256": "f9fcd8e7163ab2932af06fb9aa1626550ed6a0dd49a0829fc0e92ac144e73499",
+        "direct_extruded_record_boxes": 8,
+        "exact_same_save_identity_targets": 8,
+        "native_geometry_accuracy_certified": false,
+        "pinned_reference_sha256": "b2f530eba8b4424c4542b98e9a2c7bbcc726367f21b2740f3074e4a6ce917382",
+        "pinned_source_sha256": "747120005b4b35c7cb66ec61158aab50ded95e052e172cb387b86cd15b31d906",
+        "products": 13742,
+        "quantity_associations": 12824,
+        "review_recovery_claimed": false,
+        "scope": "office"
+      },
+      "default_pinned_artifact_sha256": {
+        "colors.json": "271546429cabc916973070c0a6760fb98320dd64417223d688803f0832f88f61",
+        "diagnostics.json": "8f81c8ec94d7b5792817d06db05d9113b097ca3cd45f2b216e542bf0d38b24fc",
+        "model.ifc": "f9fcd8e7163ab2932af06fb9aa1626550ed6a0dd49a0829fc0e92ac144e73499",
+        "takeoff.json": "56ae6c03f1e1a17caec71244d0bc1717e4b7b7348b6102fe8500e3639a6a2e18"
+      },
+      "upstream_switch_observation": {
+        "added_products": 0,
+        "added_quantity_associations": 0,
+        "all_four_artifacts_exact": false,
+        "all_other_step_lines_byte_exact": true,
+        "all_quantity_associations_exact": true,
+        "all_quantity_sets_exact": true,
+        "baseline_artifact_sha256": {
+          "colors.json": "271546429cabc916973070c0a6760fb98320dd64417223d688803f0832f88f61",
+          "diagnostics.json": "9ce3041617d9e2e04be19cb38ac11eb8c9256282c0082c7bd120474cd47013c4",
+          "model.ifc": "2344baffc1d0df1e9f11b8466f622859176cd0db0a41eb003f2ff5393b3ddf0c",
+          "takeoff.json": "cb438fb91afea1d651174366cbada8bd94cefb83849510d26661bba3fe23d549"
+        },
+        "byte_identical_artifacts": 2,
+        "changed_existing_quantity_associations": 0,
+        "changed_placements": 0,
+        "changed_product_metadata": 0,
+        "changed_refusal_owner_classes": {
+          "IfcRailing": 1,
+          "IfcSanitaryTerminal": 33
+        },
+        "diagnostic_exported_diff_keys": [
+          "saved_mesh_refusals"
+        ],
+        "diagnostic_saved_mesh_refusals_baseline": {
+          "not_a_candidate: whole_drawn_by_its_parts": 15,
+          "not_a_closed_solid": 1,
+          "partial: a trim loop does not close in the surface's parameters; disconnected UV boundary; disconnected parametric trim in model coordinates; unsupported surface HermiteSurf": 15,
+          "partial: a trim loop is open or crosses itself; unsupported surface HermiteSurf": 10,
+          "partial: boundary sample was discarded by triangulation": 2,
+          "partial: disconnected UV boundary": 2,
+          "partial: malformed ruled-surface edge is connected to face ####": 19,
+          "partial: triangulated area mismatch: ####.########### vs ####.############": 1,
+          "partial: unsupported faceted topology": 2,
+          "partial: unsupported surface HermiteSurf": 9
+        },
+        "diagnostic_saved_mesh_refusals_switch": {
+          "not_a_candidate: whole_drawn_by_its_parts": 15,
+          "not_a_closed_solid": 1,
+          "partial: Hermite surface outside the coordinated repair scope": 1,
+          "partial: Hermite surface outside the coordinated repair scope; disconnected parametric trim in model coordinates": 1,
+          "partial: Hermite surface outside the coordinated repair scope; disconnected parametric trim in model coordinates; unsupported parametric profile curve GNurbSpline": 7,
+          "partial: a trim loop does not close in the surface's parameters": 10,
+          "partial: boundary sample was discarded by triangulation": 2,
+          "partial: disconnected UV boundary": 2,
+          "partial: disconnected UV boundary; disconnected parametric trim in model coordinates; overlapping or incomplete trim perimeter": 8,
+          "partial: disconnected UV boundary; overlapping or incomplete trim perimeter; trim segments cross inside a strip": 7,
+          "partial: malformed ruled-surface edge is connected to face ####": 19,
+          "partial: triangulated area mismatch: ####.########### vs ####.############": 1,
+          "partial: unsupported faceted topology": 2
+        },
+        "diagnostic_top_level_diff_keys": [
+          "export_decisions",
+          "exported"
+        ],
+        "exact_direct_product_fields": true,
+        "exact_header": true,
+        "exact_ifc_refusal_to_diagnostic_transition_count": 34,
+        "exact_project_context_units": true,
+        "exact_relationships": true,
+        "exact_root_identity_classes": true,
+        "exact_saved_mesh_refusal_only_step_line_changes": 34,
+        "exact_target_non_body_rep_metadata": true,
+        "exact_target_universe": 8,
+        "exact_type_objects": true,
+        "lost_products": 0,
+        "native_geometry_accuracy_certified": false,
+        "non_target_pset_association_changes": 26,
+        "non_target_representation_changes": 0,
+        "non_target_representation_changes_by_class": {},
+        "only_saved_mesh_refusal_psets_changed": true,
+        "pinned_reference_sha256": "b2f530eba8b4424c4542b98e9a2c7bbcc726367f21b2740f3074e4a6ce917382",
+        "pinned_source_sha256": "747120005b4b35c7cb66ec61158aab50ded95e052e172cb387b86cd15b31d906",
+        "products": 13742,
+        "quantity_associations": 12664,
+        "quantity_promotion_authorized": false,
+        "quantity_roots": 12664,
+        "removed_quantity_associations": 0,
+        "scope": "office",
+        "target_pset_association_changes": 8,
+        "target_refusal_counts": {
+          "partial: Hermite surface outside the coordinated repair scope; disconnected parametric trim in model coordinates": 1,
+          "partial: Hermite surface outside the coordinated repair scope; disconnected parametric trim in model coordinates; unsupported parametric profile curve GNurbSpline": 7
+        },
+        "target_representation_changes": 0,
+        "target_review_body_source_counts": {
+          "partition_element_record_bbox": 8
+        },
+        "upstream_global_switch_not_admitted": true,
+        "upstream_switch_artifact_sha256": {
+          "colors.json": "271546429cabc916973070c0a6760fb98320dd64417223d688803f0832f88f61",
+          "diagnostics.json": "3afd4339977cb2cdf8d0ff408ed45d65e8cb998ab1b4600ea35a5618bfc21f3f",
+          "model.ifc": "3e42295a8fb3609f44dc65821de4ef04f74d07941ff785ce2f72855128302bff",
+          "takeoff.json": "cb438fb91afea1d651174366cbada8bd94cefb83849510d26661bba3fe23d549"
+        },
+        "visual_graph_counts": {
+          "IfcIndexedColourMap": 0,
+          "IfcIndexedTextureMap": 0,
+          "IfcMaterialDefinition": 1093,
+          "IfcMaterialDefinitionRepresentation": 814,
+          "IfcPresentationLayerAssignment": 0,
+          "IfcPresentationStyle": 814,
+          "IfcRelAssociatesMaterial": 778,
+          "IfcStyledItem": 814
+        },
+        "visual_graph_equal_by_class": {
+          "IfcIndexedColourMap": true,
+          "IfcIndexedTextureMap": true,
+          "IfcMaterialDefinition": true,
+          "IfcMaterialDefinitionRepresentation": true,
+          "IfcPresentationLayerAssignment": true,
+          "IfcPresentationStyle": true,
+          "IfcRelAssociatesMaterial": true,
+          "IfcStyledItem": true
+        }
+      }
+    }
+  },
+  "native_geometry_accuracy_certified": false,
+  "quantity_promotion": false,
+  "schema_version": 1,
+  "source_date_epoch": 946684800,
+  "status": "research_only_global_switch_refused",
+  "switch_env": {
+    "RVT_2085_HERMITE_RECOVERY": "1"
+  },
+  "switch_experiment_flags": [
+    "--mode",
+    "geometry",
+    "--revit-property-sets",
+    "--diagnostics",
+    "diagnostics.json",
+    "--takeoff-report",
+    "takeoff.json",
+    "--color-report",
+    "colors.json",
+    "--element-provenance",
+    "--export-decisions"
+  ],
+  "totals": {
+    "default_artifacts_compared": 8,
+    "default_artifacts_matched": 8,
+    "global_switch_all_product_reps_placements_metadata_exact": 15512,
+    "global_switch_byte_exact_color_takeoff_sidecars": 4,
+    "global_switch_exact_ifc_refusal_diagnostic_transitions": 57,
+    "global_switch_nontarget_refusal_label_changes": 42,
+    "global_switch_other_geometry_changes": 0,
+    "global_switch_quantity_roots_exact": 13921,
+    "global_switch_target_refusal_label_changes": 15,
+    "global_switch_target_universe": 15,
+    "global_switch_targets_recovered": 0,
+    "global_switch_typed_qto_associations_exact": 13921
+  },
+  "unit_tests": 24
+}

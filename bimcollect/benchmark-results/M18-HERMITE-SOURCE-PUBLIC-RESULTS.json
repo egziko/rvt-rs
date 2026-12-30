@@ -1,0 +1,152 @@
+{
+  "housing": {
+    "counts": {
+      "off": {
+        "all_direct_faces": 826,
+        "collapsed_ruled_roots": 0,
+        "emitted_primitives": 56,
+        "emitted_triangles": 868,
+        "hermite_faces": 126,
+        "hermite_passes": 21,
+        "hermite_refusals": {
+          "a trim loop does not close in the surface's parameters": 28,
+          "a trim loop is open or crosses itself": 14,
+          "disconnected parametric trim in model coordinates": 63
+        },
+        "hermite_triangles": 37506,
+        "other_face_refusals": {
+          "a trim loop does not close in the surface's parameters": 14,
+          "disconnected UV boundary": 7,
+          "disconnected parametric trim in model coordinates": 21,
+          "unsupported parametric profile curve GNurbSpline": 455
+        },
+        "roots_with_diagnostics": 7,
+        "roots_with_only_scope_diagnostic": 0,
+        "roots_without_diagnostics": 0,
+        "selected_carriers": 35,
+        "unbounded_faces": 0
+      },
+      "on": {
+        "all_direct_faces": 826,
+        "collapsed_ruled_roots": 0,
+        "emitted_primitives": 189,
+        "emitted_triangles": 109907,
+        "hermite_faces": 126,
+        "hermite_passes": 70,
+        "hermite_refusals": {
+          "a trim loop does not close in the surface's parameters": 7,
+          "disconnected parametric trim in model coordinates": 49
+        },
+        "hermite_triangles": 58142,
+        "other_face_refusals": {
+          "disconnected UV boundary": 7,
+          "disconnected parametric trim in model coordinates": 7,
+          "unsupported parametric profile curve GNurbSpline": 469
+        },
+        "roots_with_diagnostics": 7,
+        "roots_with_only_scope_diagnostic": 0,
+        "roots_without_diagnostics": 0,
+        "selected_carriers": 35,
+        "unbounded_faces": 0
+      }
+    },
+    "gnurbspline_source_profiles": {
+      "closed_flags": {
+        "False": 148
+      },
+      "degrees": {
+        "2": 24,
+        "3": 124
+      },
+      "m12_shape_admission_occurrences": 518,
+      "m12_shape_admission_unique_curves": 148,
+      "roots_with_selected_profile": 7,
+      "source_profile_occurrences": 518,
+      "unique_native_owner_curve_indices": 148
+    },
+    "hermite_direct_face_pass_transitions": {
+      "lost_pass": 0,
+      "new_pass": 49,
+      "unchanged": 77
+    },
+    "layout_release": 2024,
+    "roots": 7,
+    "saved_release": 2024,
+    "source_sha256": "b0664857d29f1f1dd854b3170937f0f90b68d97c6c18b18d0ddcdc087d46421c"
+  },
+  "office": {
+    "counts": {
+      "off": {
+        "all_direct_faces": 909,
+        "collapsed_ruled_roots": 0,
+        "emitted_primitives": 64,
+        "emitted_triangles": 992,
+        "hermite_faces": 140,
+        "hermite_passes": 24,
+        "hermite_refusals": {
+          "a trim loop does not close in the surface's parameters": 30,
+          "a trim loop is open or crosses itself": 14,
+          "disconnected parametric trim in model coordinates": 72
+        },
+        "hermite_triangles": 42864,
+        "other_face_refusals": {
+          "a trim loop does not close in the surface's parameters": 14,
+          "disconnected UV boundary": 8,
+          "disconnected parametric trim in model coordinates": 26,
+          "unsupported parametric profile curve GNurbSpline": 490
+        },
+        "roots_with_diagnostics": 8,
+        "roots_with_only_scope_diagnostic": 0,
+        "roots_without_diagnostics": 0,
+        "selected_carriers": 39,
+        "unbounded_faces": 0
+      },
+      "on": {
+        "all_direct_faces": 909,
+        "collapsed_ruled_roots": 0,
+        "emitted_primitives": 216,
+        "emitted_triangles": 125608,
+        "hermite_faces": 140,
+        "hermite_passes": 76,
+        "hermite_refusals": {
+          "a trim loop does not close in the surface's parameters": 8,
+          "disconnected parametric trim in model coordinates": 56
+        },
+        "hermite_triangles": 65062,
+        "other_face_refusals": {
+          "disconnected UV boundary": 8,
+          "disconnected parametric trim in model coordinates": 10,
+          "unsupported parametric profile curve GNurbSpline": 504
+        },
+        "roots_with_diagnostics": 8,
+        "roots_with_only_scope_diagnostic": 0,
+        "roots_without_diagnostics": 0,
+        "selected_carriers": 39,
+        "unbounded_faces": 0
+      }
+    },
+    "gnurbspline_source_profiles": {
+      "closed_flags": {
+        "False": 328
+      },
+      "degrees": {
+        "2": 54,
+        "3": 274
+      },
+      "m12_shape_admission_occurrences": 550,
+      "m12_shape_admission_unique_curves": 328,
+      "roots_with_selected_profile": 8,
+      "source_profile_occurrences": 550,
+      "unique_native_owner_curve_indices": 328
+    },
+    "hermite_direct_face_pass_transitions": {
+      "lost_pass": 0,
+      "new_pass": 52,
+      "unchanged": 88
+    },
+    "layout_release": 2024,
+    "roots": 8,
+    "saved_release": 2024,
+    "source_sha256": "747120005b4b35c7cb66ec61158aab50ded95e052e172cb387b86cd15b31d906"
+  }
+}

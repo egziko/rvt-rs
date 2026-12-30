@@ -358,3 +358,33 @@ the test VPS approval/rollback boundary and existing export units.
   production promotion before independent acceptance.
 
 [M17 results](benchmark-results/M17-RESULTS.md).
+
+### M18 — curved sanitary fixture blockers and native spline evidence
+
+- [x] Exact same-save reference identity/Body validation for all 15
+  initially Hermite-only sink boxes; native reference mesh compared
+  without fitted registration. All record boxes extend 780 mm too far
+  below the native reference bounds, distinct from whole-body pose proof.
+- [x] Actual converter global-switch negative experiment: zero selected
+  bodies changed; all 15,512 representations and 13,921 Qto associations
+  exact; 57 refusal-only diagnostic transitions. Eight pinned default
+  artifacts exact. No default or quantity change.
+- [x] All 1,735 direct source faces classified; 101 additional individual
+  Hermite faces decode, but whole carriers remain incomplete. All fifteen
+  have deeper GNurbSpline-related failures and 476 distinct source
+  spline profiles satisfy the old structural gate.
+- [x] Independent raw field/loop evidence on 122 distinct Hermite faces;
+  seven exact constant omitted source patch sides are potential pole
+  recovery, not permission to snap arbitrary trim edges.
+- [x] Seven distinct source pole-face meshes recovered (5,033 nonzero
+  triangles, conservative canonical-domain bound 0.148227 mm); independent
+  seven-owner sampled native IFC comparison ≤0.143669 mm. No whole Body.
+- [x] Isolated NURBS lab: 476 profile evaluators passed 3,404 independent
+  numerical checks; 724 additional direct faces pass (1,334/1,735 total).
+  All 15 assembled sink bodies remain partial; switch-off source outputs
+  and eight actual ordinary CLI artifacts exactly unchanged.
+- [ ] Join exact pole-face and spline-profile evidence, resolve the
+  remaining 401 direct face failures and independently validate complete
+  source carrier/IFC Body coverage before review export or standard Qto.
+
+[M18 results](benchmark-results/M18-RESULTS.md).
