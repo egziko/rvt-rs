@@ -1,0 +1,60 @@
+{
+  "scope": "Six distinct current carrier-417 owners; exact pinned public RVT and same-save IFC plus prior baseline pins, v7 source-only meshes. One representative placed occurrence per owner.",
+  "source_owner_count": 6,
+  "source_face_witnesses": 12,
+  "models": {
+    "office": {
+      "owner_count": 4,
+      "source_sha": "747120005b4b35c7cb66ec61158aab50ded95e052e172cb387b86cd15b31d906",
+      "reference_sha": "b2f530eba8b4424c4542b98e9a2c7bbcc726367f21b2740f3074e4a6ce917382"
+    },
+    "housing": {
+      "owner_count": 2,
+      "source_sha": "b0664857d29f1f1dd854b3170937f0f90b68d97c6c18b18d0ddcdc087d46421c",
+      "reference_sha": "0b501ab5222724ebab7cad7b94ea132c07dc517588f946f77e51b6f43ec6a883"
+    }
+  },
+  "results_by_source_face_tag": {
+    "12": {
+      "owner_count": 6,
+      "nearest_native_triangle_leaf_size": 282,
+      "worst_source_vertex_to_native_mm_range": [
+        2.4010023803500773,
+        2.401048265760711
+      ],
+      "max_native_triangle_vertex_source_inverse_mm": 0.00004874465915475242,
+      "max_candidate_source_inverse_mm": 3.537797867590127e-8,
+      "min_candidate_uv_barycentric": 0.012651694978177919,
+      "same_uv_coarse_chord_deviation_mm_range": [
+        2.4383611179006133,
+        2.4384077172140337
+      ],
+      "seven_native_uv_barycentric_sag_sample_max_mm_range": [
+        2.5783531896489227,
+        2.5784001101216014
+      ]
+    },
+    "58": {
+      "owner_count": 6,
+      "nearest_native_triangle_leaf_size": 1010,
+      "worst_source_vertex_to_native_mm_range": [
+        1.0684187436642694,
+        1.0684655788226074
+      ],
+      "max_native_triangle_vertex_source_inverse_mm": 0.000049680389141092395,
+      "max_candidate_source_inverse_mm": 1.5018936321551776e-8,
+      "min_candidate_uv_barycentric": 0.00821643379099084,
+      "same_uv_coarse_chord_deviation_mm_range": [
+        1.1019251990127843,
+        1.1019708834619126
+      ],
+      "seven_native_uv_barycentric_sag_sample_max_mm_range": [
+        1.1102417164416383,
+        1.1102870368862312
+      ]
+    }
+  },
+  "candidate_created_from_ifc_reference": false,
+  "continuous_bound_certified": false,
+  "standard_qto_promoted": false
+}

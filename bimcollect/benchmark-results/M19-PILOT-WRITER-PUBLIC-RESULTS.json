@@ -1,0 +1,542 @@
+{
+  "both_explicit_review_only": true,
+  "schema_version": 1,
+  "v7_pilot": {
+    "actual_kernel_diagnostic": {
+      "exact_kernel_vertex_subset": true,
+      "kernel_direct_sampled_surface_score": {
+        "candidate": {
+          "bad_oriented_edges": 2416,
+          "closed_edge_incidence": false,
+          "degenerate_facets": 0,
+          "duplicate_facets": 2,
+          "triangles": 30352
+        },
+        "candidate_sample_count": 93011,
+        "candidate_to_ref_mm": 0.014968764936315894,
+        "candidate_vertex_count": 15929,
+        "candidate_vertices_to_ref_mm": 0.0,
+        "ref_to_candidate_mm": 0.025632183737811735,
+        "reference": {
+          "bad_oriented_edges": 2883,
+          "closed_edge_incidence": false,
+          "degenerate_facets": 122,
+          "duplicate_facets": 1,
+          "triangles": 31048
+        },
+        "reference_sample_count": 95538,
+        "reference_vertex_count": 16582,
+        "reference_vertices_to_candidate_mm": 0.025632183737811735,
+        "solid_volume_certified": false,
+        "world_bounds_max_delta_mm": 0.0,
+        "worst_sample_mm": 0.025632183737811735
+      },
+      "kernel_sample_threshold_mm": 0.05,
+      "kernel_vertex_count": 15929,
+      "matched_corner_bijection_required_for_serialized_writer_not_kernel": true,
+      "max_kernel_to_serialized_vertex_distance_mm": 0.0,
+      "oriented_corner_match": {
+        "ambiguous_left_candidates": 0,
+        "direct_triangles": 31048,
+        "kernel_only_diagnostic_corner_bound_mm": 0.01,
+        "kernel_triangles": 30352,
+        "left_unmatched": 330,
+        "matched": 30022,
+        "matched_corner_max_mm": 0.009884486368036955,
+        "right_unmatched": 1026
+      },
+      "serialized_vertex_count": 16582,
+      "undirected_corner_match": {
+        "ambiguous_left_candidates": 4,
+        "direct_triangles": 31048,
+        "kernel_only_diagnostic_corner_bound_mm": 0.01,
+        "kernel_triangles": 30352,
+        "left_unmatched": 330,
+        "matched": 30022,
+        "matched_corner_max_mm": 0.009884486368036955,
+        "right_unmatched": 1026
+      }
+    },
+    "actual_semantics": {
+      "all_quantity_sets_exact": true,
+      "all_relationships_types_units_context_exact": true,
+      "asserted_closed_body_count": 0,
+      "baseline_ifc_sha256": "2344baffc1d0df1e9f11b8466f622859176cd0db0a41eb003f2ff5393b3ddf0c",
+      "box_bodies_after": 68,
+      "box_bodies_before": 69,
+      "byte_exact_sidecars": {
+        "colors.json": "271546429cabc916973070c0a6760fb98320dd64417223d688803f0832f88f61",
+        "takeoff.json": "cb438fb91afea1d651174366cbada8bd94cefb83849510d26661bba3fe23d549"
+      },
+      "candidate_ifc_sha256": "4b604faf87500043222949b0256f44e8844646253ee65a3279d7aa80d18afd3c",
+      "exact_diagnostic_delta_only": true,
+      "exact_placements": 13742,
+      "exact_product_metadata": 13742,
+      "exact_representation_outside_recovered": 13741,
+      "full_direct_product_nonrepresentation_fields_exact": true,
+      "native_geometry_accuracy_certified": false,
+      "native_owner_hash_witness_checked": true,
+      "native_owner_provenance_entries": 2,
+      "no_new_quantities": true,
+      "pinned_reference_sha256": "b2f530eba8b4424c4542b98e9a2c7bbcc726367f21b2740f3074e4a6ce917382",
+      "pinned_source_sha256": "747120005b4b35c7cb66ec61158aab50ded95e052e172cb387b86cd15b31d906",
+      "products": 13742,
+      "quantity_associations_exact": 12664,
+      "recovered_bodies": 1,
+      "review_carrier_count": 4,
+      "review_labels_exact": true,
+      "review_only": true,
+      "root_guids_classes_and_review_body_context_exact": true,
+      "scope": "office",
+      "selected_frame_source_entries_removed": 1,
+      "style_material_graph_counts_exact": {
+        "IfcIndexedColourMap": 0,
+        "IfcIndexedTextureMap": 0,
+        "IfcMaterialDefinition": 1093,
+        "IfcMaterialDefinitionRepresentation": 814,
+        "IfcPresentationLayerAssignment": 0,
+        "IfcPresentationStyle": 814,
+        "IfcRelAssociatesMaterial": 778,
+        "IfcStyledItem": 814
+      },
+      "target_body_decisions_removed": 2,
+      "target_scope_exact": true,
+      "target_universe": 8,
+      "total_candidate_serialized_triangles": 31048,
+      "unchanged_targets": 7
+    },
+    "no_analytic_solid_certified": true,
+    "quantities_unchanged": true,
+    "schema_version": 1,
+    "source_scope": {
+      "accepted_for_visual_review_only": 1,
+      "closed_solid_certified": false,
+      "continuous_reference_error_bound_certified": false,
+      "distance_method": "validated_m13_bvh",
+      "fitted_registration": false,
+      "ifc_candidate_compared": false,
+      "native_analytic_accuracy_certified": false,
+      "native_reference_body_leaf_complete": true,
+      "quantity_changes": false,
+      "rows": [
+        {
+          "accepted_for_visual_review_only": true,
+          "baseline": {
+            "candidate": {
+              "bad_oriented_edges": 0,
+              "closed_edge_incidence": true,
+              "degenerate_facets": 0,
+              "duplicate_facets": 0,
+              "triangles": 12
+            },
+            "candidate_sample_count": 38,
+            "candidate_to_ref_mm": 832.6096991208609,
+            "candidate_vertex_count": 8,
+            "candidate_vertices_to_ref_mm": 832.01312683148,
+            "ref_to_candidate_mm": 180.44498444936025,
+            "reference": {
+              "bad_oriented_edges": 1719,
+              "closed_edge_incidence": false,
+              "degenerate_facets": 0,
+              "duplicate_facets": 2,
+              "triangles": 10033
+            },
+            "reference_sample_count": 31390,
+            "reference_vertex_count": 5460,
+            "reference_vertices_to_candidate_mm": 180.44498444936025,
+            "solid_volume_certified": false,
+            "world_bounds_max_delta_mm": 779.9999999999959,
+            "worst_sample_mm": 832.6096991208609
+          },
+          "calibrated_complete_group_scores": [
+            {
+              "calibration_mode": "exact_retained_source_control",
+              "native_leaf_triangles": 176,
+              "native_samples_to_source_mm": 1.0634999804884122,
+              "native_vertices_to_source_mm": 0.24032226681153934,
+              "passed": true,
+              "sample_threshold_mm_by_direction": [
+                1.076756642,
+                1.063499981
+              ],
+              "source_carrier": 148,
+              "source_samples_to_native_mm": 1.0767566415210288,
+              "source_triangles": 124,
+              "source_vertices_to_native_mm": 1.0767566415210288
+            },
+            {
+              "calibration_mode": "exact_retained_source_control",
+              "native_leaf_triangles": 696,
+              "native_samples_to_source_mm": 3.7546804839783157,
+              "native_vertices_to_source_mm": 0.11754174223249146,
+              "passed": true,
+              "sample_threshold_mm_by_direction": [
+                4.033309558,
+                3.754680485
+              ],
+              "source_carrier": 149,
+              "source_samples_to_native_mm": 4.033309557449259,
+              "source_triangles": 15577,
+              "source_vertices_to_native_mm": 3.9554263617781262
+            },
+            {
+              "calibration_mode": "new_source_recovery_1mm_sample_gate",
+              "native_leaf_triangles": 9161,
+              "native_samples_to_source_mm": 0.3564375604189007,
+              "native_vertices_to_source_mm": 0.28139477566059246,
+              "passed": true,
+              "sample_threshold_mm_by_direction": [
+                1.0,
+                1.0
+              ],
+              "source_carrier": 384,
+              "source_samples_to_native_mm": 0.3827261044616384,
+              "source_triangles": 15347,
+              "source_vertices_to_native_mm": 0.3268154636881723
+            }
+          ],
+          "carrier_forward": [
+            {
+              "source_carrier_to_reference_max_sample_mm": 1.0767566415210288,
+              "source_carrier_triangles": 124
+            },
+            {
+              "source_carrier_to_reference_max_sample_mm": 4.033309557449259,
+              "source_carrier_triangles": 15577
+            },
+            {
+              "source_carrier_to_reference_max_sample_mm": 0.3827261044616384,
+              "source_carrier_triangles": 15347
+            }
+          ],
+          "full_surface_sample_pass": false,
+          "reference_leaf_reverse": [
+            {
+              "class": "IfcTriangulatedFaceSet",
+              "reference_leaf_to_source_max_sample_mm": 0.28139477566059246,
+              "triangles": 9161
+            },
+            {
+              "class": "IfcPolygonalFaceSet",
+              "reference_leaf_to_source_max_sample_mm": 1.0634999804884122,
+              "triangles": 176
+            },
+            {
+              "class": "IfcPolygonalFaceSet",
+              "reference_leaf_to_source_max_sample_mm": 3.7546804839783157,
+              "triangles": 696
+            }
+          ],
+          "sampled_threshold_mm": 1.0,
+          "source": {
+            "candidate": {
+              "bad_oriented_edges": 2883,
+              "closed_edge_incidence": false,
+              "degenerate_facets": 122,
+              "duplicate_facets": 1,
+              "triangles": 31048
+            },
+            "candidate_sample_count": 95538,
+            "candidate_to_ref_mm": 4.033309557449259,
+            "candidate_vertex_count": 16582,
+            "candidate_vertices_to_ref_mm": 3.9554263617781262,
+            "ref_to_candidate_mm": 3.7546804839783157,
+            "reference": {
+              "bad_oriented_edges": 1719,
+              "closed_edge_incidence": false,
+              "degenerate_facets": 0,
+              "duplicate_facets": 2,
+              "triangles": 10033
+            },
+            "reference_sample_count": 31390,
+            "reference_vertex_count": 5460,
+            "reference_vertices_to_candidate_mm": 0.28139477566059246,
+            "solid_volume_certified": false,
+            "world_bounds_max_delta_mm": 0.12016764960501405,
+            "worst_sample_mm": 4.033309557449259
+          },
+          "strict_improvement": true
+        }
+      ],
+      "sampled_reference_max_mm": 4.033309557449259,
+      "scope": "office",
+      "source_mesh_triangle_count": 31048,
+      "source_owner_face_census_complete": true,
+      "visible_source_roots": 1
+    },
+    "source_trial": "V7 single source-complete occurrence, not the final V8 corpus"
+  },
+  "v8_actual_pilot": {
+    "accepted_for_visual_review_only": 1,
+    "closed_solid_certified": false,
+    "continuous_reference_error_bound_certified": false,
+    "distance_method": "validated_m13_bvh",
+    "fitted_registration": false,
+    "ifc_candidate_compared": true,
+    "native_analytic_accuracy_certified": false,
+    "native_reference_body_leaf_complete": true,
+    "quantity_changes": false,
+    "rows": [
+      {
+        "accepted_for_visual_review_only": true,
+        "baseline": {
+          "candidate": {
+            "bad_oriented_edges": 0,
+            "closed_edge_incidence": true,
+            "degenerate_facets": 0,
+            "duplicate_facets": 0,
+            "triangles": 12
+          },
+          "candidate_sample_count": 38,
+          "candidate_to_ref_mm": 832.6096991208609,
+          "candidate_vertex_count": 8,
+          "candidate_vertices_to_ref_mm": 832.01312683148,
+          "ref_to_candidate_mm": 180.44498444936025,
+          "reference": {
+            "bad_oriented_edges": 1719,
+            "closed_edge_incidence": false,
+            "degenerate_facets": 0,
+            "duplicate_facets": 2,
+            "triangles": 10033
+          },
+          "reference_sample_count": 31390,
+          "reference_vertex_count": 5460,
+          "reference_vertices_to_candidate_mm": 180.44498444936025,
+          "solid_volume_certified": false,
+          "world_bounds_max_delta_mm": 779.9999999999959,
+          "worst_sample_mm": 832.6096991208609
+        },
+        "calibrated_complete_group_scores": [
+          {
+            "calibration_mode": "exact_retained_source_control",
+            "native_leaf_triangles": 176,
+            "native_samples_to_source_mm": 1.0634999804884122,
+            "native_vertices_to_source_mm": 0.24032226681153934,
+            "passed": true,
+            "sample_threshold_mm_by_direction": [
+              1.076756642,
+              1.063499981
+            ],
+            "source_carrier": 148,
+            "source_samples_to_native_mm": 1.0767566415210288,
+            "source_triangles": 124,
+            "source_vertices_to_native_mm": 1.0767566415210288
+          },
+          {
+            "calibration_mode": "exact_retained_source_control",
+            "native_leaf_triangles": 696,
+            "native_samples_to_source_mm": 3.7546804839783157,
+            "native_vertices_to_source_mm": 0.11754174223249146,
+            "passed": true,
+            "sample_threshold_mm_by_direction": [
+              4.033309558,
+              3.754680485
+            ],
+            "source_carrier": 149,
+            "source_samples_to_native_mm": 4.033309557449259,
+            "source_triangles": 15577,
+            "source_vertices_to_native_mm": 3.9554263617781262
+          },
+          {
+            "calibration_mode": "new_source_recovery_1mm_sample_gate",
+            "native_leaf_triangles": 9161,
+            "native_samples_to_source_mm": 0.3564375604189007,
+            "native_vertices_to_source_mm": 0.28139477566059246,
+            "passed": true,
+            "sample_threshold_mm_by_direction": [
+              1.0,
+              1.0
+            ],
+            "source_carrier": 384,
+            "source_samples_to_native_mm": 0.3827261044616384,
+            "source_triangles": 15365,
+            "source_vertices_to_native_mm": 0.3268154636881723
+          }
+        ],
+        "carrier_forward": [
+          {
+            "source_carrier_to_reference_max_sample_mm": 1.0767566415210288,
+            "source_carrier_triangles": 124
+          },
+          {
+            "source_carrier_to_reference_max_sample_mm": 4.033309557449259,
+            "source_carrier_triangles": 15577
+          },
+          {
+            "source_carrier_to_reference_max_sample_mm": 0.3827261044616384,
+            "source_carrier_triangles": 15365
+          }
+        ],
+        "full_surface_sample_pass": false,
+        "reference_leaf_reverse": [
+          {
+            "class": "IfcTriangulatedFaceSet",
+            "reference_leaf_to_source_max_sample_mm": 0.28139477566059246,
+            "triangles": 9161
+          },
+          {
+            "class": "IfcPolygonalFaceSet",
+            "reference_leaf_to_source_max_sample_mm": 1.0634999804884122,
+            "triangles": 176
+          },
+          {
+            "class": "IfcPolygonalFaceSet",
+            "reference_leaf_to_source_max_sample_mm": 3.7546804839783157,
+            "triangles": 696
+          }
+        ],
+        "sampled_threshold_mm": 1.0,
+        "source": {
+          "candidate": {
+            "bad_oriented_edges": 2902,
+            "closed_edge_incidence": false,
+            "degenerate_facets": 140,
+            "duplicate_facets": 1,
+            "triangles": 31066
+          },
+          "candidate_sample_count": 95556,
+          "candidate_to_ref_mm": 4.033309557449259,
+          "candidate_vertex_count": 16582,
+          "candidate_vertices_to_ref_mm": 3.9554263617781262,
+          "ref_to_candidate_mm": 3.7546804839783157,
+          "reference": {
+            "bad_oriented_edges": 1719,
+            "closed_edge_incidence": false,
+            "degenerate_facets": 0,
+            "duplicate_facets": 2,
+            "triangles": 10033
+          },
+          "reference_sample_count": 31390,
+          "reference_vertex_count": 5460,
+          "reference_vertices_to_candidate_mm": 0.28139477566059246,
+          "solid_volume_certified": false,
+          "world_bounds_max_delta_mm": 0.12016764960501405,
+          "worst_sample_mm": 4.033309557449259
+        },
+        "strict_improvement": true
+      }
+    ],
+    "sampled_reference_max_mm": 4.033309557449259,
+    "scope": "office",
+    "semantic_gate": {
+      "all_quantity_sets_exact": true,
+      "all_relationships_types_units_context_exact": true,
+      "asserted_closed_body_count": 0,
+      "baseline_ifc_sha256": "2344baffc1d0df1e9f11b8466f622859176cd0db0a41eb003f2ff5393b3ddf0c",
+      "box_bodies_after": 68,
+      "box_bodies_before": 69,
+      "byte_exact_sidecars": {
+        "colors.json": "271546429cabc916973070c0a6760fb98320dd64417223d688803f0832f88f61",
+        "takeoff.json": "cb438fb91afea1d651174366cbada8bd94cefb83849510d26661bba3fe23d549"
+      },
+      "candidate_ifc_sha256": "260cb1228e1a7cedbf975905f9aa9a419dded647cb326db3a44cfb1fc67abb1a",
+      "exact_diagnostic_delta_only": true,
+      "exact_placements": 13742,
+      "exact_product_metadata": 13742,
+      "exact_representation_outside_recovered": 13741,
+      "full_direct_product_nonrepresentation_fields_exact": true,
+      "native_geometry_accuracy_certified": false,
+      "native_owner_hash_witness_checked": true,
+      "native_owner_provenance_entries": 2,
+      "no_new_quantities": true,
+      "pinned_reference_sha256": "b2f530eba8b4424c4542b98e9a2c7bbcc726367f21b2740f3074e4a6ce917382",
+      "pinned_source_sha256": "747120005b4b35c7cb66ec61158aab50ded95e052e172cb387b86cd15b31d906",
+      "products": 13742,
+      "quantity_associations_exact": 12664,
+      "recovered_bodies": 1,
+      "review_carrier_count": 4,
+      "review_labels_exact": true,
+      "review_only": true,
+      "root_guids_classes_and_review_body_context_exact": true,
+      "scope": "office",
+      "selected_frame_source_entries_removed": 1,
+      "style_material_graph_counts_exact": {
+        "IfcIndexedColourMap": 0,
+        "IfcIndexedTextureMap": 0,
+        "IfcMaterialDefinition": 1093,
+        "IfcMaterialDefinitionRepresentation": 814,
+        "IfcPresentationLayerAssignment": 0,
+        "IfcPresentationStyle": 814,
+        "IfcRelAssociatesMaterial": 778,
+        "IfcStyledItem": 814
+      },
+      "target_body_decisions_removed": 2,
+      "target_scope_exact": true,
+      "target_universe": 8,
+      "total_candidate_serialized_triangles": 31066,
+      "unchanged_targets": 7
+    },
+    "source_mesh_triangle_count": 31066,
+    "source_owner_face_census_complete": true,
+    "visible_source_roots": 1,
+    "writer_gate": [
+      {
+        "kernel_direct_diagnostic": {
+          "exact_kernel_vertex_subset": true,
+          "kernel_direct_sampled_surface_score": {
+            "candidate": {
+              "bad_oriented_edges": 2416,
+              "closed_edge_incidence": false,
+              "degenerate_facets": 0,
+              "duplicate_facets": 2,
+              "triangles": 30352
+            },
+            "candidate_sample_count": 93010,
+            "candidate_to_ref_mm": 0.01496876494497883,
+            "candidate_vertex_count": 15929,
+            "candidate_vertices_to_ref_mm": 0.0,
+            "ref_to_candidate_mm": 0.025632183737847085,
+            "reference": {
+              "bad_oriented_edges": 2902,
+              "closed_edge_incidence": false,
+              "degenerate_facets": 140,
+              "duplicate_facets": 1,
+              "triangles": 31066
+            },
+            "reference_sample_count": 95552,
+            "reference_vertex_count": 16579,
+            "reference_vertices_to_candidate_mm": 0.025632183737847085,
+            "solid_volume_certified": false,
+            "world_bounds_max_delta_mm": 0.0,
+            "worst_sample_mm": 0.025632183737847085
+          },
+          "kernel_sample_threshold_mm": 0.05,
+          "kernel_vertex_count": 15929,
+          "matched_corner_bijection_required_for_serialized_writer_not_kernel": true,
+          "max_kernel_to_serialized_vertex_distance_mm": 0.0,
+          "oriented_corner_match": {
+            "ambiguous_left_candidates": 0,
+            "direct_triangles": 31066,
+            "kernel_only_diagnostic_corner_bound_mm": 0.01,
+            "kernel_triangles": 30352,
+            "left_unmatched": 330,
+            "matched": 30022,
+            "matched_corner_max_mm": 0.009884486368036955,
+            "right_unmatched": 1044
+          },
+          "serialized_vertex_count": 16579,
+          "undirected_corner_match": {
+            "ambiguous_left_candidates": 4,
+            "direct_triangles": 31066,
+            "kernel_only_diagnostic_corner_bound_mm": 0.01,
+            "kernel_triangles": 30352,
+            "left_unmatched": 330,
+            "matched": 30022,
+            "matched_corner_max_mm": 0.009884486368036955,
+            "right_unmatched": 1044
+          }
+        },
+        "writer_oriented_bijection": {
+          "ambiguous_left_candidates": 6,
+          "direct_triangles": 31066,
+          "kernel_only_diagnostic_corner_bound_mm": 0.003048,
+          "kernel_triangles": 31066,
+          "left_unmatched": 0,
+          "matched": 31066,
+          "matched_corner_max_mm": 1.2994405551580713e-11,
+          "right_unmatched": 0
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "models": {
+    "housing": {
+      "comparisons": [
+        {
+          "best_leaf": {
+            "class": "IfcPolygonalFaceSet",
+            "leaf_to_source_mm": 1.0634999804773708,
+            "leaf_triangles": 176,
+            "source_to_leaf_mm": 1.0767566415101588
+          },
+          "source_carrier": 148,
+          "source_face_count": 8,
+          "source_samples": 414,
+          "source_to_reference_whole_max_sample_mm": 1.0767566415101588,
+          "source_triangles": 124
+        },
+        {
+          "best_leaf": {
+            "class": "IfcPolygonalFaceSet",
+            "leaf_to_source_mm": 3.754680484173342,
+            "leaf_triangles": 696,
+            "source_to_leaf_mm": 4.03330955760904
+          },
+          "source_carrier": 149,
+          "source_face_count": 19,
+          "source_samples": 47200,
+          "source_to_reference_whole_max_sample_mm": 4.03330955760904,
+          "source_triangles": 15577
+        }
+      ],
+      "complete_carriers_compared": 2,
+      "exact_native_reference_pin": true,
+      "full_body_validated": false,
+      "no_reference_copy_or_registration": true,
+      "partial_source_roots": 1,
+      "quantity_changes": false,
+      "scope": "housing"
+    },
+    "office": {
+      "comparisons": [
+        {
+          "best_leaf": {
+            "class": "IfcPolygonalFaceSet",
+            "leaf_to_source_mm": 1.0634999804960994,
+            "leaf_triangles": 176,
+            "source_to_leaf_mm": 1.0767566415306906
+          },
+          "source_carrier": 148,
+          "source_face_count": 8,
+          "source_samples": 414,
+          "source_to_reference_whole_max_sample_mm": 1.0767566415306906,
+          "source_triangles": 124
+        },
+        {
+          "best_leaf": {
+            "class": "IfcPolygonalFaceSet",
+            "leaf_to_source_mm": 3.754680483974141,
+            "leaf_triangles": 696,
+            "source_to_leaf_mm": 4.033309557439299
+          },
+          "source_carrier": 149,
+          "source_face_count": 19,
+          "source_samples": 47102,
+          "source_to_reference_whole_max_sample_mm": 4.033309557439299,
+          "source_triangles": 15577
+        },
+        {
+          "best_leaf": {
+            "class": "IfcPolygonalFaceSet",
+            "leaf_to_source_mm": 1.0634999804884124,
+            "leaf_triangles": 176,
+            "source_to_leaf_mm": 1.0767566415210288
+          },
+          "source_carrier": 148,
+          "source_face_count": 8,
+          "source_samples": 414,
+          "source_to_reference_whole_max_sample_mm": 1.0767566415210288,
+          "source_triangles": 124
+        },
+        {
+          "best_leaf": {
+            "class": "IfcPolygonalFaceSet",
+            "leaf_to_source_mm": 3.7546804839783157,
+            "leaf_triangles": 696,
+            "source_to_leaf_mm": 4.033309557449258
+          },
+          "source_carrier": 149,
+          "source_face_count": 19,
+          "source_samples": 47053,
+          "source_to_reference_whole_max_sample_mm": 4.033309557449258,
+          "source_triangles": 15577
+        }
+      ],
+      "complete_carriers_compared": 4,
+      "exact_native_reference_pin": true,
+      "full_body_validated": false,
+      "no_reference_copy_or_registration": true,
+      "partial_source_roots": 2,
+      "quantity_changes": false,
+      "scope": "office"
+    }
+  },
+  "schema_version": 1,
+  "source_only": true,
+  "whole_body_validated": false
+}

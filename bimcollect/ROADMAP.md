@@ -388,3 +388,23 @@ the test VPS approval/rollback boundary and existing export units.
   source carrier/IFC Body coverage before review export or standard Qto.
 
 [M18 results](benchmark-results/M18-RESULTS.md).
+
+### M19 — complete selected sanitary fixture visual review
+
+- [x] Recover all 791 distinct source faces in the 15 selected public
+  sinks (1,735 placed face occurrences, 74 carrier occurrences), using
+  exact native source geometry and provenance, no reference geometry copy.
+- [x] Independently reconstruct all 476 raw NURBS curves; resolve exact
+  native endpoint continuation, pole, curved plane intersections and
+  revolution trim paths. Isolated Rust pole/plane direct probe validates
+  25 new distinct direct faces; source-only complete mesher fills all.
+- [x] Exact same-save reference coverage for all selected source bodies,
+  including explicit measured coarse-reference chord calibration.
+- [x] Actual full IFC review exports: 15/15 targeted sink bodies,
+  608,094 serialized source triangles, 13,921 exact Qto associations,
+  15,512 exact product poses/metadata, 726 tests passed.
+- [ ] Promote a general production-native implementation only after
+  broader independent geometry/material/quantity and performance holdouts.
+  Keep current units and no estimated quantity from open review mesh.
+
+[M19 results](benchmark-results/M19-RESULTS.md).

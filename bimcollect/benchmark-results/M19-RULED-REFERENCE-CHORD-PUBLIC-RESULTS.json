@@ -1,0 +1,44 @@
+{
+  "continuous_reference_error_bound_certified": false,
+  "faces": [
+    {
+      "classified_coarse_reference_chord_samples": 343,
+      "maximum_affine_chord_sag_mm": 2.499808768542917,
+      "maximum_affine_chord_sag_vs_forward_distance_delta_mm": 0.6845190433483139,
+      "maximum_affine_triangle_outside_uv_area": 1.9551308466645606e-17,
+      "maximum_forward_sample_mm": 2.4010023803739275,
+      "maximum_native_trim_parameter_domain_distance": 3.3013968370402607e-9,
+      "maximum_nearest_analytic_vs_forward_distance_delta_mm": 0.6845190433483498,
+      "maximum_reference_corner_to_native_ruled_surface_mm": 0.8813906733825724,
+      "maximum_saved_uv_loop_join_gap": 1.1265022314309467e-16,
+      "maximum_source_sample_to_native_ruled_surface_mm": 0.12637601904686377,
+      "nearest_reference_triangles": 7,
+      "source_face_triangles": 545,
+      "source_samples": 1731,
+      "source_samples_above_1mm": 352,
+      "tag": 12
+    },
+    {
+      "classified_coarse_reference_chord_samples": 4,
+      "maximum_affine_chord_sag_mm": 1.0917944056813487,
+      "maximum_affine_chord_sag_vs_forward_distance_delta_mm": 0.02332882691267435,
+      "maximum_affine_triangle_outside_uv_area": 1.1424543262668137e-19,
+      "maximum_forward_sample_mm": 1.0684655787686743,
+      "maximum_native_trim_parameter_domain_distance": 6.917585923118111e-10,
+      "maximum_nearest_analytic_vs_forward_distance_delta_mm": 0.0037389838959098753,
+      "maximum_reference_corner_to_native_ruled_surface_mm": 1.880007415195707e-7,
+      "maximum_saved_uv_loop_join_gap": 3.9295650067217025e-13,
+      "maximum_source_sample_to_native_ruled_surface_mm": 6.743006889489064e-12,
+      "nearest_reference_triangles": 3,
+      "source_face_triangles": 532,
+      "source_samples": 1681,
+      "source_samples_above_1mm": 4,
+      "tag": 58
+    }
+  ],
+  "reference_sha": "b2f530eba8b4424c4542b98e9a2c7bbcc726367f21b2740f3074e4a6ce917382",
+  "source_face_sample_only": true,
+  "source_sha": "747120005b4b35c7cb66ec61158aab50ded95e052e172cb387b86cd15b31d906",
+  "whole_body_certified": false
+}
+

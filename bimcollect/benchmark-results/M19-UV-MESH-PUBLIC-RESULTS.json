@@ -1,0 +1,120 @@
+{
+  "office": {
+    "source_sha256": "747120005b4b35c7cb66ec61158aab50ded95e052e172cb387b86cd15b31d906",
+    "scope": {
+      "exact_root_count": 8,
+      "selected_carrier_occurrences": 39,
+      "distinct_carriers": 24,
+      "unique_native_faces": 555,
+      "verified_paired_native_edges": 1183,
+      "explicit_unpaired_native_edge_sides": 20,
+      "max_evaluated_pair_gap_ft": 0.004195042538243214
+    },
+    "source_mesh_counts": {
+      "unique_source_triangles": 273516,
+      "unique_source_faces": 555,
+      "source_local_exact_binary64_collinear_or_zero": 0,
+      "placed_source_triangles": 443706,
+      "placed_source_faces": 909,
+      "placed_quantized_degenerate_diagnostic": 2592,
+      "placed_quantized_vertex_collision": 2584,
+      "placed_exact_binary64_collinear_or_zero_diagnostic": 1712,
+      "placed_float_zero_area_diagnostic": 1712,
+      "source_local_area2_diagnostic_at_or_below_1e_minus12_ft2": 1303,
+      "explicit_omitted_proven_source_zero_triangles": 1027
+    },
+    "surface_class_counts": {
+      "HermiteSurf": 86,
+      "Plane": 201,
+      "RuledSurf": 185,
+      "SurfRev": 48,
+      "CylSurf": 35
+    },
+    "maximum_finite_sample_interpolation_sag_mm": 0.14077797428766092,
+    "maximum_observed_corner_connector_path_mm": 0.05753400544131889,
+    "source_lab_controls": {
+      "exact_root_count": 8,
+      "selected_carrier_occurrences": 39,
+      "distinct_carriers": 24,
+      "unique_native_faces": 555,
+      "verified_paired_native_edges": 1183,
+      "explicit_unpaired_native_edge_sides": 20,
+      "max_evaluated_pair_gap_ft": 0.004195042538243214,
+      "exact_continuation_faces": 5,
+      "max_old_pair_gap_mm": 1.278648965656532,
+      "max_new_pair_gap_mm": 0.009402108871822473,
+      "native_intersection_edges": 10,
+      "new_source_intersection_stations": 620,
+      "max_nearby_analytic_trace_shift_mm": 0.30963378920869006,
+      "max_plane_residual_mm": 6.767919558114955e-14,
+      "max_old_straight_trim_deviation_mm": 1.7899864478999485,
+      "native_revolution_inverse_edges": 10,
+      "new_source_revolution_stations": 1705,
+      "max_old_uv_path_gap_mm": 1.342891824075446,
+      "max_new_uv_path_gap_mm": 5.414335646491964e-13,
+      "max_original_saved_uv_delta": 2.9388138226269646e-13
+    },
+    "closed_solid_certified": false,
+    "source_to_reference_continuous_bound_certified": false,
+    "reference_geometry_used_for_generation": false
+  },
+  "housing": {
+    "source_sha256": "b0664857d29f1f1dd854b3170937f0f90b68d97c6c18b18d0ddcdc087d46421c",
+    "scope": {
+      "exact_root_count": 7,
+      "selected_carrier_occurrences": 35,
+      "distinct_carriers": 10,
+      "unique_native_faces": 236,
+      "verified_paired_native_edges": 508,
+      "explicit_unpaired_native_edge_sides": 8,
+      "max_evaluated_pair_gap_ft": 0.004195042538243188
+    },
+    "source_mesh_counts": {
+      "unique_source_triangles": 113451,
+      "unique_source_faces": 236,
+      "source_local_exact_binary64_collinear_or_zero": 0,
+      "placed_source_triangles": 397116,
+      "placed_source_faces": 826,
+      "placed_quantized_degenerate_diagnostic": 2309,
+      "placed_quantized_vertex_collision": 2302,
+      "placed_exact_binary64_collinear_or_zero_diagnostic": 1583,
+      "placed_float_zero_area_diagnostic": 1583,
+      "source_local_area2_diagnostic_at_or_below_1e_minus12_ft2": 553,
+      "explicit_omitted_proven_source_zero_triangles": 427
+    },
+    "surface_class_counts": {
+      "HermiteSurf": 36,
+      "Plane": 84,
+      "RuledSurf": 82,
+      "SurfRev": 20,
+      "CylSurf": 14
+    },
+    "maximum_finite_sample_interpolation_sag_mm": 0.14077797428767624,
+    "maximum_observed_corner_connector_path_mm": 0.05753400544131949,
+    "source_lab_controls": {
+      "exact_root_count": 7,
+      "selected_carrier_occurrences": 35,
+      "distinct_carriers": 10,
+      "unique_native_faces": 236,
+      "verified_paired_native_edges": 508,
+      "explicit_unpaired_native_edge_sides": 8,
+      "max_evaluated_pair_gap_ft": 0.004195042538243188,
+      "exact_continuation_faces": 2,
+      "max_old_pair_gap_mm": 1.278648965656494,
+      "max_new_pair_gap_mm": 0.00940210887177494,
+      "native_intersection_edges": 4,
+      "new_source_intersection_stations": 248,
+      "max_nearby_analytic_trace_shift_mm": 0.3096337892087063,
+      "max_plane_residual_mm": 8.459899447643693e-14,
+      "max_old_straight_trim_deviation_mm": 1.7899864478998129,
+      "native_revolution_inverse_edges": 4,
+      "new_source_revolution_stations": 682,
+      "max_old_uv_path_gap_mm": 1.342891824075397,
+      "max_new_uv_path_gap_mm": 5.414335646491964e-13,
+      "max_original_saved_uv_delta": 2.9388138226269646e-13
+    },
+    "closed_solid_certified": false,
+    "source_to_reference_continuous_bound_certified": false,
+    "reference_geometry_used_for_generation": false
+  }
+}

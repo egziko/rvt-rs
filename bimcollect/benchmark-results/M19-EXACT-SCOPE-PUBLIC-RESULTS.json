@@ -1,0 +1,36 @@
+{
+  "complete_source_body_mesh_certified": false,
+  "geometry_or_quantity_changes": false,
+  "raw_pointer_scope_and_empty_vectors_proved": true,
+  "schema_version": 1,
+  "two_public_models": {
+    "housing": {
+      "detail_1_2_3_exact_same_visible_source_scope": true,
+      "distinct_owner_carriers": 10,
+      "physically_empty_carrier_occurrences": 7,
+      "selected_carrier_occurrences": 35,
+      "selected_roots": 7,
+      "source_face_occurrences": 826,
+      "source_rvt_sha256": "b0664857d29f1f1dd854b3170937f0f90b68d97c6c18b18d0ddcdc087d46421c",
+      "source_scope_probe_output_sha256": {
+        "1": "11a23f64965c1b7ea924cf087e7bcd58126c182b2e5968a1cd981bb30d3acd2a",
+        "2": "f718dad92b28b9aaf80362d40315f1270c7ccbb77267065b3da03f293200f9db",
+        "3": "b521fe37ee80a75d9ebab1d83e25a2a4d105d1bfd10d91f8785e3b0ae1e28984"
+      }
+    },
+    "office": {
+      "detail_1_2_3_exact_same_visible_source_scope": true,
+      "distinct_owner_carriers": 24,
+      "physically_empty_carrier_occurrences": 8,
+      "selected_carrier_occurrences": 39,
+      "selected_roots": 8,
+      "source_face_occurrences": 909,
+      "source_rvt_sha256": "747120005b4b35c7cb66ec61158aab50ded95e052e172cb387b86cd15b31d906",
+      "source_scope_probe_output_sha256": {
+        "1": "1020e7597d94dde39c55fbf9ba64925ede9e16053f0cf2381da5b2cc1a3b7098",
+        "2": "691c718bc94a45ff8d8b1059d0409aef957eb289093d657bf023a060336a5f08",
+        "3": "48d9b338b01ff68275d3a65ed10457be0aa73f0e88831dfda3d45a52039dd3dd"
+      }
+    }
+  }
+}

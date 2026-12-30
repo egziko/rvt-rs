@@ -1,0 +1,231 @@
+{
+  "all_actual_review_occurrences": 15,
+  "all_complete_oriented_source_triangles": 608094,
+  "all_nonreview_product_graphs_exact": true,
+  "all_source_and_reference_native_fixture_pins_exact": true,
+  "all_takeoff_colors_byte_identical": true,
+  "all_typed_qto_associations_exact": 13921,
+  "closed_solid_certified": false,
+  "default_converter_changed": false,
+  "models": {
+    "housing": {
+      "actual_ifc_sha256": "69e5f4c46512337018f9d8cbde42dd72281a64fdda51f6f3f62cc05ed99f2a56",
+      "actual_piece_count": 7,
+      "all_kernel_orientation_count_checks": true,
+      "all_kernel_vertex_subsets_exact": true,
+      "carrier_specific_native_reference": {
+        "148": {
+          "calibration": "exact_retained_source_control",
+          "max_reference_to_source_sample_mm": 1.0634999804835712,
+          "max_reference_vertex_to_source_mm": 0.24032226681835733,
+          "max_source_to_reference_sample_mm": 1.0767566415162089,
+          "occurrences": 7,
+          "source_triangles": 868
+        },
+        "149": {
+          "calibration": "exact_retained_source_control",
+          "max_reference_to_source_sample_mm": 3.7546804841733414,
+          "max_reference_vertex_to_source_mm": 0.11754174223317011,
+          "max_source_to_reference_sample_mm": 4.033309557609041,
+          "occurrences": 7,
+          "source_triangles": 109039
+        },
+        "384": {
+          "calibration": "new_source_recovery_1mm_sample_gate",
+          "max_reference_to_source_sample_mm": 0.3564426083755156,
+          "max_reference_vertex_to_source_mm": 0.28139751961413256,
+          "max_source_to_reference_sample_mm": 0.3827294327604497,
+          "occurrences": 7,
+          "source_triangles": 107584
+        },
+        "417": {
+          "calibration": "independently_attributed_native_coarse_ruled_chord",
+          "max_reference_to_source_sample_mm": 2.448207416409106,
+          "max_reference_vertex_to_source_mm": 0.2584283487091036,
+          "max_source_to_reference_sample_mm": 2.40100238040519,
+          "occurrences": 7,
+          "source_triangles": 71013
+        }
+      },
+      "complete_oriented_direct_triangles": 288504,
+      "kernel_triangles": 280413,
+      "kernel_unmatched_oriented_triangles": 3633,
+      "max_actual_source_reference_sample_mm": 4.033309557609041,
+      "max_actual_world_extent_delta_mm": 0.12016764959201964,
+      "max_baseline_fallback_sample_mm": 839.550961845816,
+      "max_kernel_to_serialized_sample_mm": 0.025632183735747185,
+      "max_kernel_to_serialized_vertex_mm": 0.0,
+      "max_writer_corner_mm": 1.0609887704053913e-11,
+      "no_quantity_changes": true,
+      "semantic_gate": {
+        "all_quantity_sets_exact": true,
+        "all_relationships_types_units_context_exact": true,
+        "asserted_closed_body_count": 0,
+        "baseline_ifc_sha256": "b4444f1d5f3fd04d565a25d10daf4f8ad4dbf4c3f06a87708468df4bc350fa96",
+        "box_bodies_after": 36,
+        "box_bodies_before": 43,
+        "byte_exact_sidecars": {
+          "colors.json": "a64c02a67698c5a8d044c4b2b0d6164f58eae6c4a8590831c21e2c1950850211",
+          "takeoff.json": "a5209f524cb662a383f2d9bd3d2edbbafe5de1269882829932eb8c8a9cf93b96"
+        },
+        "candidate_ifc_sha256": "69e5f4c46512337018f9d8cbde42dd72281a64fdda51f6f3f62cc05ed99f2a56",
+        "exact_diagnostic_delta_only": true,
+        "exact_placements": 1770,
+        "exact_product_metadata": 1770,
+        "exact_representation_outside_recovered": 1763,
+        "full_direct_product_nonrepresentation_fields_exact": true,
+        "native_geometry_accuracy_certified": false,
+        "native_owner_hash_witness_checked": true,
+        "native_owner_provenance_entries": 14,
+        "no_new_quantities": true,
+        "pinned_reference_sha256": "0b501ab5222724ebab7cad7b94ea132c07dc517588f946f77e51b6f43ec6a883",
+        "pinned_source_sha256": "b0664857d29f1f1dd854b3170937f0f90b68d97c6c18b18d0ddcdc087d46421c",
+        "products": 1770,
+        "quantity_associations_exact": 1257,
+        "recovered_bodies": 7,
+        "review_carrier_count": 35,
+        "review_labels_exact": true,
+        "review_only": true,
+        "root_guids_classes_and_review_body_context_exact": true,
+        "scope": "housing",
+        "selected_frame_source_entries_removed": 7,
+        "style_material_graph_counts_exact": {
+          "IfcIndexedColourMap": 0,
+          "IfcIndexedTextureMap": 0,
+          "IfcMaterialDefinition": 383,
+          "IfcMaterialDefinitionRepresentation": 167,
+          "IfcPresentationLayerAssignment": 0,
+          "IfcPresentationStyle": 167,
+          "IfcRelAssociatesMaterial": 529,
+          "IfcStyledItem": 167
+        },
+        "target_body_decisions_removed": 14,
+        "target_scope_exact": true,
+        "target_universe": 7,
+        "total_candidate_serialized_triangles": 288504,
+        "unchanged_targets": 0
+      },
+      "source_and_reference_exact_pins": true,
+      "source_triangle_count": 288504,
+      "strict_reference_chord_proof": {
+        "all_outliers_classified": false,
+        "attributed_coarse_reference_chord_samples": 347,
+        "continuous_chord_or_native_surface_proof": false,
+        "forward_outlier_samples": 356,
+        "pinned_representative_only": true,
+        "unclassified_samples": 9
+      }
+    },
+    "office": {
+      "actual_ifc_sha256": "93ec1c2b32ef9b6d65989b4de7c849703a2554896321bde245930cc411deaccf",
+      "actual_piece_count": 8,
+      "all_kernel_orientation_count_checks": true,
+      "all_kernel_vertex_subsets_exact": true,
+      "carrier_specific_native_reference": {
+        "148": {
+          "calibration": "exact_retained_source_control",
+          "max_reference_to_source_sample_mm": 1.0635608768187166,
+          "max_reference_vertex_to_source_mm": 0.24033633300565965,
+          "max_source_to_reference_sample_mm": 1.0768218797058742,
+          "occurrences": 8,
+          "source_triangles": 992
+        },
+        "149": {
+          "calibration": "exact_retained_source_control",
+          "max_reference_to_source_sample_mm": 3.754680484000111,
+          "max_reference_vertex_to_source_mm": 0.11755048588017379,
+          "max_source_to_reference_sample_mm": 4.0333095574675655,
+          "occurrences": 8,
+          "source_triangles": 124616
+        },
+        "384": {
+          "calibration": "new_source_recovery_1mm_sample_gate",
+          "max_reference_to_source_sample_mm": 0.3564529838011948,
+          "max_reference_vertex_to_source_mm": 0.2814034270126806,
+          "max_source_to_reference_sample_mm": 0.38274171196310414,
+          "occurrences": 8,
+          "source_triangles": 122978
+        },
+        "417": {
+          "calibration": "independently_attributed_native_coarse_ruled_chord",
+          "max_reference_to_source_sample_mm": 2.4482538976487795,
+          "max_reference_vertex_to_source_mm": 0.25847585326323574,
+          "max_source_to_reference_sample_mm": 2.401048265762917,
+          "occurrences": 7,
+          "source_triangles": 71004
+        }
+      },
+      "complete_oriented_direct_triangles": 319590,
+      "kernel_triangles": 310769,
+      "kernel_unmatched_oriented_triangles": 3935,
+      "max_actual_source_reference_sample_mm": 4.0333095574675655,
+      "max_actual_world_extent_delta_mm": 0.12017396175879186,
+      "max_baseline_fallback_sample_mm": 839.551028730159,
+      "max_kernel_to_serialized_sample_mm": 0.030194893817805067,
+      "max_kernel_to_serialized_vertex_mm": 0.0,
+      "max_writer_corner_mm": 1.984928235035767e-11,
+      "no_quantity_changes": true,
+      "semantic_gate": {
+        "all_quantity_sets_exact": true,
+        "all_relationships_types_units_context_exact": true,
+        "asserted_closed_body_count": 0,
+        "baseline_ifc_sha256": "2344baffc1d0df1e9f11b8466f622859176cd0db0a41eb003f2ff5393b3ddf0c",
+        "box_bodies_after": 61,
+        "box_bodies_before": 69,
+        "byte_exact_sidecars": {
+          "colors.json": "271546429cabc916973070c0a6760fb98320dd64417223d688803f0832f88f61",
+          "takeoff.json": "cb438fb91afea1d651174366cbada8bd94cefb83849510d26661bba3fe23d549"
+        },
+        "candidate_ifc_sha256": "93ec1c2b32ef9b6d65989b4de7c849703a2554896321bde245930cc411deaccf",
+        "exact_diagnostic_delta_only": true,
+        "exact_placements": 13742,
+        "exact_product_metadata": 13742,
+        "exact_representation_outside_recovered": 13734,
+        "full_direct_product_nonrepresentation_fields_exact": true,
+        "native_geometry_accuracy_certified": false,
+        "native_owner_hash_witness_checked": true,
+        "native_owner_provenance_entries": 16,
+        "no_new_quantities": true,
+        "pinned_reference_sha256": "b2f530eba8b4424c4542b98e9a2c7bbcc726367f21b2740f3074e4a6ce917382",
+        "pinned_source_sha256": "747120005b4b35c7cb66ec61158aab50ded95e052e172cb387b86cd15b31d906",
+        "products": 13742,
+        "quantity_associations_exact": 12664,
+        "recovered_bodies": 8,
+        "review_carrier_count": 39,
+        "review_labels_exact": true,
+        "review_only": true,
+        "root_guids_classes_and_review_body_context_exact": true,
+        "scope": "office",
+        "selected_frame_source_entries_removed": 8,
+        "style_material_graph_counts_exact": {
+          "IfcIndexedColourMap": 0,
+          "IfcIndexedTextureMap": 0,
+          "IfcMaterialDefinition": 1093,
+          "IfcMaterialDefinitionRepresentation": 814,
+          "IfcPresentationLayerAssignment": 0,
+          "IfcPresentationStyle": 814,
+          "IfcRelAssociatesMaterial": 778,
+          "IfcStyledItem": 814
+        },
+        "target_body_decisions_removed": 16,
+        "target_scope_exact": true,
+        "target_universe": 8,
+        "total_candidate_serialized_triangles": 319590,
+        "unchanged_targets": 0
+      },
+      "source_and_reference_exact_pins": true,
+      "source_triangle_count": 319590,
+      "strict_reference_chord_proof": {
+        "all_outliers_classified": false,
+        "attributed_coarse_reference_chord_samples": 347,
+        "continuous_chord_or_native_surface_proof": false,
+        "forward_outlier_samples": 356,
+        "pinned_representative_only": true,
+        "unclassified_samples": 9
+      }
+    }
+  },
+  "native_analytic_accuracy_certified": false,
+  "schema_version": 1,
+  "scope": "actual explicit standalone source-native public-fixture IFC visual-review lab (not default converter)"
+}

@@ -1,0 +1,29 @@
+{
+  "complete_ifc_bodies_validated": false,
+  "exact_reference_arithmetic": "independently regenerated M18 rational-domain source mesh; numeric corner comparison, not full source boundary stitching",
+  "models": [
+    {
+      "adjacent_native_face_reciprocal_edges": 15,
+      "maximum_corner_normal_difference": 5.6850878567426e-13,
+      "maximum_oriented_triangle_corner_difference_mm": 8.191699273508114e-13,
+      "maximum_paired_source_surface_stations_difference_mm": 0.03502774165970246,
+      "owner_faces": 5,
+      "paired_native_edge_stations": 105,
+      "placed_roots": 8,
+      "source_sha": "747120005b4b35c7cb66ec61158aab50ded95e052e172cb387b86cd15b31d906",
+      "triangles": 3595
+    },
+    {
+      "adjacent_native_face_reciprocal_edges": 6,
+      "maximum_corner_normal_difference": 5.086380018257688e-13,
+      "maximum_oriented_triangle_corner_difference_mm": 8.378290792869905e-13,
+      "maximum_paired_source_surface_stations_difference_mm": 0.03502774165965648,
+      "owner_faces": 2,
+      "paired_native_edge_stations": 42,
+      "placed_roots": 7,
+      "source_sha": "b0664857d29f1f1dd854b3170937f0f90b68d97c6c18b18d0ddcdc087d46421c",
+      "triangles": 1438
+    }
+  ],
+  "source_face_only": true
+}

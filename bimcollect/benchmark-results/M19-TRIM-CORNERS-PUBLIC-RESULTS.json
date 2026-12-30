@@ -1,0 +1,483 @@
+{
+  "office": {
+    "strict_control": {
+      "source_sha": "747120005b4b35c7cb66ec61158aab50ded95e052e172cb387b86cd15b31d906",
+      "root_count": 8,
+      "carrier_count": 24,
+      "review_medoid_mode": false,
+      "cap_mm": 0.030480000000000004,
+      "carrier_groups": {
+        "7": {
+          "owners": 5,
+          "counts": {
+            "faces": 0,
+            "edges": 0,
+            "fully_qualified_edges": 0
+          },
+          "edge_refusals": {},
+          "corner_refusals": {},
+          "max_qualified_topological_corner_diameter_mm": 0.0,
+          "refused_incomplete_carriers": 0,
+          "max_qualified_topological_corner_radius_mm": 0,
+          "max_all_reciprocal_raw_sample_gap_mm": 0
+        },
+        "148": {
+          "owners": 5,
+          "counts": {
+            "uniquely_ordered_loops": 40,
+            "loops": 40,
+            "paired_edges": 70,
+            "reciprocal_interior_samples": 110,
+            "qualified_corners": 40,
+            "faces_all_boundaries_qualified": 40,
+            "faces": 40,
+            "edges": 70,
+            "fully_qualified_edges": 70
+          },
+          "edge_refusals": {},
+          "corner_refusals": {},
+          "max_qualified_topological_corner_diameter_mm": 2.440208099499905e-13,
+          "refused_incomplete_carriers": 0,
+          "max_qualified_topological_corner_radius_mm": 2.166791487978084e-13,
+          "max_all_reciprocal_raw_sample_gap_mm": 1.6919798895287386e-13
+        },
+        "149": {
+          "owners": 5,
+          "counts": {
+            "uniquely_ordered_loops": 105,
+            "loops": 105,
+            "paired_edges": 225,
+            "reciprocal_interior_samples": 835,
+            "qualified_corners": 150,
+            "faces_all_boundaries_qualified": 95,
+            "faces": 95,
+            "edges": 225,
+            "fully_qualified_edges": 225
+          },
+          "edge_refusals": {},
+          "corner_refusals": {},
+          "max_qualified_topological_corner_diameter_mm": 3.750131342703021e-12,
+          "refused_incomplete_carriers": 0,
+          "max_qualified_topological_corner_radius_mm": 2.9442394818039173e-12,
+          "max_all_reciprocal_raw_sample_gap_mm": 2.994995582532099e-12
+        },
+        "384": {
+          "owners": 5,
+          "counts": {
+            "uniquely_ordered_loops": 250,
+            "loops": 285,
+            "unqualified_loops": 35,
+            "paired_edges": 540,
+            "reciprocal_interior_samples": 1750,
+            "unqualified_sample_edges": 65,
+            "interior_samples_above_cap": 90,
+            "qualified_corners": 230,
+            "unqualified_endpoints_edges": 170,
+            "faces_all_boundaries_qualified": 140,
+            "faces": 280,
+            "edges": 560,
+            "fully_qualified_edges": 305
+          },
+          "edge_refusals": {
+            "missing reciprocal native edge sides": 20,
+            "paired endpoint residual above cap": 35
+          },
+          "corner_refusals": {
+            "uncorroborated native corner membership": 160,
+            "source node exceeds bounded representative displacement": 10
+          },
+          "max_qualified_topological_corner_diameter_mm": 0.025639448722570252,
+          "refused_incomplete_carriers": 0,
+          "max_qualified_topological_corner_radius_mm": 0.02453750965439714,
+          "max_all_reciprocal_raw_sample_gap_mm": 1.278648965656532
+        },
+        "417": {
+          "owners": 4,
+          "counts": {
+            "uniquely_ordered_loops": 144,
+            "loops": 148,
+            "unqualified_loops": 4,
+            "paired_edges": 348,
+            "reciprocal_interior_samples": 1056,
+            "interior_samples_above_cap": 80,
+            "unqualified_sample_edges": 24,
+            "qualified_corners": 212,
+            "unqualified_endpoints_edges": 20,
+            "faces_all_boundaries_qualified": 116,
+            "faces": 140,
+            "edges": 348,
+            "fully_qualified_edges": 304
+          },
+          "edge_refusals": {
+            "paired endpoint residual above cap": 24
+          },
+          "corner_refusals": {
+            "uncorroborated native corner membership": 20
+          },
+          "max_qualified_topological_corner_diameter_mm": 0.007375337949715766,
+          "refused_incomplete_carriers": 0,
+          "max_qualified_topological_corner_radius_mm": 0.007375337949715766,
+          "max_all_reciprocal_raw_sample_gap_mm": 0.08323193805785233
+        }
+      }
+    },
+    "review_with_exact_ruled_continuation": {
+      "source_sha": "747120005b4b35c7cb66ec61158aab50ded95e052e172cb387b86cd15b31d906",
+      "root_count": 8,
+      "carrier_count": 24,
+      "review_medoid_mode": true,
+      "cap_mm": 0.12000000000000001,
+      "carrier_groups": {
+        "7": {
+          "owners": 5,
+          "counts": {
+            "faces": 0,
+            "edges": 0,
+            "fully_qualified_edges": 0
+          },
+          "edge_refusals": {},
+          "corner_refusals": {},
+          "max_qualified_topological_corner_diameter_mm": 0.0,
+          "refused_incomplete_carriers": 0,
+          "max_qualified_topological_corner_radius_mm": 0,
+          "max_all_reciprocal_raw_sample_gap_mm": 0
+        },
+        "148": {
+          "owners": 5,
+          "counts": {
+            "uniquely_ordered_loops": 40,
+            "loops": 40,
+            "paired_edges": 70,
+            "reciprocal_interior_samples": 110,
+            "qualified_corners": 40,
+            "faces_all_boundaries_qualified": 40,
+            "faces": 40,
+            "edges": 70,
+            "fully_qualified_edges": 70
+          },
+          "edge_refusals": {},
+          "corner_refusals": {},
+          "max_qualified_topological_corner_diameter_mm": 2.440208099499905e-13,
+          "refused_incomplete_carriers": 0,
+          "max_qualified_topological_corner_radius_mm": 2.166791487978084e-13,
+          "max_all_reciprocal_raw_sample_gap_mm": 1.6919798895287386e-13
+        },
+        "149": {
+          "owners": 5,
+          "counts": {
+            "uniquely_ordered_loops": 105,
+            "loops": 105,
+            "paired_edges": 225,
+            "reciprocal_interior_samples": 835,
+            "qualified_corners": 150,
+            "faces_all_boundaries_qualified": 95,
+            "faces": 95,
+            "edges": 225,
+            "fully_qualified_edges": 225
+          },
+          "edge_refusals": {},
+          "corner_refusals": {},
+          "max_qualified_topological_corner_diameter_mm": 3.750131342703021e-12,
+          "refused_incomplete_carriers": 0,
+          "max_qualified_topological_corner_radius_mm": 2.9442394818039173e-12,
+          "max_all_reciprocal_raw_sample_gap_mm": 2.994995582532099e-12
+        },
+        "384": {
+          "owners": 5,
+          "counts": {
+            "uniquely_ordered_loops": 285,
+            "loops": 285,
+            "paired_edges": 540,
+            "reciprocal_interior_samples": 1750,
+            "retained_explicit_native_open_edges": 20,
+            "qualified_corners": 355,
+            "faces_all_boundaries_qualified": 280,
+            "faces": 280,
+            "edges": 560,
+            "fully_qualified_edges": 560
+          },
+          "edge_refusals": {},
+          "corner_refusals": {},
+          "max_qualified_topological_corner_diameter_mm": 0.057534005441318925,
+          "refused_incomplete_carriers": 0,
+          "max_qualified_topological_corner_radius_mm": 0.05753400543671749,
+          "max_all_reciprocal_raw_sample_gap_mm": 0.10221822120331113
+        },
+        "417": {
+          "owners": 4,
+          "counts": {
+            "uniquely_ordered_loops": 148,
+            "loops": 148,
+            "paired_edges": 348,
+            "reciprocal_interior_samples": 1056,
+            "qualified_corners": 232,
+            "faces_all_boundaries_qualified": 140,
+            "faces": 140,
+            "edges": 348,
+            "fully_qualified_edges": 348
+          },
+          "edge_refusals": {},
+          "corner_refusals": {},
+          "max_qualified_topological_corner_diameter_mm": 0.1403781129624506,
+          "refused_incomplete_carriers": 0,
+          "max_qualified_topological_corner_radius_mm": 0.08323193805785233,
+          "max_all_reciprocal_raw_sample_gap_mm": 0.08323193805785233
+        }
+      }
+    },
+    "ruled_source_continuation": {
+      "source_sha": "747120005b4b35c7cb66ec61158aab50ded95e052e172cb387b86cd15b31d906",
+      "owner_count": 5,
+      "face_index": 660,
+      "reciprocal_edges_per_owner": 2,
+      "paired_samples": 60,
+      "outside_normalized_u_samples": 40,
+      "all_ruled_face_samples": 210,
+      "max_independent_clamped_vs_native_decoder_mm": 1.5133528198195378e-13,
+      "max_original_paired_gap_mm": 1.278648965656532,
+      "max_continued_paired_gap_mm": 0.0094021088717274,
+      "alters_only_source_lab_not_ifc_or_quantity": true
+    }
+  },
+  "housing": {
+    "strict_control": {
+      "source_sha": "b0664857d29f1f1dd854b3170937f0f90b68d97c6c18b18d0ddcdc087d46421c",
+      "root_count": 7,
+      "carrier_count": 10,
+      "review_medoid_mode": false,
+      "cap_mm": 0.030480000000000004,
+      "carrier_groups": {
+        "7": {
+          "owners": 2,
+          "counts": {
+            "faces": 0,
+            "edges": 0,
+            "fully_qualified_edges": 0
+          },
+          "edge_refusals": {},
+          "corner_refusals": {},
+          "max_qualified_topological_corner_diameter_mm": 0.0,
+          "refused_incomplete_carriers": 0,
+          "max_qualified_topological_corner_radius_mm": 0,
+          "max_all_reciprocal_raw_sample_gap_mm": 0
+        },
+        "148": {
+          "owners": 2,
+          "counts": {
+            "uniquely_ordered_loops": 16,
+            "loops": 16,
+            "paired_edges": 28,
+            "reciprocal_interior_samples": 44,
+            "qualified_corners": 16,
+            "faces_all_boundaries_qualified": 16,
+            "faces": 16,
+            "edges": 28,
+            "fully_qualified_edges": 28
+          },
+          "edge_refusals": {},
+          "corner_refusals": {},
+          "max_qualified_topological_corner_diameter_mm": 3.0267056396390757e-13,
+          "refused_incomplete_carriers": 0,
+          "max_qualified_topological_corner_radius_mm": 1.9142567256272588e-13,
+          "max_all_reciprocal_raw_sample_gap_mm": 1.9217197431141958e-13
+        },
+        "149": {
+          "owners": 2,
+          "counts": {
+            "uniquely_ordered_loops": 42,
+            "loops": 42,
+            "paired_edges": 90,
+            "reciprocal_interior_samples": 334,
+            "qualified_corners": 60,
+            "faces_all_boundaries_qualified": 38,
+            "faces": 38,
+            "edges": 90,
+            "fully_qualified_edges": 90
+          },
+          "edge_refusals": {},
+          "corner_refusals": {},
+          "max_qualified_topological_corner_diameter_mm": 3.763352774703633e-12,
+          "refused_incomplete_carriers": 0,
+          "max_qualified_topological_corner_radius_mm": 2.9609648066752925e-12,
+          "max_all_reciprocal_raw_sample_gap_mm": 3.0117717305111352e-12
+        },
+        "384": {
+          "owners": 2,
+          "counts": {
+            "uniquely_ordered_loops": 100,
+            "loops": 114,
+            "unqualified_loops": 14,
+            "paired_edges": 216,
+            "reciprocal_interior_samples": 700,
+            "unqualified_sample_edges": 26,
+            "interior_samples_above_cap": 36,
+            "qualified_corners": 92,
+            "unqualified_endpoints_edges": 68,
+            "faces_all_boundaries_qualified": 56,
+            "faces": 112,
+            "edges": 224,
+            "fully_qualified_edges": 122
+          },
+          "edge_refusals": {
+            "missing reciprocal native edge sides": 8,
+            "paired endpoint residual above cap": 14
+          },
+          "corner_refusals": {
+            "uncorroborated native corner membership": 64,
+            "source node exceeds bounded representative displacement": 4
+          },
+          "max_qualified_topological_corner_diameter_mm": 0.025639448722541043,
+          "refused_incomplete_carriers": 0,
+          "max_qualified_topological_corner_radius_mm": 0.024537509654394198,
+          "max_all_reciprocal_raw_sample_gap_mm": 1.2786489656565239
+        },
+        "417": {
+          "owners": 2,
+          "counts": {
+            "uniquely_ordered_loops": 72,
+            "loops": 74,
+            "unqualified_loops": 2,
+            "paired_edges": 174,
+            "reciprocal_interior_samples": 528,
+            "interior_samples_above_cap": 40,
+            "unqualified_sample_edges": 12,
+            "qualified_corners": 106,
+            "unqualified_endpoints_edges": 10,
+            "faces_all_boundaries_qualified": 58,
+            "faces": 70,
+            "edges": 174,
+            "fully_qualified_edges": 152
+          },
+          "edge_refusals": {
+            "paired endpoint residual above cap": 12
+          },
+          "corner_refusals": {
+            "uncorroborated native corner membership": 10
+          },
+          "max_qualified_topological_corner_diameter_mm": 0.00737533794971545,
+          "refused_incomplete_carriers": 0,
+          "max_qualified_topological_corner_radius_mm": 0.00737533794971545,
+          "max_all_reciprocal_raw_sample_gap_mm": 0.08323193805784247
+        }
+      }
+    },
+    "review_with_exact_ruled_continuation": {
+      "source_sha": "b0664857d29f1f1dd854b3170937f0f90b68d97c6c18b18d0ddcdc087d46421c",
+      "root_count": 7,
+      "carrier_count": 10,
+      "review_medoid_mode": true,
+      "cap_mm": 0.12000000000000001,
+      "carrier_groups": {
+        "7": {
+          "owners": 2,
+          "counts": {
+            "faces": 0,
+            "edges": 0,
+            "fully_qualified_edges": 0
+          },
+          "edge_refusals": {},
+          "corner_refusals": {},
+          "max_qualified_topological_corner_diameter_mm": 0.0,
+          "refused_incomplete_carriers": 0,
+          "max_qualified_topological_corner_radius_mm": 0,
+          "max_all_reciprocal_raw_sample_gap_mm": 0
+        },
+        "148": {
+          "owners": 2,
+          "counts": {
+            "uniquely_ordered_loops": 16,
+            "loops": 16,
+            "paired_edges": 28,
+            "reciprocal_interior_samples": 44,
+            "qualified_corners": 16,
+            "faces_all_boundaries_qualified": 16,
+            "faces": 16,
+            "edges": 28,
+            "fully_qualified_edges": 28
+          },
+          "edge_refusals": {},
+          "corner_refusals": {},
+          "max_qualified_topological_corner_diameter_mm": 3.0267056396390757e-13,
+          "refused_incomplete_carriers": 0,
+          "max_qualified_topological_corner_radius_mm": 1.9142567256272588e-13,
+          "max_all_reciprocal_raw_sample_gap_mm": 1.9217197431141958e-13
+        },
+        "149": {
+          "owners": 2,
+          "counts": {
+            "uniquely_ordered_loops": 42,
+            "loops": 42,
+            "paired_edges": 90,
+            "reciprocal_interior_samples": 334,
+            "qualified_corners": 60,
+            "faces_all_boundaries_qualified": 38,
+            "faces": 38,
+            "edges": 90,
+            "fully_qualified_edges": 90
+          },
+          "edge_refusals": {},
+          "corner_refusals": {},
+          "max_qualified_topological_corner_diameter_mm": 3.763352774703633e-12,
+          "refused_incomplete_carriers": 0,
+          "max_qualified_topological_corner_radius_mm": 2.9609648066752925e-12,
+          "max_all_reciprocal_raw_sample_gap_mm": 3.0117717305111352e-12
+        },
+        "384": {
+          "owners": 2,
+          "counts": {
+            "uniquely_ordered_loops": 114,
+            "loops": 114,
+            "paired_edges": 216,
+            "reciprocal_interior_samples": 700,
+            "retained_explicit_native_open_edges": 8,
+            "qualified_corners": 142,
+            "faces_all_boundaries_qualified": 112,
+            "faces": 112,
+            "edges": 224,
+            "fully_qualified_edges": 224
+          },
+          "edge_refusals": {},
+          "corner_refusals": {},
+          "max_qualified_topological_corner_diameter_mm": 0.05753400544131951,
+          "refused_incomplete_carriers": 0,
+          "max_qualified_topological_corner_radius_mm": 0.057534005436716606,
+          "max_all_reciprocal_raw_sample_gap_mm": 0.1022182212032816
+        },
+        "417": {
+          "owners": 2,
+          "counts": {
+            "uniquely_ordered_loops": 74,
+            "loops": 74,
+            "paired_edges": 174,
+            "reciprocal_interior_samples": 528,
+            "qualified_corners": 116,
+            "faces_all_boundaries_qualified": 70,
+            "faces": 70,
+            "edges": 174,
+            "fully_qualified_edges": 174
+          },
+          "edge_refusals": {},
+          "corner_refusals": {},
+          "max_qualified_topological_corner_diameter_mm": 0.14037811296244745,
+          "refused_incomplete_carriers": 0,
+          "max_qualified_topological_corner_radius_mm": 0.08323193805784247,
+          "max_all_reciprocal_raw_sample_gap_mm": 0.08323193805784247
+        }
+      }
+    },
+    "ruled_source_continuation": {
+      "source_sha": "b0664857d29f1f1dd854b3170937f0f90b68d97c6c18b18d0ddcdc087d46421c",
+      "owner_count": 2,
+      "face_index": 660,
+      "reciprocal_edges_per_owner": 2,
+      "paired_samples": 24,
+      "outside_normalized_u_samples": 16,
+      "all_ruled_face_samples": 84,
+      "max_independent_clamped_vs_native_decoder_mm": 1.5227819005758649e-13,
+      "max_original_paired_gap_mm": 1.2786489656565239,
+      "max_continued_paired_gap_mm": 0.0094021088717274,
+      "alters_only_source_lab_not_ifc_or_quantity": true
+    }
+  }
+}
+
