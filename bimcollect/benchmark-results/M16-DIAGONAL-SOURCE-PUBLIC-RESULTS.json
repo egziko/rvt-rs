@@ -1,0 +1,307 @@
+{
+  "all_28_artifact_hashes_exact": true,
+  "audit_script_sha256": "d8b6aadadb5efaad84296828ca74b2b05bf11a6e16eee734c44722aee8214ffc",
+  "base_commit": "783e4b4d002d282509d4ace37a58a2a214fc1dcd",
+  "by_ifc_class": {
+    "IFCBUILDINGELEMENTPROXY": 1,
+    "IFCSLAB": 11,
+    "IFCSPACE": 31
+  },
+  "default_binary_sha256": "d377ceef1a41bd0bfb55620f0049e8b05903db62c21bc1faed24df23ddaf28b9",
+  "diagonal_script_sha256": "bf58b10091b04f420c300e64eab0d3423c0cd0e14f72b729eb1cc0855fa3d4ec",
+  "ifc_modified": false,
+  "local_precision_script_sha256": "41ce34ef69271747755bd3e173af7401dbe90309212d5fa0f91b90ebdadb0fa6",
+  "models": {
+    "architecture": {
+      "artifact_sha256": {
+        "colors.json": "846fe68d91bbbb8b2a385b59ab3d02e9abeae9941b4d119f677aec8e2bd39cbc",
+        "diagnostics.json": "f718f0142b1b78e6dcb9482d8e7776c9b2d1809ea9fe60ec39b380cc7ee5ee77",
+        "model.ifc": "b522c618dbb77dad94890aa206736a8587fd624a91b1ade82801aeaa85afcf00",
+        "takeoff.json": "b957942ec226aac61b98e60229a176e933665baf804be0696f29bad4f3743908"
+      },
+      "counts": {
+        "pairs_admitted_for_edit": 0,
+        "preliminary_pair_witnesses": 0
+      },
+      "direct_owner_gate_blocker_sets_by_kind": {},
+      "exact_zero_triangles": 309,
+      "limitations": [
+        "Individual preliminary exact planar pairs from full sparse witness coverage; may overlap.",
+        "Emitter link identifies actual emitted body only; mapped and non-unique owners refused.",
+        "Native source role, primitive extent and material run are converter trace, not authored native oracle.",
+        "Nonzero mate intrinsic/world bits are not in M16 sparse trace; same primitive does not prove the missing intrinsic triangle geometry.",
+        "No face edit, count/order change or quantity promotion performed."
+      ],
+      "source_groups": [],
+      "source_public_rvt": {
+        "bytes": 6627328,
+        "name": "RE1-Architecture.rvt",
+        "sha256": "4a78bdd68e7f4dd7806060db07c222da9a810e20b3f303c17a443294b91c8ce4",
+        "source": "https://github.com/Drshelden/IFC-ECS/tree/9e8b37175a0fba1397f7011aeee917fe52de7623/data/RE1"
+      },
+      "status": "read_only_research"
+    },
+    "autodesk": {
+      "artifact_sha256": {
+        "colors.json": "8c16b2e35ac18f9161cb42648d40945a68f6666ad648efaa895a4be1e9d21f35",
+        "diagnostics.json": "c63462e96e3f2b0018d4c645cc4ec4b59a9e0532195484fa1dc98ba137676919",
+        "model.ifc": "c04015106fea368a2f434d4ee6c7b6af0f16dd4183e182dd369af3e2586eaeac",
+        "takeoff.json": "66a19d2d6727106d8a6c93f28958aedbd30b0bd00590886bff95065e97aca2a2"
+      },
+      "counts": {
+        "pairs_admitted_for_edit": 0,
+        "plane_mate_intrinsic_not_recorded": 19,
+        "plane_material_run_present": 0,
+        "plane_material_run_resolved_index": 0,
+        "plane_native_material_id_present": 0,
+        "plane_native_render_style_nonnegative": 10,
+        "plane_same_primitive_constant_normals": 19,
+        "plane_source_class_and_run_shape_witness": 19,
+        "plane_suspect_intrinsic_present": 19,
+        "plane_suspect_normals_present": 19,
+        "preliminary_pair_witnesses": 19,
+        "unique_direct_shape_pair": 19
+      },
+      "direct_owner_gate_blocker_sets_by_kind": {},
+      "exact_zero_triangles": 104159,
+      "limitations": [
+        "Individual preliminary exact planar pairs from full sparse witness coverage; may overlap.",
+        "Emitter link identifies actual emitted body only; mapped and non-unique owners refused.",
+        "Native source role, primitive extent and material run are converter trace, not authored native oracle.",
+        "Nonzero mate intrinsic/world bits are not in M16 sparse trace; same primitive does not prove the missing intrinsic triangle geometry.",
+        "No face edit, count/order change or quantity promotion performed."
+      ],
+      "source_groups": [
+        {
+          "ifc_type": "IFCSLAB",
+          "native_source_class": "Geometry:Plane",
+          "pairs": 10,
+          "verdict": "plane_same_primitive_constant_normals"
+        },
+        {
+          "ifc_type": "IFCSPACE",
+          "native_source_class": "Geometry:Plane",
+          "pairs": 9,
+          "verdict": "plane_same_primitive_constant_normals"
+        }
+      ],
+      "source_public_rvt": {
+        "bytes": 30797824,
+        "name": "rmebasicsampleproject.rvt",
+        "sha256": "5b2331579140cc621d23b5642d24b2b7bbb6727e26610156962909d725e44e6a",
+        "source": "https://revit.downloads.autodesk.com/download/2023RVT_RTM/Docs/InProd/rmebasicsampleproject.rvt"
+      },
+      "status": "read_only_research"
+    },
+    "electrical": {
+      "artifact_sha256": {
+        "colors.json": "490ddaaba45ba784b673ca170f2b7081fa2258ff59816838f980b30b505764df",
+        "diagnostics.json": "3679d75c8227db079d14cdb55a708f5e46ee632eba5e60f5a2c9a443cfa8ad7e",
+        "model.ifc": "e863861e1ed77159f56c31f3282d35bff3499bf5ac56132f2171c832dff25d50",
+        "takeoff.json": "819f483a71fbfab10658a54e9fe47d59e11f27522b13eaf52c291a5e9f6319cd"
+      },
+      "counts": {
+        "pairs_admitted_for_edit": 0
+      },
+      "direct_owner_gate_blocker_sets_by_kind": {},
+      "exact_zero_triangles": 0,
+      "limitations": [
+        "Individual preliminary exact planar pairs from full sparse witness coverage; may overlap.",
+        "Emitter link identifies actual emitted body only; mapped and non-unique owners refused.",
+        "Native source role, primitive extent and material run are converter trace, not authored native oracle.",
+        "Nonzero mate intrinsic/world bits are not in M16 sparse trace; same primitive does not prove the missing intrinsic triangle geometry.",
+        "No face edit, count/order change or quantity promotion performed."
+      ],
+      "source_groups": [],
+      "source_public_rvt": {
+        "bytes": 13438976,
+        "name": "RE1-Electrical.rvt",
+        "sha256": "9875e765c9f47893808c47b845a8379b8777b92510e3e0284f763cb457c9630b",
+        "source": "https://github.com/Drshelden/IFC-ECS/tree/9e8b37175a0fba1397f7011aeee917fe52de7623/data/RE1"
+      },
+      "status": "read_only_research"
+    },
+    "housing": {
+      "artifact_sha256": {
+        "colors.json": "a64c02a67698c5a8d044c4b2b0d6164f58eae6c4a8590831c21e2c1950850211",
+        "diagnostics.json": "9cc3b90f4b4e1daa7e7ef880e7ad249b5be1bd1800dbecfb2f3894c85a8f4f63",
+        "model.ifc": "886c5ba5dcf4c9c3452e5d23e1e096fbf9fe8518e0596c373f9eee8fb1f262d7",
+        "takeoff.json": "76596f8ed56e7fe659a9a12378500f99107a1d2cc6713f470ac44f4b528f315b"
+      },
+      "counts": {
+        "pairs_admitted_for_edit": 0,
+        "plane_mate_intrinsic_not_recorded": 7,
+        "plane_material_run_present": 0,
+        "plane_material_run_resolved_index": 0,
+        "plane_native_material_id_present": 0,
+        "plane_native_render_style_nonnegative": 0,
+        "plane_same_primitive_constant_normals": 7,
+        "plane_source_class_and_run_shape_witness": 7,
+        "plane_suspect_intrinsic_present": 7,
+        "plane_suspect_normals_present": 7,
+        "preliminary_pair_witnesses": 7,
+        "unique_direct_shape_pair": 7
+      },
+      "direct_owner_gate_blocker_sets_by_kind": {},
+      "exact_zero_triangles": 2603,
+      "limitations": [
+        "Individual preliminary exact planar pairs from full sparse witness coverage; may overlap.",
+        "Emitter link identifies actual emitted body only; mapped and non-unique owners refused.",
+        "Native source role, primitive extent and material run are converter trace, not authored native oracle.",
+        "Nonzero mate intrinsic/world bits are not in M16 sparse trace; same primitive does not prove the missing intrinsic triangle geometry.",
+        "No face edit, count/order change or quantity promotion performed."
+      ],
+      "source_groups": [
+        {
+          "ifc_type": "IFCSPACE",
+          "native_source_class": "Geometry:Plane",
+          "pairs": 7,
+          "verdict": "plane_same_primitive_constant_normals"
+        }
+      ],
+      "source_public_rvt": {
+        "bytes": 99500032,
+        "name": "ARK_NordicLCA_Housing_Concrete_As-Built.rvt",
+        "sha256": "b0664857d29f1f1dd854b3170937f0f90b68d97c6c18b18d0ddcdc087d46421c",
+        "source": "research/bim4lca-measure.tsv (pinned BIM4LCA source)"
+      },
+      "status": "read_only_research"
+    },
+    "mechanical": {
+      "artifact_sha256": {
+        "colors.json": "1429d22f9ee1eb4f0ea769d133566e98a4c42872ecaa78f0636c112c283d2a03",
+        "diagnostics.json": "8f6a06f6d130a0520583aa73712362c4a8b32b21fe74d1f081dcdfd937623c18",
+        "model.ifc": "539df14777ffa07bb958966ca13d69c745cede24161f3a6bee196aee6333113c",
+        "takeoff.json": "fb88c17d0852b7befb91fc002ac5922b838bd05af6c4e497f7808e11f6b23401"
+      },
+      "counts": {
+        "pairs_admitted_for_edit": 0,
+        "preliminary_pair_witnesses": 0
+      },
+      "direct_owner_gate_blocker_sets_by_kind": {},
+      "exact_zero_triangles": 566,
+      "limitations": [
+        "Individual preliminary exact planar pairs from full sparse witness coverage; may overlap.",
+        "Emitter link identifies actual emitted body only; mapped and non-unique owners refused.",
+        "Native source role, primitive extent and material run are converter trace, not authored native oracle.",
+        "Nonzero mate intrinsic/world bits are not in M16 sparse trace; same primitive does not prove the missing intrinsic triangle geometry.",
+        "No face edit, count/order change or quantity promotion performed."
+      ],
+      "source_groups": [],
+      "source_public_rvt": {
+        "bytes": 3379200,
+        "name": "RE1-Mechanical.rvt",
+        "sha256": "d559720177aa0ec435133f804e7c45d60da2deb9d5585bb3d55f4830139c014b",
+        "source": "https://github.com/Drshelden/IFC-ECS/tree/9e8b37175a0fba1397f7011aeee917fe52de7623/data/RE1"
+      },
+      "status": "read_only_research"
+    },
+    "office": {
+      "artifact_sha256": {
+        "colors.json": "271546429cabc916973070c0a6760fb98320dd64417223d688803f0832f88f61",
+        "diagnostics.json": "8f81c8ec94d7b5792817d06db05d9113b097ca3cd45f2b216e542bf0d38b24fc",
+        "model.ifc": "f9fcd8e7163ab2932af06fb9aa1626550ed6a0dd49a0829fc0e92ac144e73499",
+        "takeoff.json": "56ae6c03f1e1a17caec71244d0bc1717e4b7b7348b6102fe8500e3639a6a2e18"
+      },
+      "counts": {
+        "pairs_admitted_for_edit": 0,
+        "plane_mate_intrinsic_not_recorded": 17,
+        "plane_material_run_present": 0,
+        "plane_material_run_resolved_index": 0,
+        "plane_native_material_id_present": 0,
+        "plane_native_render_style_nonnegative": 2,
+        "plane_same_primitive_constant_normals": 17,
+        "plane_source_class_and_run_shape_witness": 17,
+        "plane_suspect_intrinsic_present": 17,
+        "plane_suspect_normals_present": 17,
+        "preliminary_pair_witnesses": 17,
+        "unique_direct_shape_pair": 17
+      },
+      "direct_owner_gate_blocker_sets_by_kind": {},
+      "exact_zero_triangles": 9363,
+      "limitations": [
+        "Individual preliminary exact planar pairs from full sparse witness coverage; may overlap.",
+        "Emitter link identifies actual emitted body only; mapped and non-unique owners refused.",
+        "Native source role, primitive extent and material run are converter trace, not authored native oracle.",
+        "Nonzero mate intrinsic/world bits are not in M16 sparse trace; same primitive does not prove the missing intrinsic triangle geometry.",
+        "No face edit, count/order change or quantity promotion performed."
+      ],
+      "source_groups": [
+        {
+          "ifc_type": "IFCBUILDINGELEMENTPROXY",
+          "native_source_class": "Geometry:Plane",
+          "pairs": 1,
+          "verdict": "plane_same_primitive_constant_normals"
+        },
+        {
+          "ifc_type": "IFCSLAB",
+          "native_source_class": "Geometry:Plane",
+          "pairs": 1,
+          "verdict": "plane_same_primitive_constant_normals"
+        },
+        {
+          "ifc_type": "IFCSPACE",
+          "native_source_class": "Geometry:Plane",
+          "pairs": 15,
+          "verdict": "plane_same_primitive_constant_normals"
+        }
+      ],
+      "source_public_rvt": {
+        "bytes": 64622592,
+        "name": "ARK_NordicLCA_Office_Concrete_As-Built.rvt",
+        "sha256": "747120005b4b35c7cb66ec61158aab50ded95e052e172cb387b86cd15b31d906",
+        "source": "research/bim4lca-measure.tsv (pinned BIM4LCA source)"
+      },
+      "status": "read_only_research"
+    },
+    "plumbing": {
+      "artifact_sha256": {
+        "colors.json": "cdb6e0e3b115ec73b66b0bb1e7f28a4c90d2a546dfe0b0d24689ef1a635577b3",
+        "diagnostics.json": "6d21862ee466172bfa6a4c283a26d4968d2484e42b94df8df8dbe8f469a1643a",
+        "model.ifc": "7961df0578507a5113a6da34b77fc1ceb5f4c7cd2ce71da0af0fd20b0738a8d9",
+        "takeoff.json": "cf9d0f3a796f334bb04075a5b1cbccd9cb71a9ea74c8d297b9add24a47051b11"
+      },
+      "counts": {
+        "pairs_admitted_for_edit": 0,
+        "preliminary_pair_witnesses": 0
+      },
+      "direct_owner_gate_blocker_sets_by_kind": {},
+      "exact_zero_triangles": 952,
+      "limitations": [
+        "Individual preliminary exact planar pairs from full sparse witness coverage; may overlap.",
+        "Emitter link identifies actual emitted body only; mapped and non-unique owners refused.",
+        "Native source role, primitive extent and material run are converter trace, not authored native oracle.",
+        "Nonzero mate intrinsic/world bits are not in M16 sparse trace; same primitive does not prove the missing intrinsic triangle geometry.",
+        "No face edit, count/order change or quantity promotion performed."
+      ],
+      "source_groups": [],
+      "source_public_rvt": {
+        "bytes": 3481600,
+        "name": "RE1-Plumbing.rvt",
+        "sha256": "03689df2aa426031a216e65051b9f19d3265d6fe96884dd47373b17435f9e54c",
+        "source": "https://github.com/Drshelden/IFC-ECS/tree/9e8b37175a0fba1397f7011aeee917fe52de7623/data/RE1"
+      },
+      "status": "read_only_research"
+    }
+  },
+  "native_source_script_sha256": "937825d8d75c919030cacf534d15bc1048bcd4d2892da0ef04383a32ea017e71",
+  "pairs_are_individual_not_simultaneous": true,
+  "schema_version": 1,
+  "status": "read_only_research",
+  "totals": {
+    "pairs_admitted_for_edit": 0,
+    "plane_mate_intrinsic_not_recorded": 43,
+    "plane_material_run_present": 0,
+    "plane_material_run_resolved_index": 0,
+    "plane_native_material_id_present": 0,
+    "plane_native_render_style_nonnegative": 12,
+    "plane_same_primitive_constant_normals": 43,
+    "plane_source_class_and_run_shape_witness": 43,
+    "plane_suspect_intrinsic_present": 43,
+    "plane_suspect_normals_present": 43,
+    "preliminary_pair_witnesses": 43,
+    "unique_direct_shape_pair": 43
+  },
+  "unit_tests_passed": 9,
+  "witness_binary_sha256": "ace5674aa56da8bbdd88e46e7d5c73da723b5df8bdcc151431ade496a4573549"
+}

@@ -1,0 +1,125 @@
+{
+  "actual_conversion_count": 5,
+  "all_16_control_artifact_hashes_equal": true,
+  "base_commit": "783e4b4d002d282509d4ace37a58a2a214fc1dcd",
+  "candidate": {
+    "all_three_sidecar_artifacts_byte_exact": true,
+    "baseline_artifact_sha256": {
+      "colors.json": "271546429cabc916973070c0a6760fb98320dd64417223d688803f0832f88f61",
+      "diagnostics.json": "8f81c8ec94d7b5792817d06db05d9113b097ca3cd45f2b216e542bf0d38b24fc",
+      "model.ifc": "f9fcd8e7163ab2932af06fb9aa1626550ed6a0dd49a0829fc0e92ac144e73499",
+      "takeoff.json": "56ae6c03f1e1a17caec71244d0bc1717e4b7b7348b6102fe8500e3639a6a2e18"
+    },
+    "candidate_ifc_sha256": "266be95ffecea7d042fd0a407c6199a4532cab91c55c1848500d34e013007d7b",
+    "candidate_sidecar_sha256": {
+      "colors.json": "271546429cabc916973070c0a6760fb98320dd64417223d688803f0832f88f61",
+      "diagnostics.json": "8f81c8ec94d7b5792817d06db05d9113b097ca3cd45f2b216e542bf0d38b24fc",
+      "takeoff.json": "56ae6c03f1e1a17caec71244d0bc1717e4b7b7348b6102fe8500e3639a6a2e18"
+    },
+    "changed_ifc_lines": 1,
+    "every_other_ifc_line_byte_exact": true,
+    "exact_predicted_redirected_index_sequence": true,
+    "ifcopenshell_version": "0.9.0.post1",
+    "material_association_count": 1,
+    "native_geometry_accuracy_certified": false,
+    "native_signature_events": {
+      "actual_source_decode_invocations": 16,
+      "all_allowed_signatures_seen": true,
+      "signature_event_types": 4
+    },
+    "production_default_changed": false,
+    "public_source_rvt_sha256": "747120005b4b35c7cb66ec61158aab50ded95e052e172cb387b86cd15b31d906",
+    "removed_zero_triangles": 40,
+    "selected_after_exact_zero": 0,
+    "selected_after_triangles": 10492,
+    "selected_before_exact_zero": 40,
+    "selected_before_triangles": 10532,
+    "status": "exact pinned actual IFC laboratory output gate",
+    "styled_item_count": 0,
+    "unique_direct_ifc_railing_body": true
+  },
+  "candidate_sidecar_count_byte_exact": 3,
+  "control_conversion_count": 4,
+  "conversion_flags": [
+    "--mode",
+    "geometry",
+    "--revit-property-sets",
+    "--diagnostics",
+    "diagnostics.json",
+    "--takeoff-report",
+    "takeoff.json",
+    "--recover-quantities",
+    "--color-report",
+    "colors.json",
+    "--element-provenance",
+    "--export-decisions"
+  ],
+  "default_binary_sha256": "d377ceef1a41bd0bfb55620f0049e8b05903db62c21bc1faed24df23ddaf28b9",
+  "lab_binary_sha256": "c4b125baab5f581fc2baaa92e6671f6137be2de69e196473e5356016c78eb20e",
+  "lab_patch_sha256": "7048d55583263ddac85060cdaee5026ac552369b016325acad2691f59d3b60b3",
+  "lab_validator_sha256": "9f87260e13962aa7c69459c02d46679b633e8f5822b13ce2488742fa66be77f3",
+  "lab_validator_unit_tests": 8,
+  "native_geometry_accuracy_certified": false,
+  "negative_controls": {
+    "architecture-on": {
+      "all_four_artifact_hashes_equal": true,
+      "artifact_hashes": {
+        "colors.json": "846fe68d91bbbb8b2a385b59ab3d02e9abeae9941b4d119f677aec8e2bd39cbc",
+        "diagnostics.json": "f718f0142b1b78e6dcb9482d8e7776c9b2d1809ea9fe60ec39b380cc7ee5ee77",
+        "model.ifc": "b522c618dbb77dad94890aa206736a8587fd624a91b1ade82801aeaa85afcf00",
+        "takeoff.json": "b957942ec226aac61b98e60229a176e933665baf804be0696f29bad4f3743908"
+      },
+      "mode": "cross_source_allowlist",
+      "native_signature_hit_count": 0,
+      "source_filename": "RE1-Architecture.rvt",
+      "source_rvt_sha256": "4a78bdd68e7f4dd7806060db07c222da9a810e20b3f303c17a443294b91c8ce4"
+    },
+    "mechanical-on": {
+      "all_four_artifact_hashes_equal": true,
+      "artifact_hashes": {
+        "colors.json": "1429d22f9ee1eb4f0ea769d133566e98a4c42872ecaa78f0636c112c283d2a03",
+        "diagnostics.json": "8f6a06f6d130a0520583aa73712362c4a8b32b21fe74d1f081dcdfd937623c18",
+        "model.ifc": "539df14777ffa07bb958966ca13d69c745cede24161f3a6bee196aee6333113c",
+        "takeoff.json": "fb88c17d0852b7befb91fc002ac5922b838bd05af6c4e497f7808e11f6b23401"
+      },
+      "mode": "cross_source_allowlist",
+      "native_signature_hit_count": 0,
+      "source_filename": "RE1-Mechanical.rvt",
+      "source_rvt_sha256": "d559720177aa0ec435133f804e7c45d60da2deb9d5585bb3d55f4830139c014b"
+    },
+    "office-no-hit": {
+      "all_four_artifact_hashes_equal": true,
+      "artifact_hashes": {
+        "colors.json": "271546429cabc916973070c0a6760fb98320dd64417223d688803f0832f88f61",
+        "diagnostics.json": "8f81c8ec94d7b5792817d06db05d9113b097ca3cd45f2b216e542bf0d38b24fc",
+        "model.ifc": "f9fcd8e7163ab2932af06fb9aa1626550ed6a0dd49a0829fc0e92ac144e73499",
+        "takeoff.json": "56ae6c03f1e1a17caec71244d0bc1717e4b7b7348b6102fe8500e3639a6a2e18"
+      },
+      "mode": "nonmatching_signature",
+      "native_signature_hit_count": 0,
+      "source_filename": "ARK_NordicLCA_Office_Concrete_As-Built.rvt",
+      "source_rvt_sha256": "747120005b4b35c7cb66ec61158aab50ded95e052e172cb387b86cd15b31d906"
+    },
+    "office-off": {
+      "all_four_artifact_hashes_equal": true,
+      "artifact_hashes": {
+        "colors.json": "271546429cabc916973070c0a6760fb98320dd64417223d688803f0832f88f61",
+        "diagnostics.json": "8f81c8ec94d7b5792817d06db05d9113b097ca3cd45f2b216e542bf0d38b24fc",
+        "model.ifc": "f9fcd8e7163ab2932af06fb9aa1626550ed6a0dd49a0829fc0e92ac144e73499",
+        "takeoff.json": "56ae6c03f1e1a17caec71244d0bc1717e4b7b7348b6102fe8500e3639a6a2e18"
+      },
+      "mode": "switch_off",
+      "native_signature_hit_count": 0,
+      "source_filename": "ARK_NordicLCA_Office_Concrete_As-Built.rvt",
+      "source_rvt_sha256": "747120005b4b35c7cb66ec61158aab50ded95e052e172cb387b86cd15b31d906"
+    }
+  },
+  "production_default_changed": false,
+  "production_source_changed": false,
+  "schema_version": 1,
+  "scope": "Public Nordic Office fixture, one exact uniquely owned direct IfcRailing body; explicit four full intrinsic mesh signatures and face indices, source RVT hash pinned. Distinct source UV interval and minuscule normal differences are still nonzero. Not an unqualified native geometry or quantity release. No model-specific raw source identifiers or coordinates included.",
+  "source_date_epoch": 946684800,
+  "source_probe_binary_sha256": "e90cff37c6464f2c494d42424a11bda1ce404d6b125650bd6080a34a016170c2",
+  "source_witness_binary_sha256": "ace5674aa56da8bbdd88e46e7d5c73da723b5df8bdcc151431ade496a4573549",
+  "status": "actual_isolated_signature_pinned_lab_pass"
+}

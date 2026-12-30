@@ -1,0 +1,954 @@
+{
+  "schema_version": 1,
+  "status": "isolated_native_source_trace_research_only",
+  "baseline_commit": "783e4b4d002d282509d4ace37a58a2a214fc1dcd",
+  "default_binary_sha256": "d377ceef1a41bd0bfb55620f0049e8b05903db62c21bc1faed24df23ddaf28b9",
+  "combined_witness_binary_sha256": "ace5674aa56da8bbdd88e46e7d5c73da723b5df8bdcc151431ade496a4573549",
+  "auditor_sha256": "937825d8d75c919030cacf534d15bc1048bcd4d2892da0ef04383a32ea017e71",
+  "source_trace_patch_sha256": "c0cc689ec9fc697f2b30fd6203720071773e87252e419a6fa9580dfe7d75a413",
+  "m15_witness_patch_sha256": "057908bac2a0d803a04852a7b322e0db51587cfa35e3964a42ed4cf59dc22ee5",
+  "source_date_epoch": 946684800,
+  "cli_flags": [
+    "--mode",
+    "geometry",
+    "--revit-property-sets",
+    "--diagnostics",
+    "diagnostics.json",
+    "--takeoff-report",
+    "takeoff.json",
+    "--recover-quantities",
+    "--color-report",
+    "colors.json",
+    "--element-provenance",
+    "--export-decisions"
+  ],
+  "witness_env": {
+    "RVT_M16_SOURCE_TRACE": "1",
+    "RVT_M15_TRIANGLE_WITNESS": "1"
+  },
+  "public_model_count": 7,
+  "identical_baseline_instrumented_artifact_files": 28,
+  "coverage": {
+    "actual_emitter_count": 3458,
+    "ambiguous_owner_traces_held": 0,
+    "attributed_direct_triangles": 117846,
+    "attributed_sets": 225,
+    "attributed_triangles": 117952,
+    "exact_zero": 117952,
+    "expected_owner_failures_held": 0,
+    "face_sets": 3809,
+    "held_missing_or_changed_saved_body_zero": 0,
+    "held_unattributed_triangles": 0,
+    "suspect_sets": 225,
+    "triangles": 2057314,
+    "attributed_map_representative_triangles": 106,
+    "unconsumed_saved_body_trace": 51
+  },
+  "attributed_stage_counts": {
+    "constant_world_normals": 185,
+    "intrinsic_area_m2:1e-12..<1e-9": 50557,
+    "intrinsic_area_m2:1e-9..<1e-6": 1435,
+    "local_area_m2:1e-12..<1e-9": 50557,
+    "local_area_m2:1e-9..<1e-6": 1435,
+    "native_class_known": 117952,
+    "part_run_present": 0,
+    "source_owner_id_present": 14842,
+    "stage:nonzero|nonzero|nonzero": 117912,
+    "suspect_primitives": 5465,
+    "triangles": 117952,
+    "world_area_m2:1e-12..<1e-9": 50557,
+    "world_area_m2:1e-9..<1e-6": 1435,
+    "intrinsic_area_m2:1e-18..<1e-12": 65920,
+    "local_area_m2:1e-18..<1e-12": 65920,
+    "world_area_m2:1e-18..<1e-12": 65920,
+    "intrinsic_area_m2:zero": 40,
+    "local_area_m2:zero": 40,
+    "stage:zero|zero|zero": 40,
+    "world_area_m2:zero": 40
+  },
+  "triangles_by_native_source_class": {
+    "Geometry:CylSurf": 115194,
+    "Geometry:Plane": 185,
+    "Geometry:SurfRev": 2573
+  },
+  "triangles_by_ifc_type": {
+    "IFCPIPEFITTING": 1518,
+    "IFCFLOWTERMINAL": 293,
+    "IFCRAILING": 10087,
+    "IFCBUILDINGELEMENTPROXY": 309,
+    "IFCSANITARYTERMINAL": 102,
+    "IFCSLAB": 15,
+    "IFCSPACE": 78,
+    "IFCCOVERING": 744,
+    "IFCGEOGRAPHICELEMENT": 1760,
+    "IFCWALL": 1,
+    "IFCCABLECARRIERSEGMENT": 56,
+    "IFCDUCTSEGMENT": 102961,
+    "IFCFIRESUPPRESSIONTERMINAL": 28
+  },
+  "triangles_by_combined_class": {
+    "IFCPIPEFITTING|Geometry:CylSurf": 128,
+    "IFCPIPEFITTING|Geometry:Plane": 68,
+    "IFCPIPEFITTING|Geometry:SurfRev": 1322,
+    "IFCFLOWTERMINAL|Geometry:CylSurf": 46,
+    "IFCFLOWTERMINAL|Geometry:SurfRev": 247,
+    "IFCRAILING|Geometry:CylSurf": 10087,
+    "IFCBUILDINGELEMENTPROXY|Geometry:Plane": 1,
+    "IFCSANITARYTERMINAL|Geometry:CylSurf": 80,
+    "IFCSANITARYTERMINAL|Geometry:Plane": 22,
+    "IFCSLAB|Geometry:Plane": 15,
+    "IFCSPACE|Geometry:Plane": 78,
+    "IFCCOVERING|Geometry:SurfRev": 744,
+    "IFCGEOGRAPHICELEMENT|Geometry:CylSurf": 1500,
+    "IFCGEOGRAPHICELEMENT|Geometry:SurfRev": 260,
+    "IFCWALL|Geometry:Plane": 1,
+    "IFCBUILDINGELEMENTPROXY|Geometry:CylSurf": 308,
+    "IFCCABLECARRIERSEGMENT|Geometry:CylSurf": 56,
+    "IFCDUCTSEGMENT|Geometry:CylSurf": 102961,
+    "IFCFIRESUPPRESSIONTERMINAL|Geometry:CylSurf": 28
+  },
+  "models": {
+    "mechanical": {
+      "artifact_sha256": {
+        "colors.json": "1429d22f9ee1eb4f0ea769d133566e98a4c42872ecaa78f0636c112c283d2a03",
+        "diagnostics.json": "8f6a06f6d130a0520583aa73712362c4a8b32b21fe74d1f081dcdfd937623c18",
+        "model.ifc": "539df14777ffa07bb958966ca13d69c745cede24161f3a6bee196aee6333113c",
+        "takeoff.json": "fb88c17d0852b7befb91fc002ac5922b838bd05af6c4e497f7808e11f6b23401"
+      },
+      "attributed_stage_counts": {
+        "constant_world_normals": 24,
+        "intrinsic_area_m2:1e-12..<1e-9": 384,
+        "intrinsic_area_m2:1e-9..<1e-6": 182,
+        "local_area_m2:1e-12..<1e-9": 384,
+        "local_area_m2:1e-9..<1e-6": 182,
+        "native_class_known": 566,
+        "part_run_present": 0,
+        "source_owner_id_present": 566,
+        "stage:nonzero|nonzero|nonzero": 566,
+        "suspect_primitives": 24,
+        "triangles": 566,
+        "world_area_m2:1e-12..<1e-9": 384,
+        "world_area_m2:1e-9..<1e-6": 182
+      },
+      "coverage": {
+        "actual_emitter_count": 29,
+        "ambiguous_owner_traces_held": 0,
+        "attributed_direct_triangles": 566,
+        "attributed_sets": 3,
+        "attributed_triangles": 566,
+        "exact_zero": 566,
+        "expected_owner_failures_held": 0,
+        "face_sets": 29,
+        "held_missing_or_changed_saved_body_zero": 0,
+        "held_unattributed_triangles": 0,
+        "suspect_sets": 3,
+        "triangles": 5712
+      },
+      "ifc_modified": false,
+      "limits": "Intrinsic = decoded/tessellated primitive coordinates before native graphics world transform, not raw authored Revit analytic surface; owner denotes actual emitted representative only. Area bins approximate m², zero exact dyadic.",
+      "source_groups": [
+        {
+          "counts": {
+            "constant_world_normals": 0,
+            "intrinsic_area_m2:1e-12..<1e-9": 48,
+            "local_area_m2:1e-12..<1e-9": 48,
+            "native_class_known": 48,
+            "part_run_present": 0,
+            "source_owner_id_present": 48,
+            "stage:nonzero|nonzero|nonzero": 48,
+            "triangles": 48,
+            "world_area_m2:1e-12..<1e-9": 48
+          },
+          "ifc_type": "IFCPIPEFITTING",
+          "native_source_class": "Geometry:CylSurf"
+        },
+        {
+          "counts": {
+            "constant_world_normals": 24,
+            "intrinsic_area_m2:1e-12..<1e-9": 24,
+            "local_area_m2:1e-12..<1e-9": 24,
+            "native_class_known": 24,
+            "part_run_present": 0,
+            "source_owner_id_present": 24,
+            "stage:nonzero|nonzero|nonzero": 24,
+            "triangles": 24,
+            "world_area_m2:1e-12..<1e-9": 24
+          },
+          "ifc_type": "IFCPIPEFITTING",
+          "native_source_class": "Geometry:Plane"
+        },
+        {
+          "counts": {
+            "constant_world_normals": 0,
+            "intrinsic_area_m2:1e-12..<1e-9": 312,
+            "intrinsic_area_m2:1e-9..<1e-6": 182,
+            "local_area_m2:1e-12..<1e-9": 312,
+            "local_area_m2:1e-9..<1e-6": 182,
+            "native_class_known": 494,
+            "part_run_present": 0,
+            "source_owner_id_present": 494,
+            "stage:nonzero|nonzero|nonzero": 494,
+            "triangles": 494,
+            "world_area_m2:1e-12..<1e-9": 312,
+            "world_area_m2:1e-9..<1e-6": 182
+          },
+          "ifc_type": "IFCPIPEFITTING",
+          "native_source_class": "Geometry:SurfRev"
+        }
+      ],
+      "status": "research_only",
+      "trace_failures": {},
+      "public_source_rvt_filename": "RE1-Mechanical.rvt",
+      "public_source_rvt_sha256": "d559720177aa0ec435133f804e7c45d60da2deb9d5585bb3d55f4830139c014b"
+    },
+    "plumbing": {
+      "artifact_sha256": {
+        "colors.json": "cdb6e0e3b115ec73b66b0bb1e7f28a4c90d2a546dfe0b0d24689ef1a635577b3",
+        "diagnostics.json": "6d21862ee466172bfa6a4c283a26d4968d2484e42b94df8df8dbe8f469a1643a",
+        "model.ifc": "7961df0578507a5113a6da34b77fc1ceb5f4c7cd2ce71da0af0fd20b0738a8d9",
+        "takeoff.json": "cf9d0f3a796f334bb04075a5b1cbccd9cb71a9ea74c8d297b9add24a47051b11"
+      },
+      "attributed_stage_counts": {
+        "constant_world_normals": 44,
+        "intrinsic_area_m2:1e-12..<1e-9": 802,
+        "intrinsic_area_m2:1e-9..<1e-6": 150,
+        "local_area_m2:1e-12..<1e-9": 802,
+        "local_area_m2:1e-9..<1e-6": 150,
+        "native_class_known": 952,
+        "part_run_present": 0,
+        "source_owner_id_present": 952,
+        "stage:nonzero|nonzero|nonzero": 952,
+        "suspect_primitives": 30,
+        "triangles": 952,
+        "world_area_m2:1e-12..<1e-9": 802,
+        "world_area_m2:1e-9..<1e-6": 150
+      },
+      "coverage": {
+        "actual_emitter_count": 46,
+        "ambiguous_owner_traces_held": 0,
+        "attributed_direct_triangles": 952,
+        "attributed_sets": 4,
+        "attributed_triangles": 952,
+        "exact_zero": 952,
+        "expected_owner_failures_held": 0,
+        "face_sets": 46,
+        "held_missing_or_changed_saved_body_zero": 0,
+        "held_unattributed_triangles": 0,
+        "suspect_sets": 4,
+        "triangles": 25483
+      },
+      "ifc_modified": false,
+      "limits": "Intrinsic = decoded/tessellated primitive coordinates before native graphics world transform, not raw authored Revit analytic surface; owner denotes actual emitted representative only. Area bins approximate m², zero exact dyadic.",
+      "source_groups": [
+        {
+          "counts": {
+            "constant_world_normals": 0,
+            "intrinsic_area_m2:1e-12..<1e-9": 80,
+            "local_area_m2:1e-12..<1e-9": 80,
+            "native_class_known": 80,
+            "part_run_present": 0,
+            "source_owner_id_present": 80,
+            "stage:nonzero|nonzero|nonzero": 80,
+            "triangles": 80,
+            "world_area_m2:1e-12..<1e-9": 80
+          },
+          "ifc_type": "IFCPIPEFITTING",
+          "native_source_class": "Geometry:CylSurf"
+        },
+        {
+          "counts": {
+            "constant_world_normals": 44,
+            "intrinsic_area_m2:1e-12..<1e-9": 38,
+            "intrinsic_area_m2:1e-9..<1e-6": 6,
+            "local_area_m2:1e-12..<1e-9": 38,
+            "local_area_m2:1e-9..<1e-6": 6,
+            "native_class_known": 44,
+            "part_run_present": 0,
+            "source_owner_id_present": 44,
+            "stage:nonzero|nonzero|nonzero": 44,
+            "triangles": 44,
+            "world_area_m2:1e-12..<1e-9": 38,
+            "world_area_m2:1e-9..<1e-6": 6
+          },
+          "ifc_type": "IFCPIPEFITTING",
+          "native_source_class": "Geometry:Plane"
+        },
+        {
+          "counts": {
+            "constant_world_normals": 0,
+            "intrinsic_area_m2:1e-12..<1e-9": 684,
+            "intrinsic_area_m2:1e-9..<1e-6": 144,
+            "local_area_m2:1e-12..<1e-9": 684,
+            "local_area_m2:1e-9..<1e-6": 144,
+            "native_class_known": 828,
+            "part_run_present": 0,
+            "source_owner_id_present": 828,
+            "stage:nonzero|nonzero|nonzero": 828,
+            "triangles": 828,
+            "world_area_m2:1e-12..<1e-9": 684,
+            "world_area_m2:1e-9..<1e-6": 144
+          },
+          "ifc_type": "IFCPIPEFITTING",
+          "native_source_class": "Geometry:SurfRev"
+        }
+      ],
+      "status": "research_only",
+      "trace_failures": {},
+      "public_source_rvt_filename": "RE1-Plumbing.rvt",
+      "public_source_rvt_sha256": "03689df2aa426031a216e65051b9f19d3265d6fe96884dd47373b17435f9e54c"
+    },
+    "architecture": {
+      "artifact_sha256": {
+        "colors.json": "846fe68d91bbbb8b2a385b59ab3d02e9abeae9941b4d119f677aec8e2bd39cbc",
+        "diagnostics.json": "f718f0142b1b78e6dcb9482d8e7776c9b2d1809ea9fe60ec39b380cc7ee5ee77",
+        "model.ifc": "b522c618dbb77dad94890aa206736a8587fd624a91b1ade82801aeaa85afcf00",
+        "takeoff.json": "b957942ec226aac61b98e60229a176e933665baf804be0696f29bad4f3743908"
+      },
+      "attributed_stage_counts": {
+        "constant_world_normals": 0,
+        "intrinsic_area_m2:1e-12..<1e-9": 79,
+        "intrinsic_area_m2:1e-18..<1e-12": 22,
+        "intrinsic_area_m2:1e-9..<1e-6": 208,
+        "local_area_m2:1e-12..<1e-9": 79,
+        "local_area_m2:1e-18..<1e-12": 22,
+        "local_area_m2:1e-9..<1e-6": 208,
+        "native_class_known": 309,
+        "part_run_present": 0,
+        "source_owner_id_present": 309,
+        "stage:nonzero|nonzero|nonzero": 309,
+        "suspect_primitives": 10,
+        "triangles": 309,
+        "world_area_m2:1e-12..<1e-9": 79,
+        "world_area_m2:1e-18..<1e-12": 22,
+        "world_area_m2:1e-9..<1e-6": 208
+      },
+      "coverage": {
+        "actual_emitter_count": 49,
+        "ambiguous_owner_traces_held": 0,
+        "attributed_direct_triangles": 309,
+        "attributed_sets": 3,
+        "attributed_triangles": 309,
+        "exact_zero": 309,
+        "expected_owner_failures_held": 0,
+        "face_sets": 49,
+        "held_missing_or_changed_saved_body_zero": 0,
+        "held_unattributed_triangles": 0,
+        "suspect_sets": 3,
+        "triangles": 23428
+      },
+      "ifc_modified": false,
+      "limits": "Intrinsic = decoded/tessellated primitive coordinates before native graphics world transform, not raw authored Revit analytic surface; owner denotes actual emitted representative only. Area bins approximate m², zero exact dyadic.",
+      "source_groups": [
+        {
+          "counts": {
+            "constant_world_normals": 0,
+            "intrinsic_area_m2:1e-12..<1e-9": 16,
+            "intrinsic_area_m2:1e-18..<1e-12": 14,
+            "local_area_m2:1e-12..<1e-9": 16,
+            "local_area_m2:1e-18..<1e-12": 14,
+            "native_class_known": 30,
+            "part_run_present": 0,
+            "source_owner_id_present": 30,
+            "stage:nonzero|nonzero|nonzero": 30,
+            "triangles": 30,
+            "world_area_m2:1e-12..<1e-9": 16,
+            "world_area_m2:1e-18..<1e-12": 14
+          },
+          "ifc_type": "IFCFLOWTERMINAL",
+          "native_source_class": "Geometry:CylSurf"
+        },
+        {
+          "counts": {
+            "constant_world_normals": 0,
+            "intrinsic_area_m2:1e-12..<1e-9": 39,
+            "intrinsic_area_m2:1e-9..<1e-6": 208,
+            "local_area_m2:1e-12..<1e-9": 39,
+            "local_area_m2:1e-9..<1e-6": 208,
+            "native_class_known": 247,
+            "part_run_present": 0,
+            "source_owner_id_present": 247,
+            "stage:nonzero|nonzero|nonzero": 247,
+            "triangles": 247,
+            "world_area_m2:1e-12..<1e-9": 39,
+            "world_area_m2:1e-9..<1e-6": 208
+          },
+          "ifc_type": "IFCFLOWTERMINAL",
+          "native_source_class": "Geometry:SurfRev"
+        },
+        {
+          "counts": {
+            "constant_world_normals": 0,
+            "intrinsic_area_m2:1e-12..<1e-9": 24,
+            "intrinsic_area_m2:1e-18..<1e-12": 8,
+            "local_area_m2:1e-12..<1e-9": 24,
+            "local_area_m2:1e-18..<1e-12": 8,
+            "native_class_known": 32,
+            "part_run_present": 0,
+            "source_owner_id_present": 32,
+            "stage:nonzero|nonzero|nonzero": 32,
+            "triangles": 32,
+            "world_area_m2:1e-12..<1e-9": 24,
+            "world_area_m2:1e-18..<1e-12": 8
+          },
+          "ifc_type": "IFCRAILING",
+          "native_source_class": "Geometry:CylSurf"
+        }
+      ],
+      "status": "research_only",
+      "trace_failures": {},
+      "public_source_rvt_filename": "RE1-Architecture.rvt",
+      "public_source_rvt_sha256": "4a78bdd68e7f4dd7806060db07c222da9a810e20b3f303c17a443294b91c8ce4"
+    },
+    "electrical": {
+      "artifact_sha256": {
+        "colors.json": "490ddaaba45ba784b673ca170f2b7081fa2258ff59816838f980b30b505764df",
+        "diagnostics.json": "3679d75c8227db079d14cdb55a708f5e46ee632eba5e60f5a2c9a443cfa8ad7e",
+        "model.ifc": "e863861e1ed77159f56c31f3282d35bff3499bf5ac56132f2171c832dff25d50",
+        "takeoff.json": "819f483a71fbfab10658a54e9fe47d59e11f27522b13eaf52c291a5e9f6319cd"
+      },
+      "attributed_stage_counts": {},
+      "coverage": {
+        "actual_emitter_count": 20,
+        "ambiguous_owner_traces_held": 0,
+        "attributed_triangles": 0,
+        "exact_zero": 0,
+        "expected_owner_failures_held": 0,
+        "face_sets": 20,
+        "held_missing_or_changed_saved_body_zero": 0,
+        "held_unattributed_triangles": 0,
+        "triangles": 736
+      },
+      "ifc_modified": false,
+      "limits": "Intrinsic = decoded/tessellated primitive coordinates before native graphics world transform, not raw authored Revit analytic surface; owner denotes actual emitted representative only. Area bins approximate m², zero exact dyadic.",
+      "source_groups": [],
+      "status": "research_only",
+      "trace_failures": {},
+      "public_source_rvt_filename": "RE1-Electrical.rvt",
+      "public_source_rvt_sha256": "9875e765c9f47893808c47b845a8379b8777b92510e3e0284f763cb457c9630b"
+    },
+    "office": {
+      "artifact_sha256": {
+        "colors.json": "271546429cabc916973070c0a6760fb98320dd64417223d688803f0832f88f61",
+        "diagnostics.json": "8f81c8ec94d7b5792817d06db05d9113b097ca3cd45f2b216e542bf0d38b24fc",
+        "model.ifc": "f9fcd8e7163ab2932af06fb9aa1626550ed6a0dd49a0829fc0e92ac144e73499",
+        "takeoff.json": "56ae6c03f1e1a17caec71244d0bc1717e4b7b7348b6102fe8500e3639a6a2e18"
+      },
+      "attributed_stage_counts": {
+        "constant_world_normals": 38,
+        "intrinsic_area_m2:1e-12..<1e-9": 3,
+        "intrinsic_area_m2:1e-18..<1e-12": 9298,
+        "intrinsic_area_m2:1e-9..<1e-6": 22,
+        "intrinsic_area_m2:zero": 40,
+        "local_area_m2:1e-12..<1e-9": 3,
+        "local_area_m2:1e-18..<1e-12": 9298,
+        "local_area_m2:1e-9..<1e-6": 22,
+        "local_area_m2:zero": 40,
+        "native_class_known": 9363,
+        "part_run_present": 0,
+        "source_owner_id_present": 9339,
+        "stage:nonzero|nonzero|nonzero": 9323,
+        "stage:zero|zero|zero": 40,
+        "suspect_primitives": 444,
+        "triangles": 9363,
+        "world_area_m2:1e-12..<1e-9": 3,
+        "world_area_m2:1e-18..<1e-12": 9298,
+        "world_area_m2:1e-9..<1e-6": 22,
+        "world_area_m2:zero": 40
+      },
+      "coverage": {
+        "actual_emitter_count": 1358,
+        "ambiguous_owner_traces_held": 0,
+        "attributed_direct_triangles": 9287,
+        "attributed_map_representative_triangles": 76,
+        "attributed_sets": 49,
+        "attributed_triangles": 9363,
+        "exact_zero": 9363,
+        "expected_owner_failures_held": 0,
+        "face_sets": 1634,
+        "held_missing_or_changed_saved_body_zero": 0,
+        "held_unattributed_triangles": 0,
+        "suspect_sets": 49,
+        "triangles": 498217,
+        "unconsumed_saved_body_trace": 44
+      },
+      "ifc_modified": false,
+      "limits": "Intrinsic = decoded/tessellated primitive coordinates before native graphics world transform, not raw authored Revit analytic surface; owner denotes actual emitted representative only. Area bins approximate m², zero exact dyadic.",
+      "source_groups": [
+        {
+          "counts": {
+            "constant_world_normals": 1,
+            "intrinsic_area_m2:1e-18..<1e-12": 1,
+            "local_area_m2:1e-18..<1e-12": 1,
+            "native_class_known": 1,
+            "part_run_present": 0,
+            "source_owner_id_present": 0,
+            "stage:nonzero|nonzero|nonzero": 1,
+            "triangles": 1,
+            "world_area_m2:1e-18..<1e-12": 1
+          },
+          "ifc_type": "IFCBUILDINGELEMENTPROXY",
+          "native_source_class": "Geometry:Plane"
+        },
+        {
+          "counts": {
+            "constant_world_normals": 0,
+            "intrinsic_area_m2:1e-18..<1e-12": 16,
+            "local_area_m2:1e-18..<1e-12": 16,
+            "native_class_known": 16,
+            "part_run_present": 0,
+            "source_owner_id_present": 16,
+            "stage:nonzero|nonzero|nonzero": 16,
+            "triangles": 16,
+            "world_area_m2:1e-18..<1e-12": 16
+          },
+          "ifc_type": "IFCFLOWTERMINAL",
+          "native_source_class": "Geometry:CylSurf"
+        },
+        {
+          "counts": {
+            "constant_world_normals": 0,
+            "intrinsic_area_m2:1e-18..<1e-12": 9189,
+            "intrinsic_area_m2:zero": 40,
+            "local_area_m2:1e-18..<1e-12": 9189,
+            "local_area_m2:zero": 40,
+            "native_class_known": 9229,
+            "part_run_present": 0,
+            "source_owner_id_present": 9229,
+            "stage:nonzero|nonzero|nonzero": 9189,
+            "stage:zero|zero|zero": 40,
+            "triangles": 9229,
+            "world_area_m2:1e-18..<1e-12": 9189,
+            "world_area_m2:zero": 40
+          },
+          "ifc_type": "IFCRAILING",
+          "native_source_class": "Geometry:CylSurf"
+        },
+        {
+          "counts": {
+            "constant_world_normals": 0,
+            "intrinsic_area_m2:1e-18..<1e-12": 80,
+            "local_area_m2:1e-18..<1e-12": 80,
+            "native_class_known": 80,
+            "part_run_present": 0,
+            "source_owner_id_present": 80,
+            "stage:nonzero|nonzero|nonzero": 80,
+            "triangles": 80,
+            "world_area_m2:1e-18..<1e-12": 80
+          },
+          "ifc_type": "IFCSANITARYTERMINAL",
+          "native_source_class": "Geometry:CylSurf"
+        },
+        {
+          "counts": {
+            "constant_world_normals": 14,
+            "intrinsic_area_m2:1e-9..<1e-6": 14,
+            "local_area_m2:1e-9..<1e-6": 14,
+            "native_class_known": 14,
+            "part_run_present": 0,
+            "source_owner_id_present": 14,
+            "stage:nonzero|nonzero|nonzero": 14,
+            "triangles": 14,
+            "world_area_m2:1e-9..<1e-6": 14
+          },
+          "ifc_type": "IFCSANITARYTERMINAL",
+          "native_source_class": "Geometry:Plane"
+        },
+        {
+          "counts": {
+            "constant_world_normals": 1,
+            "intrinsic_area_m2:1e-18..<1e-12": 1,
+            "local_area_m2:1e-18..<1e-12": 1,
+            "native_class_known": 1,
+            "part_run_present": 0,
+            "source_owner_id_present": 0,
+            "stage:nonzero|nonzero|nonzero": 1,
+            "triangles": 1,
+            "world_area_m2:1e-18..<1e-12": 1
+          },
+          "ifc_type": "IFCSLAB",
+          "native_source_class": "Geometry:Plane"
+        },
+        {
+          "counts": {
+            "constant_world_normals": 22,
+            "intrinsic_area_m2:1e-12..<1e-9": 3,
+            "intrinsic_area_m2:1e-18..<1e-12": 11,
+            "intrinsic_area_m2:1e-9..<1e-6": 8,
+            "local_area_m2:1e-12..<1e-9": 3,
+            "local_area_m2:1e-18..<1e-12": 11,
+            "local_area_m2:1e-9..<1e-6": 8,
+            "native_class_known": 22,
+            "part_run_present": 0,
+            "source_owner_id_present": 0,
+            "stage:nonzero|nonzero|nonzero": 22,
+            "triangles": 22,
+            "world_area_m2:1e-12..<1e-9": 3,
+            "world_area_m2:1e-18..<1e-12": 11,
+            "world_area_m2:1e-9..<1e-6": 8
+          },
+          "ifc_type": "IFCSPACE",
+          "native_source_class": "Geometry:Plane"
+        }
+      ],
+      "status": "research_only",
+      "trace_failures": {},
+      "public_source_rvt_filename": "ARK_NordicLCA_Office_Concrete_As-Built.rvt",
+      "public_source_rvt_sha256": "747120005b4b35c7cb66ec61158aab50ded95e052e172cb387b86cd15b31d906"
+    },
+    "housing": {
+      "artifact_sha256": {
+        "colors.json": "a64c02a67698c5a8d044c4b2b0d6164f58eae6c4a8590831c21e2c1950850211",
+        "diagnostics.json": "9cc3b90f4b4e1daa7e7ef880e7ad249b5be1bd1800dbecfb2f3894c85a8f4f63",
+        "model.ifc": "886c5ba5dcf4c9c3452e5d23e1e096fbf9fe8518e0596c373f9eee8fb1f262d7",
+        "takeoff.json": "76596f8ed56e7fe659a9a12378500f99107a1d2cc6713f470ac44f4b528f315b"
+      },
+      "attributed_stage_counts": {
+        "constant_world_normals": 21,
+        "intrinsic_area_m2:1e-12..<1e-9": 850,
+        "intrinsic_area_m2:1e-18..<1e-12": 1058,
+        "intrinsic_area_m2:1e-9..<1e-6": 695,
+        "local_area_m2:1e-12..<1e-9": 850,
+        "local_area_m2:1e-18..<1e-12": 1058,
+        "local_area_m2:1e-9..<1e-6": 695,
+        "native_class_known": 2603,
+        "part_run_present": 0,
+        "source_owner_id_present": 2592,
+        "stage:nonzero|nonzero|nonzero": 2603,
+        "suspect_primitives": 204,
+        "triangles": 2603,
+        "world_area_m2:1e-12..<1e-9": 850,
+        "world_area_m2:1e-18..<1e-12": 1058,
+        "world_area_m2:1e-9..<1e-6": 695
+      },
+      "coverage": {
+        "actual_emitter_count": 259,
+        "ambiguous_owner_traces_held": 0,
+        "attributed_direct_triangles": 2601,
+        "attributed_map_representative_triangles": 2,
+        "attributed_sets": 28,
+        "attributed_triangles": 2603,
+        "exact_zero": 2603,
+        "expected_owner_failures_held": 0,
+        "face_sets": 334,
+        "held_missing_or_changed_saved_body_zero": 0,
+        "held_unattributed_triangles": 0,
+        "suspect_sets": 28,
+        "triangles": 358242,
+        "unconsumed_saved_body_trace": 2
+      },
+      "ifc_modified": false,
+      "limits": "Intrinsic = decoded/tessellated primitive coordinates before native graphics world transform, not raw authored Revit analytic surface; owner denotes actual emitted representative only. Area bins approximate m², zero exact dyadic.",
+      "source_groups": [
+        {
+          "counts": {
+            "constant_world_normals": 0,
+            "intrinsic_area_m2:1e-12..<1e-9": 367,
+            "intrinsic_area_m2:1e-9..<1e-6": 377,
+            "local_area_m2:1e-12..<1e-9": 367,
+            "local_area_m2:1e-9..<1e-6": 377,
+            "native_class_known": 744,
+            "part_run_present": 0,
+            "source_owner_id_present": 744,
+            "stage:nonzero|nonzero|nonzero": 744,
+            "triangles": 744,
+            "world_area_m2:1e-12..<1e-9": 367,
+            "world_area_m2:1e-9..<1e-6": 377
+          },
+          "ifc_type": "IFCCOVERING",
+          "native_source_class": "Geometry:SurfRev"
+        },
+        {
+          "counts": {
+            "constant_world_normals": 0,
+            "intrinsic_area_m2:1e-12..<1e-9": 320,
+            "intrinsic_area_m2:1e-18..<1e-12": 880,
+            "intrinsic_area_m2:1e-9..<1e-6": 300,
+            "local_area_m2:1e-12..<1e-9": 320,
+            "local_area_m2:1e-18..<1e-12": 880,
+            "local_area_m2:1e-9..<1e-6": 300,
+            "native_class_known": 1500,
+            "part_run_present": 0,
+            "source_owner_id_present": 1500,
+            "stage:nonzero|nonzero|nonzero": 1500,
+            "triangles": 1500,
+            "world_area_m2:1e-12..<1e-9": 320,
+            "world_area_m2:1e-18..<1e-12": 880,
+            "world_area_m2:1e-9..<1e-6": 300
+          },
+          "ifc_type": "IFCGEOGRAPHICELEMENT",
+          "native_source_class": "Geometry:CylSurf"
+        },
+        {
+          "counts": {
+            "constant_world_normals": 0,
+            "intrinsic_area_m2:1e-12..<1e-9": 160,
+            "intrinsic_area_m2:1e-18..<1e-12": 100,
+            "local_area_m2:1e-12..<1e-9": 160,
+            "local_area_m2:1e-18..<1e-12": 100,
+            "native_class_known": 260,
+            "part_run_present": 0,
+            "source_owner_id_present": 260,
+            "stage:nonzero|nonzero|nonzero": 260,
+            "triangles": 260,
+            "world_area_m2:1e-12..<1e-9": 160,
+            "world_area_m2:1e-18..<1e-12": 100
+          },
+          "ifc_type": "IFCGEOGRAPHICELEMENT",
+          "native_source_class": "Geometry:SurfRev"
+        },
+        {
+          "counts": {
+            "constant_world_normals": 0,
+            "intrinsic_area_m2:1e-18..<1e-12": 78,
+            "local_area_m2:1e-18..<1e-12": 78,
+            "native_class_known": 78,
+            "part_run_present": 0,
+            "source_owner_id_present": 78,
+            "stage:nonzero|nonzero|nonzero": 78,
+            "triangles": 78,
+            "world_area_m2:1e-18..<1e-12": 78
+          },
+          "ifc_type": "IFCRAILING",
+          "native_source_class": "Geometry:CylSurf"
+        },
+        {
+          "counts": {
+            "constant_world_normals": 8,
+            "intrinsic_area_m2:1e-9..<1e-6": 8,
+            "local_area_m2:1e-9..<1e-6": 8,
+            "native_class_known": 8,
+            "part_run_present": 0,
+            "source_owner_id_present": 8,
+            "stage:nonzero|nonzero|nonzero": 8,
+            "triangles": 8,
+            "world_area_m2:1e-9..<1e-6": 8
+          },
+          "ifc_type": "IFCSANITARYTERMINAL",
+          "native_source_class": "Geometry:Plane"
+        },
+        {
+          "counts": {
+            "constant_world_normals": 12,
+            "intrinsic_area_m2:1e-12..<1e-9": 2,
+            "intrinsic_area_m2:1e-9..<1e-6": 10,
+            "local_area_m2:1e-12..<1e-9": 2,
+            "local_area_m2:1e-9..<1e-6": 10,
+            "native_class_known": 12,
+            "part_run_present": 0,
+            "source_owner_id_present": 2,
+            "stage:nonzero|nonzero|nonzero": 12,
+            "triangles": 12,
+            "world_area_m2:1e-12..<1e-9": 2,
+            "world_area_m2:1e-9..<1e-6": 10
+          },
+          "ifc_type": "IFCSPACE",
+          "native_source_class": "Geometry:Plane"
+        },
+        {
+          "counts": {
+            "constant_world_normals": 1,
+            "intrinsic_area_m2:1e-12..<1e-9": 1,
+            "local_area_m2:1e-12..<1e-9": 1,
+            "native_class_known": 1,
+            "part_run_present": 0,
+            "source_owner_id_present": 0,
+            "stage:nonzero|nonzero|nonzero": 1,
+            "triangles": 1,
+            "world_area_m2:1e-12..<1e-9": 1
+          },
+          "ifc_type": "IFCWALL",
+          "native_source_class": "Geometry:Plane"
+        }
+      ],
+      "status": "research_only",
+      "trace_failures": {},
+      "public_source_rvt_filename": "ARK_NordicLCA_Housing_Concrete_As-Built.rvt",
+      "public_source_rvt_sha256": "b0664857d29f1f1dd854b3170937f0f90b68d97c6c18b18d0ddcdc087d46421c"
+    },
+    "autodesk": {
+      "artifact_sha256": {
+        "colors.json": "8c16b2e35ac18f9161cb42648d40945a68f6666ad648efaa895a4be1e9d21f35",
+        "diagnostics.json": "c63462e96e3f2b0018d4c645cc4ec4b59a9e0532195484fa1dc98ba137676919",
+        "model.ifc": "c04015106fea368a2f434d4ee6c7b6af0f16dd4183e182dd369af3e2586eaeac",
+        "takeoff.json": "66a19d2d6727106d8a6c93f28958aedbd30b0bd00590886bff95065e97aca2a2"
+      },
+      "attributed_stage_counts": {
+        "constant_world_normals": 58,
+        "intrinsic_area_m2:1e-12..<1e-9": 48439,
+        "intrinsic_area_m2:1e-18..<1e-12": 55542,
+        "intrinsic_area_m2:1e-9..<1e-6": 178,
+        "local_area_m2:1e-12..<1e-9": 48439,
+        "local_area_m2:1e-18..<1e-12": 55542,
+        "local_area_m2:1e-9..<1e-6": 178,
+        "native_class_known": 104159,
+        "part_run_present": 0,
+        "source_owner_id_present": 1084,
+        "stage:nonzero|nonzero|nonzero": 104159,
+        "suspect_primitives": 4753,
+        "triangles": 104159,
+        "world_area_m2:1e-12..<1e-9": 48439,
+        "world_area_m2:1e-18..<1e-12": 55542,
+        "world_area_m2:1e-9..<1e-6": 178
+      },
+      "coverage": {
+        "actual_emitter_count": 1697,
+        "ambiguous_owner_traces_held": 0,
+        "attributed_direct_triangles": 104131,
+        "attributed_map_representative_triangles": 28,
+        "attributed_sets": 138,
+        "attributed_triangles": 104159,
+        "exact_zero": 104159,
+        "expected_owner_failures_held": 0,
+        "face_sets": 1697,
+        "held_missing_or_changed_saved_body_zero": 0,
+        "held_unattributed_triangles": 0,
+        "suspect_sets": 138,
+        "triangles": 1145496,
+        "unconsumed_saved_body_trace": 5
+      },
+      "ifc_modified": false,
+      "limits": "Intrinsic = decoded/tessellated primitive coordinates before native graphics world transform, not raw authored Revit analytic surface; owner denotes actual emitted representative only. Area bins approximate m², zero exact dyadic.",
+      "source_groups": [
+        {
+          "counts": {
+            "constant_world_normals": 0,
+            "intrinsic_area_m2:1e-18..<1e-12": 308,
+            "local_area_m2:1e-18..<1e-12": 308,
+            "native_class_known": 308,
+            "part_run_present": 0,
+            "source_owner_id_present": 308,
+            "stage:nonzero|nonzero|nonzero": 308,
+            "triangles": 308,
+            "world_area_m2:1e-18..<1e-12": 308
+          },
+          "ifc_type": "IFCBUILDINGELEMENTPROXY",
+          "native_source_class": "Geometry:CylSurf"
+        },
+        {
+          "counts": {
+            "constant_world_normals": 0,
+            "intrinsic_area_m2:1e-18..<1e-12": 56,
+            "local_area_m2:1e-18..<1e-12": 56,
+            "native_class_known": 56,
+            "part_run_present": 0,
+            "source_owner_id_present": 0,
+            "stage:nonzero|nonzero|nonzero": 56,
+            "triangles": 56,
+            "world_area_m2:1e-18..<1e-12": 56
+          },
+          "ifc_type": "IFCCABLECARRIERSEGMENT",
+          "native_source_class": "Geometry:CylSurf"
+        },
+        {
+          "counts": {
+            "constant_world_normals": 0,
+            "intrinsic_area_m2:1e-12..<1e-9": 47816,
+            "intrinsic_area_m2:1e-18..<1e-12": 55033,
+            "intrinsic_area_m2:1e-9..<1e-6": 112,
+            "local_area_m2:1e-12..<1e-9": 47816,
+            "local_area_m2:1e-18..<1e-12": 55033,
+            "local_area_m2:1e-9..<1e-6": 112,
+            "native_class_known": 102961,
+            "part_run_present": 0,
+            "source_owner_id_present": 0,
+            "stage:nonzero|nonzero|nonzero": 102961,
+            "triangles": 102961,
+            "world_area_m2:1e-12..<1e-9": 47816,
+            "world_area_m2:1e-18..<1e-12": 55033,
+            "world_area_m2:1e-9..<1e-6": 112
+          },
+          "ifc_type": "IFCDUCTSEGMENT",
+          "native_source_class": "Geometry:CylSurf"
+        },
+        {
+          "counts": {
+            "constant_world_normals": 0,
+            "intrinsic_area_m2:1e-18..<1e-12": 28,
+            "local_area_m2:1e-18..<1e-12": 28,
+            "native_class_known": 28,
+            "part_run_present": 0,
+            "source_owner_id_present": 28,
+            "stage:nonzero|nonzero|nonzero": 28,
+            "triangles": 28,
+            "world_area_m2:1e-18..<1e-12": 28
+          },
+          "ifc_type": "IFCFIRESUPPRESSIONTERMINAL",
+          "native_source_class": "Geometry:CylSurf"
+        },
+        {
+          "counts": {
+            "constant_world_normals": 0,
+            "intrinsic_area_m2:1e-12..<1e-9": 584,
+            "intrinsic_area_m2:1e-18..<1e-12": 100,
+            "intrinsic_area_m2:1e-9..<1e-6": 64,
+            "local_area_m2:1e-12..<1e-9": 584,
+            "local_area_m2:1e-18..<1e-12": 100,
+            "local_area_m2:1e-9..<1e-6": 64,
+            "native_class_known": 748,
+            "part_run_present": 0,
+            "source_owner_id_present": 748,
+            "stage:nonzero|nonzero|nonzero": 748,
+            "triangles": 748,
+            "world_area_m2:1e-12..<1e-9": 584,
+            "world_area_m2:1e-18..<1e-12": 100,
+            "world_area_m2:1e-9..<1e-6": 64
+          },
+          "ifc_type": "IFCRAILING",
+          "native_source_class": "Geometry:CylSurf"
+        },
+        {
+          "counts": {
+            "constant_world_normals": 14,
+            "intrinsic_area_m2:1e-12..<1e-9": 2,
+            "intrinsic_area_m2:1e-18..<1e-12": 12,
+            "local_area_m2:1e-12..<1e-9": 2,
+            "local_area_m2:1e-18..<1e-12": 12,
+            "native_class_known": 14,
+            "part_run_present": 0,
+            "source_owner_id_present": 0,
+            "stage:nonzero|nonzero|nonzero": 14,
+            "triangles": 14,
+            "world_area_m2:1e-12..<1e-9": 2,
+            "world_area_m2:1e-18..<1e-12": 12
+          },
+          "ifc_type": "IFCSLAB",
+          "native_source_class": "Geometry:Plane"
+        },
+        {
+          "counts": {
+            "constant_world_normals": 44,
+            "intrinsic_area_m2:1e-12..<1e-9": 37,
+            "intrinsic_area_m2:1e-18..<1e-12": 5,
+            "intrinsic_area_m2:1e-9..<1e-6": 2,
+            "local_area_m2:1e-12..<1e-9": 37,
+            "local_area_m2:1e-18..<1e-12": 5,
+            "local_area_m2:1e-9..<1e-6": 2,
+            "native_class_known": 44,
+            "part_run_present": 0,
+            "source_owner_id_present": 0,
+            "stage:nonzero|nonzero|nonzero": 44,
+            "triangles": 44,
+            "world_area_m2:1e-12..<1e-9": 37,
+            "world_area_m2:1e-18..<1e-12": 5,
+            "world_area_m2:1e-9..<1e-6": 2
+          },
+          "ifc_type": "IFCSPACE",
+          "native_source_class": "Geometry:Plane"
+        }
+      ],
+      "status": "research_only",
+      "trace_failures": {},
+      "public_source_rvt_filename": "rmebasicsampleproject-2023.rvt",
+      "public_source_rvt_sha256": "5b2331579140cc621d23b5642d24b2b7bbb6727e26610156962909d725e44e6a"
+    }
+  },
+  "ifc_modified": false,
+  "default_converter_changed": false,
+  "limitations": [
+    "Native primitive intrinsic positions are decoded or tessellated coordinates, not an Autodesk-authored analytic geometry oracle.",
+    "Area magnitude bins are approximate square metres; exact zero test uses integer dyadic arithmetic.",
+    "Only actual emitted representative meshes are linked, not mapped consumers or nonemitted saved meshes.",
+    "No source per-part material runs were present in traced suspect primitives, and no normal/material fidelity claim is made.",
+    "Source IDs and coordinate logs remain local; aggregate has public model file names, hashes and counts only."
+  ]
+}

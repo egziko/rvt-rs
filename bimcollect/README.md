@@ -156,3 +156,17 @@ Read-only utilities (no default converter change or IFC edits):
 - [Bounded oversized native closure reuse experiment](M15-CLOSURE-REUSE.md).
 
 The seven-source aggregate is in [M15 results](benchmark-results/M15-RESULTS.md).
+
+## M16: source primitive origins and local topology research
+
+- [Native source trace](M16-NATIVE-SOURCE.md) links actual emitted IFC
+  representative meshes to the decoded primitive origins and source stages.
+- [Sliver area audit](M16-SLIVER-AREA.md) measures the lost prewriter
+  facet areas, not standard IFC quantities.
+- [Local precision and provenance](M16-LOCAL-PRECISION.md) and
+  [diagonal-source cross-join](M16-DIAGONAL-SOURCE.md) retain conservative
+  source/ownership gates.
+- [Native generator witnesses](M16-LOCAL-GENERATOR-WITNESSES.md) target
+  explicit source-supported cylinder grid cases.
+
+See [M16 results](benchmark-results/M16-RESULTS.md).

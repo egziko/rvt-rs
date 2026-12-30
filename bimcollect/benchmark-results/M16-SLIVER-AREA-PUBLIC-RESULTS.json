@@ -1,0 +1,2982 @@
+{
+  "all_28_artifacts_match_m15": true,
+  "all_face_sets": 3809,
+  "all_triangles": 2057314,
+  "audit_sha256": "af7e4b8ca3238e89e4044b2514708d5dd4e090e5e2a304b90984e7ddea232789",
+  "baseline_commit": "783e4b4d002d282509d4ace37a58a2a214fc1dcd",
+  "by_body_source": {
+    "multiple_product_owners": {
+      "bounds": {
+        "lost_binary_metric_facet_area_l1_upper_m2": {
+          "approximate": 2.9134621371653296e-07,
+          "exact_fraction": "6653171380888626453958279645938041539383/22835963083295358096932575511191922182123945984"
+        },
+        "lost_source_facet_area_l1_upper_m2": {
+          "approximate": 2.913462137284852e-07,
+          "exact_fraction": "7213382865373755344181718923/24758800785707605497982484480000000"
+        },
+        "sum_abs_lost_binary_metric_local_tetra_terms_m3": {
+          "approximate": 7.87561604932437e-09,
+          "exact_fraction": "9952790093472217997586053363664534657251071598067488468123/1263747500022686240375016332204045187826741144806589335051731730432"
+        },
+        "sum_abs_lost_source_local_tetra_terms_m3": {
+          "approximate": 7.875616049642866e-09,
+          "exact_fraction": "6860629172052493861045677668611263719508609/871122859317602466466238995025326621327360000000000"
+        }
+      },
+      "counts": {
+        "dyadic_position_edge_occurrences": 318,
+        "dyadic_position_faces_all_surviving_support": 0,
+        "dyadic_position_faces_any_opposite_winding_support": 74,
+        "dyadic_position_faces_any_surviving_support": 74,
+        "dyadic_position_opposite_winding_supported_edge_occurrences": 88,
+        "dyadic_position_survivor_supported_edge_occurrences": 88,
+        "exact_step_zero": 106,
+        "faces": 88532,
+        "index_edge_occurrences": 318,
+        "index_faces_all_surviving_support": 0,
+        "index_faces_any_opposite_winding_support": 70,
+        "index_faces_any_surviving_support": 70,
+        "index_opposite_winding_supported_edge_occurrences": 84,
+        "index_survivor_supported_edge_occurrences": 84,
+        "metric_normal_acute": 106,
+        "serialization_collapse": 106,
+        "step_coordinate_collapse": 106,
+        "step_position_edge_occurrences": 212,
+        "step_position_faces_all_surviving_support": 106,
+        "step_position_faces_any_opposite_winding_support": 106,
+        "step_position_faces_any_surviving_support": 106,
+        "step_position_opposite_winding_supported_edge_occurrences": 196,
+        "step_position_survivor_supported_edge_occurrences": 212,
+        "witnessed_face_sets": 12
+      },
+      "measures": {
+        "all_witness_binary_metric_facet_area_m2": 21.275263463180544,
+        "all_witness_source_facet_area_m2": 21.275263463180544,
+        "all_witness_step_facet_area_m2": 21.2752569577119,
+        "altitude_to_longest_edge_m": {
+          "count": 106,
+          "histogram": {
+            "ge_1e-09_lt_1e-06": 14,
+            "ge_1e-15_lt_1e-12": 92
+          },
+          "max": 1.0701892463767356e-07,
+          "min": 8.457462645652741e-15,
+          "sum": 1.4982846113447736e-06
+        },
+        "binary_metric_corresponding_area_m2": {
+          "count": 106,
+          "histogram": {
+            "ge_1e-09_lt_1e-06": 14,
+            "ge_1e-15_lt_1e-12": 64,
+            "ge_1e-18_lt_1e-15": 28
+          },
+          "max": 2.0810434455676778e-08,
+          "min": 2.1269650261644255e-16,
+          "sum": 2.9134618557702664e-07
+        },
+        "longest_edge_m": {
+          "count": 106,
+          "histogram": {
+            "ge_0.001_lt_1": 106
+          },
+          "max": 0.38891129820196824,
+          "min": 0.009958541457478997,
+          "sum": 7.490504828106489
+        },
+        "lost_area_fraction_of_witness_source_facet_sum": 1.3694128211062298e-08,
+        "shortest_edge_m": {
+          "count": 106,
+          "histogram": {
+            "ge_1e-09_lt_1e-06": 14,
+            "ge_1e-15_lt_1e-12": 92
+          },
+          "max": 1.3006521535317008e-07,
+          "min": 8.457462645652741e-15,
+          "sum": 1.8209326813617403e-06
+        },
+        "source_metric_absolute_area_difference_m2": {
+          "count": 106,
+          "histogram": {
+            "exact_zero_or_float_underflow": 8,
+            "ge_1e-21_lt_1e-18": 96,
+            "ge_1e-24_lt_1e-21": 2
+          },
+          "max": 8.313363679504941e-19,
+          "min": 0.0,
+          "sum": 1.2033632231545809e-17
+        },
+        "source_nonzero_step_zero_area_m2": {
+          "count": 106,
+          "histogram": {
+            "ge_1e-09_lt_1e-06": 14,
+            "ge_1e-15_lt_1e-12": 64,
+            "ge_1e-18_lt_1e-15": 28
+          },
+          "max": 2.0810434456508114e-08,
+          "min": 2.1270518553816847e-16,
+          "sum": 2.9134618558892364e-07
+        }
+      }
+    },
+    "saved_graphics_mesh": {
+      "bounds": {
+        "lost_binary_metric_facet_area_l1_upper_m2": {
+          "approximate": 6.7973551875944635e-06,
+          "exact_fraction": "5461464325643374259415328402410979976294211182681280625/803469022129495137770981046170581301261101496891396417650688"
+        },
+        "lost_source_facet_area_l1_upper_m2": {
+          "approximate": 6.797355267093968e-06,
+          "exact_fraction": "1723334296859237124038253458541717/253530120045645880299340641075200000000"
+        },
+        "sum_abs_lost_binary_metric_local_tetra_terms_m3": {
+          "approximate": 8.632260848054721e-07,
+          "exact_fraction": "109901411903694426279236666663444247973426706994001205709986381165343508429912066767/127314748520905380391777855525586135065716774604121015664758778084648831235208544136462336"
+        },
+        "sum_abs_lost_source_local_tetra_terms_m3": {
+          "approximate": 8.632261257876428e-07,
+          "exact_fraction": "3850117175980993232456157319159114241112031846911/4460149039706124628307143654529672301196083200000000000"
+        }
+      },
+      "counts": {
+        "dyadic_position_edge_occurrences": 353418,
+        "dyadic_position_faces_all_surviving_support": 18,
+        "dyadic_position_faces_any_opposite_winding_support": 117628,
+        "dyadic_position_faces_any_surviving_support": 117628,
+        "dyadic_position_opposite_winding_supported_edge_occurrences": 118608,
+        "dyadic_position_survivor_supported_edge_occurrences": 118608,
+        "exact_step_zero": 117846,
+        "faces": 937471,
+        "index_edge_occurrences": 353418,
+        "index_faces_all_surviving_support": 3,
+        "index_faces_any_opposite_winding_support": 13048,
+        "index_faces_any_surviving_support": 13048,
+        "index_opposite_winding_supported_edge_occurrences": 13912,
+        "index_survivor_supported_edge_occurrences": 13912,
+        "metric_normal_acute": 117806,
+        "prewriter_exact_zero": 40,
+        "serialization_collapse": 117806,
+        "step_coordinate_collapse": 117751,
+        "step_distinct_collinear": 95,
+        "step_position_edge_occurrences": 235707,
+        "step_position_faces_all_surviving_support": 117746,
+        "step_position_faces_any_opposite_winding_support": 117804,
+        "step_position_faces_any_surviving_support": 117804,
+        "step_position_opposite_winding_supported_edge_occurrences": 235369,
+        "step_position_survivor_supported_edge_occurrences": 235607,
+        "witnessed_face_sets": 213
+      },
+      "measures": {
+        "all_witness_binary_metric_facet_area_m2": 28397.753586500832,
+        "all_witness_source_facet_area_m2": 28397.75358650083,
+        "all_witness_step_facet_area_m2": 28397.75395925454,
+        "altitude_to_longest_edge_m": {
+          "count": 117806,
+          "histogram": {
+            "ge_1e-09_lt_1e-06": 4763,
+            "ge_1e-12_lt_1e-09": 95312,
+            "ge_1e-15_lt_1e-12": 17729,
+            "lt_1e-15": 2
+          },
+          "max": 7.277654941099756e-07,
+          "min": 5.414335646491963e-16,
+          "sum": 0.0007234335005257144
+        },
+        "binary_metric_corresponding_area_m2": {
+          "count": 117806,
+          "histogram": {
+            "ge_1e-09_lt_1e-06": 1421,
+            "ge_1e-12_lt_1e-09": 50557,
+            "ge_1e-15_lt_1e-12": 57644,
+            "ge_1e-18_lt_1e-15": 8184
+          },
+          "max": 7.04527470697746e-08,
+          "min": 1.0378364834195382e-16,
+          "sum": 5.177614766185082e-06
+        },
+        "longest_edge_m": {
+          "count": 117806,
+          "histogram": {
+            "ge_0.001_lt_1": 116517,
+            "ge_10": 90,
+            "ge_1_lt_10": 1097,
+            "ge_1e-06_lt_0.001": 102
+          },
+          "max": 66.60982962913104,
+          "min": 3.0122930091662098e-06,
+          "sum": 23074.135734244872
+        },
+        "lost_area_fraction_of_witness_source_facet_sum": 1.8232480307452022e-10,
+        "shortest_edge_m": {
+          "count": 117806,
+          "histogram": {
+            "ge_0.001_lt_1": 50,
+            "ge_10": 2,
+            "ge_1_lt_10": 43,
+            "ge_1e-09_lt_1e-06": 4753,
+            "ge_1e-12_lt_1e-09": 95268,
+            "ge_1e-15_lt_1e-12": 17688,
+            "lt_1e-15": 2
+          },
+          "max": 12.170000000000075,
+          "min": 5.414335646491964e-16,
+          "sum": 190.66956297702936
+        },
+        "source_metric_absolute_area_difference_m2": {
+          "count": 117806,
+          "histogram": {
+            "exact_zero_or_float_underflow": 16,
+            "ge_1e-15_lt_1e-12": 78,
+            "ge_1e-18_lt_1e-15": 47251,
+            "ge_1e-21_lt_1e-18": 69550,
+            "ge_1e-24_lt_1e-21": 911
+          },
+          "max": 1.914096412750856e-14,
+          "min": 0.0,
+          "sum": 6.906768257572284e-13
+        },
+        "source_nonzero_step_zero_area_m2": {
+          "count": 117806,
+          "histogram": {
+            "ge_1e-09_lt_1e-06": 1421,
+            "ge_1e-12_lt_1e-09": 50557,
+            "ge_1e-15_lt_1e-12": 57644,
+            "ge_1e-18_lt_1e-15": 8184
+          },
+          "max": 7.045274709188411e-08,
+          "min": 1.0655412552295638e-16,
+          "sum": 5.1776148304175135e-06
+        }
+      }
+    }
+  },
+  "by_ownership_route": {
+    "direct": {
+      "bounds": {
+        "lost_binary_metric_facet_area_l1_upper_m2": {
+          "approximate": 6.7973551875944635e-06,
+          "exact_fraction": "5461464325643374259415328402410979976294211182681280625/803469022129495137770981046170581301261101496891396417650688"
+        },
+        "lost_source_facet_area_l1_upper_m2": {
+          "approximate": 6.797355267093968e-06,
+          "exact_fraction": "1723334296859237124038253458541717/253530120045645880299340641075200000000"
+        },
+        "sum_abs_lost_binary_metric_local_tetra_terms_m3": {
+          "approximate": 8.632260848054721e-07,
+          "exact_fraction": "109901411903694426279236666663444247973426706994001205709986381165343508429912066767/127314748520905380391777855525586135065716774604121015664758778084648831235208544136462336"
+        },
+        "sum_abs_lost_source_local_tetra_terms_m3": {
+          "approximate": 8.632261257876428e-07,
+          "exact_fraction": "3850117175980993232456157319159114241112031846911/4460149039706124628307143654529672301196083200000000000"
+        }
+      },
+      "counts": {
+        "dyadic_position_edge_occurrences": 353418,
+        "dyadic_position_faces_all_surviving_support": 18,
+        "dyadic_position_faces_any_opposite_winding_support": 117628,
+        "dyadic_position_faces_any_surviving_support": 117628,
+        "dyadic_position_opposite_winding_supported_edge_occurrences": 118608,
+        "dyadic_position_survivor_supported_edge_occurrences": 118608,
+        "exact_step_zero": 117846,
+        "faces": 937471,
+        "index_edge_occurrences": 353418,
+        "index_faces_all_surviving_support": 3,
+        "index_faces_any_opposite_winding_support": 13048,
+        "index_faces_any_surviving_support": 13048,
+        "index_opposite_winding_supported_edge_occurrences": 13912,
+        "index_survivor_supported_edge_occurrences": 13912,
+        "metric_normal_acute": 117806,
+        "prewriter_exact_zero": 40,
+        "serialization_collapse": 117806,
+        "step_coordinate_collapse": 117751,
+        "step_distinct_collinear": 95,
+        "step_position_edge_occurrences": 235707,
+        "step_position_faces_all_surviving_support": 117746,
+        "step_position_faces_any_opposite_winding_support": 117804,
+        "step_position_faces_any_surviving_support": 117804,
+        "step_position_opposite_winding_supported_edge_occurrences": 235369,
+        "step_position_survivor_supported_edge_occurrences": 235607,
+        "witnessed_face_sets": 213
+      },
+      "measures": {
+        "all_witness_binary_metric_facet_area_m2": 28397.753586500832,
+        "all_witness_source_facet_area_m2": 28397.75358650083,
+        "all_witness_step_facet_area_m2": 28397.75395925454,
+        "altitude_to_longest_edge_m": {
+          "count": 117806,
+          "histogram": {
+            "ge_1e-09_lt_1e-06": 4763,
+            "ge_1e-12_lt_1e-09": 95312,
+            "ge_1e-15_lt_1e-12": 17729,
+            "lt_1e-15": 2
+          },
+          "max": 7.277654941099756e-07,
+          "min": 5.414335646491963e-16,
+          "sum": 0.0007234335005257144
+        },
+        "binary_metric_corresponding_area_m2": {
+          "count": 117806,
+          "histogram": {
+            "ge_1e-09_lt_1e-06": 1421,
+            "ge_1e-12_lt_1e-09": 50557,
+            "ge_1e-15_lt_1e-12": 57644,
+            "ge_1e-18_lt_1e-15": 8184
+          },
+          "max": 7.04527470697746e-08,
+          "min": 1.0378364834195382e-16,
+          "sum": 5.177614766185082e-06
+        },
+        "longest_edge_m": {
+          "count": 117806,
+          "histogram": {
+            "ge_0.001_lt_1": 116517,
+            "ge_10": 90,
+            "ge_1_lt_10": 1097,
+            "ge_1e-06_lt_0.001": 102
+          },
+          "max": 66.60982962913104,
+          "min": 3.0122930091662098e-06,
+          "sum": 23074.135734244872
+        },
+        "lost_area_fraction_of_witness_source_facet_sum": 1.8232480307452022e-10,
+        "shortest_edge_m": {
+          "count": 117806,
+          "histogram": {
+            "ge_0.001_lt_1": 50,
+            "ge_10": 2,
+            "ge_1_lt_10": 43,
+            "ge_1e-09_lt_1e-06": 4753,
+            "ge_1e-12_lt_1e-09": 95268,
+            "ge_1e-15_lt_1e-12": 17688,
+            "lt_1e-15": 2
+          },
+          "max": 12.170000000000075,
+          "min": 5.414335646491964e-16,
+          "sum": 190.66956297702936
+        },
+        "source_metric_absolute_area_difference_m2": {
+          "count": 117806,
+          "histogram": {
+            "exact_zero_or_float_underflow": 16,
+            "ge_1e-15_lt_1e-12": 78,
+            "ge_1e-18_lt_1e-15": 47251,
+            "ge_1e-21_lt_1e-18": 69550,
+            "ge_1e-24_lt_1e-21": 911
+          },
+          "max": 1.914096412750856e-14,
+          "min": 0.0,
+          "sum": 6.906768257572284e-13
+        },
+        "source_nonzero_step_zero_area_m2": {
+          "count": 117806,
+          "histogram": {
+            "ge_1e-09_lt_1e-06": 1421,
+            "ge_1e-12_lt_1e-09": 50557,
+            "ge_1e-15_lt_1e-12": 57644,
+            "ge_1e-18_lt_1e-15": 8184
+          },
+          "max": 7.045274709188411e-08,
+          "min": 1.0655412552295638e-16,
+          "sum": 5.1776148304175135e-06
+        }
+      }
+    },
+    "mapped": {
+      "bounds": {
+        "lost_binary_metric_facet_area_l1_upper_m2": {
+          "approximate": 2.9134621371653296e-07,
+          "exact_fraction": "6653171380888626453958279645938041539383/22835963083295358096932575511191922182123945984"
+        },
+        "lost_source_facet_area_l1_upper_m2": {
+          "approximate": 2.913462137284852e-07,
+          "exact_fraction": "7213382865373755344181718923/24758800785707605497982484480000000"
+        },
+        "sum_abs_lost_binary_metric_local_tetra_terms_m3": {
+          "approximate": 7.87561604932437e-09,
+          "exact_fraction": "9952790093472217997586053363664534657251071598067488468123/1263747500022686240375016332204045187826741144806589335051731730432"
+        },
+        "sum_abs_lost_source_local_tetra_terms_m3": {
+          "approximate": 7.875616049642866e-09,
+          "exact_fraction": "6860629172052493861045677668611263719508609/871122859317602466466238995025326621327360000000000"
+        }
+      },
+      "counts": {
+        "dyadic_position_edge_occurrences": 318,
+        "dyadic_position_faces_all_surviving_support": 0,
+        "dyadic_position_faces_any_opposite_winding_support": 74,
+        "dyadic_position_faces_any_surviving_support": 74,
+        "dyadic_position_opposite_winding_supported_edge_occurrences": 88,
+        "dyadic_position_survivor_supported_edge_occurrences": 88,
+        "exact_step_zero": 106,
+        "faces": 88532,
+        "index_edge_occurrences": 318,
+        "index_faces_all_surviving_support": 0,
+        "index_faces_any_opposite_winding_support": 70,
+        "index_faces_any_surviving_support": 70,
+        "index_opposite_winding_supported_edge_occurrences": 84,
+        "index_survivor_supported_edge_occurrences": 84,
+        "metric_normal_acute": 106,
+        "serialization_collapse": 106,
+        "step_coordinate_collapse": 106,
+        "step_position_edge_occurrences": 212,
+        "step_position_faces_all_surviving_support": 106,
+        "step_position_faces_any_opposite_winding_support": 106,
+        "step_position_faces_any_surviving_support": 106,
+        "step_position_opposite_winding_supported_edge_occurrences": 196,
+        "step_position_survivor_supported_edge_occurrences": 212,
+        "witnessed_face_sets": 12
+      },
+      "measures": {
+        "all_witness_binary_metric_facet_area_m2": 21.275263463180544,
+        "all_witness_source_facet_area_m2": 21.275263463180544,
+        "all_witness_step_facet_area_m2": 21.2752569577119,
+        "altitude_to_longest_edge_m": {
+          "count": 106,
+          "histogram": {
+            "ge_1e-09_lt_1e-06": 14,
+            "ge_1e-15_lt_1e-12": 92
+          },
+          "max": 1.0701892463767356e-07,
+          "min": 8.457462645652741e-15,
+          "sum": 1.4982846113447736e-06
+        },
+        "binary_metric_corresponding_area_m2": {
+          "count": 106,
+          "histogram": {
+            "ge_1e-09_lt_1e-06": 14,
+            "ge_1e-15_lt_1e-12": 64,
+            "ge_1e-18_lt_1e-15": 28
+          },
+          "max": 2.0810434455676778e-08,
+          "min": 2.1269650261644255e-16,
+          "sum": 2.9134618557702664e-07
+        },
+        "longest_edge_m": {
+          "count": 106,
+          "histogram": {
+            "ge_0.001_lt_1": 106
+          },
+          "max": 0.38891129820196824,
+          "min": 0.009958541457478997,
+          "sum": 7.490504828106489
+        },
+        "lost_area_fraction_of_witness_source_facet_sum": 1.3694128211062298e-08,
+        "shortest_edge_m": {
+          "count": 106,
+          "histogram": {
+            "ge_1e-09_lt_1e-06": 14,
+            "ge_1e-15_lt_1e-12": 92
+          },
+          "max": 1.3006521535317008e-07,
+          "min": 8.457462645652741e-15,
+          "sum": 1.8209326813617403e-06
+        },
+        "source_metric_absolute_area_difference_m2": {
+          "count": 106,
+          "histogram": {
+            "exact_zero_or_float_underflow": 8,
+            "ge_1e-21_lt_1e-18": 96,
+            "ge_1e-24_lt_1e-21": 2
+          },
+          "max": 8.313363679504941e-19,
+          "min": 0.0,
+          "sum": 1.2033632231545809e-17
+        },
+        "source_nonzero_step_zero_area_m2": {
+          "count": 106,
+          "histogram": {
+            "ge_1e-09_lt_1e-06": 14,
+            "ge_1e-15_lt_1e-12": 64,
+            "ge_1e-18_lt_1e-15": 28
+          },
+          "max": 2.0810434456508114e-08,
+          "min": 2.1270518553816847e-16,
+          "sum": 2.9134618558892364e-07
+        }
+      }
+    }
+  },
+  "by_unique_direct_or_mapped_owner_class": {
+    "IfcBuildingElementProxy": {
+      "bounds": {
+        "lost_binary_metric_facet_area_l1_upper_m2": {
+          "approximate": 7.817645332498144e-12,
+          "exact_fraction": "10147883825267392722197/1298074214633706907132624082305024"
+        },
+        "lost_source_facet_area_l1_upper_m2": {
+          "approximate": 7.827306178045487e-12,
+          "exact_fraction": "96897357175483304329509/12379400392853802748991242240000000"
+        },
+        "sum_abs_lost_binary_metric_local_tetra_terms_m3": {
+          "approximate": 2.7013065156662995e-13,
+          "exact_fraction": "789592779115786630668290557656074831/2923003274661805836407369665432566039311865085952"
+        },
+        "sum_abs_lost_source_local_tetra_terms_m3": {
+          "approximate": 2.7034591618156373e-13,
+          "exact_fraction": "735951585965377153050287574568972817661/2722258935367507707706996859454145691648000000000000"
+        }
+      },
+      "counts": {
+        "dyadic_position_edge_occurrences": 927,
+        "dyadic_position_faces_all_surviving_support": 1,
+        "dyadic_position_faces_any_opposite_winding_support": 294,
+        "dyadic_position_faces_any_surviving_support": 294,
+        "dyadic_position_opposite_winding_supported_edge_occurrences": 296,
+        "dyadic_position_survivor_supported_edge_occurrences": 296,
+        "exact_step_zero": 309,
+        "faces": 17900,
+        "index_edge_occurrences": 927,
+        "index_faces_all_surviving_support": 0,
+        "index_faces_any_opposite_winding_support": 287,
+        "index_faces_any_surviving_support": 287,
+        "index_opposite_winding_supported_edge_occurrences": 288,
+        "index_survivor_supported_edge_occurrences": 288,
+        "metric_normal_acute": 309,
+        "serialization_collapse": 309,
+        "step_coordinate_collapse": 308,
+        "step_distinct_collinear": 1,
+        "step_position_edge_occurrences": 619,
+        "step_position_faces_all_surviving_support": 309,
+        "step_position_faces_any_opposite_winding_support": 309,
+        "step_position_faces_any_surviving_support": 309,
+        "step_position_opposite_winding_supported_edge_occurrences": 619,
+        "step_position_survivor_supported_edge_occurrences": 619,
+        "witnessed_face_sets": 2
+      },
+      "measures": {
+        "all_witness_binary_metric_facet_area_m2": 178.22179162680052,
+        "all_witness_source_facet_area_m2": 178.22179162680044,
+        "all_witness_step_facet_area_m2": 178.2217961556222,
+        "altitude_to_longest_edge_m": {
+          "count": 309,
+          "histogram": {
+            "ge_1e-15_lt_1e-12": 309
+          },
+          "max": 1.6183701938540806e-13,
+          "min": 4.35519872136407e-15,
+          "sum": 4.331655844684693e-11
+        },
+        "binary_metric_corresponding_area_m2": {
+          "count": 309,
+          "histogram": {
+            "ge_1e-15_lt_1e-12": 309
+          },
+          "max": 5.4834359275445984e-14,
+          "min": 1.504219635317556e-14,
+          "sum": 6.1431843533359966e-12
+        },
+        "longest_edge_m": {
+          "count": 309,
+          "histogram": {
+            "ge_0.001_lt_1": 308,
+            "ge_10": 1
+          },
+          "max": 30.66499999999987,
+          "min": 0.2810340909090623,
+          "sum": 117.22349999999196
+        },
+        "lost_area_fraction_of_witness_source_facet_sum": 3.4523718232124865e-14,
+        "shortest_edge_m": {
+          "count": 309,
+          "histogram": {
+            "ge_0.001_lt_1": 1,
+            "ge_1e-15_lt_1e-12": 308
+          },
+          "max": 0.007999999999998182,
+          "min": 1.0697938074422488e-13,
+          "sum": 0.008000000043310385
+        },
+        "source_metric_absolute_area_difference_m2": {
+          "count": 309,
+          "histogram": {
+            "ge_1e-15_lt_1e-12": 1,
+            "ge_1e-18_lt_1e-15": 308
+          },
+          "max": 1.1941725119868339e-14,
+          "min": 3.487663099623834e-18,
+          "sum": 1.8047324447026048e-14
+        },
+        "source_nonzero_step_zero_area_m2": {
+          "count": 309,
+          "histogram": {
+            "ge_1e-15_lt_1e-12": 309
+          },
+          "max": 6.677608439531432e-14,
+          "min": 1.5032426506733958e-14,
+          "sum": 6.152878916948129e-12
+        }
+      }
+    },
+    "IfcCableCarrierSegment": {
+      "bounds": {
+        "lost_binary_metric_facet_area_l1_upper_m2": {
+          "approximate": 4.2781837706351216e-13,
+          "exact_fraction": "343738813068247737041231488147292343187700076657/803469022129495137770981046170581301261101496891396417650688"
+        },
+        "lost_source_facet_area_l1_upper_m2": {
+          "approximate": 4.27817854896692e-13,
+          "exact_fraction": "211845140839119192293817/495176015714152109959649689600000000"
+        },
+        "sum_abs_lost_binary_metric_local_tetra_terms_m3": {
+          "approximate": 3.3863957550967774e-15,
+          "exact_fraction": "1293414371857223023525147641227702127021077677548661587989830300750131257453/381944245562716141175333566576758405197150323812363046994276334253946493705625632409387008"
+        },
+        "sum_abs_lost_source_local_tetra_terms_m3": {
+          "approximate": 3.3863971467244808e-15,
+          "exact_fraction": "58999359304792005881423021210777898717/17422457186352049329324779900506532426547200000000000"
+        }
+      },
+      "counts": {
+        "dyadic_position_edge_occurrences": 168,
+        "dyadic_position_faces_all_surviving_support": 0,
+        "dyadic_position_faces_any_opposite_winding_support": 56,
+        "dyadic_position_faces_any_surviving_support": 56,
+        "dyadic_position_opposite_winding_supported_edge_occurrences": 56,
+        "dyadic_position_survivor_supported_edge_occurrences": 56,
+        "exact_step_zero": 56,
+        "faces": 240,
+        "index_edge_occurrences": 168,
+        "index_faces_all_surviving_support": 0,
+        "index_faces_any_opposite_winding_support": 48,
+        "index_faces_any_surviving_support": 48,
+        "index_opposite_winding_supported_edge_occurrences": 48,
+        "index_survivor_supported_edge_occurrences": 48,
+        "metric_normal_acute": 56,
+        "serialization_collapse": 56,
+        "step_coordinate_collapse": 56,
+        "step_position_edge_occurrences": 112,
+        "step_position_faces_all_surviving_support": 56,
+        "step_position_faces_any_opposite_winding_support": 56,
+        "step_position_faces_any_surviving_support": 56,
+        "step_position_opposite_winding_supported_edge_occurrences": 112,
+        "step_position_survivor_supported_edge_occurrences": 112,
+        "witnessed_face_sets": 2
+      },
+      "measures": {
+        "all_witness_binary_metric_facet_area_m2": 0.06710784249859994,
+        "all_witness_source_facet_area_m2": 0.06710784249859994,
+        "all_witness_step_facet_area_m2": 0.06710758582171734,
+        "altitude_to_longest_edge_m": {
+          "count": 56,
+          "histogram": {
+            "ge_1e-15_lt_1e-12": 56
+          },
+          "max": 1.0828671292983927e-13,
+          "min": 3.008734188358844e-14,
+          "sum": 3.834175543555893e-12
+        },
+        "binary_metric_corresponding_area_m2": {
+          "count": 56,
+          "histogram": {
+            "ge_1e-15_lt_1e-12": 56
+          },
+          "max": 1.038131181019266e-14,
+          "min": 1.557976087955693e-15,
+          "sum": 3.4575396669391595e-13
+        },
+        "longest_edge_m": {
+          "count": 56,
+          "histogram": {
+            "ge_0.001_lt_1": 56
+          },
+          "max": 0.19173750000000245,
+          "min": 0.10356696837146807,
+          "sum": 9.326571493943575
+        },
+        "lost_area_fraction_of_witness_source_facet_sum": 5.152208126137943e-12,
+        "shortest_edge_m": {
+          "count": 56,
+          "histogram": {
+            "ge_1e-15_lt_1e-12": 56
+          },
+          "max": 1.0828671292983927e-13,
+          "min": 3.008734188358844e-14,
+          "sum": 3.834175543555893e-12
+        },
+        "source_metric_absolute_area_difference_m2": {
+          "count": 56,
+          "histogram": {
+            "exact_zero_or_float_underflow": 16,
+            "ge_1e-21_lt_1e-18": 36,
+            "ge_1e-24_lt_1e-21": 4
+          },
+          "max": 1.2229600836388864e-19,
+          "min": 0.0,
+          "sum": 1.513538766218835e-18
+        },
+        "source_nonzero_step_zero_area_m2": {
+          "count": 56,
+          "histogram": {
+            "ge_1e-15_lt_1e-12": 56
+          },
+          "max": 1.038131181019266e-14,
+          "min": 1.5580273926195754e-15,
+          "sum": 3.4575357144887184e-13
+        }
+      }
+    },
+    "IfcCovering": {
+      "bounds": {
+        "lost_binary_metric_facet_area_l1_upper_m2": {
+          "approximate": 1.1971043174661453e-06,
+          "exact_fraction": "54674060001020766557528121721333253027485/45671926166590716193865151022383844364247891968"
+        },
+        "lost_source_facet_area_l1_upper_m2": {
+          "approximate": 1.1971043172083024e-06,
+          "exact_fraction": "37048584136838601677237751051/30948500982134506872478105600000000"
+        },
+        "sum_abs_lost_binary_metric_local_tetra_terms_m3": {
+          "approximate": 4.742684665906757e-08,
+          "exact_fraction": "58530819237652274500895172599524975300680656400020649061/1234128417990904531616226886918012878737051899225184897511456768"
+        },
+        "sum_abs_lost_source_local_tetra_terms_m3": {
+          "approximate": 4.7426846639478524e-08,
+          "exact_fraction": "64554078520312434940167697297671993860772651/1361129467683753853853498429727072845824000000000000"
+        }
+      },
+      "counts": {
+        "dyadic_position_edge_occurrences": 2232,
+        "dyadic_position_faces_all_surviving_support": 0,
+        "dyadic_position_faces_any_opposite_winding_support": 742,
+        "dyadic_position_faces_any_surviving_support": 742,
+        "dyadic_position_opposite_winding_supported_edge_occurrences": 1028,
+        "dyadic_position_survivor_supported_edge_occurrences": 1028,
+        "exact_step_zero": 744,
+        "faces": 42806,
+        "index_edge_occurrences": 2232,
+        "index_faces_all_surviving_support": 0,
+        "index_faces_any_opposite_winding_support": 742,
+        "index_faces_any_surviving_support": 742,
+        "index_opposite_winding_supported_edge_occurrences": 1028,
+        "index_survivor_supported_edge_occurrences": 1028,
+        "metric_normal_acute": 744,
+        "serialization_collapse": 744,
+        "step_coordinate_collapse": 744,
+        "step_position_edge_occurrences": 1488,
+        "step_position_faces_all_surviving_support": 744,
+        "step_position_faces_any_opposite_winding_support": 744,
+        "step_position_faces_any_surviving_support": 744,
+        "step_position_opposite_winding_supported_edge_occurrences": 1450,
+        "step_position_survivor_supported_edge_occurrences": 1488,
+        "witnessed_face_sets": 9
+      },
+      "measures": {
+        "all_witness_binary_metric_facet_area_m2": 31.19873908484818,
+        "all_witness_source_facet_area_m2": 31.19873908484818,
+        "all_witness_step_facet_area_m2": 31.19873179414809,
+        "altitude_to_longest_edge_m": {
+          "count": 744,
+          "histogram": {
+            "ge_1e-09_lt_1e-06": 744
+          },
+          "max": 7.277654941099756e-07,
+          "min": 1.4335484967312365e-07,
+          "sum": 0.00024738726938120203
+        },
+        "binary_metric_corresponding_area_m2": {
+          "count": 744,
+          "histogram": {
+            "ge_1e-09_lt_1e-06": 377,
+            "ge_1e-12_lt_1e-09": 367
+          },
+          "max": 2.671143634578936e-09,
+          "min": 1.3839437694547492e-12,
+          "sum": 8.634388351221153e-07
+        },
+        "longest_edge_m": {
+          "count": 744,
+          "histogram": {
+            "ge_0.001_lt_1": 742,
+            "ge_1e-06_lt_0.001": 2
+          },
+          "max": 0.01176205684885889,
+          "min": 5.6513079859683485e-06,
+          "sum": 5.1661330272523776
+        },
+        "lost_area_fraction_of_witness_source_facet_sum": 2.767544010597883e-08,
+        "shortest_edge_m": {
+          "count": 744,
+          "histogram": {
+            "ge_1e-09_lt_1e-06": 744
+          },
+          "max": 7.277654991424976e-07,
+          "min": 1.433548497252863e-07,
+          "sum": 0.0002473909980773435
+        },
+        "source_metric_absolute_area_difference_m2": {
+          "count": 744,
+          "histogram": {
+            "ge_1e-18_lt_1e-15": 352,
+            "ge_1e-21_lt_1e-18": 390,
+            "ge_1e-24_lt_1e-21": 2
+          },
+          "max": 8.601381351351005e-18,
+          "min": 4.468374739048903e-22,
+          "sum": 1.1751368154036571e-15
+        },
+        "source_nonzero_step_zero_area_m2": {
+          "count": 744,
+          "histogram": {
+            "ge_1e-09_lt_1e-06": 377,
+            "ge_1e-12_lt_1e-09": 367
+          },
+          "max": 2.671143635432489e-09,
+          "min": 1.3839437699015867e-12,
+          "sum": 8.634388349247766e-07
+        }
+      }
+    },
+    "IfcDuctSegment": {
+      "bounds": {
+        "lost_binary_metric_facet_area_l1_upper_m2": {
+          "approximate": 1.0099745394082472e-06,
+          "exact_fraction": "85919131699930738164049909234007/85070591730234615865843651857942052864"
+        },
+        "lost_source_facet_area_l1_upper_m2": {
+          "approximate": 1.009974538667804e-06,
+          "exact_fraction": "800184268848419312664875281173/792281625142643375935439503360000000"
+        },
+        "sum_abs_lost_binary_metric_local_tetra_terms_m3": {
+          "approximate": 3.863627659348871e-08,
+          "exact_fraction": "118419843190365115823085222935970419871074197405/3064991081731777716716694054300618367237478244367204352"
+        },
+        "sum_abs_lost_source_local_tetra_terms_m3": {
+          "approximate": 3.863627657022878e-08,
+          "exact_fraction": "21540443980315765787794289172334125289029132861/557518629963265578538392956816209037649510400000000000"
+        }
+      },
+      "counts": {
+        "dyadic_position_edge_occurrences": 308883,
+        "dyadic_position_faces_all_surviving_support": 0,
+        "dyadic_position_faces_any_opposite_winding_support": 102926,
+        "dyadic_position_faces_any_surviving_support": 102926,
+        "dyadic_position_opposite_winding_supported_edge_occurrences": 102951,
+        "dyadic_position_survivor_supported_edge_occurrences": 102951,
+        "exact_step_zero": 102961,
+        "faces": 387586,
+        "index_edge_occurrences": 308883,
+        "index_faces_all_surviving_support": 0,
+        "index_faces_any_opposite_winding_support": 24,
+        "index_faces_any_surviving_support": 24,
+        "index_opposite_winding_supported_edge_occurrences": 24,
+        "index_survivor_supported_edge_occurrences": 24,
+        "metric_normal_acute": 102961,
+        "serialization_collapse": 102961,
+        "step_coordinate_collapse": 102961,
+        "step_position_edge_occurrences": 205922,
+        "step_position_faces_all_surviving_support": 102961,
+        "step_position_faces_any_opposite_winding_support": 102961,
+        "step_position_faces_any_surviving_support": 102961,
+        "step_position_opposite_winding_supported_edge_occurrences": 205922,
+        "step_position_survivor_supported_edge_occurrences": 205922,
+        "witnessed_face_sets": 113
+      },
+      "measures": {
+        "all_witness_binary_metric_facet_area_m2": 131.8969705009399,
+        "all_witness_source_facet_area_m2": 131.8969705009399,
+        "all_witness_step_facet_area_m2": 131.8969633706535,
+        "altitude_to_longest_edge_m": {
+          "count": 102961,
+          "histogram": {
+            "ge_1e-09_lt_1e-06": 1328,
+            "ge_1e-12_lt_1e-09": 94679,
+            "ge_1e-15_lt_1e-12": 6954
+          },
+          "max": 1.0981130270917155e-07,
+          "min": 5.599035164735939e-13,
+          "sum": 1.344532465461652e-05
+        },
+        "binary_metric_corresponding_area_m2": {
+          "count": 102961,
+          "histogram": {
+            "ge_1e-09_lt_1e-06": 112,
+            "ge_1e-12_lt_1e-09": 47816,
+            "ge_1e-15_lt_1e-12": 55033
+          },
+          "max": 4.973081583444561e-09,
+          "min": 4.6131179990150046e-14,
+          "sum": 7.896955977805798e-07
+        },
+        "longest_edge_m": {
+          "count": 102961,
+          "histogram": {
+            "ge_0.001_lt_1": 102961
+          },
+          "max": 0.17163300367592252,
+          "min": 0.0034537745533848893,
+          "sum": 13142.731419413576
+        },
+        "lost_area_fraction_of_witness_source_facet_sum": 5.987215584437847e-09,
+        "shortest_edge_m": {
+          "count": 102961,
+          "histogram": {
+            "ge_1e-09_lt_1e-06": 1332,
+            "ge_1e-12_lt_1e-09": 94684,
+            "ge_1e-15_lt_1e-12": 6945
+          },
+          "max": 1.1147424677830247e-07,
+          "min": 5.602265185298019e-13,
+          "sum": 1.3505657896265644e-05
+        },
+        "source_metric_absolute_area_difference_m2": {
+          "count": 102961,
+          "histogram": {
+            "ge_1e-18_lt_1e-15": 41256,
+            "ge_1e-21_lt_1e-18": 61588,
+            "ge_1e-24_lt_1e-21": 117
+          },
+          "max": 8.600136152688443e-18,
+          "min": 7.369955095132649e-24,
+          "sum": 1.1335082629258428e-13
+        },
+        "source_nonzero_step_zero_area_m2": {
+          "count": 102961,
+          "histogram": {
+            "ge_1e-09_lt_1e-06": 112,
+            "ge_1e-12_lt_1e-09": 47816,
+            "ge_1e-15_lt_1e-12": 55033
+          },
+          "max": 4.9730815831310754e-09,
+          "min": 4.613166061601638e-14,
+          "sum": 7.896955973233662e-07
+        }
+      }
+    },
+    "IfcFlowTerminal": {
+      "bounds": {
+        "lost_binary_metric_facet_area_l1_upper_m2": {
+          "approximate": 7.510168551357244e-07,
+          "exact_fraction": "3993090516610997818143988214903/5316911983139663491615228241121378304"
+        },
+        "lost_source_facet_area_l1_upper_m2": {
+          "approximate": 7.510168551209074e-07,
+          "exact_fraction": "297508427242354834073717819661/396140812571321687967719751680000000"
+        },
+        "sum_abs_lost_binary_metric_local_tetra_terms_m3": {
+          "approximate": 6.183139769446011e-08,
+          "exact_fraction": "26046424753094147891462374068113393001481207429604639628161/421249166674228746791672110734681729275580381602196445017243910144"
+        },
+        "sum_abs_lost_source_local_tetra_terms_m3": {
+          "approximate": 6.18313977011217e-08,
+          "exact_fraction": "2693137198050248426747472955802803191585431631/43556142965880123323311949751266331066368000000000000"
+        }
+      },
+      "counts": {
+        "dyadic_position_edge_occurrences": 879,
+        "dyadic_position_faces_all_surviving_support": 0,
+        "dyadic_position_faces_any_opposite_winding_support": 285,
+        "dyadic_position_faces_any_surviving_support": 285,
+        "dyadic_position_opposite_winding_supported_edge_occurrences": 440,
+        "dyadic_position_survivor_supported_edge_occurrences": 440,
+        "exact_step_zero": 293,
+        "faces": 13526,
+        "index_edge_occurrences": 879,
+        "index_faces_all_surviving_support": 0,
+        "index_faces_any_opposite_winding_support": 255,
+        "index_faces_any_surviving_support": 255,
+        "index_opposite_winding_supported_edge_occurrences": 410,
+        "index_survivor_supported_edge_occurrences": 410,
+        "metric_normal_acute": 293,
+        "serialization_collapse": 293,
+        "step_coordinate_collapse": 293,
+        "step_position_edge_occurrences": 586,
+        "step_position_faces_all_surviving_support": 293,
+        "step_position_faces_any_opposite_winding_support": 293,
+        "step_position_faces_any_surviving_support": 293,
+        "step_position_opposite_winding_supported_edge_occurrences": 582,
+        "step_position_survivor_supported_edge_occurrences": 586,
+        "witnessed_face_sets": 3
+      },
+      "measures": {
+        "all_witness_binary_metric_facet_area_m2": 5.568930668207,
+        "all_witness_source_facet_area_m2": 5.568930668207,
+        "all_witness_step_facet_area_m2": 5.568930916315819,
+        "altitude_to_longest_edge_m": {
+          "count": 293,
+          "histogram": {
+            "ge_1e-09_lt_1e-06": 247,
+            "ge_1e-12_lt_1e-09": 22,
+            "ge_1e-15_lt_1e-12": 24
+          },
+          "max": 6.905808250153475e-07,
+          "min": 2.867537928885873e-13,
+          "sum": 0.00011804136943496914
+        },
+        "binary_metric_corresponding_area_m2": {
+          "count": 293,
+          "histogram": {
+            "ge_1e-09_lt_1e-06": 208,
+            "ge_1e-12_lt_1e-09": 55,
+            "ge_1e-15_lt_1e-12": 30
+          },
+          "max": 3.751905008859471e-09,
+          "min": 1.5097243855274955e-15,
+          "sum": 5.001231721804844e-07
+        },
+        "longest_edge_m": {
+          "count": 293,
+          "histogram": {
+            "ge_0.001_lt_1": 293
+          },
+          "max": 0.5050689839296727,
+          "min": 0.0015198836190775716,
+          "sum": 14.404391296561451
+        },
+        "lost_area_fraction_of_witness_source_facet_sum": 8.980596132196901e-08,
+        "shortest_edge_m": {
+          "count": 293,
+          "histogram": {
+            "ge_1e-09_lt_1e-06": 247,
+            "ge_1e-12_lt_1e-09": 24,
+            "ge_1e-15_lt_1e-12": 22
+          },
+          "max": 6.906194606825168e-07,
+          "min": 3.0320279620355e-13,
+          "sum": 0.00011829362403251593
+        },
+        "source_metric_absolute_area_difference_m2": {
+          "count": 293,
+          "histogram": {
+            "ge_1e-18_lt_1e-15": 24,
+            "ge_1e-21_lt_1e-18": 243,
+            "ge_1e-24_lt_1e-21": 26
+          },
+          "max": 1.7592602366425615e-17,
+          "min": 2.7917345673664684e-23,
+          "sum": 1.6134144489837234e-16
+        },
+        "source_nonzero_step_zero_area_m2": {
+          "count": 293,
+          "histogram": {
+            "ge_1e-09_lt_1e-06": 208,
+            "ge_1e-12_lt_1e-09": 55,
+            "ge_1e-15_lt_1e-12": 30
+          },
+          "max": 3.751905008843236e-09,
+          "min": 1.5097288080083037e-15,
+          "sum": 5.001231721937249e-07
+        }
+      }
+    },
+    "IfcGeographicElement": {
+      "bounds": {
+        "lost_binary_metric_facet_area_l1_upper_m2": {
+          "approximate": 1.940362312796216e-06,
+          "exact_fraction": "10074937141151164055866161235/5192296858534827628530496329220096"
+        },
+        "lost_source_facet_area_l1_upper_m2": {
+          "approximate": 1.9403623135049948e-06,
+          "exact_fraction": "12010260993041223878764103919/6189700196426901374495621120000000"
+        },
+        "sum_abs_lost_binary_metric_local_tetra_terms_m3": {
+          "approximate": 4.6640862693687646e-07,
+          "exact_fraction": "523512554444930466342824695203904779985786243/1122433257470133441180429951526105359095756193005568"
+        },
+        "sum_abs_lost_source_local_tetra_terms_m3": {
+          "approximate": 4.664086271087747e-07,
+          "exact_fraction": "1269685052679353879634704769799721895846438987/2722258935367507707706996859454145691648000000000000"
+        }
+      },
+      "counts": {
+        "dyadic_position_edge_occurrences": 5280,
+        "dyadic_position_faces_all_surviving_support": 0,
+        "dyadic_position_faces_any_opposite_winding_support": 1760,
+        "dyadic_position_faces_any_surviving_support": 1760,
+        "dyadic_position_opposite_winding_supported_edge_occurrences": 1860,
+        "dyadic_position_survivor_supported_edge_occurrences": 1860,
+        "exact_step_zero": 1760,
+        "faces": 182652,
+        "index_edge_occurrences": 5280,
+        "index_faces_all_surviving_support": 0,
+        "index_faces_any_opposite_winding_support": 1160,
+        "index_faces_any_surviving_support": 1160,
+        "index_opposite_winding_supported_edge_occurrences": 1240,
+        "index_survivor_supported_edge_occurrences": 1240,
+        "metric_normal_acute": 1760,
+        "serialization_collapse": 1760,
+        "step_coordinate_collapse": 1760,
+        "step_position_edge_occurrences": 3520,
+        "step_position_faces_all_surviving_support": 1760,
+        "step_position_faces_any_opposite_winding_support": 1760,
+        "step_position_faces_any_surviving_support": 1760,
+        "step_position_opposite_winding_supported_edge_occurrences": 3340,
+        "step_position_survivor_supported_edge_occurrences": 3520,
+        "witnessed_face_sets": 4
+      },
+      "measures": {
+        "all_witness_binary_metric_facet_area_m2": 7.309740536308908,
+        "all_witness_source_facet_area_m2": 7.309740536308908,
+        "all_witness_step_facet_area_m2": 7.309744547856499,
+        "altitude_to_longest_edge_m": {
+          "count": 1760,
+          "histogram": {
+            "ge_1e-09_lt_1e-06": 840,
+            "ge_1e-12_lt_1e-09": 40,
+            "ge_1e-15_lt_1e-12": 880
+          },
+          "max": 1.7726794438079404e-07,
+          "min": 2.7708764785617473e-14,
+          "sum": 3.399368195898765e-05
+        },
+        "binary_metric_corresponding_area_m2": {
+          "count": 1760,
+          "histogram": {
+            "ge_1e-09_lt_1e-06": 300,
+            "ge_1e-12_lt_1e-09": 480,
+            "ge_1e-15_lt_1e-12": 980
+          },
+          "max": 8.38631035944051e-09,
+          "min": 2.797465870590553e-15,
+          "sum": 1.530458673314299e-06
+        },
+        "longest_edge_m": {
+          "count": 1760,
+          "histogram": {
+            "ge_0.001_lt_1": 1660,
+            "ge_1e-06_lt_0.001": 100
+          },
+          "max": 0.2729832115248976,
+          "min": 3.0122930091662098e-06,
+          "sum": 347.39851480499624
+        },
+        "lost_area_fraction_of_witness_source_facet_sum": 2.093725031744821e-07,
+        "shortest_edge_m": {
+          "count": 1760,
+          "histogram": {
+            "ge_1e-09_lt_1e-06": 840,
+            "ge_1e-12_lt_1e-09": 40,
+            "ge_1e-15_lt_1e-12": 880
+          },
+          "max": 1.7737418000078266e-07,
+          "min": 2.7734931046119476e-14,
+          "sum": 3.4002172348253335e-05
+        },
+        "source_metric_absolute_area_difference_m2": {
+          "count": 1760,
+          "histogram": {
+            "ge_1e-18_lt_1e-15": 1262,
+            "ge_1e-21_lt_1e-18": 398,
+            "ge_1e-24_lt_1e-21": 100
+          },
+          "max": 2.464488227201353e-17,
+          "min": 2.3391959893886586e-23,
+          "sum": 5.09350029948544e-15
+        },
+        "source_nonzero_step_zero_area_m2": {
+          "count": 1760,
+          "histogram": {
+            "ge_1e-09_lt_1e-06": 300,
+            "ge_1e-12_lt_1e-09": 480,
+            "ge_1e-15_lt_1e-12": 980
+          },
+          "max": 8.386310356284106e-09,
+          "min": 2.7984987810657888e-15,
+          "sum": 1.5304586736429773e-06
+        }
+      }
+    },
+    "IfcPipeFitting": {
+      "bounds": {
+        "lost_binary_metric_facet_area_l1_upper_m2": {
+          "approximate": 1.2543370395220688e-06,
+          "exact_fraction": "53353597090646532252766660692093/42535295865117307932921825928971026432"
+        },
+        "lost_source_facet_area_l1_upper_m2": {
+          "approximate": 1.254337039520469e-06,
+          "exact_fraction": "4968940940739446082235720376391/3961408125713216879677197516800000000"
+        },
+        "sum_abs_lost_binary_metric_local_tetra_terms_m3": {
+          "approximate": 7.57280908499787e-09,
+          "exact_fraction": "3266600464832902717624457639145871836532451335718485281156319/431359146674410236714672241392314090778194310760649159697657763987456"
+        },
+        "sum_abs_lost_source_local_tetra_terms_m3": {
+          "approximate": 7.572809084955684e-09,
+          "exact_fraction": "1319369420630582340468883383386912285104812621/174224571863520493293247799005065324265472000000000000"
+        }
+      },
+      "counts": {
+        "dyadic_position_edge_occurrences": 4554,
+        "dyadic_position_faces_all_surviving_support": 0,
+        "dyadic_position_faces_any_opposite_winding_support": 1518,
+        "dyadic_position_faces_any_surviving_support": 1518,
+        "dyadic_position_opposite_winding_supported_edge_occurrences": 1824,
+        "dyadic_position_survivor_supported_edge_occurrences": 1824,
+        "exact_step_zero": 1518,
+        "faces": 12580,
+        "index_edge_occurrences": 4554,
+        "index_faces_all_surviving_support": 0,
+        "index_faces_any_opposite_winding_support": 1518,
+        "index_faces_any_surviving_support": 1518,
+        "index_opposite_winding_supported_edge_occurrences": 1824,
+        "index_survivor_supported_edge_occurrences": 1824,
+        "metric_normal_acute": 1518,
+        "serialization_collapse": 1518,
+        "step_coordinate_collapse": 1518,
+        "step_position_edge_occurrences": 3036,
+        "step_position_faces_all_surviving_support": 1518,
+        "step_position_faces_any_opposite_winding_support": 1518,
+        "step_position_faces_any_surviving_support": 1518,
+        "step_position_opposite_winding_supported_edge_occurrences": 3036,
+        "step_position_survivor_supported_edge_occurrences": 3036,
+        "witnessed_face_sets": 7
+      },
+      "measures": {
+        "all_witness_binary_metric_facet_area_m2": 0.19750949735684228,
+        "all_witness_source_facet_area_m2": 0.19750949735684228,
+        "all_witness_step_facet_area_m2": 0.19750972079262896,
+        "altitude_to_longest_edge_m": {
+          "count": 1518,
+          "histogram": {
+            "ge_1e-09_lt_1e-06": 1518
+          },
+          "max": 3.9401583469058343e-07,
+          "min": 1.708455076498332e-09,
+          "sum": 0.000309428089822974
+        },
+        "binary_metric_corresponding_area_m2": {
+          "count": 1518,
+          "histogram": {
+            "ge_1e-09_lt_1e-06": 332,
+            "ge_1e-12_lt_1e-09": 1186
+          },
+          "max": 8.216268552824479e-09,
+          "min": 1.0974708149558975e-12,
+          "sum": 8.784197152402816e-07
+        },
+        "longest_edge_m": {
+          "count": 1518,
+          "histogram": {
+            "ge_0.001_lt_1": 1518
+          },
+          "max": 0.11140945970174798,
+          "min": 0.0012086543617046593,
+          "sum": 8.50011506946128
+        },
+        "lost_area_fraction_of_witness_source_facet_sum": 4.447480890764194e-06,
+        "shortest_edge_m": {
+          "count": 1518,
+          "histogram": {
+            "ge_1e-09_lt_1e-06": 1518
+          },
+          "max": 3.9423742529096163e-07,
+          "min": 1.7097091442640286e-09,
+          "sum": 0.0003154212449252516
+        },
+        "source_metric_absolute_area_difference_m2": {
+          "count": 1518,
+          "histogram": {
+            "ge_1e-21_lt_1e-18": 890,
+            "ge_1e-24_lt_1e-21": 628
+          },
+          "max": 1.7928478032596832e-19,
+          "min": 1.3894049351476637e-24,
+          "sum": 5.612533751239541e-18
+        },
+        "source_nonzero_step_zero_area_m2": {
+          "count": 1518,
+          "histogram": {
+            "ge_1e-09_lt_1e-06": 332,
+            "ge_1e-12_lt_1e-09": 1186
+          },
+          "max": 8.216268552784296e-09,
+          "min": 1.0974708150390834e-12,
+          "sum": 8.784197152389971e-07
+        }
+      }
+    },
+    "IfcRailing": {
+      "bounds": {
+        "lost_binary_metric_facet_area_l1_upper_m2": {
+          "approximate": 2.1497147030430533e-07,
+          "exact_fraction": "36575500367811625071129852579177/170141183460469231731687303715884105728"
+        },
+        "lost_source_facet_area_l1_upper_m2": {
+          "approximate": 2.1497152395681217e-07,
+          "exact_fraction": "10900351255033205277895990182609/50706024009129176059868128215040000000"
+        },
+        "sum_abs_lost_binary_metric_local_tetra_terms_m3": {
+          "approximate": 5.77637415523359e-09,
+          "exact_fraction": "26556802905805325706016009575311040735215520161/4597486622597666575075041081450927550856217366550806528"
+        },
+        "sum_abs_lost_source_local_tetra_terms_m3": {
+          "approximate": 5.776389217495104e-09,
+          "exact_fraction": "128817784106898005959841443142414921589393931827/22300745198530623141535718272648361505980416000000000000"
+        }
+      },
+      "counts": {
+        "dyadic_position_edge_occurrences": 30141,
+        "dyadic_position_faces_all_surviving_support": 0,
+        "dyadic_position_faces_any_opposite_winding_support": 9968,
+        "dyadic_position_faces_any_surviving_support": 9968,
+        "dyadic_position_opposite_winding_supported_edge_occurrences": 10015,
+        "dyadic_position_survivor_supported_edge_occurrences": 10015,
+        "exact_step_zero": 10087,
+        "faces": 211255,
+        "index_edge_occurrences": 30141,
+        "index_faces_all_surviving_support": 0,
+        "index_faces_any_opposite_winding_support": 8946,
+        "index_faces_any_surviving_support": 8946,
+        "index_opposite_winding_supported_edge_occurrences": 8947,
+        "index_survivor_supported_edge_occurrences": 8947,
+        "metric_normal_acute": 10047,
+        "prewriter_exact_zero": 40,
+        "serialization_collapse": 10047,
+        "step_coordinate_collapse": 10087,
+        "step_position_edge_occurrences": 20094,
+        "step_position_faces_all_surviving_support": 10047,
+        "step_position_faces_any_opposite_winding_support": 10047,
+        "step_position_faces_any_surviving_support": 10047,
+        "step_position_opposite_winding_supported_edge_occurrences": 20082,
+        "step_position_survivor_supported_edge_occurrences": 20094,
+        "witnessed_face_sets": 40
+      },
+      "measures": {
+        "all_witness_binary_metric_facet_area_m2": 200.94183941060695,
+        "all_witness_source_facet_area_m2": 200.94183941060697,
+        "all_witness_step_facet_area_m2": 200.9422864072157,
+        "altitude_to_longest_edge_m": {
+          "count": 10047,
+          "histogram": {
+            "ge_1e-09_lt_1e-06": 64,
+            "ge_1e-12_lt_1e-09": 520,
+            "ge_1e-15_lt_1e-12": 9461,
+            "lt_1e-15": 2
+          },
+          "max": 2.0372323084604264e-09,
+          "min": 5.414335646491963e-16,
+          "sum": 1.3271786243866993e-07
+        },
+        "binary_metric_corresponding_area_m2": {
+          "count": 10047,
+          "histogram": {
+            "ge_1e-09_lt_1e-06": 64,
+            "ge_1e-12_lt_1e-09": 608,
+            "ge_1e-15_lt_1e-12": 1191,
+            "ge_1e-18_lt_1e-15": 8184
+          },
+          "max": 3.4007862258580872e-09,
+          "min": 1.0378364834195382e-16,
+          "sum": 1.8589188276068636e-07
+        },
+        "longest_edge_m": {
+          "count": 10047,
+          "histogram": {
+            "ge_0.001_lt_1": 8954,
+            "ge_10": 47,
+            "ge_1_lt_10": 1046
+          },
+          "max": 66.60982962913104,
+          "min": 0.02459999999999874,
+          "sum": 8412.670497879886
+        },
+        "lost_area_fraction_of_witness_source_facet_sum": 9.251031127491276e-10,
+        "shortest_edge_m": {
+          "count": 10047,
+          "histogram": {
+            "ge_1e-09_lt_1e-06": 64,
+            "ge_1e-12_lt_1e-09": 520,
+            "ge_1e-15_lt_1e-12": 9461,
+            "lt_1e-15": 2
+          },
+          "max": 2.3776960544989544e-09,
+          "min": 5.414335646491964e-16,
+          "sum": 1.4116369763004933e-07
+        },
+        "source_metric_absolute_area_difference_m2": {
+          "count": 10047,
+          "histogram": {
+            "ge_1e-15_lt_1e-12": 42,
+            "ge_1e-18_lt_1e-15": 3991,
+            "ge_1e-21_lt_1e-18": 5980,
+            "ge_1e-24_lt_1e-21": 34
+          },
+          "max": 1.012789634300628e-14,
+          "min": 1.1945663431251205e-22,
+          "sum": 3.413118436035865e-13
+        },
+        "source_nonzero_step_zero_area_m2": {
+          "count": 10047,
+          "histogram": {
+            "ge_1e-09_lt_1e-06": 64,
+            "ge_1e-12_lt_1e-09": 608,
+            "ge_1e-15_lt_1e-12": 1191,
+            "ge_1e-18_lt_1e-15": 8184
+          },
+          "max": 3.4007858283218723e-09,
+          "min": 1.0655412552295638e-16,
+          "sum": 1.8589192112028782e-07
+        }
+      }
+    },
+    "IfcSanitaryTerminal": {
+      "bounds": {
+        "lost_binary_metric_facet_area_l1_upper_m2": {
+          "approximate": 1.6648350645072744e-07,
+          "exact_fraction": "1728863575083949582187328665/10384593717069655257060992658440192"
+        },
+        "lost_source_facet_area_l1_upper_m2": {
+          "approximate": 1.6648350645746836e-07,
+          "exact_fraction": "2576207481554077933978327563/15474250491067253436239052800000000"
+        },
+        "sum_abs_lost_binary_metric_local_tetra_terms_m3": {
+          "approximate": 4.5003515792156836e-09,
+          "exact_fraction": "5051344282819919309744897445171431048659505/1122433257470133441180429951526105359095756193005568"
+        },
+        "sum_abs_lost_source_local_tetra_terms_m3": {
+          "approximate": 4.500351579396465e-09,
+          "exact_fraction": "3062780574826825497433093685938879049267469/680564733841876926926749214863536422912000000000000"
+        }
+      },
+      "counts": {
+        "dyadic_position_edge_occurrences": 72,
+        "dyadic_position_faces_all_surviving_support": 0,
+        "dyadic_position_faces_any_opposite_winding_support": 16,
+        "dyadic_position_faces_any_surviving_support": 16,
+        "dyadic_position_opposite_winding_supported_edge_occurrences": 24,
+        "dyadic_position_survivor_supported_edge_occurrences": 24,
+        "exact_step_zero": 24,
+        "faces": 47818,
+        "index_edge_occurrences": 72,
+        "index_faces_all_surviving_support": 0,
+        "index_faces_any_opposite_winding_support": 16,
+        "index_faces_any_surviving_support": 16,
+        "index_opposite_winding_supported_edge_occurrences": 24,
+        "index_survivor_supported_edge_occurrences": 24,
+        "metric_normal_acute": 24,
+        "serialization_collapse": 24,
+        "step_coordinate_collapse": 24,
+        "step_position_edge_occurrences": 48,
+        "step_position_faces_all_surviving_support": 24,
+        "step_position_faces_any_opposite_winding_support": 24,
+        "step_position_faces_any_surviving_support": 24,
+        "step_position_opposite_winding_supported_edge_occurrences": 44,
+        "step_position_survivor_supported_edge_occurrences": 48,
+        "witnessed_face_sets": 5
+      },
+      "measures": {
+        "all_witness_binary_metric_facet_area_m2": 10.55733135055922,
+        "all_witness_source_facet_area_m2": 10.55733135055922,
+        "all_witness_step_facet_area_m2": 10.557326750661609,
+        "altitude_to_longest_edge_m": {
+          "count": 24,
+          "histogram": {
+            "ge_1e-09_lt_1e-06": 8,
+            "ge_1e-15_lt_1e-12": 16
+          },
+          "max": 1.0701892463767216e-07,
+          "min": 3.0320279620354993e-13,
+          "sum": 8.56156248346115e-07
+        },
+        "binary_metric_corresponding_area_m2": {
+          "count": 24,
+          "histogram": {
+            "ge_1e-09_lt_1e-06": 8,
+            "ge_1e-15_lt_1e-12": 16
+          },
+          "max": 2.081043445567593e-08,
+          "min": 1.5097243855274024e-15,
+          "sum": 1.6648349980099663e-07
+        },
+        "longest_edge_m": {
+          "count": 24,
+          "histogram": {
+            "ge_0.001_lt_1": 24
+          },
+          "max": 0.3889112982019575,
+          "min": 0.009958541457478367,
+          "sum": 3.2706270489353964
+        },
+        "lost_area_fraction_of_witness_source_facet_sum": 1.5769468086165493e-08,
+        "shortest_edge_m": {
+          "count": 24,
+          "histogram": {
+            "ge_1e-09_lt_1e-06": 8,
+            "ge_1e-15_lt_1e-12": 16
+          },
+          "max": 1.3006521535317008e-07,
+          "min": 3.0320279620355e-13,
+          "sum": 1.0405265740700999e-06
+        },
+        "source_metric_absolute_area_difference_m2": {
+          "count": 24,
+          "histogram": {
+            "ge_1e-21_lt_1e-18": 24
+          },
+          "max": 8.313363679504941e-19,
+          "min": 4.422480805823513e-21,
+          "sum": 6.721450636521978e-18
+        },
+        "source_nonzero_step_zero_area_m2": {
+          "count": 24,
+          "histogram": {
+            "ge_1e-09_lt_1e-06": 8,
+            "ge_1e-15_lt_1e-12": 16
+          },
+          "max": 2.0810434456507267e-08,
+          "min": 1.5097288080082085e-15,
+          "sum": 1.6648349980771808e-07
+        }
+      }
+    },
+    "IfcSlab": {
+      "bounds": {
+        "lost_binary_metric_facet_area_l1_upper_m2": {
+          "approximate": 9.365420330537013e-10,
+          "exact_fraction": "2374416140678981668033/2535301200456458802993406410752"
+        },
+        "lost_source_facet_area_l1_upper_m2": {
+          "approximate": 9.36507376510039e-10,
+          "exact_fraction": "905734358178035903781849/967140655691703339764940800000000"
+        },
+        "sum_abs_lost_binary_metric_local_tetra_terms_m3": {
+          "approximate": 2.356430990363586e-11,
+          "exact_fraction": "1614341133128279056214761643345228755/68507889249886074290797726533575766546371837952"
+        },
+        "sum_abs_lost_source_local_tetra_terms_m3": {
+          "approximate": 2.35629610744646e-11,
+          "exact_fraction": "64144481328678028394449254351680255610261/2722258935367507707706996859454145691648000000000000"
+        }
+      },
+      "counts": {
+        "dyadic_position_edge_occurrences": 45,
+        "dyadic_position_faces_all_surviving_support": 8,
+        "dyadic_position_faces_any_opposite_winding_support": 14,
+        "dyadic_position_faces_any_surviving_support": 14,
+        "dyadic_position_opposite_winding_supported_edge_occurrences": 35,
+        "dyadic_position_survivor_supported_edge_occurrences": 35,
+        "exact_step_zero": 15,
+        "faces": 9289,
+        "index_edge_occurrences": 45,
+        "index_faces_all_surviving_support": 3,
+        "index_faces_any_opposite_winding_support": 14,
+        "index_faces_any_surviving_support": 14,
+        "index_opposite_winding_supported_edge_occurrences": 28,
+        "index_survivor_supported_edge_occurrences": 28,
+        "metric_normal_acute": 15,
+        "serialization_collapse": 15,
+        "step_distinct_collinear": 15,
+        "step_position_edge_occurrences": 45,
+        "step_position_faces_all_surviving_support": 9,
+        "step_position_faces_any_opposite_winding_support": 14,
+        "step_position_faces_any_surviving_support": 14,
+        "step_position_opposite_winding_supported_edge_occurrences": 37,
+        "step_position_survivor_supported_edge_occurrences": 37,
+        "witnessed_face_sets": 5
+      },
+      "measures": {
+        "all_witness_binary_metric_facet_area_m2": 8883.15883220622,
+        "all_witness_source_facet_area_m2": 8883.15883220622,
+        "all_witness_step_facet_area_m2": 8883.158732953383,
+        "altitude_to_longest_edge_m": {
+          "count": 15,
+          "histogram": {
+            "ge_1e-12_lt_1e-09": 2,
+            "ge_1e-15_lt_1e-12": 13
+          },
+          "max": 8.461421749711208e-11,
+          "min": 7.164779831526577e-15,
+          "sum": 1.698209474756006e-10
+        },
+        "binary_metric_corresponding_area_m2": {
+          "count": 15,
+          "histogram": {
+            "ge_1e-12_lt_1e-09": 2,
+            "ge_1e-15_lt_1e-12": 13
+          },
+          "max": 4.6673715732893e-10,
+          "min": 4.6593250635073174e-14,
+          "sum": 9.365420330537015e-10
+        },
+        "longest_edge_m": {
+          "count": 15,
+          "histogram": {
+            "ge_10": 10,
+            "ge_1_lt_10": 5
+          },
+          "max": 45.46102957657421,
+          "min": 5.565000000743713,
+          "sum": 206.8273073789077
+        },
+        "lost_area_fraction_of_witness_source_facet_sum": 1.0542504014615802e-13,
+        "shortest_edge_m": {
+          "count": 15,
+          "histogram": {
+            "ge_0.001_lt_1": 3,
+            "ge_1_lt_10": 12
+          },
+          "max": 8.20809939643778,
+          "min": 0.20499999999994906,
+          "sum": 52.494589606426516
+        },
+        "source_metric_absolute_area_difference_m2": {
+          "count": 15,
+          "histogram": {
+            "ge_1e-15_lt_1e-12": 11,
+            "ge_1e-18_lt_1e-15": 4
+          },
+          "max": 1.248790569411366e-14,
+          "min": 4.9313652214369776e-17,
+          "sum": 6.302677887515272e-14
+        },
+        "source_nonzero_step_zero_area_m2": {
+          "count": 15,
+          "histogram": {
+            "ge_1e-12_lt_1e-09": 2,
+            "ge_1e-15_lt_1e-12": 13
+          },
+          "max": 4.667322805879269e-10,
+          "min": 4.6642564287287544e-14,
+          "sum": 9.36507376510039e-10
+        }
+      }
+    },
+    "IfcSpace": {
+      "bounds": {
+        "lost_binary_metric_facet_area_l1_upper_m2": {
+          "approximate": 2.6167156853228753e-07,
+          "exact_fraction": "84917278953629831533990155/324518553658426726783156020576256"
+        },
+        "lost_source_facet_area_l1_upper_m2": {
+          "approximate": 2.6167161967939023e-07,
+          "exact_fraction": "16196688757288670907970276299/61897001964269013744956211200000000"
+        },
+        "sum_abs_lost_binary_metric_local_tetra_terms_m3": {
+          "approximate": 2.310169782430493e-07,
+          "exact_fraction": "126611884482545309025650441325588442499411/548063113999088594326381812268606132370974703616"
+        },
+        "sum_abs_lost_source_local_tetra_terms_m3": {
+          "approximate": 2.3101700516098555e-07,
+          "exact_fraction": "80497677634730825866585744768268136016995220851/348449143727040986586495598010130648530944000000000000"
+        }
+      },
+      "counts": {
+        "dyadic_position_edge_occurrences": 234,
+        "dyadic_position_faces_all_surviving_support": 8,
+        "dyadic_position_faces_any_opposite_winding_support": 48,
+        "dyadic_position_faces_any_surviving_support": 48,
+        "dyadic_position_opposite_winding_supported_edge_occurrences": 76,
+        "dyadic_position_survivor_supported_edge_occurrences": 76,
+        "exact_step_zero": 78,
+        "faces": 11793,
+        "index_edge_occurrences": 234,
+        "index_faces_all_surviving_support": 0,
+        "index_faces_any_opposite_winding_support": 37,
+        "index_faces_any_surviving_support": 37,
+        "index_opposite_winding_supported_edge_occurrences": 49,
+        "index_survivor_supported_edge_occurrences": 49,
+        "metric_normal_acute": 78,
+        "serialization_collapse": 78,
+        "step_distinct_collinear": 78,
+        "step_position_edge_occurrences": 234,
+        "step_position_faces_all_surviving_support": 24,
+        "step_position_faces_any_opposite_winding_support": 77,
+        "step_position_faces_any_surviving_support": 77,
+        "step_position_opposite_winding_supported_edge_occurrences": 142,
+        "step_position_survivor_supported_edge_occurrences": 142,
+        "witnessed_face_sets": 22
+      },
+      "measures": {
+        "all_witness_binary_metric_facet_area_m2": 18936.057264631385,
+        "all_witness_source_facet_area_m2": 18936.057264631385,
+        "all_witness_step_facet_area_m2": 18936.05729990452,
+        "altitude_to_longest_edge_m": {
+          "count": 78,
+          "histogram": {
+            "ge_1e-09_lt_1e-06": 14,
+            "ge_1e-12_lt_1e-09": 48,
+            "ge_1e-15_lt_1e-12": 16
+          },
+          "max": 5.5257056542551226e-08,
+          "min": 5.194541316597562e-15,
+          "sum": 1.4834054512193697e-07
+        },
+        "binary_metric_corresponding_area_m2": {
+          "count": 78,
+          "histogram": {
+            "ge_1e-09_lt_1e-06": 20,
+            "ge_1e-12_lt_1e-09": 42,
+            "ge_1e-15_lt_1e-12": 16
+          },
+          "max": 7.04527470697746e-08,
+          "min": 5.0009996144257795e-14,
+          "sum": 2.6167156853228753e-07
+        },
+        "longest_edge_m": {
+          "count": 78,
+          "histogram": {
+            "ge_0.001_lt_1": 1,
+            "ge_10": 32,
+            "ge_1_lt_10": 45
+          },
+          "max": 43.099999999999966,
+          "min": 0.20159527223564114,
+          "sum": 803.6866568313625
+        },
+        "lost_area_fraction_of_witness_source_facet_sum": 1.3818696047573662e-11,
+        "shortest_edge_m": {
+          "count": 78,
+          "histogram": {
+            "ge_0.001_lt_1": 45,
+            "ge_10": 2,
+            "ge_1_lt_10": 31
+          },
+          "max": 12.170000000000075,
+          "min": 0.07499999999999162,
+          "sum": 137.77124357516828
+        },
+        "source_metric_absolute_area_difference_m2": {
+          "count": 78,
+          "histogram": {
+            "ge_1e-15_lt_1e-12": 24,
+            "ge_1e-18_lt_1e-15": 53,
+            "ge_1e-21_lt_1e-18": 1
+          },
+          "max": 1.914096412750856e-14,
+          "min": 9.56487140268542e-19,
+          "sum": 1.4849152532774763e-13
+        },
+        "source_nonzero_step_zero_area_m2": {
+          "count": 78,
+          "histogram": {
+            "ge_1e-09_lt_1e-06": 20,
+            "ge_1e-12_lt_1e-09": 42,
+            "ge_1e-15_lt_1e-12": 16
+          },
+          "max": 7.045274709188411e-08,
+          "min": 5.0028461373603365e-14,
+          "sum": 2.6167161967939023e-07
+        }
+      }
+    },
+    "IfcWall": {
+      "bounds": {
+        "lost_binary_metric_facet_area_l1_upper_m2": {
+          "approximate": 4.88790481978198e-10,
+          "exact_fraction": "9913848765848131758311/20282409603651670423947251286016"
+        },
+        "lost_source_facet_area_l1_upper_m2": {
+          "approximate": 4.887904772770697e-10,
+          "exact_fraction": "378183314151684665622783/773712524553362671811952640000000"
+        },
+        "sum_abs_lost_binary_metric_local_tetra_terms_m3": {
+          "approximate": 3.2586032131879516e-11,
+          "exact_fraction": "17859202243072246806425119815813565669/548063113999088594326381812268606132370974703616"
+        },
+        "sum_abs_lost_source_local_tetra_terms_m3": {
+          "approximate": 3.258603181847096e-11,
+          "exact_fraction": "221769040715006235917178055395102046641/6805647338418769269267492148635364229120000000000"
+        }
+      },
+      "counts": {
+        "dyadic_position_edge_occurrences": 3,
+        "dyadic_position_faces_all_surviving_support": 1,
+        "dyadic_position_faces_any_opposite_winding_support": 1,
+        "dyadic_position_faces_any_surviving_support": 1,
+        "dyadic_position_opposite_winding_supported_edge_occurrences": 3,
+        "dyadic_position_survivor_supported_edge_occurrences": 3,
+        "exact_step_zero": 1,
+        "faces": 26,
+        "index_edge_occurrences": 3,
+        "index_faces_all_surviving_support": 0,
+        "index_faces_any_opposite_winding_support": 1,
+        "index_faces_any_surviving_support": 1,
+        "index_opposite_winding_supported_edge_occurrences": 2,
+        "index_survivor_supported_edge_occurrences": 2,
+        "metric_normal_acute": 1,
+        "serialization_collapse": 1,
+        "step_distinct_collinear": 1,
+        "step_position_edge_occurrences": 3,
+        "step_position_faces_all_surviving_support": 1,
+        "step_position_faces_any_opposite_winding_support": 1,
+        "step_position_faces_any_surviving_support": 1,
+        "step_position_opposite_winding_supported_edge_occurrences": 3,
+        "step_position_survivor_supported_edge_occurrences": 3,
+        "witnessed_face_sets": 1
+      },
+      "measures": {
+        "all_witness_binary_metric_facet_area_m2": 12.577529145099328,
+        "all_witness_source_facet_area_m2": 12.577529145099327,
+        "all_witness_step_facet_area_m2": 12.577529147550633,
+        "altitude_to_longest_edge_m": {
+          "count": 1,
+          "histogram": {
+            "ge_1e-12_lt_1e-09": 1
+          },
+          "max": 3.3364537698096745e-10,
+          "min": 3.3364537698096745e-10,
+          "sum": 3.3364537698096745e-10
+        },
+        "binary_metric_corresponding_area_m2": {
+          "count": 1,
+          "histogram": {
+            "ge_1e-12_lt_1e-09": 1
+          },
+          "max": 4.88790481978198e-10,
+          "min": 4.88790481978198e-10,
+          "sum": 4.88790481978198e-10
+        },
+        "longest_edge_m": {
+          "count": 1,
+          "histogram": {
+            "ge_1_lt_10": 1
+          },
+          "max": 2.929999999999715,
+          "min": 2.929999999999715,
+          "sum": 2.929999999999715
+        },
+        "lost_area_fraction_of_witness_source_facet_sum": 3.886220191884992e-11,
+        "shortest_edge_m": {
+          "count": 1,
+          "histogram": {
+            "ge_0.001_lt_1": 1
+          },
+          "max": 0.3949999999998669,
+          "min": 0.3949999999998669,
+          "sum": 0.3949999999998669
+        },
+        "source_metric_absolute_area_difference_m2": {
+          "count": 1,
+          "histogram": {
+            "ge_1e-18_lt_1e-15": 1
+          },
+          "max": 4.701128189826964e-18,
+          "min": 4.701128189826964e-18,
+          "sum": 4.701128189826964e-18
+        },
+        "source_nonzero_step_zero_area_m2": {
+          "count": 1,
+          "histogram": {
+            "ge_1e-12_lt_1e-09": 1
+          },
+          "max": 4.887904772770698e-10,
+          "min": 4.887904772770698e-10,
+          "sum": 4.887904772770698e-10
+        }
+      }
+    },
+    "multiple_product_owners": {
+      "bounds": {
+        "lost_binary_metric_facet_area_l1_upper_m2": {
+          "approximate": 2.9134621371653296e-07,
+          "exact_fraction": "6653171380888626453958279645938041539383/22835963083295358096932575511191922182123945984"
+        },
+        "lost_source_facet_area_l1_upper_m2": {
+          "approximate": 2.913462137284852e-07,
+          "exact_fraction": "7213382865373755344181718923/24758800785707605497982484480000000"
+        },
+        "sum_abs_lost_binary_metric_local_tetra_terms_m3": {
+          "approximate": 7.87561604932437e-09,
+          "exact_fraction": "9952790093472217997586053363664534657251071598067488468123/1263747500022686240375016332204045187826741144806589335051731730432"
+        },
+        "sum_abs_lost_source_local_tetra_terms_m3": {
+          "approximate": 7.875616049642866e-09,
+          "exact_fraction": "6860629172052493861045677668611263719508609/871122859317602466466238995025326621327360000000000"
+        }
+      },
+      "counts": {
+        "dyadic_position_edge_occurrences": 318,
+        "dyadic_position_faces_all_surviving_support": 0,
+        "dyadic_position_faces_any_opposite_winding_support": 74,
+        "dyadic_position_faces_any_surviving_support": 74,
+        "dyadic_position_opposite_winding_supported_edge_occurrences": 88,
+        "dyadic_position_survivor_supported_edge_occurrences": 88,
+        "exact_step_zero": 106,
+        "faces": 88532,
+        "index_edge_occurrences": 318,
+        "index_faces_all_surviving_support": 0,
+        "index_faces_any_opposite_winding_support": 70,
+        "index_faces_any_surviving_support": 70,
+        "index_opposite_winding_supported_edge_occurrences": 84,
+        "index_survivor_supported_edge_occurrences": 84,
+        "metric_normal_acute": 106,
+        "serialization_collapse": 106,
+        "step_coordinate_collapse": 106,
+        "step_position_edge_occurrences": 212,
+        "step_position_faces_all_surviving_support": 106,
+        "step_position_faces_any_opposite_winding_support": 106,
+        "step_position_faces_any_surviving_support": 106,
+        "step_position_opposite_winding_supported_edge_occurrences": 196,
+        "step_position_survivor_supported_edge_occurrences": 212,
+        "witnessed_face_sets": 12
+      },
+      "measures": {
+        "all_witness_binary_metric_facet_area_m2": 21.275263463180544,
+        "all_witness_source_facet_area_m2": 21.275263463180544,
+        "all_witness_step_facet_area_m2": 21.2752569577119,
+        "altitude_to_longest_edge_m": {
+          "count": 106,
+          "histogram": {
+            "ge_1e-09_lt_1e-06": 14,
+            "ge_1e-15_lt_1e-12": 92
+          },
+          "max": 1.0701892463767356e-07,
+          "min": 8.457462645652741e-15,
+          "sum": 1.4982846113447736e-06
+        },
+        "binary_metric_corresponding_area_m2": {
+          "count": 106,
+          "histogram": {
+            "ge_1e-09_lt_1e-06": 14,
+            "ge_1e-15_lt_1e-12": 64,
+            "ge_1e-18_lt_1e-15": 28
+          },
+          "max": 2.0810434455676778e-08,
+          "min": 2.1269650261644255e-16,
+          "sum": 2.9134618557702664e-07
+        },
+        "longest_edge_m": {
+          "count": 106,
+          "histogram": {
+            "ge_0.001_lt_1": 106
+          },
+          "max": 0.38891129820196824,
+          "min": 0.009958541457478997,
+          "sum": 7.490504828106489
+        },
+        "lost_area_fraction_of_witness_source_facet_sum": 1.3694128211062298e-08,
+        "shortest_edge_m": {
+          "count": 106,
+          "histogram": {
+            "ge_1e-09_lt_1e-06": 14,
+            "ge_1e-15_lt_1e-12": 92
+          },
+          "max": 1.3006521535317008e-07,
+          "min": 8.457462645652741e-15,
+          "sum": 1.8209326813617403e-06
+        },
+        "source_metric_absolute_area_difference_m2": {
+          "count": 106,
+          "histogram": {
+            "exact_zero_or_float_underflow": 8,
+            "ge_1e-21_lt_1e-18": 96,
+            "ge_1e-24_lt_1e-21": 2
+          },
+          "max": 8.313363679504941e-19,
+          "min": 0.0,
+          "sum": 1.2033632231545809e-17
+        },
+        "source_nonzero_step_zero_area_m2": {
+          "count": 106,
+          "histogram": {
+            "ge_1e-09_lt_1e-06": 14,
+            "ge_1e-15_lt_1e-12": 64,
+            "ge_1e-18_lt_1e-15": 28
+          },
+          "max": 2.0810434456508114e-08,
+          "min": 2.1270518553816847e-16,
+          "sum": 2.9134618558892364e-07
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Final prewriter converter feet, not raw RVT or authored normal.",
+    "Areas are unsigned triangle occurrence sums within witnessed representations, not physical surface area.",
+    "Mapped/shared representation counted once, no placement/scale/instance expansion.",
+    "Exact upper bound pertains only to source facet area lost by zero classification.",
+    "Absolute tetra terms use per-set arbitrary local origin; no enclosed volume bound or standard quantity claim.",
+    "Survivor support only exact same index/source/STEP edge with nonzero source and serialized area; no T-junction inference.",
+    "Euclidean magnitudes and histogram bins are float approximations of exact crosses.",
+    "Neither triangle deletion nor geometry/quantity changes are performed."
+  ],
+  "model_count": 7,
+  "public_models": {
+    "architecture": {
+      "all_face_sets": 49,
+      "all_triangles": 23428,
+      "artifact_sha256": {
+        "colors.json": "846fe68d91bbbb8b2a385b59ab3d02e9abeae9941b4d119f677aec8e2bd39cbc",
+        "diagnostics.json": "f718f0142b1b78e6dcb9482d8e7776c9b2d1809ea9fe60ec39b380cc7ee5ee77",
+        "model.ifc": "b522c618dbb77dad94890aa206736a8587fd624a91b1ade82801aeaa85afcf00",
+        "takeoff.json": "b957942ec226aac61b98e60229a176e933665baf804be0696f29bad4f3743908"
+      },
+      "public_source_rvt": {
+        "bytes": 6627328,
+        "name": "RE1-Architecture.rvt",
+        "sha256": "4a78bdd68e7f4dd7806060db07c222da9a810e20b3f303c17a443294b91c8ce4",
+        "source": "https://github.com/Drshelden/IFC-ECS/tree/9e8b37175a0fba1397f7011aeee917fe52de7623/data/RE1"
+      },
+      "step_zero_by_owner_class": {
+        "IfcFlowTerminal": 277,
+        "IfcRailing": 32
+      },
+      "totals": {
+        "bounds": {
+          "lost_binary_metric_facet_area_l1_upper_m2": {
+            "approximate": 7.511025078500106e-07,
+            "exact_fraction": "3993545924553974525206521662583/5316911983139663491615228241121378304"
+          },
+          "lost_source_facet_area_l1_upper_m2": {
+            "approximate": 7.511025070240849e-07,
+            "exact_fraction": "59508471491375571062821857681/79228162514264337593543950336000000"
+          },
+          "sum_abs_lost_binary_metric_local_tetra_terms_m3": {
+            "approximate": 6.183515546652285e-08,
+            "exact_fraction": "78144023134332395196723373129103771362322526263953791750787/1263747500022686240375016332204045187826741144806589335051731730432"
+          },
+          "sum_abs_lost_source_local_tetra_terms_m3": {
+            "approximate": 6.183515547274505e-08,
+            "exact_fraction": "2693300872088308141633426608544848269404127991/43556142965880123323311949751266331066368000000000000"
+          }
+        },
+        "counts": {
+          "dyadic_position_edge_occurrences": 927,
+          "dyadic_position_faces_all_surviving_support": 0,
+          "dyadic_position_faces_any_opposite_winding_support": 309,
+          "dyadic_position_faces_any_surviving_support": 309,
+          "dyadic_position_opposite_winding_supported_edge_occurrences": 464,
+          "dyadic_position_survivor_supported_edge_occurrences": 464,
+          "exact_step_zero": 309,
+          "faces": 12044,
+          "index_edge_occurrences": 927,
+          "index_faces_all_surviving_support": 0,
+          "index_faces_any_opposite_winding_support": 247,
+          "index_faces_any_surviving_support": 247,
+          "index_opposite_winding_supported_edge_occurrences": 402,
+          "index_survivor_supported_edge_occurrences": 402,
+          "metric_normal_acute": 309,
+          "serialization_collapse": 309,
+          "step_coordinate_collapse": 309,
+          "step_position_edge_occurrences": 618,
+          "step_position_faces_all_surviving_support": 309,
+          "step_position_faces_any_opposite_winding_support": 309,
+          "step_position_faces_any_surviving_support": 309,
+          "step_position_opposite_winding_supported_edge_occurrences": 618,
+          "step_position_survivor_supported_edge_occurrences": 618,
+          "witnessed_face_sets": 3
+        },
+        "measures": {
+          "all_witness_binary_metric_facet_area_m2": 15.030018301993533,
+          "all_witness_source_facet_area_m2": 15.030018301993529,
+          "all_witness_step_facet_area_m2": 15.030020593754857,
+          "altitude_to_longest_edge_m": {
+            "count": 309,
+            "histogram": {
+              "ge_1e-09_lt_1e-06": 247,
+              "ge_1e-12_lt_1e-09": 46,
+              "ge_1e-15_lt_1e-12": 16
+            },
+            "max": 6.905808250153475e-07,
+            "min": 2.867537928885873e-13,
+            "sum": 0.00011804141786550197
+          },
+          "binary_metric_corresponding_area_m2": {
+            "count": 309,
+            "histogram": {
+              "ge_1e-09_lt_1e-06": 208,
+              "ge_1e-12_lt_1e-09": 79,
+              "ge_1e-15_lt_1e-12": 22
+            },
+            "max": 3.751905008859471e-09,
+            "min": 6.176705890515921e-14,
+            "sum": 5.001896220334169e-07
+          },
+          "longest_edge_m": {
+            "count": 309,
+            "histogram": {
+              "ge_0.001_lt_1": 277,
+              "ge_1_lt_10": 32
+            },
+            "max": 2.5267288536123598,
+            "min": 0.0015198836190775716,
+            "sum": 94.08488567326411
+          },
+          "lost_area_fraction_of_witness_source_facet_sum": 3.327937542804937e-08,
+          "shortest_edge_m": {
+            "count": 309,
+            "histogram": {
+              "ge_1e-09_lt_1e-06": 247,
+              "ge_1e-12_lt_1e-09": 48,
+              "ge_1e-15_lt_1e-12": 14
+            },
+            "max": 6.906194606825168e-07,
+            "min": 3.4431197265102037e-13,
+            "sum": 0.00011829369064566082
+          },
+          "source_metric_absolute_area_difference_m2": {
+            "count": 309,
+            "histogram": {
+              "ge_1e-18_lt_1e-15": 56,
+              "ge_1e-21_lt_1e-18": 227,
+              "ge_1e-24_lt_1e-21": 26
+            },
+            "max": 6.767840345370388e-17,
+            "min": 2.7917345673664684e-23,
+            "sum": 1.6657393700751842e-15
+          },
+          "source_nonzero_step_zero_area_m2": {
+            "count": 309,
+            "histogram": {
+              "ge_1e-09_lt_1e-06": 208,
+              "ge_1e-12_lt_1e-09": 79,
+              "ge_1e-15_lt_1e-12": 22
+            },
+            "max": 3.751905008843236e-09,
+            "min": 6.175862262306157e-14,
+            "sum": 5.001896217624958e-07
+          }
+        }
+      }
+    },
+    "autodesk": {
+      "all_face_sets": 1697,
+      "all_triangles": 1145496,
+      "artifact_sha256": {
+        "colors.json": "8c16b2e35ac18f9161cb42648d40945a68f6666ad648efaa895a4be1e9d21f35",
+        "diagnostics.json": "c63462e96e3f2b0018d4c645cc4ec4b59a9e0532195484fa1dc98ba137676919",
+        "model.ifc": "c04015106fea368a2f434d4ee6c7b6af0f16dd4183e182dd369af3e2586eaeac",
+        "takeoff.json": "66a19d2d6727106d8a6c93f28958aedbd30b0bd00590886bff95065e97aca2a2"
+      },
+      "public_source_rvt": {
+        "bytes": 30797824,
+        "name": "rmebasicsampleproject.rvt",
+        "sha256": "5b2331579140cc621d23b5642d24b2b7bbb6727e26610156962909d725e44e6a",
+        "source": "https://revit.downloads.autodesk.com/download/2023RVT_RTM/Docs/InProd/rmebasicsampleproject.rvt"
+      },
+      "step_zero_by_owner_class": {
+        "IfcBuildingElementProxy": 308,
+        "IfcCableCarrierSegment": 56,
+        "IfcDuctSegment": 102961,
+        "IfcRailing": 748,
+        "IfcSlab": 14,
+        "IfcSpace": 44,
+        "multiple_product_owners": 28
+      },
+      "totals": {
+        "bounds": {
+          "lost_binary_metric_facet_area_l1_upper_m2": {
+            "approximate": 1.2539187739918455e-06,
+            "exact_fraction": "1007484891169043589486080934147976251968059738350571633/803469022129495137770981046170581301261101496891396417650688"
+          },
+          "lost_source_facet_area_l1_upper_m2": {
+            "approximate": 1.2539188174350157e-06,
+            "exact_fraction": "317906188311793842076259466802773/253530120045645880299340641075200000000"
+          },
+          "sum_abs_lost_binary_metric_local_tetra_terms_m3": {
+            "approximate": 5.5006368682144486e-08,
+            "exact_fraction": "7003121995815430319084345395035226947038206589223096511433949707427455503284226767/127314748520905380391777855525586135065716774604121015664758778084648831235208544136462336"
+          },
+          "sum_abs_lost_source_local_tetra_terms_m3": {
+            "approximate": 5.500640438332429e-08,
+            "exact_fraction": "1226683808439853028101455512894102800148185303419/22300745198530623141535718272648361505980416000000000000"
+          }
+        },
+        "counts": {
+          "dyadic_position_edge_occurrences": 312477,
+          "dyadic_position_faces_all_surviving_support": 9,
+          "dyadic_position_faces_any_opposite_winding_support": 104080,
+          "dyadic_position_faces_any_surviving_support": 104080,
+          "dyadic_position_opposite_winding_supported_edge_occurrences": 104177,
+          "dyadic_position_survivor_supported_edge_occurrences": 104177,
+          "exact_step_zero": 104159,
+          "faces": 441976,
+          "index_edge_occurrences": 312477,
+          "index_faces_all_surviving_support": 3,
+          "index_faces_any_opposite_winding_support": 451,
+          "index_faces_any_surviving_support": 451,
+          "index_opposite_winding_supported_edge_occurrences": 469,
+          "index_survivor_supported_edge_occurrences": 469,
+          "metric_normal_acute": 104159,
+          "serialization_collapse": 104159,
+          "step_coordinate_collapse": 104101,
+          "step_distinct_collinear": 58,
+          "step_position_edge_occurrences": 208376,
+          "step_position_faces_all_surviving_support": 104115,
+          "step_position_faces_any_opposite_winding_support": 104157,
+          "step_position_faces_any_surviving_support": 104157,
+          "step_position_opposite_winding_supported_edge_occurrences": 208297,
+          "step_position_survivor_supported_edge_occurrences": 208297,
+          "witnessed_face_sets": 138
+        },
+        "measures": {
+          "all_witness_binary_metric_facet_area_m2": 14124.96806055084,
+          "all_witness_source_facet_area_m2": 14124.96806055084,
+          "all_witness_step_facet_area_m2": 14124.968370665603,
+          "altitude_to_longest_edge_m": {
+            "count": 104159,
+            "histogram": {
+              "ge_1e-09_lt_1e-06": 1392,
+              "ge_1e-12_lt_1e-09": 95216,
+              "ge_1e-15_lt_1e-12": 7551
+            },
+            "max": 1.0981130270917155e-07,
+            "min": 5.194541316597562e-15,
+            "sum": 1.358149847362178e-05
+          },
+          "binary_metric_corresponding_area_m2": {
+            "count": 104159,
+            "histogram": {
+              "ge_1e-09_lt_1e-06": 178,
+              "ge_1e-12_lt_1e-09": 48439,
+              "ge_1e-15_lt_1e-12": 55514,
+              "ge_1e-18_lt_1e-15": 28
+            },
+            "max": 1.3559084799529662e-08,
+            "min": 2.1269650261644255e-16,
+            "sum": 1.0046176801523847e-06
+          },
+          "longest_edge_m": {
+            "count": 104159,
+            "histogram": {
+              "ge_0.001_lt_1": 103353,
+              "ge_10": 37,
+              "ge_1_lt_10": 769
+            },
+            "max": 45.46102957657421,
+            "min": 0.0034537745533848893,
+            "sum": 18096.381677262118
+          },
+          "lost_area_fraction_of_witness_source_facet_sum": 7.112353837135555e-11,
+          "shortest_edge_m": {
+            "count": 104159,
+            "histogram": {
+              "ge_0.001_lt_1": 22,
+              "ge_1_lt_10": 36,
+              "ge_1e-09_lt_1e-06": 1396,
+              "ge_1e-12_lt_1e-09": 95180,
+              "ge_1e-15_lt_1e-12": 7525
+            },
+            "max": 9.626900607019715,
+            "min": 8.457462645652741e-15,
+            "sum": 140.50296366653316
+          },
+          "source_metric_absolute_area_difference_m2": {
+            "count": 104159,
+            "histogram": {
+              "exact_zero_or_float_underflow": 24,
+              "ge_1e-15_lt_1e-12": 34,
+              "ge_1e-18_lt_1e-15": 42330,
+              "ge_1e-21_lt_1e-18": 61648,
+              "ge_1e-24_lt_1e-21": 123
+            },
+            "max": 1.914096412750856e-14,
+            "min": 0.0,
+            "sum": 4.567471427936782e-13
+          },
+          "source_nonzero_step_zero_area_m2": {
+            "count": 104159,
+            "histogram": {
+              "ge_1e-09_lt_1e-06": 178,
+              "ge_1e-12_lt_1e-09": 48439,
+              "ge_1e-15_lt_1e-12": 55514,
+              "ge_1e-18_lt_1e-15": 28
+            },
+            "max": 1.3559082614234667e-08,
+            "min": 2.1270518553816847e-16,
+            "sum": 1.0046177078487593e-06
+          }
+        }
+      }
+    },
+    "electrical": {
+      "all_face_sets": 20,
+      "all_triangles": 736,
+      "artifact_sha256": {
+        "colors.json": "490ddaaba45ba784b673ca170f2b7081fa2258ff59816838f980b30b505764df",
+        "diagnostics.json": "3679d75c8227db079d14cdb55a708f5e46ee632eba5e60f5a2c9a443cfa8ad7e",
+        "model.ifc": "e863861e1ed77159f56c31f3282d35bff3499bf5ac56132f2171c832dff25d50",
+        "takeoff.json": "819f483a71fbfab10658a54e9fe47d59e11f27522b13eaf52c291a5e9f6319cd"
+      },
+      "public_source_rvt": {
+        "bytes": 13438976,
+        "name": "RE1-Electrical.rvt",
+        "sha256": "9875e765c9f47893808c47b845a8379b8777b92510e3e0284f763cb457c9630b",
+        "source": "https://github.com/Drshelden/IFC-ECS/tree/9e8b37175a0fba1397f7011aeee917fe52de7623/data/RE1"
+      },
+      "step_zero_by_owner_class": {},
+      "totals": {
+        "bounds": {},
+        "counts": {},
+        "measures": {
+          "lost_area_fraction_of_witness_source_facet_sum": null
+        }
+      }
+    },
+    "housing": {
+      "all_face_sets": 334,
+      "all_triangles": 358242,
+      "artifact_sha256": {
+        "colors.json": "a64c02a67698c5a8d044c4b2b0d6164f58eae6c4a8590831c21e2c1950850211",
+        "diagnostics.json": "9cc3b90f4b4e1daa7e7ef880e7ad249b5be1bd1800dbecfb2f3894c85a8f4f63",
+        "model.ifc": "886c5ba5dcf4c9c3452e5d23e1e096fbf9fe8518e0596c373f9eee8fb1f262d7",
+        "takeoff.json": "76596f8ed56e7fe659a9a12378500f99107a1d2cc6713f470ac44f4b528f315b"
+      },
+      "public_source_rvt": {
+        "bytes": 99500032,
+        "name": "ARK_NordicLCA_Housing_Concrete_As-Built.rvt",
+        "sha256": "b0664857d29f1f1dd854b3170937f0f90b68d97c6c18b18d0ddcdc087d46421c",
+        "source": "research/bim4lca-measure.tsv (pinned BIM4LCA source)"
+      },
+      "step_zero_by_owner_class": {
+        "IfcCovering": 744,
+        "IfcGeographicElement": 1760,
+        "IfcRailing": 78,
+        "IfcSanitaryTerminal": 6,
+        "IfcSpace": 12,
+        "IfcWall": 1,
+        "multiple_product_owners": 2
+      },
+      "totals": {
+        "bounds": {
+          "lost_binary_metric_facet_area_l1_upper_m2": {
+            "approximate": 3.3924560325751967e-06,
+            "exact_fraction": "154940001443179651745624932734271693665949/45671926166590716193865151022383844364247891968"
+          },
+          "lost_source_facet_area_l1_upper_m2": {
+            "approximate": 3.3924560363254024e-06,
+            "exact_fraction": "52495714486032429235440053259/15474250491067253436239052800000000"
+          },
+          "sum_abs_lost_binary_metric_local_tetra_terms_m3": {
+            "approximate": 5.764749662370127e-07,
+            "exact_fraction": "711444138093444531311849313468325184617260344330082825317/1234128417990904531616226886918012878737051899225184897511456768"
+          },
+          "sum_abs_lost_source_local_tetra_terms_m3": {
+            "approximate": 5.764749647716749e-07,
+            "exact_fraction": "1569314123865361274706384530918712258448614537/2722258935367507707706996859454145691648000000000000"
+          }
+        },
+        "counts": {
+          "dyadic_position_edge_occurrences": 7809,
+          "dyadic_position_faces_all_surviving_support": 4,
+          "dyadic_position_faces_any_opposite_winding_support": 2599,
+          "dyadic_position_faces_any_surviving_support": 2599,
+          "dyadic_position_opposite_winding_supported_edge_occurrences": 3004,
+          "dyadic_position_survivor_supported_edge_occurrences": 3004,
+          "exact_step_zero": 2603,
+          "faces": 274226,
+          "index_edge_occurrences": 7809,
+          "index_faces_all_surviving_support": 0,
+          "index_faces_any_opposite_winding_support": 1919,
+          "index_faces_any_surviving_support": 1919,
+          "index_opposite_winding_supported_edge_occurrences": 2296,
+          "index_survivor_supported_edge_occurrences": 2296,
+          "metric_normal_acute": 2603,
+          "serialization_collapse": 2603,
+          "step_coordinate_collapse": 2590,
+          "step_distinct_collinear": 13,
+          "step_position_edge_occurrences": 5219,
+          "step_position_faces_all_surviving_support": 2595,
+          "step_position_faces_any_opposite_winding_support": 2603,
+          "step_position_faces_any_surviving_support": 2603,
+          "step_position_opposite_winding_supported_edge_occurrences": 4991,
+          "step_position_survivor_supported_edge_occurrences": 5209,
+          "witnessed_face_sets": 28
+        },
+        "measures": {
+          "all_witness_binary_metric_facet_area_m2": 2290.566070965882,
+          "all_witness_source_facet_area_m2": 2290.566070965882,
+          "all_witness_step_facet_area_m2": 2290.56601493074,
+          "altitude_to_longest_edge_m": {
+            "count": 2603,
+            "histogram": {
+              "ge_1e-09_lt_1e-06": 1601,
+              "ge_1e-12_lt_1e-09": 44,
+              "ge_1e-15_lt_1e-12": 958
+            },
+            "max": 7.277654941099756e-07,
+            "min": 2.7708764785617473e-14,
+            "sum": 0.0002822646222170849
+          },
+          "binary_metric_corresponding_area_m2": {
+            "count": 2603,
+            "histogram": {
+              "ge_1e-09_lt_1e-06": 695,
+              "ge_1e-12_lt_1e-09": 850,
+              "ge_1e-15_lt_1e-12": 1058
+            },
+            "max": 4.487429741278609e-08,
+            "min": 2.797465870590553e-15,
+            "sum": 2.648879958118266e-06
+          },
+          "longest_edge_m": {
+            "count": 2603,
+            "histogram": {
+              "ge_0.001_lt_1": 2410,
+              "ge_10": 2,
+              "ge_1_lt_10": 89,
+              "ge_1e-06_lt_0.001": 102
+            },
+            "max": 20.150025444627268,
+            "min": 3.0122930091662098e-06,
+            "sum": 632.8622368798974
+          },
+          "lost_area_fraction_of_witness_source_facet_sum": 1.1564302785970526e-09,
+          "shortest_edge_m": {
+            "count": 2603,
+            "histogram": {
+              "ge_0.001_lt_1": 10,
+              "ge_1_lt_10": 3,
+              "ge_1e-09_lt_1e-06": 1592,
+              "ge_1e-12_lt_1e-09": 40,
+              "ge_1e-15_lt_1e-12": 958
+            },
+            "max": 1.3880000063910696,
+            "min": 2.7734931046119476e-14,
+            "sum": 8.067333416089355
+          },
+          "source_metric_absolute_area_difference_m2": {
+            "count": 2603,
+            "histogram": {
+              "ge_1e-18_lt_1e-15": 1705,
+              "ge_1e-21_lt_1e-18": 796,
+              "ge_1e-24_lt_1e-21": 102
+            },
+            "max": 4.2972868688138773e-16,
+            "min": 2.3391959893886586e-23,
+            "sum": 1.592821730884619e-14
+          },
+          "source_nonzero_step_zero_area_m2": {
+            "count": 2603,
+            "histogram": {
+              "ge_1e-09_lt_1e-06": 695,
+              "ge_1e-12_lt_1e-09": 850,
+              "ge_1e-15_lt_1e-12": 1058
+            },
+            "max": 4.4874297037353505e-08,
+            "min": 2.7984987810657888e-15,
+            "sum": 2.6488799595920307e-06
+          }
+        }
+      }
+    },
+    "mechanical": {
+      "all_face_sets": 29,
+      "all_triangles": 5712,
+      "artifact_sha256": {
+        "colors.json": "1429d22f9ee1eb4f0ea769d133566e98a4c42872ecaa78f0636c112c283d2a03",
+        "diagnostics.json": "8f6a06f6d130a0520583aa73712362c4a8b32b21fe74d1f081dcdfd937623c18",
+        "model.ifc": "539df14777ffa07bb958966ca13d69c745cede24161f3a6bee196aee6333113c",
+        "takeoff.json": "fb88c17d0852b7befb91fc002ac5922b838bd05af6c4e497f7808e11f6b23401"
+      },
+      "public_source_rvt": {
+        "bytes": 3379200,
+        "name": "RE1-Mechanical.rvt",
+        "sha256": "d559720177aa0ec435133f804e7c45d60da2deb9d5585bb3d55f4830139c014b",
+        "source": "https://github.com/Drshelden/IFC-ECS/tree/9e8b37175a0fba1397f7011aeee917fe52de7623/data/RE1"
+      },
+      "step_zero_by_owner_class": {
+        "IfcPipeFitting": 566
+      },
+      "totals": {
+        "bounds": {
+          "lost_binary_metric_facet_area_l1_upper_m2": {
+            "approximate": 6.628201902849132e-07,
+            "exact_fraction": "7048313224785534361267768962571/10633823966279326983230456482242756608"
+          },
+          "lost_source_facet_area_l1_upper_m2": {
+            "approximate": 6.628201902859176e-07,
+            "exact_fraction": "20513291310042299724445997409/30948500982134506872478105600000000"
+          },
+          "sum_abs_lost_binary_metric_local_tetra_terms_m3": {
+            "approximate": 2.4478039170809473e-09,
+            "exact_fraction": "2813436440880455688277821158986682340351142573/1149371655649416643768760270362731887714054341637701632"
+          },
+          "sum_abs_lost_source_local_tetra_terms_m3": {
+            "approximate": 2.447803917082115e-09,
+            "exact_fraction": "6663556085304373080062162963741728992490023/2722258935367507707706996859454145691648000000000000"
+          }
+        },
+        "counts": {
+          "dyadic_position_edge_occurrences": 1698,
+          "dyadic_position_faces_all_surviving_support": 0,
+          "dyadic_position_faces_any_opposite_winding_support": 566,
+          "dyadic_position_faces_any_surviving_support": 566,
+          "dyadic_position_opposite_winding_supported_edge_occurrences": 752,
+          "dyadic_position_survivor_supported_edge_occurrences": 752,
+          "exact_step_zero": 566,
+          "faces": 4596,
+          "index_edge_occurrences": 1698,
+          "index_faces_all_surviving_support": 0,
+          "index_faces_any_opposite_winding_support": 566,
+          "index_faces_any_surviving_support": 566,
+          "index_opposite_winding_supported_edge_occurrences": 752,
+          "index_survivor_supported_edge_occurrences": 752,
+          "metric_normal_acute": 566,
+          "serialization_collapse": 566,
+          "step_coordinate_collapse": 566,
+          "step_position_edge_occurrences": 1132,
+          "step_position_faces_all_surviving_support": 566,
+          "step_position_faces_any_opposite_winding_support": 566,
+          "step_position_faces_any_surviving_support": 566,
+          "step_position_opposite_winding_supported_edge_occurrences": 1132,
+          "step_position_survivor_supported_edge_occurrences": 1132,
+          "witnessed_face_sets": 3
+        },
+        "measures": {
+          "all_witness_binary_metric_facet_area_m2": 0.030832368470237063,
+          "all_witness_source_facet_area_m2": 0.030832368470237063,
+          "all_witness_step_facet_area_m2": 0.030832593774475378,
+          "altitude_to_longest_edge_m": {
+            "count": 566,
+            "histogram": {
+              "ge_1e-09_lt_1e-06": 566
+            },
+            "max": 3.6088731438004716e-07,
+            "min": 1.6566871940848186e-08,
+            "sum": 0.00018788348654227927
+          },
+          "binary_metric_corresponding_area_m2": {
+            "count": 566,
+            "histogram": {
+              "ge_1e-09_lt_1e-06": 182,
+              "ge_1e-12_lt_1e-09": 384
+            },
+            "max": 1.8392723219801608e-09,
+            "min": 7.856038813977587e-11,
+            "sum": 4.65908000414926e-07
+          },
+          "longest_edge_m": {
+            "count": 566,
+            "histogram": {
+              "ge_0.001_lt_1": 566
+            },
+            "max": 0.010199703613513824,
+            "min": 0.001303116244028157,
+            "sum": 2.7916031445639478
+          },
+          "lost_area_fraction_of_witness_source_facet_sum": 1.5111002609648105e-05,
+          "shortest_edge_m": {
+            "count": 566,
+            "histogram": {
+              "ge_1e-09_lt_1e-06": 566
+            },
+            "max": 3.6091682867391187e-07,
+            "min": 1.2030560264042065e-07,
+            "sum": 0.00019128591701597482
+          },
+          "source_metric_absolute_area_difference_m2": {
+            "count": 566,
+            "histogram": {
+              "ge_1e-21_lt_1e-18": 322,
+              "ge_1e-24_lt_1e-21": 244
+            },
+            "max": 1.6491293077316574e-20,
+            "min": 5.169878828456423e-24,
+            "sum": 1.274292413153253e-18
+          },
+          "source_nonzero_step_zero_area_m2": {
+            "count": 566,
+            "histogram": {
+              "ge_1e-09_lt_1e-06": 182,
+              "ge_1e-12_lt_1e-09": 384
+            },
+            "max": 1.8392723219803587e-09,
+            "min": 7.856038813533284e-11,
+            "sum": 4.6590800041538423e-07
+          }
+        }
+      }
+    },
+    "office": {
+      "all_face_sets": 1634,
+      "all_triangles": 498217,
+      "artifact_sha256": {
+        "colors.json": "271546429cabc916973070c0a6760fb98320dd64417223d688803f0832f88f61",
+        "diagnostics.json": "8f81c8ec94d7b5792817d06db05d9113b097ca3cd45f2b216e542bf0d38b24fc",
+        "model.ifc": "f9fcd8e7163ab2932af06fb9aa1626550ed6a0dd49a0829fc0e92ac144e73499",
+        "takeoff.json": "56ae6c03f1e1a17caec71244d0bc1717e4b7b7348b6102fe8500e3639a6a2e18"
+      },
+      "public_source_rvt": {
+        "bytes": 64622592,
+        "name": "ARK_NordicLCA_Office_Concrete_As-Built.rvt",
+        "sha256": "747120005b4b35c7cb66ec61158aab50ded95e052e172cb387b86cd15b31d906",
+        "source": "research/bim4lca-measure.tsv (pinned BIM4LCA source)"
+      },
+      "step_zero_by_owner_class": {
+        "IfcBuildingElementProxy": 1,
+        "IfcFlowTerminal": 16,
+        "IfcRailing": 9229,
+        "IfcSanitaryTerminal": 18,
+        "IfcSlab": 1,
+        "IfcSpace": 22,
+        "multiple_product_owners": 76
+      },
+      "totals": {
+        "bounds": {
+          "lost_binary_metric_facet_area_l1_upper_m2": {
+            "approximate": 4.368870473718746e-07,
+            "exact_fraction": "74332479278400823988221297055081/170141183460469231731687303715884105728"
+          },
+          "lost_source_facet_area_l1_upper_m2": {
+            "approximate": 4.368870805174815e-07,
+            "exact_fraction": "54084000961908613002367632933/123794003928538027489912422400000000"
+          },
+          "sum_abs_lost_binary_metric_local_tetra_terms_m3": {
+            "approximate": 1.7021240138411866e-07,
+            "exact_fraction": "782549238363710029269503110312138005370877340065/4597486622597666575075041081450927550856217366550806528"
+          },
+          "sum_abs_lost_source_local_tetra_terms_m3": {
+            "approximate": 1.702124081245857e-07,
+            "exact_fraction": "926724497855148707649186244453940148679691037/5444517870735015415413993718908291383296000000000000"
+          }
+        },
+        "counts": {
+          "dyadic_position_edge_occurrences": 27969,
+          "dyadic_position_faces_all_surviving_support": 5,
+          "dyadic_position_faces_any_opposite_winding_support": 9196,
+          "dyadic_position_faces_any_surviving_support": 9196,
+          "dyadic_position_opposite_winding_supported_edge_occurrences": 9227,
+          "dyadic_position_survivor_supported_edge_occurrences": 9227,
+          "exact_step_zero": 9363,
+          "faces": 285177,
+          "index_edge_occurrences": 27969,
+          "index_faces_all_surviving_support": 0,
+          "index_faces_any_opposite_winding_support": 8983,
+          "index_faces_any_surviving_support": 8983,
+          "index_opposite_winding_supported_edge_occurrences": 9005,
+          "index_survivor_supported_edge_occurrences": 9005,
+          "metric_normal_acute": 9323,
+          "prewriter_exact_zero": 40,
+          "serialization_collapse": 9323,
+          "step_coordinate_collapse": 9339,
+          "step_distinct_collinear": 24,
+          "step_position_edge_occurrences": 18670,
+          "step_position_faces_all_surviving_support": 9315,
+          "step_position_faces_any_opposite_winding_support": 9323,
+          "step_position_faces_any_surviving_support": 9323,
+          "step_position_opposite_winding_supported_edge_occurrences": 18623,
+          "step_position_survivor_supported_edge_occurrences": 18659,
+          "witnessed_face_sets": 49
+        },
+        "measures": {
+          "all_witness_binary_metric_facet_area_m2": 11988.26719064794,
+          "all_witness_source_facet_area_m2": 11988.267190647939,
+          "all_witness_step_facet_area_m2": 11988.267300301362,
+          "altitude_to_longest_edge_m": {
+            "count": 9323,
+            "histogram": {
+              "ge_1e-09_lt_1e-06": 19,
+              "ge_1e-12_lt_1e-09": 6,
+              "ge_1e-15_lt_1e-12": 9296,
+              "lt_1e-15": 2
+            },
+            "max": 1.0701892463767356e-07,
+            "min": 5.414335646491963e-16,
+            "sum": 1.6161567578766457e-06
+          },
+          "binary_metric_corresponding_area_m2": {
+            "count": 9323,
+            "histogram": {
+              "ge_1e-09_lt_1e-06": 22,
+              "ge_1e-12_lt_1e-09": 3,
+              "ge_1e-15_lt_1e-12": 1114,
+              "ge_1e-18_lt_1e-15": 8184
+            },
+            "max": 7.04527470697746e-08,
+            "min": 1.0378364834195382e-16,
+            "sum": 4.368539762177605e-07
+          },
+          "longest_edge_m": {
+            "count": 9323,
+            "histogram": {
+              "ge_0.001_lt_1": 9065,
+              "ge_10": 51,
+              "ge_1_lt_10": 207
+            },
+            "max": 66.60982962913104,
+            "min": 0.009958541457478367,
+            "sum": 4249.797324188239
+          },
+          "lost_area_fraction_of_witness_source_facet_sum": 3.6440129721578505e-11,
+          "shortest_edge_m": {
+            "count": 9323,
+            "histogram": {
+              "ge_0.001_lt_1": 18,
+              "ge_10": 2,
+              "ge_1_lt_10": 4,
+              "ge_1e-09_lt_1e-06": 14,
+              "ge_1e-15_lt_1e-12": 9283,
+              "lt_1e-15": 2
+            },
+            "max": 12.170000000000075,
+            "min": 5.414335646491964e-16,
+            "sum": 42.09883400040394
+          },
+          "source_metric_absolute_area_difference_m2": {
+            "count": 9323,
+            "histogram": {
+              "ge_1e-15_lt_1e-12": 44,
+              "ge_1e-18_lt_1e-15": 3160,
+              "ge_1e-21_lt_1e-18": 6085,
+              "ge_1e-24_lt_1e-21": 34
+            },
+            "max": 1.1941725119868339e-14,
+            "min": 1.1945663431251205e-22,
+            "sum": 2.1634214738310921e-13
+          },
+          "source_nonzero_step_zero_area_m2": {
+            "count": 9323,
+            "histogram": {
+              "ge_1e-09_lt_1e-06": 22,
+              "ge_1e-12_lt_1e-09": 3,
+              "ge_1e-15_lt_1e-12": 1114,
+              "ge_1e-18_lt_1e-15": 8184
+            },
+            "max": 7.045274709188411e-08,
+            "min": 1.0655412552295638e-16,
+            "sum": 4.368540115641544e-07
+          }
+        }
+      }
+    },
+    "plumbing": {
+      "all_face_sets": 46,
+      "all_triangles": 25483,
+      "artifact_sha256": {
+        "colors.json": "cdb6e0e3b115ec73b66b0bb1e7f28a4c90d2a546dfe0b0d24689ef1a635577b3",
+        "diagnostics.json": "6d21862ee466172bfa6a4c283a26d4968d2484e42b94df8df8dbe8f469a1643a",
+        "model.ifc": "7961df0578507a5113a6da34b77fc1ceb5f4c7cd2ce71da0af0fd20b0738a8d9",
+        "takeoff.json": "cf9d0f3a796f334bb04075a5b1cbccd9cb71a9ea74c8d297b9add24a47051b11"
+      },
+      "public_source_rvt": {
+        "bytes": 3481600,
+        "name": "RE1-Plumbing.rvt",
+        "sha256": "03689df2aa426031a216e65051b9f19d3265d6fe96884dd47373b17435f9e54c",
+        "source": "https://github.com/Drshelden/IFC-ECS/tree/9e8b37175a0fba1397f7011aeee917fe52de7623/data/RE1"
+      },
+      "step_zero_by_owner_class": {
+        "IfcPipeFitting": 952
+      },
+      "totals": {
+        "bounds": {
+          "lost_binary_metric_facet_area_l1_upper_m2": {
+            "approximate": 5.915168492371555e-07,
+            "exact_fraction": "25160344191504394807695584841809/42535295865117307932921825928971026432"
+          },
+          "lost_source_facet_area_l1_upper_m2": {
+            "approximate": 5.915168492345514e-07,
+            "exact_fraction": "2343239653054031717506632708039/3961408125713216879677197516800000000"
+          },
+          "sum_abs_lost_binary_metric_local_tetra_terms_m3": {
+            "approximate": 5.125005167916923e-09,
+            "exact_fraction": "6632153567803759468643755678770288031074148356866116546037405/1294077440023230710144016724176942272334582932281947479092973291962368"
+          },
+          "sum_abs_lost_source_local_tetra_terms_m3": {
+            "approximate": 5.1250051678735685e-09,
+            "exact_fraction": "892901831171102463344904953707441629585451149/174224571863520493293247799005065324265472000000000000"
+          }
+        },
+        "counts": {
+          "dyadic_position_edge_occurrences": 2856,
+          "dyadic_position_faces_all_surviving_support": 0,
+          "dyadic_position_faces_any_opposite_winding_support": 952,
+          "dyadic_position_faces_any_surviving_support": 952,
+          "dyadic_position_opposite_winding_supported_edge_occurrences": 1072,
+          "dyadic_position_survivor_supported_edge_occurrences": 1072,
+          "exact_step_zero": 952,
+          "faces": 7984,
+          "index_edge_occurrences": 2856,
+          "index_faces_all_surviving_support": 0,
+          "index_faces_any_opposite_winding_support": 952,
+          "index_faces_any_surviving_support": 952,
+          "index_opposite_winding_supported_edge_occurrences": 1072,
+          "index_survivor_supported_edge_occurrences": 1072,
+          "metric_normal_acute": 952,
+          "serialization_collapse": 952,
+          "step_coordinate_collapse": 952,
+          "step_position_edge_occurrences": 1904,
+          "step_position_faces_all_surviving_support": 952,
+          "step_position_faces_any_opposite_winding_support": 952,
+          "step_position_faces_any_surviving_support": 952,
+          "step_position_opposite_winding_supported_edge_occurrences": 1904,
+          "step_position_survivor_supported_edge_occurrences": 1904,
+          "witnessed_face_sets": 4
+        },
+        "measures": {
+          "all_witness_binary_metric_facet_area_m2": 0.1666771288866052,
+          "all_witness_source_facet_area_m2": 0.1666771288866052,
+          "all_witness_step_facet_area_m2": 0.1666771270181536,
+          "altitude_to_longest_edge_m": {
+            "count": 952,
+            "histogram": {
+              "ge_1e-09_lt_1e-06": 952
+            },
+            "max": 3.9401583469058343e-07,
+            "min": 1.708455076498332e-09,
+            "sum": 0.00012154460328069467
+          },
+          "binary_metric_corresponding_area_m2": {
+            "count": 952,
+            "histogram": {
+              "ge_1e-09_lt_1e-06": 150,
+              "ge_1e-12_lt_1e-09": 802
+            },
+            "max": 8.216268552824479e-09,
+            "min": 1.0974708149558975e-12,
+            "sum": 4.125117148253557e-07
+          },
+          "longest_edge_m": {
+            "count": 952,
+            "histogram": {
+              "ge_0.001_lt_1": 952
+            },
+            "max": 0.11140945970174798,
+            "min": 0.0012086543617046593,
+            "sum": 5.7085119248973335
+          },
+          "lost_area_fraction_of_witness_source_facet_sum": 2.4749149303156963e-06,
+          "shortest_edge_m": {
+            "count": 952,
+            "histogram": {
+              "ge_1e-09_lt_1e-06": 952
+            },
+            "max": 3.9423742529096163e-07,
+            "min": 1.7097091442640286e-09,
+            "sum": 0.00012413532790927682
+          },
+          "source_metric_absolute_area_difference_m2": {
+            "count": 952,
+            "histogram": {
+              "ge_1e-21_lt_1e-18": 568,
+              "ge_1e-24_lt_1e-21": 384
+            },
+            "max": 1.7928478032596832e-19,
+            "min": 1.3894049351476637e-24,
+            "sum": 4.338241338086288e-18
+          },
+          "source_nonzero_step_zero_area_m2": {
+            "count": 952,
+            "histogram": {
+              "ge_1e-09_lt_1e-06": 150,
+              "ge_1e-12_lt_1e-09": 802
+            },
+            "max": 8.216268552784296e-09,
+            "min": 1.0974708150390834e-12,
+            "sum": 4.1251171482361286e-07
+          }
+        }
+      }
+    }
+  },
+  "status": "read_only_research",
+  "totals": {
+    "bounds": {
+      "lost_binary_metric_facet_area_l1_upper_m2": {
+        "approximate": 7.088701401310996e-06,
+        "exact_fraction": "5695551983079327903247535851111714216275283411183751281/803469022129495137770981046170581301261101496891396417650688"
+      },
+      "lost_source_facet_area_l1_upper_m2": {
+        "approximate": 7.088701480822454e-06,
+        "exact_fraction": "1797199337400664378762674260313237/253530120045645880299340641075200000000"
+      },
+      "sum_abs_lost_binary_metric_local_tetra_terms_m3": {
+        "approximate": 8.711017008547965e-07,
+        "exact_fraction": "332712281941384094552123223295957228768096000829488902876622310080528243178953007213/381944245562716141175333566576758405197150323812363046994276334253946493705625632409387008"
+      },
+      "sum_abs_lost_source_local_tetra_terms_m3": {
+        "approximate": 8.711017418372856e-07,
+        "exact_fraction": "3885243597341902001024711188822403911355915924991/4460149039706124628307143654529672301196083200000000000"
+      }
+    },
+    "counts": {
+      "dyadic_position_edge_occurrences": 353736,
+      "dyadic_position_faces_all_surviving_support": 18,
+      "dyadic_position_faces_any_opposite_winding_support": 117702,
+      "dyadic_position_faces_any_surviving_support": 117702,
+      "dyadic_position_opposite_winding_supported_edge_occurrences": 118696,
+      "dyadic_position_survivor_supported_edge_occurrences": 118696,
+      "exact_step_zero": 117952,
+      "faces": 1026003,
+      "index_edge_occurrences": 353736,
+      "index_faces_all_surviving_support": 3,
+      "index_faces_any_opposite_winding_support": 13118,
+      "index_faces_any_surviving_support": 13118,
+      "index_opposite_winding_supported_edge_occurrences": 13996,
+      "index_survivor_supported_edge_occurrences": 13996,
+      "metric_normal_acute": 117912,
+      "prewriter_exact_zero": 40,
+      "serialization_collapse": 117912,
+      "step_coordinate_collapse": 117857,
+      "step_distinct_collinear": 95,
+      "step_position_edge_occurrences": 235919,
+      "step_position_faces_all_surviving_support": 117852,
+      "step_position_faces_any_opposite_winding_support": 117910,
+      "step_position_faces_any_surviving_support": 117910,
+      "step_position_opposite_winding_supported_edge_occurrences": 235565,
+      "step_position_survivor_supported_edge_occurrences": 235819,
+      "witnessed_face_sets": 225
+    },
+    "measures": {
+      "all_witness_binary_metric_facet_area_m2": 28419.028849964012,
+      "all_witness_source_facet_area_m2": 28419.028849964012,
+      "all_witness_step_facet_area_m2": 28419.029216212253,
+      "altitude_to_longest_edge_m": {
+        "count": 117912,
+        "histogram": {
+          "ge_1e-09_lt_1e-06": 4777,
+          "ge_1e-12_lt_1e-09": 95312,
+          "ge_1e-15_lt_1e-12": 17821,
+          "lt_1e-15": 2
+        },
+        "max": 7.277654941099756e-07,
+        "min": 5.414335646491963e-16,
+        "sum": 0.0007249317851370593
+      },
+      "binary_metric_corresponding_area_m2": {
+        "count": 117912,
+        "histogram": {
+          "ge_1e-09_lt_1e-06": 1435,
+          "ge_1e-12_lt_1e-09": 50557,
+          "ge_1e-15_lt_1e-12": 57708,
+          "ge_1e-18_lt_1e-15": 8212
+        },
+        "max": 7.04527470697746e-08,
+        "min": 1.0378364834195382e-16,
+        "sum": 5.468960951762109e-06
+      },
+      "longest_edge_m": {
+        "count": 117912,
+        "histogram": {
+          "ge_0.001_lt_1": 116623,
+          "ge_10": 90,
+          "ge_1_lt_10": 1097,
+          "ge_1e-06_lt_0.001": 102
+        },
+        "max": 66.60982962913104,
+        "min": 3.0122930091662098e-06,
+        "sum": 23081.62623907298
+      },
+      "lost_area_fraction_of_witness_source_facet_sum": 1.9244010922679234e-10,
+      "shortest_edge_m": {
+        "count": 117912,
+        "histogram": {
+          "ge_0.001_lt_1": 50,
+          "ge_10": 2,
+          "ge_1_lt_10": 43,
+          "ge_1e-09_lt_1e-06": 4767,
+          "ge_1e-12_lt_1e-09": 95268,
+          "ge_1e-15_lt_1e-12": 17780,
+          "lt_1e-15": 2
+        },
+        "max": 12.170000000000075,
+        "min": 5.414335646491964e-16,
+        "sum": 190.66956479796204
+      },
+      "source_metric_absolute_area_difference_m2": {
+        "count": 117912,
+        "histogram": {
+          "exact_zero_or_float_underflow": 24,
+          "ge_1e-15_lt_1e-12": 78,
+          "ge_1e-18_lt_1e-15": 47251,
+          "ge_1e-21_lt_1e-18": 69646,
+          "ge_1e-24_lt_1e-21": 913
+        },
+        "max": 1.914096412750856e-14,
+        "min": 0.0,
+        "sum": 6.9068885938946e-13
+      },
+      "source_nonzero_step_zero_area_m2": {
+        "count": 117912,
+        "histogram": {
+          "ge_1e-09_lt_1e-06": 1435,
+          "ge_1e-12_lt_1e-09": 50557,
+          "ge_1e-15_lt_1e-12": 57708,
+          "ge_1e-18_lt_1e-15": 8212
+        },
+        "max": 7.045274709188411e-08,
+        "min": 1.0655412552295638e-16,
+        "sum": 5.468961016006437e-06
+      }
+    }
+  }
+}

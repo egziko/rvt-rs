@@ -306,3 +306,28 @@ the test VPS approval/rollback boundary and existing export units.
   native geometry and estimating acceptance.
 
 [M15 geometry/precision and performance results](benchmark-results/M15-RESULTS.md).
+
+### M16 — local native primitive investigation
+
+- [x] Attribute all 117,952 serialized zero-area triangles to exact native
+  primitive ranges and actual emitted representation ownership; 117,912
+  nonzero intrinsically, 40 intrinsically collapsed railing cylinder faces.
+- [x] Quantify lost prewriter facet area: 5.469 mm² over unique serialized
+  warning representations, rigorous upper bound 7.089 mm²; not a native
+  surface or enclosed-volume quantity.
+- [x] Local coordinate-group and diagonal experiments: 10 local refinements,
+  43 individual mathematical diagonal witnesses. All withheld from writing
+  IFC by stronger primitive/material/intrinsic-neighbor gates.
+- [x] Exact source replay of four railing cylinder grid faces and mathematical
+  trim-anchor-preserving review candidate: 40 collapsed source triangles,
+  240 nonzero faces identical in coordinates and order; tiny normal alias
+  discrepancy measured, strict zero-change gate not passed.
+- [x] Actual opt-in Office fixture conversion: remove all 40 collapsed
+  triangles from one direct railing body, all other STEP lines and all
+  quantity/diagnostic/color files exact; four off/no-hit controls exact.
+  Explicit full intrinsic signature required, no default promotion.
+- [ ] Next: wider source-backed evaluation of regular versus saved trim
+  knot alignment, actual duct-cylinder source slivers and unsupported MEP
+  shapes. Keep reference-dependent geometry and quantity accuracy separate.
+
+[M16 results](benchmark-results/M16-RESULTS.md).

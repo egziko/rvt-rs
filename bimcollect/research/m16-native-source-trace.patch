@@ -1,0 +1,321 @@
+--- a/src/research/native_saved_mesh.rs
++++ b/src/research/native_saved_mesh.rs
+@@ -4270,8 +4270,29 @@
+     }
+     out
+ }
++/// Trace-only metadata. The decoded/tessellated intrinsic coordinates precede
++/// the selected native world transform; no claim of authored analytic fidelity.
++#[cfg(feature = "unstable-research")]
++#[derive(Debug, Clone)]
++pub struct M16PrimitiveTrace {
++    pub object_class: String,
++    pub source_class: String,
++    pub source_object: Option<usize>,
++    pub face_object: Option<usize>,
++    pub intrinsic_vertices: Vec<[f64; 3]>,
++}
++
++#[cfg(feature = "unstable-research")]
++pub(crate) fn m16_trace_enabled() -> bool {
++    static SWITCH: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
++    *SWITCH.get_or_init(|| std::env::var("RVT_M16_SOURCE_TRACE").as_deref() == Ok("1"))
++}
++
+ #[derive(Debug, Clone, Serialize, Deserialize)]
+ pub struct Primitive {
++    #[cfg(feature = "unstable-research")]
++    #[serde(skip)]
++    pub m16_trace: Option<Box<M16PrimitiveTrace>>,
+     pub source_owner_id: Option<u64>,
+     pub object_index: usize,
+     pub face_tag: i64,
+@@ -4522,6 +4543,16 @@
+     let recover_planar_corner = recovery::planar_corner_enabled();
+     // Evidence from one resolved owner cannot qualify another owner's Hermite faces.
+     let mut hermite_perimeters = BTreeMap::<Option<u64>, bool>::new();
++    #[cfg(feature = "unstable-research")]
++    let m16_trace_points = std::cell::Cell::new(0usize);
++    #[cfg(feature = "unstable-research")]
++    let m16_trace_admit = |vertices: usize| {
++        if !m16_trace_enabled() { return false; }
++        let Some(total) = m16_trace_points.get().checked_add(vertices) else { return false; };
++        if total > 1_000_000 { return false; }
++        m16_trace_points.set(total);
++        true
++    };
+     for selected in selection.selected {
+         let g = match selected.source_owner_id {
+             None => g,
+@@ -4549,7 +4580,21 @@
+                     } else {
+                         vec![m.normal; m.vertices.len()]
+                     };
++                    #[cfg(feature = "unstable-research")]
++                    let m16_trace = m16_trace_admit(m.vertices.len()).then(|| {
++                        let face = g.objects.get(m.face_index).filter(|o| o.class_name == "Face");
++                        let surface = face.and_then(|f| index.resolve(m.face_index, &f.fields["m_pSurf"]).ok().flatten());
++                        Box::new(M16PrimitiveTrace {
++                            object_class: "Geometry".into(),
++                            source_class: surface.and_then(|s| g.objects.get(s)).map(|o| o.class_name.clone()).unwrap_or_else(|| "unknown".into()),
++                            source_object: surface,
++                            face_object: face.map(|_| m.face_index),
++                            intrinsic_vertices: m.vertices.clone(),
++                        })
++                    });
+                     Primitive {
++                        #[cfg(feature = "unstable-research")]
++                        m16_trace,
+                         source_owner_id: selected.source_owner_id,
+                         object_index: oi,
+                         face_tag: m.face_tag,
+@@ -4744,6 +4789,14 @@
+                     // normals are per vertex. Their validated winding already
+                     // encodes face direction. Keep the authored indexed facets.
+                     decoded.push(Primitive {
++                        #[cfg(feature = "unstable-research")]
++                        m16_trace: m16_trace_admit(vertices.len()).then(|| Box::new(M16PrimitiveTrace {
++                            object_class: "GPolyMesh".into(),
++                            source_class: topology_class.into(),
++                            source_object: Some(ti),
++                            face_object: None,
++                            intrinsic_vertices: vertices.clone(),
++                        })),
+                         source_owner_id: selected.source_owner_id,
+                         object_index: oi,
+                         face_tag: obj.fields["m_GInfo"]["m_tag"].as_i64().unwrap_or(-1),
+@@ -4795,6 +4848,14 @@
+                 let (vertices, normals, triangles) =
+                     (expanded_vertices, expanded_normals, expanded_triangles);
+                 decoded.push(Primitive {
++                    #[cfg(feature = "unstable-research")]
++                    m16_trace: m16_trace_admit(vertices.len()).then(|| Box::new(M16PrimitiveTrace {
++                        object_class: "GPolyMesh".into(),
++                        source_class: topology_class.into(),
++                        source_object: Some(ti),
++                        face_object: None,
++                        intrinsic_vertices: vertices.clone(),
++                    })),
+                     source_owner_id: selected.source_owner_id,
+                     object_index: oi,
+                     face_tag: obj.fields["m_GInfo"]["m_tag"].as_i64().unwrap_or(-1),
+--- a/src/ifc/saved_meshes.rs
++++ b/src/ifc/saved_meshes.rs
+@@ -230,6 +230,8 @@
+             m12_review_faceted_surface: true,
+             m12_review_faceted_carriers: 1,
+             primitives: vec![Primitive {
++                #[cfg(feature = "unstable-research")]
++                m16_trace: None,
+                 source_owner_id: Some(1),
+                 object_index: 2,
+                 face_tag: 3,
+@@ -621,6 +623,116 @@
+         );
+     }
+     (vertices, triangles)
++}
++
++#[cfg(feature = "unstable-research")]
++fn m16_trace_body(
++    entity_idx: usize, element_id: u64, ifc_type: &str, primitives: &[&Primitive],
++    vertices: &[[f64;3]], triangles: &[BrepTriangle], split_regions: bool,
++    runs: Option<&[super::PartRun]>,
++) {
++    use sha2::{Digest, Sha256};
++    use serde_json::json;
++    // Identical exact writer rounding and safe integer bounds as M15 witness.
++    fn grid(v: &[f64;3]) -> Option<[i128;3]> {
++        let mut p = [0i128;3];
++        for (i, f) in v.iter().enumerate() {
++            let mut text = String::new();
++            super::step_writer::push_f64_6(&mut text, f * 0.3048);
++            p[i] = text.replace('.', "").parse().ok()?;
++            if p[i] < -1_000_000_000_000_000 || p[i] > 1_000_000_000_000_000 { return None; }
++        }
++        Some(p)
++    }
++    fn zero(a: [i128;3], b: [i128;3], c: [i128;3]) -> bool {
++        let u: [i128;3]=std::array::from_fn(|i|b[i]-a[i]);
++        let v: [i128;3]=std::array::from_fn(|i|c[i]-a[i]);
++        u[1]*v[2]==u[2]*v[1] && u[2]*v[0]==u[0]*v[2] && u[0]*v[1]==u[1]*v[0]
++    }
++    fn bits(p: [f64;3]) -> [String;3] {
++        p.map(|v| format!("{:016x}",v.to_bits()))
++    }
++    if vertices.len()>1_000_000 || triangles.len()>500_000 {
++        eprintln!("M16_FAIL\t{entity_idx}\ttrace body size budget"); return;
++    }
++    let Some(grids) = vertices.iter().map(grid).collect::<Option<Vec<_>>>() else {
++        eprintln!("M16_FAIL\t{entity_idx}\tcoordinate outside trace grid"); return;
++    };
++    if !triangles.iter().any(|BrepTriangle(a,b,c)| {
++        (*a as usize) < grids.len() && (*b as usize) < grids.len() && (*c as usize) < grids.len()
++            && zero(grids[*a as usize],grids[*b as usize],grids[*c as usize])
++    }) { return; }
++    let mut hasher=Sha256::new();
++    hasher.update((vertices.len() as u64).to_le_bytes());
++    for v in vertices { for f in v { hasher.update(f.to_bits().to_le_bytes()); } }
++    hasher.update((triangles.len() as u64).to_le_bytes());
++    for BrepTriangle(a,b,c) in triangles {
++        for i in [a,b,c] { hasher.update(i.to_le_bytes()); }
++    }
++    let digest=hasher.finalize().iter().map(|b|format!("{b:02x}")).collect::<String>();
++    let mut vo=0usize;
++    let mut to=0usize;
++    let mut run_i=0usize;
++    let mut rows=Vec::new();
++    for (primitive_i,p) in primitives.iter().enumerate() {
++        let first=to;
++        let mut suspects=Vec::new();
++        for (primitive_tri,t) in p.triangles.iter().enumerate() {
++            if !t.iter().all(|&i|(i as usize)<p.vertices.len()) { continue; }
++            let inds=t.map(|i|vo+i as usize);
++            if inds.iter().any(|&i| i>=vertices.len()) || to>=triangles.len() ||
++               triangles[to] != BrepTriangle(inds[0] as u32,inds[1] as u32,inds[2] as u32) {
++                eprintln!("M16_FAIL\t{entity_idx}\tprimitive layout differs"); return;
++            }
++            if zero(grids[inds[0]],grids[inds[1]],grids[inds[2]]) {
++                let intrinsic=p.m16_trace.as_deref()
++                    .filter(|m|m.intrinsic_vertices.len()==p.vertices.len())
++                    .map(|m| t.map(|i|bits(m.intrinsic_vertices[i as usize])));
++                let normals=(p.normals.len()==p.vertices.len()).then(||t.map(|i|bits(p.normals[i as usize])));
++                suspects.push(json!({
++                    "triangle":to,"primitive_triangle":primitive_tri,"coord_index":inds.map(|i|i+1),
++                    "intrinsic":intrinsic,"world":t.map(|i|bits(p.vertices[i as usize])),
++                    "local":inds.map(|i|bits(vertices[i])),"normals":normals
++                }));
++            }
++            to+=1;
++        }
++        let count=to-first;
++        let run=if count>0 {
++            let run=runs.and_then(|r|r.get(run_i));
++            run_i+=1;
++            if runs.is_some() && run.is_none_or(|r|r.triangles!=count) {
++                eprintln!("M16_FAIL\t{entity_idx}\tpart material runs differ"); return;
++            }
++            run
++        } else { None };
++        if !suspects.is_empty() {
++            let trace=p.m16_trace.as_deref();
++            let constant_normals=p.normals.len()==p.vertices.len() && !p.normals.is_empty()
++                && p.normals.iter().all(|n|*n==p.normals[0]);
++            rows.push(json!({
++                "primitive":primitive_i,"vertex_start":vo,"vertex_count":p.vertices.len(),
++                "triangle_start":first,"triangle_count":count,
++                "source_owner_id":p.source_owner_id,
++                "object_index":p.object_index,"face_tag":p.face_tag,
++                "render_style_id":p.render_style_id,"material_id":p.material_id,
++                "object_class":trace.map(|m|m.object_class.as_str()),
++                "source_class":trace.map(|m|m.source_class.as_str()),
++                "source_object":trace.and_then(|m|m.source_object),
++                "face_object":trace.and_then(|m|m.face_object),
++                "constant_world_normals":constant_normals,
++                "part_run":run,"suspects":suspects
++            }));
++        }
++        vo+=p.vertices.len();
++    }
++    if vo!=vertices.len() || to!=triangles.len() || runs.is_some_and(|r|r.len()!=run_i) {
++        eprintln!("M16_FAIL\t{entity_idx}\tbody/run extent differs"); return;
++    }
++    // A complete per-suspect ledger, local model geometry only. Never publish raw logs.
++    eprintln!("M16S\t{}",json!({"entity_index":entity_idx,"element_id":element_id,
++        "ifc_type":ifc_type,"mesh_sha256":digest,"vertex_count":vo,"triangle_count":to,
++        "split_regions":split_regions,"primitive_count":primitives.len(),"part_runs_present":runs.is_some(),"rows":rows}));
+ }
+ 
+ /// Releases on which a saved part's render style is read as a material's
+@@ -1883,7 +1995,20 @@
+         let column = volume
+             .filter(|_| ifc_type.eq_ignore_ascii_case("IFCCOLUMN"))
+             .and_then(|_| column_quantities(&vertices, &triangles));
++        #[cfg(feature = "unstable-research")]
++        let m16_split_used = split.is_some();
+         let (vertices, triangles) = split.unwrap_or((vertices, triangles));
++        #[cfg(feature = "unstable-research")]
++        if crate::native_saved_mesh::m16_trace_enabled() {
++            let source_parts: Vec<_> = if m16_split_used {
++                parts(primitives).collect()
++            } else {
++                primitives.iter().collect()
++            };
++            let runs = part_runs.last().filter(|(i, _)| *i == *index).map(|(_, runs)| runs.as_slice());
++            m16_trace_body(*index, element.identity.element_id, ifc_type, &source_parts,
++                &vertices, &triangles, m16_split_used, runs);
++        }
+         report.replaced += 1;
+         report.triangles += triangles.len();
+         *solid_shape = Some(SolidShape::TriangulatedFaceSet {
+--- a/src/ifc/mesh_volume.rs
++++ b/src/ifc/mesh_volume.rs
+@@ -1330,6 +1330,8 @@
+ 
+     fn face(normals: Vec<[f64; 3]>) -> Primitive {
+         Primitive {
++            #[cfg(feature = "unstable-research")]
++            m16_trace: None,
+             source_owner_id: None,
+             object_index: 0,
+             face_tag: 0,
+--- a/src/ifc/mesh_wall_quantities.rs
++++ b/src/ifc/mesh_wall_quantities.rs
+@@ -655,6 +655,8 @@
+     /// A flat face of four corners, its normal on every vertex.
+     fn quad(corners: [[f64; 3]; 4], normal: [f64; 3]) -> Primitive {
+         Primitive {
++            #[cfg(feature = "unstable-research")]
++            m16_trace: None,
+             source_owner_id: None,
+             object_index: 0,
+             face_tag: 0,
+@@ -799,6 +801,8 @@
+             [3, 4, 7],
+         ];
+         let face = Primitive {
++            #[cfg(feature = "unstable-research")]
++            m16_trace: None,
+             source_owner_id: None,
+             object_index: 0,
+             face_tag: 0,
+--- a/src/ifc/bimcollect_opening_slab_recovery.rs
++++ b/src/ifc/bimcollect_opening_slab_recovery.rs
+@@ -2363,6 +2363,8 @@
+                     let points = vec![v[a as usize], v[b as usize], v[c as usize]];
+                     let normal = cross(sub(points[1], points[0]), sub(points[2], points[0]));
+                     Primitive {
++                        #[cfg(feature = "unstable-research")]
++                        m16_trace: None,
+                         source_owner_id: None,
+                         object_index: i,
+                         face_tag: i as i64,
+--- a/src/ifc/step_writer.rs
++++ b/src/ifc/step_writer.rs
+@@ -3516,7 +3516,14 @@
+                     })
+                 } else if let Some(shape) = solid_shape {
+                     let rep_id = match repeated_meshes.get(&entity_idx) {
+-                        None => self.emit_solid_body(shape, solid_position, z_axis, geom_ctx),
++                        None => {
++                            let body = self.emit_solid_body(shape, solid_position, z_axis, geom_ctx);
++                            #[cfg(feature = "unstable-research")]
++                            if crate::native_saved_mesh::m16_trace_enabled() && matches!(shape, SolidShape::TriangulatedFaceSet { .. }) {
++                                eprintln!("M16E\t{}\t{}\tdirect",entity_idx,body);
++                            }
++                            body
++                        },
+                         Some(first) => {
+                             let map = match mesh_maps.get(first) {
+                                 Some(map) => *map,
+@@ -3527,6 +3534,10 @@
+                                         z_axis,
+                                         geom_ctx,
+                                     );
++                                    #[cfg(feature = "unstable-research")]
++                                    if crate::native_saved_mesh::m16_trace_enabled() && matches!(shape, SolidShape::TriangulatedFaceSet { .. }) {
++                                        eprintln!("M16E\t{}\t{}\tmap_representative",entity_idx,body);
++                                    }
+                                     let map = self.id();
+                                     self.emit_entity(
+                                         map,
