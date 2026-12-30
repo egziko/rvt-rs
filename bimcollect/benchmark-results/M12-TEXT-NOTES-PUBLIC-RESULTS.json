@@ -1,0 +1,12 @@
+{
+  "valid": true,
+  "schema_version": 1,
+  "source_sha256": "9aa3021285710954e4f822085753c10ad7df598572f93571cd9f46f38886d60a",
+  "exact_native_owner_and_fragment_matches": 11,
+  "exact_simple_rtf_projection_matches": 11,
+  "native_anchor_matches": 11,
+  "max_stored_anchor_error_ft": 0.0,
+  "sheet_notes": 8,
+  "placed_view_notes": 3,
+  "limitations": "Matches independent generator's literal text and original source anchors. Not glyph/style or plotted annotation verification."
+}
