@@ -9,6 +9,9 @@ Standalone tools:
   IDs, and export supported crop-bounded 2D cut previews as SVG with a JSON
   manifest. It reports unsupported and incomplete views instead of inventing
   an authored drawing.
+- [RVT native sheet layout preview](RVT-SHEETS.md): compose measured plan
+  cuts into their saved viewport placements in paper feet; preserve sheet
+  metadata, scale, crop and owner inventory without claiming printed parity.
 - [Opening-dimension source audit](M11-OPENING-DIMENSION-AUDIT.md): strict
   pre-deduplication native owner verification and narrow opt-in nominal
   review evidence for corroborated mixed-release drawn/master symbol aliases;

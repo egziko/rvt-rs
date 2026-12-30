@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "valid": true,
+  "fixture": "pinned #1117 API-measured synthetic 2020",
+  "sheet_id": 2705,
+  "owner_viewports": 14,
+  "verified": {
+    "annotation_margins": 3,
+    "crop": 11,
+    "offset": 14,
+    "placed_segment": 445,
+    "rendered_rotated_viewports": 2,
+    "rendered_viewports": 8,
+    "scale": 14,
+    "svg_crop": 11,
+    "uncropped_origin_only": 3,
+    "unrendered_viewports": 6
+  },
+  "max_paper_error_ft": 1.7763568394002505e-15,
+  "native_owner_record_count": 82,
+  "sheet_TextNote_count": 8,
+  "annotated_plan_TextNote_count": 3,
+  "sheet_svg_sha256": "7476969055bd1884da8548ed8ca1fd89009c359827b8a1cf0e1ab3284907c2aa",
+  "limitations": "API geometry/print parity not established; validates stored crop and placement, and actual native cut line transform only."
+}
