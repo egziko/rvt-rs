@@ -1,5 +1,11 @@
 # Standalone RVT takeoff extension
 
+Standalone tools:
+
+- [RVT to Excel](RVT-EXCEL.md): direct native `.xlsx` inventory and parameters,
+  optional generated element/room schedules and separately labeled IFC takeoff
+  evidence. No Revit installation required.
+
 Based on rvt-rs v0.31.0 (Apache-2.0). This is an isolated extension, not a production BIMCollect deployment. It adds an opt-in estimating evidence report while preserving the upstream IFC, geometry, GUIDs and standard IFC quantities unchanged. The first pass exposes already-decoded wall curve / join-trimmed lengths, nominal type and opening dimensions where available, and a diagnostic equivalent section area derived from reported net volume and length. It deliberately does **not** replace a missing standard IFC `Qto_` quantity with an unverified estimate. Milestone 2 adds further evidence, conflict detection and a regression runner. Actual automatic recovery remains gated on validation.
 
 ## Build and run
