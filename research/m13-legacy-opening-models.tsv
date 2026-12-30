@@ -1,0 +1,8 @@
+# Original independent 2020 fixtures, Apache-2.0, author native save/export.
+# https://github.com/DrunkOnJava/rvt-rs/tree/c903cd1497a9c7021761f903f2ba8693403057e4/corpus/original-door-window-2020
+re612-door-window.rvt	https://raw.githubusercontent.com/DrunkOnJava/rvt-rs/c903cd1497a9c7021761f903f2ba8693403057e4/corpus/original-door-window-2020/re612-door-window.rvt	81d04048a8cb4a903d33fa8cf15cafbafd84fe03b7b525004c375efbe94eb90d	856064
+re612-door-window.ifc	https://raw.githubusercontent.com/DrunkOnJava/rvt-rs/c903cd1497a9c7021761f903f2ba8693403057e4/corpus/original-door-window-2020/re612-door-window.ifc	047dee718cb28bcb7cd186d3399331045e8f0f78515021b88d79d8220d2b1aa3	47169
+rvt-holdout-office-2022.ifc	https://raw.githubusercontent.com/hemanth1986/rvt-holdout-models/b9499a43a9b7d20bdad6111babedc4affe47b095/2022-office/rvt-holdout-office-2022.ifc	3a2057868fbdc10463ce4661ed78ce03b925e6b80cc614538feba48c89f9bb64	343992
+rvt-holdout-office-2022.rvt	https://raw.githubusercontent.com/hemanth1986/rvt-holdout-models/b9499a43a9b7d20bdad6111babedc4affe47b095/2022-office/rvt-holdout-office-2022.rvt	1b421b8b717a030acb5eef600191b62d1bcbc9eae2f095c4193e2ba78f2c639e	9764864
+rvt-holdout-2022.ifc	https://raw.githubusercontent.com/hemanth1986/rvt-holdout-models/b9499a43a9b7d20bdad6111babedc4affe47b095/2022/rvt-holdout-2022.ifc	7d0a01d7258256977aa95726a07b48c971ff4d0fc01d2049e6e9129e5ba33be5	435863
+rvt-holdout-2022.rvt	https://raw.githubusercontent.com/hemanth1986/rvt-holdout-models/b9499a43a9b7d20bdad6111babedc4affe47b095/2022/rvt-holdout-2022.rvt	59216547964bf69855fb14260cd52fa41c2d0e2ffba63c96ec4ca33d2307788f	9846784

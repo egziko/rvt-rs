@@ -1,0 +1,89 @@
+{
+  "actual_final_candidate_sha256": "d377ceef1a41bd0bfb55620f0049e8b05903db62c21bc1faed24df23ddaf28b9",
+  "actual_first_combined_candidate_sha256": "55cf0495ae3fbb678e65b7f745beca17b7514680fae7d28a11f99e483774ace8",
+  "existing_non_qto_graph_color_quantities_preserved": true,
+  "final_candidate_2022_artifacts_match_first_candidate": true,
+  "gross_net_and_length_promoted": 0,
+  "house22": {
+    "added": 52,
+    "added_by_method": {
+      "native_2022_closed_layered_wall_span_confirmed": 10,
+      "native_legacy_opening_type_and_cut_nominal_dimension": 30,
+      "revit_2022_native_unvoided_room_rectangle_prism_area": 9,
+      "revit_2022_native_unvoided_room_rectangle_prism_gross_volume": 3
+    },
+    "approved_new_opening_sets": 15,
+    "gross_net_refused_measurement": {
+      "NetSideArea": {
+        "explicit_reference_vs_layer_geometry_disagreement": 8,
+        "worst_relative_disagreement": 0.07347723277959273
+      },
+      "NetVolume": {
+        "explicit_reference_vs_layer_geometry_disagreement": 6,
+        "worst_relative_disagreement": 0.02989611131420289
+      }
+    },
+    "independent_room_seven_face_withheld_fields": 4,
+    "missing_approved": [],
+    "old_recovery_rows_preserved": 18,
+    "only_diagnostics_delta": 15,
+    "prior_supplemental_preserved": 4,
+    "reference_layer_geometry_height_matches": 10,
+    "reference_wall_height_missing": 10,
+    "supplemental_promoted": 12,
+    "wall_height_verified": 10,
+    "worst_wall_height_relative_error": 9.992007221626409e-16
+  },
+  "new_wall_fields": 19,
+  "office22": {
+    "added": 53,
+    "added_by_method": {
+      "native_2022_closed_layered_wall_span_confirmed": 9,
+      "native_legacy_opening_type_and_cut_nominal_dimension": 28,
+      "revit_2022_native_unvoided_room_rectangle_prism_area": 12,
+      "revit_2022_native_unvoided_room_rectangle_prism_gross_volume": 4
+    },
+    "approved_new_opening_sets": 14,
+    "gross_net_refused_measurement": {
+      "NetSideArea": {
+        "explicit_reference_vs_layer_geometry_disagreement": 6,
+        "worst_relative_disagreement": 0.047500866615956205
+      },
+      "NetVolume": {
+        "explicit_reference_vs_layer_geometry_disagreement": 5,
+        "worst_relative_disagreement": 0.034240751649072365
+      }
+    },
+    "independent_room_seven_face_withheld_fields": 0,
+    "missing_approved": [],
+    "old_recovery_rows_preserved": 8,
+    "only_diagnostics_delta": 14,
+    "prior_supplemental_preserved": 0,
+    "reference_layer_geometry_height_matches": 9,
+    "reference_wall_height_missing": 9,
+    "supplemental_promoted": 16,
+    "wall_height_verified": 9,
+    "worst_wall_height_relative_error": 7.771561172376096e-16
+  },
+  "only_wall_field": "Qto_WallBaseQuantities.Height",
+  "room_exclusion_note": "House room 587405 has two native planar caps plus five full-height wall faces, including a split collinear wall; strict six-face room proof deliberately refuses four standard promotions and preserves their existing review values. No subset acceptance used in final gate.",
+  "source_auxiliary_faces": {
+    "all_exact_classifier_verified": true,
+    "horizontal_empty_envelope": 29,
+    "negative_mutations_refused": true,
+    "retired_vertical_end": 38,
+    "total": 67
+  },
+  "source_owner_census": {
+    "house22": {
+      "current_complete_graphs": 10,
+      "unread_or_missing": 0
+    },
+    "office22": {
+      "current_complete_graphs": 9,
+      "unread_or_missing": 0
+    }
+  },
+  "strict_final_all_lanes_approved_delta": true,
+  "strict_final_approved_new_fields": 105
+}

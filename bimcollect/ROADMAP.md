@@ -229,3 +229,28 @@ API oracle with filters, template inheritance and hidden controls. Add IFC
 schema/IDS checking as a separately packaged validation utility. Keep
 standard quantity authority distinct from visual-only surfaces, and retain
 the test VPS approval/rollback boundary and existing export units.
+
+### M13 — exact 2022 quantity recovery and fixture topology research
+
+- [x] Trace missing type-owned door/window Width and Height against current
+  occurrence, master/drawn symbol records, existing cut and native IFC values.
+  Keep 2020 opening standard promotion research-only: a broader pinned model
+  has no native Qto sets for independent validation.
+- [x] Trace native layered 2022 wall Height and strict six-face room prism
+  quantity evidence. Withhold the split-face room, nominal opening Area and
+  wall gross/net or Length when the evidence differs or remains incomplete.
+- [x] Investigate exact native carrier adjacency, collapsed ruled generator
+  seams, and Hermite source faces. Archive negative gates and reproducible
+  source evidence; do not relax global tolerances, enable approximate solids
+  or justify engineering quantities from incomplete geometry.
+- [ ] Future: exact general collinear face subdivision, source-defined spline
+  edge continuity and junction conformance; verify complete, correctly oriented
+  topology and bidirectional native reference distances before any promotion.
+- [x] Release gate: actual final 25-pair regression, 75/75 exact default
+  artifacts, 105 verified 2022 standard quantity additions across two paired
+  reference models, 24/24 exact extra control artifacts.
+- [ ] Private acceptance: acquire same-save native IFC reference exports with
+  base quantities, validate actual MEP solids and quantities, and run the
+  test-VPS integration before any production deployment.
+
+[M13 measurements and research](benchmark-results/M13-RESULTS.md).

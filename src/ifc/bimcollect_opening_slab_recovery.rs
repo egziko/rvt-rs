@@ -336,6 +336,124 @@ fn propose_2026_window_variants(
     out
 }
 
+const LEGACY_OPENING_DIMENSION: &str = "native_legacy_opening_type_and_cut_nominal_dimension";
+
+/// Native type-sized 2022 hosted openings. The strict native current
+/// owner census supplies nominal values; the saved cut loop and emitted
+/// Overall dimensions only corroborate, never substitute for native Qto.
+/// Area is deliberately withheld: source nominal rectangles do not establish
+/// native exported Area semantics. Revit 2020 remains research-only.
+fn propose_legacy_openings(
+    rf: &mut crate::RevitFile,
+    model: &IfcModel,
+    native_dimensions: &NativeDimensionRead,
+    native: &NativeEvidence,
+    release: u32,
+) -> Vec<Proposal> {
+    if release != 2022
+        || rf.basic_file_info().ok().map(|i| i.version) != Some(release)
+        || rf.layout_release().ok() != Some(release)
+    {
+        return Vec::new();
+    }
+    let placements = step_writer::placements(model);
+    let emitted = |index| {
+        !matches!(
+            placements.get(index),
+            Some(Some(Placement::Folded | Placement::Opening { .. }))
+        )
+    };
+    let mut tags = BTreeMap::<u32, usize>::new();
+    let mut sets = BTreeMap::<(usize, &str), Vec<&PropertySet>>::new();
+    for (i, e) in model.entities.iter().enumerate() {
+        match e {
+            IfcEntity::BuildingElement { type_guid: Some(tag), .. } if emitted(i) => {
+                if let Ok(id) = tag.parse::<u32>() {
+                    *tags.entry(id).or_default() += 1;
+                }
+            }
+            IfcEntity::ElementPropertySet { element, set } => {
+                sets.entry((*element, set.name.as_str())).or_default().push(set);
+            }
+            _ => {}
+        }
+    }
+    let mut candidates = BTreeMap::<u64, (usize, &'static str, u64, [f64; 2])>::new();
+    for (element, e) in model.entities.iter().enumerate() {
+        let IfcEntity::BuildingElement {
+            ifc_type, type_guid: Some(tag), ..
+        } = e else { continue };
+        let qto_set = match ifc_type.as_str() {
+            "IFCDOOR" => "Qto_DoorBaseQuantities",
+            "IFCWINDOW" => "Qto_WindowBaseQuantities",
+            _ => continue,
+        };
+        let Ok(id) = tag.parse::<u32>() else { continue };
+        if !emitted(element) || tags.get(&id) != Some(&1) {
+            continue;
+        }
+        let qto = match sets.get(&(element, qto_set)).map(Vec::as_slice) {
+            None => None,
+            Some([s]) => Some(*s),
+            _ => continue,
+        };
+        // Scope only measured fully missing triplets. No patching partial or
+        // contradictory standard quantity sets, even if only Area existed.
+        if !["Width", "Height", "Area"].into_iter().all(|f| missing(qto, f)) {
+            continue;
+        }
+        let Some(type_id) = model.element_type_ids.get(&id).copied() else { continue };
+        let Some(values) = native_dimensions.by_id.get(&id) else { continue };
+        if values.len() != 2 || !values.iter().all(|p| {
+            p.identity_basis == "native_and_model_type_id" && identified_dimension(p, id, Some(type_id))
+        }) {
+            continue;
+        }
+        let (Some(w), Some(h)) = (values.iter().find(|p| p.field == "Width"), values.iter().find(|p| p.field == "Height")) else { continue };
+        let size = [w.raw_value_feet, h.raw_value_feet];
+        let Some(overall) = model.filler_sizes.get(&element) else { continue };
+        let Some(rows) = native.get(&id) else { continue };
+        let cut = |name: &str, field: &str| -> Option<f64> {
+            let mut same = rows.iter().filter(|r| r.name == name);
+            let row = same.next()?;
+            if same.next().is_some() || row.candidate_for != field
+                || row.quantity.unit != "m" || row.quantity.source != "decoded_cut_loop"
+                || !row.review_required {
+                return None;
+            }
+            positive(row.quantity.value)
+        };
+        let (Some(cw), Some(ch)) = (cut("opening_profile_width", "Width"),cut("opening_profile_height", "Height")) else { continue };
+        let near = |a: f64, b: f64| {
+            positive(a).is_some() && positive(b).is_some() && (a-b).abs() <= 1e-9
+        };
+        if !near(cw, size[0]*FT) || !near(ch, size[1]*FT)
+            || !near(overall.width_feet*FT, size[0]*FT) || !near(overall.height_feet*FT, size[1]*FT) {
+            continue;
+        }
+        candidates.insert(u64::from(id), (element,qto_set,u64::from(type_id),size));
+    }
+    if candidates.is_empty() {
+        return Vec::new();
+    }
+    let ids = candidates.keys().copied().collect();
+    let Ok(census) = crate::research::native_opening_dimension_witness::read_legacy_openings(rf, &ids) else {
+        return Vec::new();
+    };
+    let mut out = Vec::new();
+    for (id,(element,qto_set,type_id,prior)) in candidates {
+        let Some(size) = crate::research::native_opening_dimension_witness::corroborated_legacy_opening(&census, id, type_id) else { continue };
+        if size != prior {
+            continue;
+        }
+        let [w,h] = size.map(|x| x*FT);
+        for (field,value) in [("Width",w),("Height",h)] {
+            out.push(Proposal { element,qto_set,field,value,unit:"m",method:LEGACY_OPENING_DIMENSION });
+        }
+    }
+    out
+}
+
 fn slab_volume(shape: Option<&SolidShape>, source: &str) -> Option<(f64, &'static str)> {
     let (feet, method) = match shape? {
         SolidShape::TriangulatedFaceSet {
@@ -1885,6 +2003,9 @@ pub(crate) fn propose(
     native: &NativeEvidence,
     revit_version: u32,
 ) -> Vec<Proposal> {
+    if revit_version == 2022 {
+        return propose_legacy_openings(rf, model, native_dimensions, native, revit_version);
+    }
     if revit_version == 2026 {
         return propose_2026_window_variants(rf, model, native_dimensions, native);
     }

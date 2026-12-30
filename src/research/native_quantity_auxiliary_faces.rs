@@ -10,6 +10,7 @@ use std::collections::{BTreeMap, BTreeSet};
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum AuxiliaryKind {
     LegacyWallEnd,
+    Wall2022Height,
     CompoundFloorSupport,
 }
 
@@ -75,6 +76,12 @@ fn positive_finite_envelope(fields: &Fv) -> bool {
     };
     [a0, a1, b0, b1].iter().all(|x| x.is_finite()) && b0 > a0 && b1 > a1
 }
+fn exact_empty_envelope(fields: &Fv) -> bool {
+    let Some([a,b])=fields["m_Envelope"]["m_corners"].as_array() else {return false};
+    let (Some([x0,y0]),Some([x1,y1]))=(a.as_array(),b.as_array()) else {return false};
+    [x0.as_f64(),y0.as_f64(),x1.as_f64(),y1.as_f64()]==[Some(1.),Some(1.),Some(0.),Some(0.)]
+}
+
 fn measured_plane(fields: &Fv, kind: AuxiliaryKind) -> bool {
     let (Some(_), Some(x), Some(y)) = (
         vec3(&fields["m_origin"]),
@@ -93,10 +100,10 @@ fn measured_plane(fields: &Fv, kind: AuxiliaryKind) -> bool {
         && unit
         && horizontal_x
         && match kind {
-            AuxiliaryKind::LegacyWallEnd => vertical_y,
-            AuxiliaryKind::CompoundFloorSupport => vertical_y || horizontal_y,
+            AuxiliaryKind::LegacyWallEnd => vertical_y && positive_finite_envelope(fields),
+            AuxiliaryKind::Wall2022Height => horizontal_y && exact_empty_envelope(fields),
+            AuxiliaryKind::CompoundFloorSupport => (vertical_y || horizontal_y) && positive_finite_envelope(fields),
         }
-        && positive_finite_envelope(fields)
 }
 
 impl<'a> AuxiliaryFaceIndex<'a> {
@@ -246,6 +253,16 @@ impl<'a> AuxiliaryFaceIndex<'a> {
                     return None;
                 }
             }
+            AuxiliaryKind::Wall2022Height => {
+                // Same two positively observed retired vertical end planes
+                // as 2019/2020, plus exactly the measured no-edge horizontal
+                // empty-envelope support record. Never a general trim repair.
+                if release != 2022 || graphics_flags != 0x8204 || face_flags != 4 || style <= 0
+                    || !matches!(edges.len(),0|4)
+                    || (edges.len()==4 && (edges.iter().copied().collect::<BTreeSet<_>>().len()!=4
+                        || !edges.iter().all(|i|self.retired_edges.contains(i)&&exclusively_geometry(*i))))
+                { return None; }
+            }
             AuxiliaryKind::CompoundFloorSupport => {
                 if release != 2024
                     || graphics_flags != 0x8004
@@ -259,7 +276,10 @@ impl<'a> AuxiliaryFaceIndex<'a> {
         }
         let surface = pointer(self.graph, face, &f["m_pSurf"]).ok()??;
         let surface_record = self.graph.objects.get(surface)?;
-        if surface_record.class_name != "Plane" || !measured_plane(&surface_record.fields, kind) {
+        let plane_kind = if kind==AuxiliaryKind::Wall2022Height && edges.len()==4 {
+            AuxiliaryKind::LegacyWallEnd
+        } else {kind};
+        if surface_record.class_name != "Plane" || !measured_plane(&surface_record.fields, plane_kind) {
             return None;
         }
         Some(AuxiliaryFaceWitness {

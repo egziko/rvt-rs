@@ -688,6 +688,7 @@ pub(crate) fn recover(
         }
     }
     proposals.extend(super::saved_meshes::propose_wall_quantities(model));
+    proposals.extend(super::saved_meshes::propose_2022_wall_quantities(rf, model));
     let existing: std::collections::BTreeSet<_> =
         proposals.iter().map(|p| (p.element, p.field)).collect();
     proposals.extend(

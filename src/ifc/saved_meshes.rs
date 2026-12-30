@@ -4516,6 +4516,210 @@ fn raise_embed_host(
     }
 }
 
+const M13_WALL_REL_TOL: f64 = 0.0005;
+const M13_WALL_DIM_TOL_FT: f64 = 0.0005;
+
+fn m13_wall_positive(v: f64) -> bool {
+    v.is_finite() && v > 0.0
+}
+
+fn m13_wall_agrees(a: f64, b: f64) -> bool {
+    m13_wall_positive(a) && m13_wall_positive(b)
+        && (a - b).abs() <= M13_WALL_REL_TOL * a.min(b)
+}
+
+fn m13_wall_dim_agrees(a: f64, b: f64) -> bool {
+    m13_wall_agrees(a, b) && (a - b).abs() <= M13_WALL_DIM_TOL_FT
+}
+
+/// RE-596's 2022 same-save controls have explicit heights consistent
+/// with their layered sweeps. Their gross quantities count cut notches
+/// and net quantities can disagree with summed layer bodies, so this
+/// source witness supplies Height alone. Never infer length, footprint,
+/// or area/volume from a nominal record box.
+/// Complete own planar native body, native layer width, record height and
+/// physical vertical span must all agree. Holes cannot change this span.
+fn read_2022_wall_quantities(
+    model: &IfcModel,
+    index: usize,
+    id: u32,
+    meshes: &GraphicsMeshes,
+) -> Option<[f64; 9]> {
+    if model.global_ids.revit_version != Some(2022)
+        || meshes.has_collapsed_ruled_profile
+        || meshes.m12_review_faceted_surface
+        || !matches!(meshes.unbounded_faces, 3..=5)
+        || meshes.quantity_auxiliary_faces != meshes.unbounded_faces
+        || meshes.empty_trim_faces != 0
+        || meshes.excluded_rendered_assets != 0
+        || !meshes.diagnostics.is_empty()
+        || meshes.primitives.is_empty()
+        || meshes.primitives.iter().any(|p| p.hidden || p.filtered || p.source_owner_id.is_some())
+        || model.body_pieces.contains_key(&index)
+    {
+        return None;
+    }
+    let IfcEntity::BuildingElement {
+        ifc_type,
+        type_guid: Some(tag),
+        extrusion: Some(body),
+        property_set: Some(source),
+        representation_map_index: None,
+        rotation_radians,
+        ..
+    } = model.entities.get(index)? else { return None };
+    if !matches!(ifc_type.as_str(), "IFCWALL" | "IFCWALLSTANDARDCASE")
+        || tag.parse::<u32>().ok() != Some(id)
+        || body.profile_override.is_some()
+    {
+        return None;
+    }
+    let text = |name: &str| {
+        let mut rows = source.properties.iter().filter(|p| p.name == name);
+        let PropertyValue::Text(v) = &rows.next()?.value else { return None };
+        rows.next().is_none().then_some(v.as_str())
+    };
+    if text("RevitClass") != Some("SWall")
+        || !matches!(text("BodySource"),
+            Some(RECORD_BBOX_BODY_SOURCE
+                | super::export_content::WALL_CENTRELINE_BODY_SOURCE
+                | crate::element_record_wall_joins::WALL_BODY_JOIN_TRIMMED
+                | SAVED_MESH_BODY_SOURCE))
+    {
+        return None;
+    }
+    let layers = model.element_layers.get(&id)?;
+    // 2022 measured cohort is Basic Wall, not curtain wall/stacked wall or
+    // inferred layer data. The physical thickness is independently measured.
+    if layers.stacked || layers.layers.len() < 2
+        || layers.layers.iter().any(|layer| !m13_wall_positive(layer.width_feet))
+    {
+        return None;
+    }
+    let width: f64 = layers.layers.iter().map(|layer| layer.width_feet).sum();
+    let turn = rotation_radians.unwrap_or(0.0);
+    if !m13_wall_positive(width) || !turn.is_finite() {
+        return None;
+    }
+    // This lane needs only physical vertical span. The measured native
+    // planar closed single shell may contain through openings. Never use
+    // synthetic opening boxes to enhance a quantity in this witness.
+    let measured = wall_mesh_quantities(
+        &meshes.primitives, &WallFrame { turn }, &[], true
+    )?;
+    let mut raw = Vec::new();
+    for pr in &meshes.primitives {
+        for tri in &pr.triangles {
+            let [a,b,c] = tri.map(|i| pr.vertices.get(i as usize).copied());
+            raw.push((a?,b?,c?));
+            if raw.len()>250_000 { return None; }
+        }
+    }
+    let volume = super::mesh_wall_quantities::one_piece_volume(&raw)?;
+    if !m13_wall_agrees(volume,measured.net_volume) { return None; }
+    let h = body.height_feet;
+    let [a,b] = measured.plan_feet;
+    if !((m13_wall_dim_agrees(a,width) && b > width)
+        || (m13_wall_dim_agrees(b,width) && a > width))
+        || !m13_wall_dim_agrees(measured.height_feet,h)
+        || !m13_wall_positive(measured.net_volume)
+    {
+        return None;
+    }
+    Some([h,0.,0.,0.,0.,width,0.,0.,0.])
+}
+
+pub(crate) fn propose_2022_wall_quantities(
+    rf: &mut crate::RevitFile,
+    model: &IfcModel,
+) -> Vec<super::bimcollect_quantity_recovery::Proposal> {
+    use super::bimcollect_quantity_recovery::Proposal;
+    use super::step_writer::{Placement, placements};
+    use crate::research::native_quantity_auxiliary_faces::AuxiliaryKind;
+    const QTO: &str = "Qto_WallBaseQuantities";
+    const FT: f64 = 0.3048;
+    if model.global_ids.revit_version != Some(2022) || model.native_wall_quantity_evidence.is_none() || rf.basic_file_info().map(|info| info.version).ok() != Some(2022) || rf.layout_release().ok() != Some(2022) || !rf.unread_streams().is_empty() {
+        return Vec::new();
+    }
+    let placement=placements(model);
+    let categories=rf.walked_builtin_categories();
+    let mut sets=BTreeMap::<usize,Vec<&PropertySet>>::new();
+    let mut tags=BTreeMap::<&str,usize>::new();
+    for entity in &model.entities {
+        match entity {
+            IfcEntity::ElementPropertySet {element,set} if set.name==QTO => {
+                sets.entry(*element).or_default().push(set);
+            },
+            IfcEntity::BuildingElement {type_guid:Some(tag),..} => {
+                *tags.entry(tag).or_default()+=1;
+            },
+            _=>{}
+        }
+    }
+    let mut candidates=BTreeMap::<u32,(usize,f64)>::new();
+    for (index,entity) in model.entities.iter().enumerate() {
+        let IfcEntity::BuildingElement {
+            ifc_type,type_guid:Some(tag),representation_map_index:None,..
+        }=entity else {continue};
+        if !matches!(ifc_type.as_str(),"IFCWALL"|"IFCWALLSTANDARDCASE")
+            || tags.get(tag.as_str())!=Some(&1)
+            || matches!(placement.get(index),Some(Some(Placement::Folded|Placement::Opening{..})))
+            || model.body_pieces.contains_key(&index)
+        {
+            continue;
+        }
+        let Ok(id)=tag.parse::<u32>() else {continue};
+        if categories.get(&id).copied().flatten()!=Some(crate::partition_element_records::OST_WALLS) {
+            continue;
+        }
+        let Some([set])=sets.get(&index).map(Vec::as_slice) else {continue};
+        if set.properties.iter().any(|p|p.name=="Height") {continue;}
+        let mut rows=set.properties.iter().filter(|p|p.name=="Width");
+        let Some(row)=rows.next() else {continue};
+        let width=match row.value {
+            PropertyValue::PositiveLengthFeet(v)|PropertyValue::LengthFeet(v) if m13_wall_positive(v)=>v,
+            _=>continue
+        };
+        if rows.next().is_some(){continue;}
+        candidates.insert(id,(index,width));
+        if candidates.len()>256 {return Vec::new();}
+    }
+    if candidates.is_empty(){return Vec::new();}
+    let options=crate::native_document::Options{
+        selected_ids:candidates.keys().map(|&id|u64::from(id)).collect(),
+        releases:2022..=2022,
+        max_graph_values:crate::native_saved_scene::GRAPH_VALUES,
+        max_graph_objects:1_000_000,
+        ..Default::default()
+    };
+    let mut found=BTreeMap::<u32,Proposal>::new();
+    let mut seen=BTreeSet::new();
+    let pass=crate::native_saved_scene::extract_in_batches_with_recovery(
+        rf,&options,3,&crate::control::WalkerControl::default(),None,
+        crate::native_saved_scene::BatchPass {
+            quantity_auxiliary:Some((2022,AuxiliaryKind::Wall2022Height)),
+            ..Default::default()
+        },
+        |element| {
+            let Ok(id)=u32::try_from(element.identity.element_id) else {return Ok(())};
+            if !seen.insert(id){found.remove(&id);return Ok(());}
+            if let Some(&(index,held_width))=candidates.get(&id)
+                && let Some([h,0.,0.,0.,0.,width,0.,0.,0.])=
+                    read_2022_wall_quantities(model,index,id,&element.meshes)
+                && m13_wall_dim_agrees(width,held_width)
+            {
+                found.insert(id,Proposal{
+                    element:index,qto_set:QTO,field:"Height",value:h*FT,unit:"m",
+                    method:"native_2022_closed_layered_wall_span_confirmed"
+                });
+            }
+            Ok(())
+        }
+    );
+    if pass.is_err() || !rf.unread_streams().is_empty(){return Vec::new();}
+    found.into_values().collect()
+}
+
 /// Optional missing-only wall height from corroborated, closed native mesh.
 pub(crate) fn propose_wall_quantities(
     model: &IfcModel,

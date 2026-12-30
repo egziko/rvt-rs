@@ -289,6 +289,80 @@ fn missing_field(sets: &BTreeMap<usize, Vec<&PropertySet>>, element: usize, fiel
         .is_none_or(|sets| sets.len() == 1 && !sets[0].properties.iter().any(|p| p.name == field))
 }
 
+/// Only the unvoided rectangular native RoomElem prism convention measured
+/// against two independent Revit 2022 saves. Work from actual stored outline
+/// segments, not the occurrence bounds or a fitted bounding rectangle.
+fn rectangular_room_outline(points: &[(f64, f64)]) -> bool {
+    let [a, b, c, d] = points else { return false };
+    let edges = [(b.0-a.0,b.1-a.1), (c.0-b.0,c.1-b.1),
+                 (d.0-c.0,d.1-c.1), (a.0-d.0,a.1-d.1)];
+    let lengths = edges.map(|(x,y)| x.hypot(y));
+    if !lengths.into_iter().all(positive) || lengths.iter().any(|l| *l <= 1e-6) {
+        return false;
+    }
+    // Compare adjacent *native* segments, including opposite vectors.
+    // Reject skewed quadrilaterals and coincident or self-crossing points.
+    let dot = |(x,y):(f64,f64),(u,v):(f64,f64)| x*u+y*v;
+    for i in 0..4 {
+        let j=(i+1)%4;
+        let k=(i+2)%4;
+        if dot(edges[i],edges[j]).abs() > 1e-9*lengths[i]*lengths[j]
+            || (edges[i].0+edges[k].0).hypot(edges[i].1+edges[k].1) > 1e-7
+        {
+            return false;
+        }
+    }
+    true
+}
+
+/// A complete native six-plane rectangular room, including *both* floor
+/// and ceiling faces. The previous generic prism reader admits records
+/// missing a cap; this new gross/ceiling path deliberately does not. The
+/// cap's own UV rectangle only corroborates the independently assembled
+/// outline area; it is never the source of a Qto or a model-box estimate.
+fn native_rectangular_room_caps(
+    faces: &[crate::partition_room_boundaries::RoomFace],
+    bbox: [f64; 6],
+    area: f64,
+) -> bool {
+    use crate::partition_room_boundaries::FaceKind;
+    if faces.len() != 6 || !positive(area) || !bbox.iter().all(|v| v.is_finite()) {
+        return false;
+    }
+    let agrees_z = |value: f64, expected: f64| {
+        value.is_finite() && (value - expected).abs() <= 1e-6
+    };
+    let (mut floor, mut ceiling, mut walls) = (0, 0, 0);
+    for face in faces {
+        if face.cylinder.is_some() {
+            return false;
+        }
+        match face.kind() {
+            FaceKind::Horizontal(z) => {
+                let [u0, v0, u1, v1] = face.uv_box;
+                let cap_area = (u1-u0)*(v1-v0);
+                if !positive(cap_area) || (cap_area-area).abs() > 1e-6*cap_area.min(area) {
+                    return false;
+                }
+                if agrees_z(z, bbox[2]) {
+                    floor += 1;
+                } else if agrees_z(z, bbox[5]) {
+                    ceiling += 1;
+                } else {
+                    return false;
+                }
+            }
+            FaceKind::Vertical { low, high }
+                if agrees_z(low, bbox[2]) && agrees_z(high, bbox[5]) =>
+            {
+                walls += 1;
+            }
+            _ => return false,
+        }
+    }
+    (floor, ceiling, walls) == (1, 1, 4)
+}
+
 /// Opt-in RE-615 legacy-room path, without widening any default decoder.
 /// A native RoomElem graph ties the identity and its actual m_height to
 /// its own partition. The stored solid's exact outline and prism check
@@ -314,7 +388,12 @@ fn legacy_room_proposals(rf: &mut RevitFile, model: &IfcModel) -> Vec<Proposal> 
     }
     let placements = step_writer::placements(model);
     let opened = super::saved_meshes::opened_hosts(&model.entities);
+    // This is a measured exporter convention for the 2022 saved layout,
+    // never a generic assertion that all native rooms have a GrossVolume.
+    let room_2022 = model.global_ids.revit_version == Some(2022)
+        && rf.layout_release().ok() == Some(2022);
     let mut rooms = BTreeMap::<u64, (usize, [f64; 6], f64)>::new();
+    let mut room_2022_unvoided = BTreeSet::<u64>::new();
     for (element, e) in model.entities.iter().enumerate() {
         let IfcEntity::BuildingElement {
             ifc_type,
@@ -346,7 +425,11 @@ fn legacy_room_proposals(rf: &mut RevitFile, model: &IfcModel) -> Vec<Proposal> 
                 .all(positive)
             || !at.iter().all(|v| v.is_finite())
             || (!missing_field(&qtos, element, "Height")
-                && !missing_field(&qtos, element, "NetVolume"))
+                && !missing_field(&qtos, element, "NetVolume")
+                && !(room_2022 && matches!(&body.profile_override,
+                    Some(ProfileDef::ArbitraryClosed { points }) if rectangular_room_outline(points))
+                    && ["GrossVolume", "GrossFloorArea", "NetFloorArea", "GrossCeilingArea"]
+                        .iter().any(|field| missing_field(&qtos, element, field))))
         {
             continue;
         }
@@ -366,6 +449,11 @@ fn legacy_room_proposals(rf: &mut RevitFile, model: &IfcModel) -> Vec<Proposal> 
             at[2] + body.height_feet,
         ];
         rooms.insert(u64::from(id), (element, bbox, plan_area));
+        if room_2022 && matches!(&body.profile_override,
+            Some(ProfileDef::ArbitraryClosed { points }) if rectangular_room_outline(points))
+        {
+            room_2022_unvoided.insert(u64::from(id));
+        }
     }
     if rooms.is_empty() {
         return Vec::new();
@@ -376,6 +464,7 @@ fn legacy_room_proposals(rf: &mut RevitFile, model: &IfcModel) -> Vec<Proposal> 
         ..Options::default()
     };
     let mut records = BTreeMap::<u64, Vec<(String, f64)>>::new();
+    let mut strict_2022 = BTreeSet::<u64>::new();
     let result = crate::native_document::extract_graphs(rf, &options, |record| {
         let id = record.identity.element_id;
         let entries = records.entry(id).or_default();
@@ -398,13 +487,29 @@ fn legacy_room_proposals(rf: &mut RevitFile, model: &IfcModel) -> Vec<Proposal> 
             && let Some(h) = height.filter(|v| positive(*v))
         {
             entries.push((record.source.stream.clone(), h));
+            // Channel 102's complete decoder checks root m_id against the
+            // current indexed owner. Do not promote a projected/sibling graph.
+            if room_2022_unvoided.contains(&id)
+                && record.channel == 102
+                && record.status == "complete_bounded_graph"
+                && record.diagnostic.is_none()
+                && record.class_name.as_deref() == Some("RoomElem")
+                && graph.objects.first().is_some_and(|o| o.class_name == "RoomElem")
+            {
+                strict_2022.insert(id);
+            }
         } else {
             entries.push((String::new(), 0.0));
         }
         Ok(())
     });
-    if result.is_err() {
-        return Vec::new();
+    let Ok(summary) = result else { return Vec::new() };
+    if summary.revit_version != 2022
+        || summary.current_records_outside_route != 0
+        || !summary.unread_partitions.is_empty()
+        || !summary.routed_to_unread_partitions.is_empty()
+    {
+        strict_2022.clear();
     }
     let mut streams = BTreeMap::<String, BTreeSet<u64>>::new();
     for (&id, entries) in &records {
@@ -470,6 +575,55 @@ fn legacy_room_proposals(rf: &mut RevitFile, model: &IfcModel) -> Vec<Proposal> 
                     unit: "m",
                     method: "legacy_native_room_height_prism_confirmed",
                 });
+            }
+            // The exact current native stored solid is a single unvoided
+            // rectangular vertical prism, with its own independently
+            // stored room height equal to the prism depth. 2022's measured
+            // gross and net floor area and gross ceiling area therefore
+            // have the same native outline area, and its gross volume is
+            // the outer profile area times its native height. Prior review
+            // quantities are promoted here only if the native proof passes,
+            // never copied from a reference, a box, or a held net quantity.
+            if strict_2022.contains(&id)
+                && header.len() == 1
+                && outline.inner_xy.is_empty()
+                && rectangular_room_outline(&outline.outer_xy)
+                && native_rectangular_room_caps(&prb::solid_faces(bytes, header[0]), bbox, native_area)
+            {
+                let unique_held = |field| -> Option<&PropertyValue> {
+                    let [qto] = qtos.get(&element)?.as_slice() else { return None };
+                    let mut rows = qto.properties.iter().filter(|p| p.name == field);
+                    let p = rows.next()?;
+                    rows.next().is_none().then_some(&p.value)
+                };
+                let agrees = |v: f64, expected: f64| {
+                    positive(v) && (v-expected).abs() <= 1e-6 * v.min(expected)
+                };
+                // Existing quantities, if any, must corroborate this
+                // native proof. Their values and provenance are untouched.
+                let height_ok = missing_field(&qtos, element, "Height")
+                    || matches!(unique_held("Height"),
+                        Some(PropertyValue::LengthFeet(v) | PropertyValue::PositiveLengthFeet(v))
+                        if agrees(*v, height));
+                let net_ok = missing_field(&qtos, element, "NetVolume")
+                    || matches!(unique_held("NetVolume"), Some(PropertyValue::VolumeCubicFeet(v))
+                        if agrees(*v, native_area * height));
+                if height_ok && net_ok {
+                    for (field, value, unit, method) in [
+                        ("GrossFloorArea", native_area * FT * FT, "m2",
+                         "revit_2022_native_unvoided_room_rectangle_prism_area"),
+                        ("NetFloorArea", native_area * FT * FT, "m2",
+                         "revit_2022_native_unvoided_room_rectangle_prism_area"),
+                        ("GrossCeilingArea", native_area * FT * FT, "m2",
+                         "revit_2022_native_unvoided_room_rectangle_prism_area"),
+                        ("GrossVolume", native_area * height * FT * FT * FT, "m3",
+                         "revit_2022_native_unvoided_room_rectangle_prism_gross_volume"),
+                    ] {
+                        if missing_field(&qtos, element, field) {
+                            out.push(Proposal { element, qto_set: SPACE, field, value, unit, method });
+                        }
+                    }
+                }
             }
         }
     }
@@ -994,6 +1148,49 @@ pub(super) fn propose(rf: &mut RevitFile, model: &IfcModel) -> Vec<Proposal> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn m13_native_room_prism_requires_two_explicit_matching_caps() {
+        use crate::partition_room_boundaries::RoomFace;
+        let cap = |z| RoomFace {
+            uv_box: [0.,0.,8.,6.], origin: [0.,0.,z],
+            u: [1.,0.,0.], v:[0.,1.,0.], cylinder: None,
+        };
+        let wall = RoomFace {
+            uv_box: [0.,0.,8.,2.], origin: [0.,0.,0.],
+            u: [1.,0.,0.], v:[0.,0.,1.], cylinder: None,
+        };
+        let bbox = [0.,0.,0.,8.,6.,2.];
+        let complete = [cap(0.),cap(2.),wall,wall,wall,wall];
+        assert!(native_rectangular_room_caps(&complete,bbox,48.));
+        assert!(!native_rectangular_room_caps(&complete[1..],bbox,48.));
+        let mut duplicate = complete;
+        duplicate[1] = cap(0.);
+        assert!(!native_rectangular_room_caps(&duplicate,bbox,48.));
+        let mut wrong_z = complete;
+        wrong_z[1] = cap(1.9);
+        assert!(!native_rectangular_room_caps(&wrong_z,bbox,48.));
+        let mut wrong_area = complete;
+        wrong_area[1].uv_box[3] = 5.;
+        assert!(!native_rectangular_room_caps(&wrong_area,bbox,48.));
+        let mut short_wall = complete;
+        short_wall[3].uv_box[3] = 1.9;
+        assert!(!native_rectangular_room_caps(&short_wall,bbox,48.));
+    }
+
+    #[test]
+    fn m13_unvoided_room_rectangle_native_segments_only() {
+        let rectangle = [(0., 0.), (8., 0.), (8., 6.), (0., 6.)];
+        assert!(rectangular_room_outline(&rectangle));
+        let rotated = [(0., 0.), (4., 4.), (1., 7.), (-3., 3.)];
+        assert!(rectangular_room_outline(&rotated));
+        assert!(!rectangular_room_outline(&[(0.,0.), (8.,0.), (8.1,6.), (0.,6.)]));
+        assert!(!rectangular_room_outline(&[(0.,0.), (8.,6.), (8.,0.), (0.,6.)]));
+        assert!(!rectangular_room_outline(&[(0.,0.), (8.,0.), (8.,0.), (0.,6.)]));
+        assert!(!rectangular_room_outline(&[(0.,0.), (8.,0.), (8.,6.)]));
+        assert!(!rectangular_room_outline(&[(0.,0.), (8.,0.), (f64::NAN,6.), (0.,6.)]));
+    }
+
 
     fn cylinder(segments: u32, radius: f64, depth: f64) -> (Vec<[f64; 3]>, Vec<BrepTriangle>) {
         let mut vertices = Vec::new();

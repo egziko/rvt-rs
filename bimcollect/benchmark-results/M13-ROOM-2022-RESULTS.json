@@ -1,0 +1,59 @@
+{
+  "candidate_binary_sha256": "d377ceef1a41bd0bfb55620f0049e8b05903db62c21bc1faed24df23ddaf28b9",
+  "final_candidate_2022_artifacts_match_first_candidate": true,
+  "first_combined_candidate_binary_sha256": "55cf0495ae3fbb678e65b7f745beca17b7514680fae7d28a11f99e483774ace8",
+  "fixtures": {
+    "house22": {
+      "actual_candidate_verified": true,
+      "added_by_method": {
+        "revit_2022_native_unvoided_room_rectangle_prism_area": 9,
+        "revit_2022_native_unvoided_room_rectangle_prism_gross_volume": 3
+      },
+      "maximum_candidate_relative_error": 1.8154479896481164e-08,
+      "maximum_prior_relative_error": 2.5779271543658545e-16,
+      "non_qto_graph_exact": true,
+      "prior_review_values_independently_verified": 16,
+      "prior_room_recoveries_preserved": 8,
+      "prior_supplementals_promoted": 12,
+      "prior_supplementals_withheld": 4,
+      "reference_body_prisms_verified": 4,
+      "rooms": 4,
+      "seven_face_withheld_room_quantity_fields": 4,
+      "six_face_approved_room_quantity_fields": 12,
+      "standard_qto_promotions": 12
+    },
+    "office22": {
+      "actual_candidate_verified": true,
+      "added_by_method": {
+        "revit_2022_native_unvoided_room_rectangle_prism_area": 12,
+        "revit_2022_native_unvoided_room_rectangle_prism_gross_volume": 4
+      },
+      "maximum_candidate_relative_error": 1.2519550164688382e-08,
+      "maximum_prior_relative_error": 4.472840948946198e-16,
+      "non_qto_graph_exact": true,
+      "prior_review_values_independently_verified": 16,
+      "prior_room_recoveries_preserved": 8,
+      "prior_supplementals_promoted": 16,
+      "prior_supplementals_withheld": 0,
+      "reference_body_prisms_verified": 4,
+      "rooms": 4,
+      "seven_face_withheld_room_quantity_fields": 0,
+      "six_face_approved_room_quantity_fields": 16,
+      "standard_qto_promotions": 16
+    }
+  },
+  "independent_source_census": {
+    "native_owner_height_8_ft": 8,
+    "owner_complete_bounded_graphs": 8,
+    "seven_face_prism_with_split_collinear_wall": 1,
+    "single_owner_solid_header": 8,
+    "six_explicit_face_prisms": 7,
+    "unread_streams": 0
+  },
+  "maximum_serialized_candidate_relative_error": 1.8154479896481164e-08,
+  "maximum_unrounded_review_relative_error": 4.472840948946198e-16,
+  "new_standard_qto_reference_verified": 28,
+  "prior_review_reference_geometry_verified": 32,
+  "source_scope": "exact Revit 2022 saved version and layout; unique current RoomElem, one native stored solid header, unvoided rectangle, explicit six planar faces including both caps",
+  "withheld_review_fields_preserved": 4
+}

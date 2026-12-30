@@ -1,0 +1,741 @@
+{
+  "rvt-holdout-2022": [
+    {
+      "ifc_global_id": "2m5fWzm_X7XPYNtCb17PaW",
+      "element_id": "587386",
+      "qto_set": "Qto_WindowBaseQuantities",
+      "field": "Height",
+      "method": "native_legacy_opening_type_and_cut_nominal_dimension"
+    },
+    {
+      "ifc_global_id": "2m5fWzm_X7XPYNtCb17PaW",
+      "element_id": "587386",
+      "qto_set": "Qto_WindowBaseQuantities",
+      "field": "Width",
+      "method": "native_legacy_opening_type_and_cut_nominal_dimension"
+    },
+    {
+      "ifc_global_id": "2m5fWzm_X7XPYNtCb17PaX",
+      "element_id": "587387",
+      "qto_set": "Qto_WindowBaseQuantities",
+      "field": "Height",
+      "method": "native_legacy_opening_type_and_cut_nominal_dimension"
+    },
+    {
+      "ifc_global_id": "2m5fWzm_X7XPYNtCb17PaX",
+      "element_id": "587387",
+      "qto_set": "Qto_WindowBaseQuantities",
+      "field": "Width",
+      "method": "native_legacy_opening_type_and_cut_nominal_dimension"
+    },
+    {
+      "ifc_global_id": "2m5fWzm_X7XPYNtCb17PaY",
+      "element_id": "587384",
+      "qto_set": "Qto_DoorBaseQuantities",
+      "field": "Height",
+      "method": "native_legacy_opening_type_and_cut_nominal_dimension"
+    },
+    {
+      "ifc_global_id": "2m5fWzm_X7XPYNtCb17PaY",
+      "element_id": "587384",
+      "qto_set": "Qto_DoorBaseQuantities",
+      "field": "Width",
+      "method": "native_legacy_opening_type_and_cut_nominal_dimension"
+    },
+    {
+      "ifc_global_id": "2m5fWzm_X7XPYNtCb17PaZ",
+      "element_id": "587385",
+      "qto_set": "Qto_WindowBaseQuantities",
+      "field": "Height",
+      "method": "native_legacy_opening_type_and_cut_nominal_dimension"
+    },
+    {
+      "ifc_global_id": "2m5fWzm_X7XPYNtCb17PaZ",
+      "element_id": "587385",
+      "qto_set": "Qto_WindowBaseQuantities",
+      "field": "Width",
+      "method": "native_legacy_opening_type_and_cut_nominal_dimension"
+    },
+    {
+      "ifc_global_id": "2m5fWzm_X7XPYNtCb17Paa",
+      "element_id": "587390",
+      "qto_set": "Qto_WindowBaseQuantities",
+      "field": "Height",
+      "method": "native_legacy_opening_type_and_cut_nominal_dimension"
+    },
+    {
+      "ifc_global_id": "2m5fWzm_X7XPYNtCb17Paa",
+      "element_id": "587390",
+      "qto_set": "Qto_WindowBaseQuantities",
+      "field": "Width",
+      "method": "native_legacy_opening_type_and_cut_nominal_dimension"
+    },
+    {
+      "ifc_global_id": "2m5fWzm_X7XPYNtCb17Pab",
+      "element_id": "587391",
+      "qto_set": "Qto_WindowBaseQuantities",
+      "field": "Height",
+      "method": "native_legacy_opening_type_and_cut_nominal_dimension"
+    },
+    {
+      "ifc_global_id": "2m5fWzm_X7XPYNtCb17Pab",
+      "element_id": "587391",
+      "qto_set": "Qto_WindowBaseQuantities",
+      "field": "Width",
+      "method": "native_legacy_opening_type_and_cut_nominal_dimension"
+    },
+    {
+      "ifc_global_id": "2m5fWzm_X7XPYNtCb17Pac",
+      "element_id": "587388",
+      "qto_set": "Qto_WindowBaseQuantities",
+      "field": "Height",
+      "method": "native_legacy_opening_type_and_cut_nominal_dimension"
+    },
+    {
+      "ifc_global_id": "2m5fWzm_X7XPYNtCb17Pac",
+      "element_id": "587388",
+      "qto_set": "Qto_WindowBaseQuantities",
+      "field": "Width",
+      "method": "native_legacy_opening_type_and_cut_nominal_dimension"
+    },
+    {
+      "ifc_global_id": "2m5fWzm_X7XPYNtCb17Pad",
+      "element_id": "587389",
+      "qto_set": "Qto_WindowBaseQuantities",
+      "field": "Height",
+      "method": "native_legacy_opening_type_and_cut_nominal_dimension"
+    },
+    {
+      "ifc_global_id": "2m5fWzm_X7XPYNtCb17Pad",
+      "element_id": "587389",
+      "qto_set": "Qto_WindowBaseQuantities",
+      "field": "Width",
+      "method": "native_legacy_opening_type_and_cut_nominal_dimension"
+    },
+    {
+      "ifc_global_id": "2m5fWzm_X7XPYNtCb17Pai",
+      "element_id": "587382",
+      "qto_set": "Qto_DoorBaseQuantities",
+      "field": "Height",
+      "method": "native_legacy_opening_type_and_cut_nominal_dimension"
+    },
+    {
+      "ifc_global_id": "2m5fWzm_X7XPYNtCb17Pai",
+      "element_id": "587382",
+      "qto_set": "Qto_DoorBaseQuantities",
+      "field": "Width",
+      "method": "native_legacy_opening_type_and_cut_nominal_dimension"
+    },
+    {
+      "ifc_global_id": "2m5fWzm_X7XPYNtCb17Paj",
+      "element_id": "587383",
+      "qto_set": "Qto_DoorBaseQuantities",
+      "field": "Height",
+      "method": "native_legacy_opening_type_and_cut_nominal_dimension"
+    },
+    {
+      "ifc_global_id": "2m5fWzm_X7XPYNtCb17Paj",
+      "element_id": "587383",
+      "qto_set": "Qto_DoorBaseQuantities",
+      "field": "Width",
+      "method": "native_legacy_opening_type_and_cut_nominal_dimension"
+    },
+    {
+      "ifc_global_id": "2m5fWzm_X7XPYNtCb17PdB",
+      "element_id": "587409",
+      "qto_set": "Qto_SpaceBaseQuantities",
+      "field": "GrossCeilingArea",
+      "method": "revit_2022_native_unvoided_room_rectangle_prism_area"
+    },
+    {
+      "ifc_global_id": "2m5fWzm_X7XPYNtCb17PdB",
+      "element_id": "587409",
+      "qto_set": "Qto_SpaceBaseQuantities",
+      "field": "GrossFloorArea",
+      "method": "revit_2022_native_unvoided_room_rectangle_prism_area"
+    },
+    {
+      "ifc_global_id": "2m5fWzm_X7XPYNtCb17PdB",
+      "element_id": "587409",
+      "qto_set": "Qto_SpaceBaseQuantities",
+      "field": "GrossVolume",
+      "method": "revit_2022_native_unvoided_room_rectangle_prism_gross_volume"
+    },
+    {
+      "ifc_global_id": "2m5fWzm_X7XPYNtCb17PdB",
+      "element_id": "587409",
+      "qto_set": "Qto_SpaceBaseQuantities",
+      "field": "NetFloorArea",
+      "method": "revit_2022_native_unvoided_room_rectangle_prism_area"
+    },
+    {
+      "ifc_global_id": "2m5fWzm_X7XPYNtCb17PdE",
+      "element_id": "587412",
+      "qto_set": "Qto_SpaceBaseQuantities",
+      "field": "GrossCeilingArea",
+      "method": "revit_2022_native_unvoided_room_rectangle_prism_area"
+    },
+    {
+      "ifc_global_id": "2m5fWzm_X7XPYNtCb17PdE",
+      "element_id": "587412",
+      "qto_set": "Qto_SpaceBaseQuantities",
+      "field": "GrossFloorArea",
+      "method": "revit_2022_native_unvoided_room_rectangle_prism_area"
+    },
+    {
+      "ifc_global_id": "2m5fWzm_X7XPYNtCb17PdE",
+      "element_id": "587412",
+      "qto_set": "Qto_SpaceBaseQuantities",
+      "field": "GrossVolume",
+      "method": "revit_2022_native_unvoided_room_rectangle_prism_gross_volume"
+    },
+    {
+      "ifc_global_id": "2m5fWzm_X7XPYNtCb17PdE",
+      "element_id": "587412",
+      "qto_set": "Qto_SpaceBaseQuantities",
+      "field": "NetFloorArea",
+      "method": "revit_2022_native_unvoided_room_rectangle_prism_area"
+    },
+    {
+      "ifc_global_id": "2m5fWzm_X7XPYNtCb17PdL",
+      "element_id": "587407",
+      "qto_set": "Qto_SpaceBaseQuantities",
+      "field": "GrossCeilingArea",
+      "method": "revit_2022_native_unvoided_room_rectangle_prism_area"
+    },
+    {
+      "ifc_global_id": "2m5fWzm_X7XPYNtCb17PdL",
+      "element_id": "587407",
+      "qto_set": "Qto_SpaceBaseQuantities",
+      "field": "GrossFloorArea",
+      "method": "revit_2022_native_unvoided_room_rectangle_prism_area"
+    },
+    {
+      "ifc_global_id": "2m5fWzm_X7XPYNtCb17PdL",
+      "element_id": "587407",
+      "qto_set": "Qto_SpaceBaseQuantities",
+      "field": "GrossVolume",
+      "method": "revit_2022_native_unvoided_room_rectangle_prism_gross_volume"
+    },
+    {
+      "ifc_global_id": "2m5fWzm_X7XPYNtCb17PdL",
+      "element_id": "587407",
+      "qto_set": "Qto_SpaceBaseQuantities",
+      "field": "NetFloorArea",
+      "method": "revit_2022_native_unvoided_room_rectangle_prism_area"
+    },
+    {
+      "ifc_global_id": "2m5fWzm_X7XPYNtCb17PdO",
+      "element_id": "587394",
+      "qto_set": "Qto_WindowBaseQuantities",
+      "field": "Height",
+      "method": "native_legacy_opening_type_and_cut_nominal_dimension"
+    },
+    {
+      "ifc_global_id": "2m5fWzm_X7XPYNtCb17PdO",
+      "element_id": "587394",
+      "qto_set": "Qto_WindowBaseQuantities",
+      "field": "Width",
+      "method": "native_legacy_opening_type_and_cut_nominal_dimension"
+    },
+    {
+      "ifc_global_id": "2m5fWzm_X7XPYNtCb17PdP",
+      "element_id": "587395",
+      "qto_set": "Qto_WindowBaseQuantities",
+      "field": "Height",
+      "method": "native_legacy_opening_type_and_cut_nominal_dimension"
+    },
+    {
+      "ifc_global_id": "2m5fWzm_X7XPYNtCb17PdP",
+      "element_id": "587395",
+      "qto_set": "Qto_WindowBaseQuantities",
+      "field": "Width",
+      "method": "native_legacy_opening_type_and_cut_nominal_dimension"
+    },
+    {
+      "ifc_global_id": "2m5fWzm_X7XPYNtCb17PdQ",
+      "element_id": "587392",
+      "qto_set": "Qto_WindowBaseQuantities",
+      "field": "Height",
+      "method": "native_legacy_opening_type_and_cut_nominal_dimension"
+    },
+    {
+      "ifc_global_id": "2m5fWzm_X7XPYNtCb17PdQ",
+      "element_id": "587392",
+      "qto_set": "Qto_WindowBaseQuantities",
+      "field": "Width",
+      "method": "native_legacy_opening_type_and_cut_nominal_dimension"
+    },
+    {
+      "ifc_global_id": "2m5fWzm_X7XPYNtCb17PdR",
+      "element_id": "587393",
+      "qto_set": "Qto_WindowBaseQuantities",
+      "field": "Height",
+      "method": "native_legacy_opening_type_and_cut_nominal_dimension"
+    },
+    {
+      "ifc_global_id": "2m5fWzm_X7XPYNtCb17PdR",
+      "element_id": "587393",
+      "qto_set": "Qto_WindowBaseQuantities",
+      "field": "Width",
+      "method": "native_legacy_opening_type_and_cut_nominal_dimension"
+    },
+    {
+      "ifc_global_id": "2m5fWzm_X7XPYNtCb17PdU",
+      "element_id": "587396",
+      "qto_set": "Qto_WindowBaseQuantities",
+      "field": "Height",
+      "method": "native_legacy_opening_type_and_cut_nominal_dimension"
+    },
+    {
+      "ifc_global_id": "2m5fWzm_X7XPYNtCb17PdU",
+      "element_id": "587396",
+      "qto_set": "Qto_WindowBaseQuantities",
+      "field": "Width",
+      "method": "native_legacy_opening_type_and_cut_nominal_dimension"
+    },
+    {
+      "ifc_global_id": "2m5fWzm_X7XPYNtCb17Pg8",
+      "element_id": "587218",
+      "qto_set": "Qto_WallBaseQuantities",
+      "field": "Height",
+      "method": "native_2022_closed_layered_wall_span_confirmed"
+    },
+    {
+      "ifc_global_id": "2m5fWzm_X7XPYNtCb17Pg9",
+      "element_id": "587219",
+      "qto_set": "Qto_WallBaseQuantities",
+      "field": "Height",
+      "method": "native_2022_closed_layered_wall_span_confirmed"
+    },
+    {
+      "ifc_global_id": "2m5fWzm_X7XPYNtCb17PgA",
+      "element_id": "587216",
+      "qto_set": "Qto_WallBaseQuantities",
+      "field": "Height",
+      "method": "native_2022_closed_layered_wall_span_confirmed"
+    },
+    {
+      "ifc_global_id": "2m5fWzm_X7XPYNtCb17PgB",
+      "element_id": "587217",
+      "qto_set": "Qto_WallBaseQuantities",
+      "field": "Height",
+      "method": "native_2022_closed_layered_wall_span_confirmed"
+    },
+    {
+      "ifc_global_id": "2m5fWzm_X7XPYNtCb17PgC",
+      "element_id": "587222",
+      "qto_set": "Qto_WallBaseQuantities",
+      "field": "Height",
+      "method": "native_2022_closed_layered_wall_span_confirmed"
+    },
+    {
+      "ifc_global_id": "2m5fWzm_X7XPYNtCb17PgE",
+      "element_id": "587220",
+      "qto_set": "Qto_WallBaseQuantities",
+      "field": "Height",
+      "method": "native_2022_closed_layered_wall_span_confirmed"
+    },
+    {
+      "ifc_global_id": "2m5fWzm_X7XPYNtCb17PgF",
+      "element_id": "587221",
+      "qto_set": "Qto_WallBaseQuantities",
+      "field": "Height",
+      "method": "native_2022_closed_layered_wall_span_confirmed"
+    },
+    {
+      "ifc_global_id": "2m5fWzm_X7XPYNtCb17PgK",
+      "element_id": "587214",
+      "qto_set": "Qto_WallBaseQuantities",
+      "field": "Height",
+      "method": "native_2022_closed_layered_wall_span_confirmed"
+    },
+    {
+      "ifc_global_id": "2m5fWzm_X7XPYNtCb17PgL",
+      "element_id": "587215",
+      "qto_set": "Qto_WallBaseQuantities",
+      "field": "Height",
+      "method": "native_2022_closed_layered_wall_span_confirmed"
+    },
+    {
+      "ifc_global_id": "2m5fWzm_X7XPYNtCb17PgN",
+      "element_id": "587213",
+      "qto_set": "Qto_WallBaseQuantities",
+      "field": "Height",
+      "method": "native_2022_closed_layered_wall_span_confirmed"
+    }
+  ],
+  "rvt-holdout-office-2022": [
+    {
+      "ifc_global_id": "1K3B_8gQvB5w9BXjpAx7K8",
+      "element_id": "587284",
+      "qto_set": "Qto_WindowBaseQuantities",
+      "field": "Height",
+      "method": "native_legacy_opening_type_and_cut_nominal_dimension"
+    },
+    {
+      "ifc_global_id": "1K3B_8gQvB5w9BXjpAx7K8",
+      "element_id": "587284",
+      "qto_set": "Qto_WindowBaseQuantities",
+      "field": "Width",
+      "method": "native_legacy_opening_type_and_cut_nominal_dimension"
+    },
+    {
+      "ifc_global_id": "1K3B_8gQvB5w9BXjpAx7K9",
+      "element_id": "587285",
+      "qto_set": "Qto_WindowBaseQuantities",
+      "field": "Height",
+      "method": "native_legacy_opening_type_and_cut_nominal_dimension"
+    },
+    {
+      "ifc_global_id": "1K3B_8gQvB5w9BXjpAx7K9",
+      "element_id": "587285",
+      "qto_set": "Qto_WindowBaseQuantities",
+      "field": "Width",
+      "method": "native_legacy_opening_type_and_cut_nominal_dimension"
+    },
+    {
+      "ifc_global_id": "1K3B_8gQvB5w9BXjpAx7KC",
+      "element_id": "587280",
+      "qto_set": "Qto_WindowBaseQuantities",
+      "field": "Height",
+      "method": "native_legacy_opening_type_and_cut_nominal_dimension"
+    },
+    {
+      "ifc_global_id": "1K3B_8gQvB5w9BXjpAx7KC",
+      "element_id": "587280",
+      "qto_set": "Qto_WindowBaseQuantities",
+      "field": "Width",
+      "method": "native_legacy_opening_type_and_cut_nominal_dimension"
+    },
+    {
+      "ifc_global_id": "1K3B_8gQvB5w9BXjpAx7KD",
+      "element_id": "587281",
+      "qto_set": "Qto_WindowBaseQuantities",
+      "field": "Height",
+      "method": "native_legacy_opening_type_and_cut_nominal_dimension"
+    },
+    {
+      "ifc_global_id": "1K3B_8gQvB5w9BXjpAx7KD",
+      "element_id": "587281",
+      "qto_set": "Qto_WindowBaseQuantities",
+      "field": "Width",
+      "method": "native_legacy_opening_type_and_cut_nominal_dimension"
+    },
+    {
+      "ifc_global_id": "1K3B_8gQvB5w9BXjpAx7KE",
+      "element_id": "587282",
+      "qto_set": "Qto_WindowBaseQuantities",
+      "field": "Height",
+      "method": "native_legacy_opening_type_and_cut_nominal_dimension"
+    },
+    {
+      "ifc_global_id": "1K3B_8gQvB5w9BXjpAx7KE",
+      "element_id": "587282",
+      "qto_set": "Qto_WindowBaseQuantities",
+      "field": "Width",
+      "method": "native_legacy_opening_type_and_cut_nominal_dimension"
+    },
+    {
+      "ifc_global_id": "1K3B_8gQvB5w9BXjpAx7KF",
+      "element_id": "587283",
+      "qto_set": "Qto_WindowBaseQuantities",
+      "field": "Height",
+      "method": "native_legacy_opening_type_and_cut_nominal_dimension"
+    },
+    {
+      "ifc_global_id": "1K3B_8gQvB5w9BXjpAx7KF",
+      "element_id": "587283",
+      "qto_set": "Qto_WindowBaseQuantities",
+      "field": "Width",
+      "method": "native_legacy_opening_type_and_cut_nominal_dimension"
+    },
+    {
+      "ifc_global_id": "1K3B_8gQvB5w9BXjpAx7KG",
+      "element_id": "587276",
+      "qto_set": "Qto_WindowBaseQuantities",
+      "field": "Height",
+      "method": "native_legacy_opening_type_and_cut_nominal_dimension"
+    },
+    {
+      "ifc_global_id": "1K3B_8gQvB5w9BXjpAx7KG",
+      "element_id": "587276",
+      "qto_set": "Qto_WindowBaseQuantities",
+      "field": "Width",
+      "method": "native_legacy_opening_type_and_cut_nominal_dimension"
+    },
+    {
+      "ifc_global_id": "1K3B_8gQvB5w9BXjpAx7KH",
+      "element_id": "587277",
+      "qto_set": "Qto_WindowBaseQuantities",
+      "field": "Height",
+      "method": "native_legacy_opening_type_and_cut_nominal_dimension"
+    },
+    {
+      "ifc_global_id": "1K3B_8gQvB5w9BXjpAx7KH",
+      "element_id": "587277",
+      "qto_set": "Qto_WindowBaseQuantities",
+      "field": "Width",
+      "method": "native_legacy_opening_type_and_cut_nominal_dimension"
+    },
+    {
+      "ifc_global_id": "1K3B_8gQvB5w9BXjpAx7KI",
+      "element_id": "587278",
+      "qto_set": "Qto_WindowBaseQuantities",
+      "field": "Height",
+      "method": "native_legacy_opening_type_and_cut_nominal_dimension"
+    },
+    {
+      "ifc_global_id": "1K3B_8gQvB5w9BXjpAx7KI",
+      "element_id": "587278",
+      "qto_set": "Qto_WindowBaseQuantities",
+      "field": "Width",
+      "method": "native_legacy_opening_type_and_cut_nominal_dimension"
+    },
+    {
+      "ifc_global_id": "1K3B_8gQvB5w9BXjpAx7KJ",
+      "element_id": "587279",
+      "qto_set": "Qto_WindowBaseQuantities",
+      "field": "Height",
+      "method": "native_legacy_opening_type_and_cut_nominal_dimension"
+    },
+    {
+      "ifc_global_id": "1K3B_8gQvB5w9BXjpAx7KJ",
+      "element_id": "587279",
+      "qto_set": "Qto_WindowBaseQuantities",
+      "field": "Width",
+      "method": "native_legacy_opening_type_and_cut_nominal_dimension"
+    },
+    {
+      "ifc_global_id": "1K3B_8gQvB5w9BXjpAx7KK",
+      "element_id": "587272",
+      "qto_set": "Qto_DoorBaseQuantities",
+      "field": "Height",
+      "method": "native_legacy_opening_type_and_cut_nominal_dimension"
+    },
+    {
+      "ifc_global_id": "1K3B_8gQvB5w9BXjpAx7KK",
+      "element_id": "587272",
+      "qto_set": "Qto_DoorBaseQuantities",
+      "field": "Width",
+      "method": "native_legacy_opening_type_and_cut_nominal_dimension"
+    },
+    {
+      "ifc_global_id": "1K3B_8gQvB5w9BXjpAx7KL",
+      "element_id": "587273",
+      "qto_set": "Qto_DoorBaseQuantities",
+      "field": "Height",
+      "method": "native_legacy_opening_type_and_cut_nominal_dimension"
+    },
+    {
+      "ifc_global_id": "1K3B_8gQvB5w9BXjpAx7KL",
+      "element_id": "587273",
+      "qto_set": "Qto_DoorBaseQuantities",
+      "field": "Width",
+      "method": "native_legacy_opening_type_and_cut_nominal_dimension"
+    },
+    {
+      "ifc_global_id": "1K3B_8gQvB5w9BXjpAx7KM",
+      "element_id": "587274",
+      "qto_set": "Qto_DoorBaseQuantities",
+      "field": "Height",
+      "method": "native_legacy_opening_type_and_cut_nominal_dimension"
+    },
+    {
+      "ifc_global_id": "1K3B_8gQvB5w9BXjpAx7KM",
+      "element_id": "587274",
+      "qto_set": "Qto_DoorBaseQuantities",
+      "field": "Width",
+      "method": "native_legacy_opening_type_and_cut_nominal_dimension"
+    },
+    {
+      "ifc_global_id": "1K3B_8gQvB5w9BXjpAx7KN",
+      "element_id": "587275",
+      "qto_set": "Qto_DoorBaseQuantities",
+      "field": "Height",
+      "method": "native_legacy_opening_type_and_cut_nominal_dimension"
+    },
+    {
+      "ifc_global_id": "1K3B_8gQvB5w9BXjpAx7KN",
+      "element_id": "587275",
+      "qto_set": "Qto_DoorBaseQuantities",
+      "field": "Width",
+      "method": "native_legacy_opening_type_and_cut_nominal_dimension"
+    },
+    {
+      "ifc_global_id": "1K3B_8gQvB5w9BXjpAx7K_",
+      "element_id": "587298",
+      "qto_set": "Qto_SpaceBaseQuantities",
+      "field": "GrossCeilingArea",
+      "method": "revit_2022_native_unvoided_room_rectangle_prism_area"
+    },
+    {
+      "ifc_global_id": "1K3B_8gQvB5w9BXjpAx7K_",
+      "element_id": "587298",
+      "qto_set": "Qto_SpaceBaseQuantities",
+      "field": "GrossFloorArea",
+      "method": "revit_2022_native_unvoided_room_rectangle_prism_area"
+    },
+    {
+      "ifc_global_id": "1K3B_8gQvB5w9BXjpAx7K_",
+      "element_id": "587298",
+      "qto_set": "Qto_SpaceBaseQuantities",
+      "field": "GrossVolume",
+      "method": "revit_2022_native_unvoided_room_rectangle_prism_gross_volume"
+    },
+    {
+      "ifc_global_id": "1K3B_8gQvB5w9BXjpAx7K_",
+      "element_id": "587298",
+      "qto_set": "Qto_SpaceBaseQuantities",
+      "field": "NetFloorArea",
+      "method": "revit_2022_native_unvoided_room_rectangle_prism_area"
+    },
+    {
+      "ifc_global_id": "1K3B_8gQvB5w9BXjpAx7Kq",
+      "element_id": "587304",
+      "qto_set": "Qto_SpaceBaseQuantities",
+      "field": "GrossCeilingArea",
+      "method": "revit_2022_native_unvoided_room_rectangle_prism_area"
+    },
+    {
+      "ifc_global_id": "1K3B_8gQvB5w9BXjpAx7Kq",
+      "element_id": "587304",
+      "qto_set": "Qto_SpaceBaseQuantities",
+      "field": "GrossFloorArea",
+      "method": "revit_2022_native_unvoided_room_rectangle_prism_area"
+    },
+    {
+      "ifc_global_id": "1K3B_8gQvB5w9BXjpAx7Kq",
+      "element_id": "587304",
+      "qto_set": "Qto_SpaceBaseQuantities",
+      "field": "GrossVolume",
+      "method": "revit_2022_native_unvoided_room_rectangle_prism_gross_volume"
+    },
+    {
+      "ifc_global_id": "1K3B_8gQvB5w9BXjpAx7Kq",
+      "element_id": "587304",
+      "qto_set": "Qto_SpaceBaseQuantities",
+      "field": "NetFloorArea",
+      "method": "revit_2022_native_unvoided_room_rectangle_prism_area"
+    },
+    {
+      "ifc_global_id": "1K3B_8gQvB5w9BXjpAx7Ku",
+      "element_id": "587300",
+      "qto_set": "Qto_SpaceBaseQuantities",
+      "field": "GrossCeilingArea",
+      "method": "revit_2022_native_unvoided_room_rectangle_prism_area"
+    },
+    {
+      "ifc_global_id": "1K3B_8gQvB5w9BXjpAx7Ku",
+      "element_id": "587300",
+      "qto_set": "Qto_SpaceBaseQuantities",
+      "field": "GrossFloorArea",
+      "method": "revit_2022_native_unvoided_room_rectangle_prism_area"
+    },
+    {
+      "ifc_global_id": "1K3B_8gQvB5w9BXjpAx7Ku",
+      "element_id": "587300",
+      "qto_set": "Qto_SpaceBaseQuantities",
+      "field": "GrossVolume",
+      "method": "revit_2022_native_unvoided_room_rectangle_prism_gross_volume"
+    },
+    {
+      "ifc_global_id": "1K3B_8gQvB5w9BXjpAx7Ku",
+      "element_id": "587300",
+      "qto_set": "Qto_SpaceBaseQuantities",
+      "field": "NetFloorArea",
+      "method": "revit_2022_native_unvoided_room_rectangle_prism_area"
+    },
+    {
+      "ifc_global_id": "1K3B_8gQvB5w9BXjpAx7Kw",
+      "element_id": "587302",
+      "qto_set": "Qto_SpaceBaseQuantities",
+      "field": "GrossCeilingArea",
+      "method": "revit_2022_native_unvoided_room_rectangle_prism_area"
+    },
+    {
+      "ifc_global_id": "1K3B_8gQvB5w9BXjpAx7Kw",
+      "element_id": "587302",
+      "qto_set": "Qto_SpaceBaseQuantities",
+      "field": "GrossFloorArea",
+      "method": "revit_2022_native_unvoided_room_rectangle_prism_area"
+    },
+    {
+      "ifc_global_id": "1K3B_8gQvB5w9BXjpAx7Kw",
+      "element_id": "587302",
+      "qto_set": "Qto_SpaceBaseQuantities",
+      "field": "GrossVolume",
+      "method": "revit_2022_native_unvoided_room_rectangle_prism_gross_volume"
+    },
+    {
+      "ifc_global_id": "1K3B_8gQvB5w9BXjpAx7Kw",
+      "element_id": "587302",
+      "qto_set": "Qto_SpaceBaseQuantities",
+      "field": "NetFloorArea",
+      "method": "revit_2022_native_unvoided_room_rectangle_prism_area"
+    },
+    {
+      "ifc_global_id": "1K3B_8gQvB5w9BXjpAx7R8",
+      "element_id": "587220",
+      "qto_set": "Qto_WallBaseQuantities",
+      "field": "Height",
+      "method": "native_2022_closed_layered_wall_span_confirmed"
+    },
+    {
+      "ifc_global_id": "1K3B_8gQvB5w9BXjpAx7RC",
+      "element_id": "587216",
+      "qto_set": "Qto_WallBaseQuantities",
+      "field": "Height",
+      "method": "native_2022_closed_layered_wall_span_confirmed"
+    },
+    {
+      "ifc_global_id": "1K3B_8gQvB5w9BXjpAx7RD",
+      "element_id": "587217",
+      "qto_set": "Qto_WallBaseQuantities",
+      "field": "Height",
+      "method": "native_2022_closed_layered_wall_span_confirmed"
+    },
+    {
+      "ifc_global_id": "1K3B_8gQvB5w9BXjpAx7RE",
+      "element_id": "587218",
+      "qto_set": "Qto_WallBaseQuantities",
+      "field": "Height",
+      "method": "native_2022_closed_layered_wall_span_confirmed"
+    },
+    {
+      "ifc_global_id": "1K3B_8gQvB5w9BXjpAx7RF",
+      "element_id": "587219",
+      "qto_set": "Qto_WallBaseQuantities",
+      "field": "Height",
+      "method": "native_2022_closed_layered_wall_span_confirmed"
+    },
+    {
+      "ifc_global_id": "1K3B_8gQvB5w9BXjpAx7RG",
+      "element_id": "587212",
+      "qto_set": "Qto_WallBaseQuantities",
+      "field": "Height",
+      "method": "native_2022_closed_layered_wall_span_confirmed"
+    },
+    {
+      "ifc_global_id": "1K3B_8gQvB5w9BXjpAx7RH",
+      "element_id": "587213",
+      "qto_set": "Qto_WallBaseQuantities",
+      "field": "Height",
+      "method": "native_2022_closed_layered_wall_span_confirmed"
+    },
+    {
+      "ifc_global_id": "1K3B_8gQvB5w9BXjpAx7RI",
+      "element_id": "587214",
+      "qto_set": "Qto_WallBaseQuantities",
+      "field": "Height",
+      "method": "native_2022_closed_layered_wall_span_confirmed"
+    },
+    {
+      "ifc_global_id": "1K3B_8gQvB5w9BXjpAx7RJ",
+      "element_id": "587215",
+      "qto_set": "Qto_WallBaseQuantities",
+      "field": "Height",
+      "method": "native_2022_closed_layered_wall_span_confirmed"
+    }
+  ]
+}

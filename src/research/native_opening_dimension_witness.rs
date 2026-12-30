@@ -495,16 +495,27 @@ fn census(record: &Record, variant_scope: bool) -> Value {
 /// Read compact pre-dedup source evidence for unique requested current owners.
 /// No IFC quantity is created by this reader.
 pub fn read(rf: &mut RevitFile, ids: &BTreeSet<u64>) -> Result<Value> {
-    read_inner(rf, ids, false)
+    read_inner(rf, ids, false, false)
 }
 
 /// Separate 2026 exact instance/drawn/master witness source pass. The old
 /// source census output and its ambiguity/refusal semantics are untouched.
 pub fn read_2026_window_variants(rf: &mut RevitFile, ids: &BTreeSet<u64>) -> Result<Value> {
-    read_inner(rf, ids, true)
+    read_inner(rf, ids, true, false)
 }
 
-fn read_inner(rf: &mut RevitFile, ids: &BTreeSet<u64>, variant_scope: bool) -> Result<Value> {
+/// Exact 32-bit saved/layout opening scope, separately calibrated against
+/// original native exports. Never widens the mixed 2024/23 or 2026 reader.
+pub fn read_legacy_openings(rf: &mut RevitFile, ids: &BTreeSet<u64>) -> Result<Value> {
+    read_inner(rf, ids, false, true)
+}
+
+fn read_inner(
+    rf: &mut RevitFile,
+    ids: &BTreeSet<u64>,
+    variant_scope: bool,
+    legacy_scope: bool,
+) -> Result<Value> {
     ensure!(
         !ids.is_empty() && !ids.contains(&0),
         "IDs must be nonempty and positive"
@@ -515,10 +526,14 @@ fn read_inner(rf: &mut RevitFile, ids: &BTreeSet<u64>, variant_scope: bool) -> R
         !variant_scope || (save_release == 2026 && layout_release == 2026),
         "2026 variant scope release mismatch"
     );
+    ensure!(
+        !legacy_scope || (matches!(save_release, 2020 | 2022) && save_release == layout_release),
+        "legacy opening scope release mismatch"
+    );
     let opts = Options {
         selected_ids: ids.clone(),
         selected_classes: BTreeSet::from(["FamilySymbol".to_owned()]),
-        releases: 2023..=2027,
+        releases: if legacy_scope { 2020..=2022 } else { 2023..=2027 },
         ..Options::default()
     };
     let mut records = BTreeMap::<u64, Value>::new();
@@ -562,6 +577,9 @@ fn read_inner(rf: &mut RevitFile, ids: &BTreeSet<u64>, variant_scope: bool) -> R
     });
     if variant_scope {
         result["exact_2026_variant_scope"] = json!(true);
+    }
+    if legacy_scope {
+        result["exact_legacy_opening_scope"] = json!(true);
     }
     Ok(result)
 }
@@ -626,6 +644,89 @@ pub(crate) fn corroborated_2026_window_variant(
         return None;
     }
     (own[0] * own[1]).is_finite().then_some(own)
+}
+
+/// Exact current 32-bit type-sized opening. The occurrence must have no own
+/// nominal values, the model type must be the native master, and the distinct
+/// drawing symbol must point to it as its same-family alias. Both owners have
+/// exactly one resolved nonreporting FamilyParams Double per nominal field,
+/// with exact agreement. No unresolved/duplicate/typed/partial/raw reporting
+/// or absent drawing-symbol slot is accepted.
+pub(crate) fn corroborated_legacy_opening(
+    census: &Value,
+    instance_id: u64,
+    model_type_id: u64,
+) -> Option<[f64; 2]> {
+    let release = census["saved_release"].as_u64()?;
+    if census["schema_version"].as_u64() != Some(1)
+        || census["read_complete"].as_bool() != Some(true)
+        || !matches!(release, 2020 | 2022)
+        || census["layout_release"].as_u64() != Some(release)
+        || census["exact_legacy_opening_scope"].as_bool() != Some(true)
+    {
+        return None;
+    }
+    let record = |id: u64, class: &str| -> Option<&Value> {
+        let r = census.get("records")?.get(id.to_string())?;
+        (id > 0 && r["record_id"].as_u64() == Some(id)
+            && r["class"].as_str() == Some(class)
+            && r["status"].as_str() == Some("complete_owner_census"))
+        .then_some(r)
+    };
+    let instance = record(instance_id,"FamilyInstance")?;
+    let master_id = instance["native_master_symbol_id"].as_u64()?;
+    let drawn_id = instance["native_drawn_symbol_id"].as_u64()?;
+    if master_id == 0 || drawn_id == 0 || master_id == drawn_id || master_id == instance_id
+        || drawn_id == instance_id || model_type_id != master_id {
+        return None;
+    }
+    let master = record(master_id,"FamilySymbol")?;
+    let drawn = record(drawn_id,"FamilySymbol")?;
+    let family = master["native_symbol_family_id"].as_u64()?;
+    if family == 0 || drawn["native_symbol_family_id"].as_u64() != Some(family)
+        || drawn["native_symbol_master_id"].as_u64() != Some(master_id) {
+        return None;
+    }
+    fn dim<'a>(r: &'a Value,name: &str,id: i64) -> Option<&'a Value> {
+        let d = r.get("dimensions")?.get(name)?;
+        (d["parameter_id"].as_i64() == Some(id)).then_some(d)
+    }
+    let counts = ["typed_occurrences","family_slot_occurrences","projected_occurrences",
+        "resolved_slot_occurrences","raw_occurrences","resolved_occurrences"];
+    let absent = |d: &Value| {
+        d["status"].as_str() == Some("absent")
+            && d.get("raw_value_feet").is_some_and(Value::is_null)
+            && counts.iter().all(|f| d[*f].as_u64() == Some(0))
+    };
+    let value = |d: &Value| -> Option<f64> {
+        if d["raw_occurrences"].as_u64() != Some(1)
+            || d["resolved_occurrences"].as_u64() != Some(1)
+            || d["projected_occurrences"].as_u64() != Some(0) {
+            return None;
+        }
+        let t = d["typed_occurrences"].as_u64()?;
+        let s = d["family_slot_occurrences"].as_u64()?;
+        let r = d["resolved_slot_occurrences"].as_u64()?;
+        match d["status"].as_str()? {
+            "unique_owner_family_double" if (t,s,r) == (0,1,1) => {}
+            _ => return None,
+        }
+        let v = d["raw_value_feet"].as_f64()?;
+        (v.is_finite() && v > 0.0 && (v*0.3048).is_finite()).then_some(v)
+    };
+    let mut size = [0.0;2];
+    for (axis,(parameter,name)) in PARAMS.into_iter().enumerate() {
+        if !absent(dim(instance,name,parameter)?) {
+            return None;
+        }
+        let a = value(dim(master,name,parameter)?)?;
+        let b = value(dim(drawn,name,parameter)?)?;
+        if b != a {
+            return None;
+        }
+        size[axis] = a;
+    }
+    (size[0]*size[1]).is_finite().then_some(size)
 }
 
 /// Only the measured mixed 2024-save/2023-layout alias case: both saved
@@ -768,6 +869,59 @@ mod tests {
             let mut bad = c.clone();
             bad[field] = value;
             assert!(corroborated_2026_window_variant(&bad, 1, 2).is_none());
+        }
+    }
+
+    #[test]
+    fn exact_legacy_opening_owner_alias_contract() {
+        let absent = |parameter| json!({"parameter_id":parameter,"status":"absent","typed_occurrences":0,
+            "family_slot_occurrences":0,"projected_occurrences":0,"resolved_slot_occurrences":0,
+            "raw_occurrences":0,"resolved_occurrences":0,"raw_value_feet":null});
+        let measured = |parameter, value| json!({"parameter_id":parameter,"status":"unique_owner_family_double",
+            "typed_occurrences":0,"family_slot_occurrences":1,"projected_occurrences":0,
+            "resolved_slot_occurrences":1,"raw_occurrences":1,"resolved_occurrences":1,"raw_value_feet":value});
+        let c = json!({"schema_version":1,"read_complete":true,"saved_release":2020,
+            "layout_release":2020,"exact_legacy_opening_scope":true,"records":{
+            "1":{"record_id":1,"class":"FamilyInstance","status":"complete_owner_census",
+                "native_master_symbol_id":2,"native_drawn_symbol_id":3,"dimensions":{
+                    "Width":absent(-1001301),"Height":absent(-1001300)}},
+            "2":{"record_id":2,"class":"FamilySymbol","status":"complete_owner_census",
+                "native_symbol_family_id":9,"dimensions":{
+                    "Width":measured(-1001301,4.0),"Height":measured(-1001300,5.0)}},
+            "3":{"record_id":3,"class":"FamilySymbol","status":"complete_owner_census",
+                "native_symbol_family_id":9,"native_symbol_master_id":2,"dimensions":{
+                    "Width":measured(-1001301,4.0),"Height":measured(-1001300,5.0)}}}});
+        assert_eq!(corroborated_legacy_opening(&c,1,2),Some([4.0,5.0]));
+        assert!(corroborated_legacy_opening(&c,1,3).is_none());
+        let mut house = c.clone();
+        house["saved_release"] = json!(2022);
+        house["layout_release"] = json!(2022);
+        assert_eq!(corroborated_legacy_opening(&house,1,2),Some([4.0,5.0]));
+        let mut unsupported = house.clone();
+        unsupported["saved_release"] = json!(2023);
+        unsupported["layout_release"] = json!(2023);
+        assert!(corroborated_legacy_opening(&unsupported,1,2).is_none());
+        for (field, value) in [("layout_release",json!(2022)),("read_complete",json!(false)),
+            ("exact_legacy_opening_scope",json!(false))] {
+            let mut bad=c.clone();bad[field]=value;
+            assert!(corroborated_legacy_opening(&bad,1,2).is_none());
+        }
+        for (owner,field,value) in [("1","native_drawn_symbol_id",json!(2)),
+            ("3","native_symbol_master_id",json!(4)),("3","native_symbol_family_id",json!(10)),
+            ("3","status",json!("duplicate_current_owner"))] {
+            let mut bad=c.clone();bad["records"][owner][field]=value;
+            assert!(corroborated_legacy_opening(&bad,1,2).is_none());
+        }
+        for (owner,axis,value) in [
+            ("1","Width",measured(-1001301,4.0)),
+            ("3","Width",absent(-1001301)),
+            ("3","Height",measured(-1001300,5.01)),
+            ("2","Width",json!({"parameter_id":-1001301,"status":"duplicate_raw_or_resolved",
+                "typed_occurrences":0,"family_slot_occurrences":2,"projected_occurrences":0,
+                "resolved_slot_occurrences":2,"raw_occurrences":2,"resolved_occurrences":2,
+                "raw_value_feet":null}))] {
+            let mut bad=c.clone();bad["records"][owner]["dimensions"][axis]=value;
+            assert!(corroborated_legacy_opening(&bad,1,2).is_none());
         }
     }
 
