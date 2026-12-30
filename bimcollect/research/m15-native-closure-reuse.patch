@@ -1,0 +1,314 @@
+--- a/src/research/native_saved_scene.rs
++++ b/src/research/native_saved_scene.rs
+@@ -756,6 +756,173 @@
+     }
+     end
+ }
++/// An adjacent, otherwise independent oversized singleton may reuse just
++/// the previous complete shared closure. Never combine batches: original
++/// per-owner callbacks, graph removal and asynchronous drop/join stay in order.
++#[cfg(all(feature = "unstable-research", not(target_arch = "wasm32")))]
++mod oversized_reuse {
++    use super::*;
++
++    // Bound the retained existing closure by source bytes AND graph counts.
++    // These are admission ceilings, not an estimate of actual heap bytes.
++    const MAX_BODY_BYTES: usize = 16 * 1024 * 1024;
++    const MAX_OBJECTS: usize = 250_000;
++    const MAX_EDGES: usize = 1_000_000;
++    const MAX_RECORDS: usize = 128;
++
++    pub(super) fn successor(
++        named: &[Named],
++        start: usize,
++        end: usize,
++        sizes: &BTreeMap<u64, usize>,
++        refs: &BTreeMap<u64, Vec<u64>>,
++        budget: usize,
++    ) -> Option<u64> {
++        if end != start.checked_add(1)? {
++            return None;
++        }
++        let (_, owner, symbols) = named.get(start)?;
++        let (_, successor, next_symbols) = named.get(end)?;
++        let references = refs.get(owner)?;
++        if symbols.is_empty()
++            || symbols != next_symbols
++            || refs.get(successor)? != references
++            || references.iter().any(|id| refs.contains_key(id))
++            || symbols.iter().try_fold(0usize, |n, id| n.checked_add(*sizes.get(id)?))? <= budget
++        {
++            return None;
++        }
++        // Both owners independently exceed the same budget; the next batch
++        // is therefore also a singleton. Direct owner references are refused,
++        // including references that would disappear from Named::2.
++        Some(*successor)
++    }
++
++    #[derive(Clone, Copy, Default)]
++    pub(super) struct Measure {
++        pub(super) body_bytes: usize,
++        pub(super) objects: usize,
++        pub(super) edges: usize,
++        pub(super) walks: usize,
++    }
++    impl Measure {
++        pub(super) fn bounded(self) -> bool {
++            self.body_bytes <= MAX_BODY_BYTES
++                && self.objects <= MAX_OBJECTS
++                && self.edges <= MAX_EDGES
++        }
++    }
++
++    pub(super) fn measure(
++        records: &BTreeMap<u64, Record>,
++        attempted: &BTreeSet<u64>,
++        expanded_owners: usize,
++        touches_owner: bool,
++        walks: usize,
++    ) -> Option<Measure> {
++        if expanded_owners != 1
++            || touches_owner
++            || walks == 0
++            || records.is_empty()
++            || records.len() > MAX_RECORDS
++            || records.len() != attempted.len()
++            || !records.keys().all(|id| attempted.contains(id))
++        {
++            return None;
++        }
++        let mut measure = Measure { walks, ..Default::default() };
++        for (&id, record) in records {
++            if record.identity.element_id != id
++                || record.channel != 103
++                || record.status != "complete_bounded_graph"
++                || record.diagnostic.is_some()
++                || record.source.body_sha256.len() != 64
++                || record.body.is_some()
++                || record.saved_metadata.is_some()
++            {
++                return None;
++            }
++            let graph = record.graph.as_ref()?;
++            measure.body_bytes = measure.body_bytes.checked_add(record.source.body_bytes)?;
++            measure.objects = measure.objects.checked_add(graph.objects.len())?;
++            measure.edges = measure.edges.checked_add(graph.edges.len())?;
++            if !measure.bounded() {
++                return None;
++            }
++        }
++        Some(measure)
++    }
++
++    pub(super) struct Cached {
++        pub(super) expected_owner: u64,
++        pub(super) records: BTreeMap<u64, Record>,
++        pub(super) measure: Measure,
++    }
++
++    #[derive(Default, Serialize)]
++    pub(super) struct Stats {
++        pub(super) enabled: bool,
++        pub(super) eligible: bool,
++        pub(super) candidate_pairs: usize,
++        pub(super) retained_pairs: usize,
++        pub(super) refused_pairs: usize,
++        pub(super) cache_hits: usize,
++        pub(super) walks_avoided: usize,
++        pub(super) max_retained_body_bytes: usize,
++        pub(super) max_retained_objects: usize,
++        pub(super) max_retained_edges: usize,
++    }
++    impl Stats {
++        pub(super) fn admitted(&mut self, m: Measure) {
++            self.retained_pairs += 1;
++            self.max_retained_body_bytes = self.max_retained_body_bytes.max(m.body_bytes);
++            self.max_retained_objects = self.max_retained_objects.max(m.objects);
++            self.max_retained_edges = self.max_retained_edges.max(m.edges);
++        }
++        pub(super) fn report(&self) {
++            use std::io::Write as _;
++            if let Ok(json) = serde_json::to_string(self) {
++                let _ = writeln!(std::io::stderr().lock(), "rvt-native-closure-cache: {json}");
++            }
++        }
++    }
++
++    #[cfg(test)]
++    mod tests {
++        use super::*;
++        #[test]
++        fn successor_requires_exact_independent_oversized_singletons() {
++            let symbols = BTreeSet::from([100, 101]);
++            let named = vec![
++                (Some(100), 1, symbols.clone()),
++                (Some(100), 2, symbols),
++            ];
++            let sizes = BTreeMap::from([(100, 60), (101, 60)]);
++            let mut refs = BTreeMap::from([(1, vec![100, 101]), (2, vec![100, 101])]);
++            assert_eq!(successor(&named, 0, 1, &sizes, &refs, 100), Some(2));
++            assert_eq!(successor(&named, 0, 2, &sizes, &refs, 100), None);
++            assert_eq!(successor(&named, 0, 1, &sizes, &refs, 120), None);
++            assert_eq!(successor(&named, 1, 2, &sizes, &refs, 100), None);
++            assert_eq!(successor(&named, 0, 1, &BTreeMap::new(), &refs, 100), None);
++            refs.insert(2, vec![101, 100]);
++            assert_eq!(successor(&named, 0, 1, &sizes, &refs, 100), None);
++            refs.insert(1, vec![100, 101, 2]);
++            refs.insert(2, vec![100, 101, 2]);
++            assert_eq!(successor(&named, 0, 1, &sizes, &refs, 100), None);
++        }
++        #[test]
++        fn bounds_and_nonempty_complete_closure_required() {
++            assert!(Measure { body_bytes: MAX_BODY_BYTES, objects: MAX_OBJECTS,
++                edges: MAX_EDGES, walks: 1 }.bounded());
++            assert!(!Measure { body_bytes: MAX_BODY_BYTES + 1, ..Default::default() }.bounded());
++            assert!(!Measure { objects: MAX_OBJECTS + 1, ..Default::default() }.bounded());
++            assert!(!Measure { edges: MAX_EDGES + 1, ..Default::default() }.bounded());
++            assert!(measure(&BTreeMap::new(), &BTreeSet::new(), 1, false, 1).is_none());
++            assert!(measure(&BTreeMap::new(), &BTreeSet::from([100]), 1, false, 1).is_none());
++        }
++    }
++}
++
+ /// Adds to `wanted` the shared symbols named by `ids` that no read has asked
+ /// for yet. An id that is an owner is not read again: the references of its
+ /// own graph (`owner_references`) are followed instead, once, and so on through
+@@ -1047,11 +1214,47 @@
+             .flat_map(|(_, _, own)| own.iter().copied())
+             .collect(),
+     )?;
++    #[cfg(all(feature = "unstable-research", not(target_arch = "wasm32")))]
++    let mut closure_stats = oversized_reuse::Stats {
++        enabled: std::env::var("RVT_PERF_REUSE_OVERSIZED_CLOSURE").as_deref() == Ok("1"),
++        eligible: !file.recording_value_sources()
++            && opts.uncached_partitions
++            && opts.selected_classes.is_empty()
++            && opts.graph_classes.is_none()
++            && !opts.keep_body
++            && !opts.deferred_history_episodes
++            && !run.pre2023
++            && recovery.is_none()
++            && !pass.rendered_assets
++            && !site_lines
++            && !pass.m12_review_faceted_ids.is_some_and(|ids| !ids.is_empty())
++            && pass.quantity_auxiliary.is_none(),
++        ..Default::default()
++    };
++    #[cfg(all(feature = "unstable-research", not(target_arch = "wasm32")))]
++    let report_closure_stats =
++        std::env::var("RVT_PERF_CLOSURE_STATS").as_deref() == Ok("1");
++    #[cfg(all(feature = "unstable-research", not(target_arch = "wasm32")))]
++    let mut retained: Option<oversized_reuse::Cached> = None;
+     let mut next = 0;
+     let mut freeing: Option<std::thread::JoinHandle<()>> = None;
+     while next < named.len() {
+         control.check()?;
+         let end = batch_end(&named, next, &sizes, BATCH_BODY_BUDGET);
++        #[cfg(all(feature = "unstable-research", not(target_arch = "wasm32")))]
++        let successor = if closure_stats.eligible
++            && (closure_stats.enabled || report_closure_stats)
++        {
++            oversized_reuse::successor(
++                &named, next, end, &sizes, &owner_references, BATCH_BODY_BUDGET,
++            )
++        } else {
++            None
++        };
++        #[cfg(all(feature = "unstable-research", not(target_arch = "wasm32")))]
++        if successor.is_some() {
++            closure_stats.candidate_pairs += 1;
++        }
+         let ids: Vec<u64> = named[next..end].iter().map(|(_, id, _)| *id).collect();
+         next = end;
+         // The last batch's graphs are gone before these are read.
+@@ -1091,12 +1294,42 @@
+                 Ok(())
+             })?;
+         }
++        #[cfg(all(feature = "unstable-research", not(target_arch = "wasm32")))]
++        let mut closure_walks = 0;
++        #[cfg(all(feature = "unstable-research", not(target_arch = "wasm32")))]
++        let mut touches_owner = false;
++        #[cfg(all(feature = "unstable-research", not(target_arch = "wasm32")))]
++        let mut cached_measure = None;
++        #[cfg(all(feature = "unstable-research", not(target_arch = "wasm32")))]
++        if let Some(cache) = retained.take() {
++            // The expected owner was prequalified against the exact reference
++            // vector; the map is scoped to this file, projection and call.
++            if closure_stats.enabled && ids.as_slice() == [cache.expected_owner]
++                && expanded.len() == 1 && owners.contains_key(&cache.expected_owner)
++            {
++                for _ in 0..cache.measure.walks {
++                    control.check()?;
++                }
++                closure_stats.cache_hits += 1;
++                closure_stats.walks_avoided += cache.measure.walks;
++                native_document::note_event(
++                    "oversized singleton closure reused",
++                    std::panic::Location::caller(),
++                );
++                shared = cache.records;
++                cached_measure = Some(cache.measure);
++                wanted.clear();
++            }
++            // A mismatch drops the old closure before a new one is read.
++        }
+         for depth in 0..=128 {
+             if wanted.is_empty() {
+                 break;
+             }
+             ensure!(depth < 128, "shared graphics closure depth budget");
+             control.check()?;
++            #[cfg(all(feature = "unstable-research", not(target_arch = "wasm32")))]
++            { closure_walks += 1; }
+             attempted.extend(&wanted);
+             opts.selected_ids = std::mem::take(&mut wanted);
+             let mut found = Vec::new();
+@@ -1108,6 +1341,10 @@
+                 );
+                 Ok(())
+             })?;
++            #[cfg(all(feature = "unstable-research", not(target_arch = "wasm32")))]
++            if successor.is_some() {
++                touches_owner |= found.iter().any(|id| owner_references.contains_key(id));
++            }
+             // A symbol that names an owner whose graph was freed with an
+             // earlier batch (no owner names it, so it was not kept): the mesh
+             // looks it up among the shared records, so it is read again.
+@@ -1142,6 +1379,24 @@
+             .filter(|id| !named_owners.contains(*id))
+             .filter_map(|id| owners.remove(id))
+             .collect();
++        #[cfg(all(feature = "unstable-research", not(target_arch = "wasm32")))]
++        if let Some(expected_owner) = successor.filter(|_| closure_stats.enabled) {
++            let m = cached_measure.or_else(|| oversized_reuse::measure(
++                &shared, &attempted, expanded.len(), touches_owner, closure_walks,
++            ));
++            if let Some(measure) = m {
++                closure_stats.admitted(measure);
++                // Keep one graph closure that the original pass already held.
++                // No second closure is decoded while this map is retained.
++                retained = Some(oversized_reuse::Cached {
++                    expected_owner,
++                    records: std::mem::take(&mut shared),
++                    measure,
++                });
++            } else {
++                closure_stats.refused_pairs += 1;
++            }
++        }
+         // Freeing the decoded graphs takes seconds on large models: do it
+         // aside where there are threads.
+         if workers() > 1 {
+@@ -1151,6 +1406,10 @@
+             }));
+         }
+     }
++    #[cfg(all(feature = "unstable-research", not(target_arch = "wasm32")))]
++    if report_closure_stats {
++        closure_stats.report();
++    }
+     Ok(())
+ }
+ // The batch plan is a pure function of the owners, the symbols' sizes and the

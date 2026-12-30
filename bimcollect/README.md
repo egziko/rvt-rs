@@ -145,3 +145,14 @@ evidence. It does not change export units or ordinary geometry.
 See [M10 quantity validation](benchmark-results/M10-QUANTITY-RESULTS.md),
 [reproduction](benchmark-results/M10-REPRODUCE.md), and
 [wall-location semantics and validation](benchmark-results/M10-WALL-LOCATION-REVIEW.md).
+
+## M15: source-backed IFC mesh quality research
+
+Read-only utilities (no default converter change or IFC edits):
+
+- [Exact degeneracy audit and pre-writer witness](M15-EXACT-DEGENERACY.md).
+- [Duplicate-facet and oriented-edge audit](M15-DUPLICATE-FACETS.md).
+- [Decimal precision sensitivity](M15-PRECISION-SENSITIVITY.md).
+- [Bounded oversized native closure reuse experiment](M15-CLOSURE-REUSE.md).
+
+The seven-source aggregate is in [M15 results](benchmark-results/M15-RESULTS.md).

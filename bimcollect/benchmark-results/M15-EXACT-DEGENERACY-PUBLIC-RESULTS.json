@@ -1,0 +1,313 @@
+{
+  "schema_version": 1,
+  "status": "research_only",
+  "baseline_commit": "149831f5fd15838081ba8b96509602c25c74760d",
+  "default_binary_sha256": "d377ceef1a41bd0bfb55620f0049e8b05903db62c21bc1faed24df23ddaf28b9",
+  "combined_research_binary_sha256": "e56ec78078b6c72d592469b3a319e37f28d972fef07a77dd2f07140c7e20d625",
+  "auditor_sha256": "0d13f68be0b7850d4e1c4efa79357d34e0b14dd131f33cd297590f1f62119398",
+  "witness_patch_sha256": "057908bac2a0d803a04852a7b322e0db51587cfa35e3964a42ed4cf59dc22ee5",
+  "cli_flags": [
+    "--mode",
+    "geometry",
+    "--revit-property-sets",
+    "--diagnostics",
+    "diagnostics.json",
+    "--takeoff-report",
+    "takeoff.json",
+    "--recover-quantities",
+    "--color-report",
+    "colors.json",
+    "--element-provenance",
+    "--export-decisions"
+  ],
+  "source_date_epoch": 946684800,
+  "witness_env": {
+    "RVT_M15_TRIANGLE_WITNESS": "1",
+    "RVT_PERF_REUSE_OVERSIZED_CLOSURE": "0",
+    "RVT_PERF_CLOSURE_STATS": "0"
+  },
+  "models": [
+    {
+      "model": "mechanical",
+      "source_public_rvt": {
+        "name": "RE1-Mechanical.rvt",
+        "sha256": "d559720177aa0ec435133f804e7c45d60da2deb9d5585bb3d55f4830139c014b",
+        "bytes": 3379200,
+        "source": "https://github.com/Drshelden/IFC-ECS/tree/9e8b37175a0fba1397f7011aeee917fe52de7623/data/RE1"
+      },
+      "baseline_and_instrumented_artifact_sha256": {
+        "model.ifc": "539df14777ffa07bb958966ca13d69c745cede24161f3a6bee196aee6333113c",
+        "diagnostics.json": "8f6a06f6d130a0520583aa73712362c4a8b32b21fe74d1f081dcdfd937623c18",
+        "takeoff.json": "fb88c17d0852b7befb91fc002ac5922b838bd05af6c4e497f7808e11f6b23401",
+        "colors.json": "1429d22f9ee1eb4f0ea769d133566e98a4c42872ecaa78f0636c112c283d2a03"
+      },
+      "counts": {
+        "face_sets": 29,
+        "triangles": 5712,
+        "m14_float_zero_distinct_index": 566,
+        "exact_decimal_zero": 566,
+        "exact_zero_distinct_indices_coincident_coordinates": 566,
+        "exact_zero_three_distinct_collinear_points": 0,
+        "exact_zero_repeated_index": 0,
+        "exact_decimal_zero_but_float_nonzero": 0,
+        "float_zero_but_nonzero_exact_decimal": 0,
+        "witnessed_degenerate_face_sets": 3,
+        "prewriter_collapsed_vertex": 0,
+        "prewriter_exact_collinear": 0,
+        "unit_conversion_created_exact_zero": 0,
+        "six_decimal_serialization_created_exact_zero": 566,
+        "held_nonzero_prewriter": 566,
+        "held_nonzero_signed_boundary": 0,
+        "hypothetical_faces_after_owner_gate": 0
+      }
+    },
+    {
+      "model": "plumbing",
+      "source_public_rvt": {
+        "name": "RE1-Plumbing.rvt",
+        "sha256": "03689df2aa426031a216e65051b9f19d3265d6fe96884dd47373b17435f9e54c",
+        "bytes": 3481600,
+        "source": "https://github.com/Drshelden/IFC-ECS/tree/9e8b37175a0fba1397f7011aeee917fe52de7623/data/RE1"
+      },
+      "baseline_and_instrumented_artifact_sha256": {
+        "model.ifc": "7961df0578507a5113a6da34b77fc1ceb5f4c7cd2ce71da0af0fd20b0738a8d9",
+        "diagnostics.json": "6d21862ee466172bfa6a4c283a26d4968d2484e42b94df8df8dbe8f469a1643a",
+        "takeoff.json": "cf9d0f3a796f334bb04075a5b1cbccd9cb71a9ea74c8d297b9add24a47051b11",
+        "colors.json": "cdb6e0e3b115ec73b66b0bb1e7f28a4c90d2a546dfe0b0d24689ef1a635577b3"
+      },
+      "counts": {
+        "face_sets": 46,
+        "triangles": 25483,
+        "m14_float_zero_distinct_index": 952,
+        "exact_decimal_zero": 952,
+        "exact_zero_distinct_indices_coincident_coordinates": 952,
+        "exact_zero_three_distinct_collinear_points": 0,
+        "exact_zero_repeated_index": 0,
+        "exact_decimal_zero_but_float_nonzero": 0,
+        "float_zero_but_nonzero_exact_decimal": 0,
+        "witnessed_degenerate_face_sets": 4,
+        "prewriter_collapsed_vertex": 0,
+        "prewriter_exact_collinear": 0,
+        "unit_conversion_created_exact_zero": 0,
+        "six_decimal_serialization_created_exact_zero": 952,
+        "held_nonzero_prewriter": 952,
+        "held_nonzero_signed_boundary": 0,
+        "hypothetical_faces_after_owner_gate": 0
+      }
+    },
+    {
+      "model": "architecture",
+      "source_public_rvt": {
+        "name": "RE1-Architecture.rvt",
+        "sha256": "4a78bdd68e7f4dd7806060db07c222da9a810e20b3f303c17a443294b91c8ce4",
+        "bytes": 6627328,
+        "source": "https://github.com/Drshelden/IFC-ECS/tree/9e8b37175a0fba1397f7011aeee917fe52de7623/data/RE1"
+      },
+      "baseline_and_instrumented_artifact_sha256": {
+        "model.ifc": "b522c618dbb77dad94890aa206736a8587fd624a91b1ade82801aeaa85afcf00",
+        "diagnostics.json": "f718f0142b1b78e6dcb9482d8e7776c9b2d1809ea9fe60ec39b380cc7ee5ee77",
+        "takeoff.json": "b957942ec226aac61b98e60229a176e933665baf804be0696f29bad4f3743908",
+        "colors.json": "846fe68d91bbbb8b2a385b59ab3d02e9abeae9941b4d119f677aec8e2bd39cbc"
+      },
+      "counts": {
+        "face_sets": 49,
+        "triangles": 23428,
+        "m14_float_zero_distinct_index": 309,
+        "exact_decimal_zero": 309,
+        "exact_zero_distinct_indices_coincident_coordinates": 309,
+        "exact_zero_three_distinct_collinear_points": 0,
+        "exact_zero_repeated_index": 0,
+        "exact_decimal_zero_but_float_nonzero": 0,
+        "float_zero_but_nonzero_exact_decimal": 0,
+        "witnessed_degenerate_face_sets": 3,
+        "prewriter_collapsed_vertex": 0,
+        "prewriter_exact_collinear": 0,
+        "unit_conversion_created_exact_zero": 0,
+        "six_decimal_serialization_created_exact_zero": 309,
+        "held_nonzero_prewriter": 309,
+        "held_nonzero_signed_boundary": 0,
+        "hypothetical_faces_after_owner_gate": 0
+      }
+    },
+    {
+      "model": "electrical",
+      "source_public_rvt": {
+        "name": "RE1-Electrical.rvt",
+        "sha256": "9875e765c9f47893808c47b845a8379b8777b92510e3e0284f763cb457c9630b",
+        "bytes": 13438976,
+        "source": "https://github.com/Drshelden/IFC-ECS/tree/9e8b37175a0fba1397f7011aeee917fe52de7623/data/RE1"
+      },
+      "baseline_and_instrumented_artifact_sha256": {
+        "model.ifc": "e863861e1ed77159f56c31f3282d35bff3499bf5ac56132f2171c832dff25d50",
+        "diagnostics.json": "3679d75c8227db079d14cdb55a708f5e46ee632eba5e60f5a2c9a443cfa8ad7e",
+        "takeoff.json": "819f483a71fbfab10658a54e9fe47d59e11f27522b13eaf52c291a5e9f6319cd",
+        "colors.json": "490ddaaba45ba784b673ca170f2b7081fa2258ff59816838f980b30b505764df"
+      },
+      "counts": {
+        "face_sets": 20,
+        "triangles": 736,
+        "m14_float_zero_distinct_index": 0,
+        "exact_decimal_zero": 0,
+        "exact_zero_distinct_indices_coincident_coordinates": 0,
+        "exact_zero_three_distinct_collinear_points": 0,
+        "exact_zero_repeated_index": 0,
+        "exact_decimal_zero_but_float_nonzero": 0,
+        "float_zero_but_nonzero_exact_decimal": 0,
+        "witnessed_degenerate_face_sets": 0,
+        "prewriter_collapsed_vertex": 0,
+        "prewriter_exact_collinear": 0,
+        "unit_conversion_created_exact_zero": 0,
+        "six_decimal_serialization_created_exact_zero": 0,
+        "held_nonzero_prewriter": 0,
+        "held_nonzero_signed_boundary": 0,
+        "hypothetical_faces_after_owner_gate": 0
+      }
+    },
+    {
+      "model": "office",
+      "source_public_rvt": {
+        "name": "ARK_NordicLCA_Office_Concrete_As-Built.rvt",
+        "sha256": "747120005b4b35c7cb66ec61158aab50ded95e052e172cb387b86cd15b31d906",
+        "bytes": 64622592,
+        "source": "research/bim4lca-measure.tsv (pinned BIM4LCA source)"
+      },
+      "baseline_and_instrumented_artifact_sha256": {
+        "model.ifc": "f9fcd8e7163ab2932af06fb9aa1626550ed6a0dd49a0829fc0e92ac144e73499",
+        "diagnostics.json": "8f81c8ec94d7b5792817d06db05d9113b097ca3cd45f2b216e542bf0d38b24fc",
+        "takeoff.json": "56ae6c03f1e1a17caec71244d0bc1717e4b7b7348b6102fe8500e3639a6a2e18",
+        "colors.json": "271546429cabc916973070c0a6760fb98320dd64417223d688803f0832f88f61"
+      },
+      "counts": {
+        "face_sets": 1634,
+        "triangles": 498217,
+        "m14_float_zero_distinct_index": 9363,
+        "exact_decimal_zero": 9363,
+        "exact_zero_distinct_indices_coincident_coordinates": 9339,
+        "exact_zero_three_distinct_collinear_points": 24,
+        "exact_zero_repeated_index": 0,
+        "exact_decimal_zero_but_float_nonzero": 0,
+        "float_zero_but_nonzero_exact_decimal": 0,
+        "witnessed_degenerate_face_sets": 49,
+        "prewriter_collapsed_vertex": 40,
+        "prewriter_exact_collinear": 0,
+        "unit_conversion_created_exact_zero": 0,
+        "six_decimal_serialization_created_exact_zero": 9323,
+        "held_nonzero_prewriter": 9323,
+        "held_nonzero_signed_boundary": 40,
+        "hypothetical_faces_after_owner_gate": 0
+      }
+    },
+    {
+      "model": "housing",
+      "source_public_rvt": {
+        "name": "ARK_NordicLCA_Housing_Concrete_As-Built.rvt",
+        "sha256": "b0664857d29f1f1dd854b3170937f0f90b68d97c6c18b18d0ddcdc087d46421c",
+        "bytes": 99500032,
+        "source": "research/bim4lca-measure.tsv (pinned BIM4LCA source)"
+      },
+      "baseline_and_instrumented_artifact_sha256": {
+        "model.ifc": "886c5ba5dcf4c9c3452e5d23e1e096fbf9fe8518e0596c373f9eee8fb1f262d7",
+        "diagnostics.json": "9cc3b90f4b4e1daa7e7ef880e7ad249b5be1bd1800dbecfb2f3894c85a8f4f63",
+        "takeoff.json": "76596f8ed56e7fe659a9a12378500f99107a1d2cc6713f470ac44f4b528f315b",
+        "colors.json": "a64c02a67698c5a8d044c4b2b0d6164f58eae6c4a8590831c21e2c1950850211"
+      },
+      "counts": {
+        "face_sets": 334,
+        "triangles": 358242,
+        "m14_float_zero_distinct_index": 2603,
+        "exact_decimal_zero": 2603,
+        "exact_zero_distinct_indices_coincident_coordinates": 2590,
+        "exact_zero_three_distinct_collinear_points": 13,
+        "exact_zero_repeated_index": 0,
+        "exact_decimal_zero_but_float_nonzero": 0,
+        "float_zero_but_nonzero_exact_decimal": 0,
+        "witnessed_degenerate_face_sets": 28,
+        "prewriter_collapsed_vertex": 0,
+        "prewriter_exact_collinear": 0,
+        "unit_conversion_created_exact_zero": 0,
+        "six_decimal_serialization_created_exact_zero": 2603,
+        "held_nonzero_prewriter": 2603,
+        "held_nonzero_signed_boundary": 0,
+        "hypothetical_faces_after_owner_gate": 0
+      }
+    },
+    {
+      "model": "autodesk",
+      "source_public_rvt": {
+        "name": "rmebasicsampleproject.rvt",
+        "sha256": "5b2331579140cc621d23b5642d24b2b7bbb6727e26610156962909d725e44e6a",
+        "bytes": 30797824,
+        "source": "https://revit.downloads.autodesk.com/download/2023RVT_RTM/Docs/InProd/rmebasicsampleproject.rvt"
+      },
+      "baseline_and_instrumented_artifact_sha256": {
+        "model.ifc": "c04015106fea368a2f434d4ee6c7b6af0f16dd4183e182dd369af3e2586eaeac",
+        "diagnostics.json": "c63462e96e3f2b0018d4c645cc4ec4b59a9e0532195484fa1dc98ba137676919",
+        "takeoff.json": "66a19d2d6727106d8a6c93f28958aedbd30b0bd00590886bff95065e97aca2a2",
+        "colors.json": "8c16b2e35ac18f9161cb42648d40945a68f6666ad648efaa895a4be1e9d21f35"
+      },
+      "counts": {
+        "face_sets": 1697,
+        "triangles": 1145496,
+        "m14_float_zero_distinct_index": 104159,
+        "exact_decimal_zero": 104159,
+        "exact_zero_distinct_indices_coincident_coordinates": 104101,
+        "exact_zero_three_distinct_collinear_points": 58,
+        "exact_zero_repeated_index": 0,
+        "exact_decimal_zero_but_float_nonzero": 0,
+        "float_zero_but_nonzero_exact_decimal": 0,
+        "witnessed_degenerate_face_sets": 138,
+        "prewriter_collapsed_vertex": 0,
+        "prewriter_exact_collinear": 0,
+        "unit_conversion_created_exact_zero": 0,
+        "six_decimal_serialization_created_exact_zero": 104159,
+        "held_nonzero_prewriter": 104159,
+        "held_nonzero_signed_boundary": 0,
+        "hypothetical_faces_after_owner_gate": 0
+      }
+    }
+  ],
+  "totals": {
+    "face_sets": 3809,
+    "triangles": 2057314,
+    "m14_float_zero_distinct_index": 117952,
+    "exact_decimal_zero": 117952,
+    "exact_zero_distinct_indices_coincident_coordinates": 117857,
+    "exact_zero_three_distinct_collinear_points": 95,
+    "exact_zero_repeated_index": 0,
+    "exact_decimal_zero_but_float_nonzero": 0,
+    "float_zero_but_nonzero_exact_decimal": 0,
+    "witnessed_degenerate_face_sets": 225,
+    "prewriter_collapsed_vertex": 40,
+    "prewriter_exact_collinear": 0,
+    "unit_conversion_created_exact_zero": 0,
+    "six_decimal_serialization_created_exact_zero": 117912,
+    "held_nonzero_prewriter": 117912,
+    "held_nonzero_signed_boundary": 40,
+    "hypothetical_faces_after_owner_gate": 0
+  },
+  "identical_artifacts": {
+    "compared": 28,
+    "matched": 28,
+    "change_count": 0,
+    "types": [
+      "model.ifc",
+      "diagnostics.json",
+      "takeoff.json",
+      "colors.json"
+    ]
+  },
+  "source_scope": "final pre-STEP converter coordinates; not authored/native RVT surface witnesses",
+  "ifc_modified": false,
+  "default_converter_changed": false,
+  "closure_or_native_surface_accuracy_certified": false,
+  "unit_tests": {
+    "passed": 17,
+    "failed": 0
+  },
+  "limitations": [
+    "Sparse witness covers decimal-exact zero faces and their entire face sets, not every source primitive.",
+    "Six-decimal quantization created exact zeros in prewriter dyadic nonzero faces; this does not imply a large area or a source-authored triangle.",
+    "All 40 prewriter coincident-vertex faces failed raw signed-boundary gate. No hypothetical cull remained.",
+    "No matched reference IFC required, no private model data or raw witnesses published."
+  ]
+}

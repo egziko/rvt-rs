@@ -1,0 +1,467 @@
+{
+  "all_28_artifact_hash_pairs_equal": true,
+  "audit_sha256": "6b8e907129971153684947074fa8c4760fbeb00df481e2ced1e8fd81d6803a76",
+  "baseline_commit": "149831f5fd15838081ba8b96509602c25c74760d",
+  "by_decimal_metres": {
+    "12": {
+      "added_position_groups": 175742,
+      "baseline_nonzero_now_zero": 0,
+      "baseline_position_groups_split": 75628,
+      "baseline_zero_recovered": 106464,
+      "baseline_zero_still_zero": 11488,
+      "boundary_edges": 378837,
+      "collapsed_edge_occurrences": 11433,
+      "fine_position_groups_merging_baseline_positions": 1,
+      "nonmanifold_edges": 7428,
+      "same_winding_edges": 0,
+      "unique_position_edges": 1710106,
+      "unique_positions": 649790,
+      "zero_faces": 11488
+    },
+    "6": {
+      "added_position_groups": 0,
+      "baseline_nonzero_now_zero": 0,
+      "baseline_position_groups_split": 0,
+      "baseline_zero_recovered": 0,
+      "baseline_zero_still_zero": 117952,
+      "boundary_edges": 55603,
+      "collapsed_edge_occurrences": 117857,
+      "fine_position_groups_merging_baseline_positions": 0,
+      "nonmanifold_edges": 60986,
+      "same_winding_edges": 0,
+      "unique_position_edges": 1388657,
+      "unique_positions": 474049,
+      "zero_faces": 117952
+    },
+    "9": {
+      "added_position_groups": 13961,
+      "baseline_nonzero_now_zero": 17,
+      "baseline_position_groups_split": 12439,
+      "baseline_zero_recovered": 12629,
+      "baseline_zero_still_zero": 105323,
+      "boundary_edges": 89621,
+      "collapsed_edge_occurrences": 105257,
+      "fine_position_groups_merging_baseline_positions": 6,
+      "nonmanifold_edges": 56640,
+      "same_winding_edges": 0,
+      "unique_position_edges": 1424480,
+      "unique_positions": 488004,
+      "zero_faces": 105340
+    }
+  },
+  "default_binary_sha256": "d377ceef1a41bd0bfb55620f0049e8b05903db62c21bc1faed24df23ddaf28b9",
+  "matched_face_sets": 225,
+  "model_count": 7,
+  "public_models": {
+    "architecture": {
+      "baseline_artifacts_sha256": {
+        "colors.json": "846fe68d91bbbb8b2a385b59ab3d02e9abeae9941b4d119f677aec8e2bd39cbc",
+        "diagnostics.json": "f718f0142b1b78e6dcb9482d8e7776c9b2d1809ea9fe60ec39b380cc7ee5ee77",
+        "model.ifc": "b522c618dbb77dad94890aa206736a8587fd624a91b1ade82801aeaa85afcf00",
+        "takeoff.json": "b957942ec226aac61b98e60229a176e933665baf804be0696f29bad4f3743908"
+      },
+      "by_decimal_metres": {
+        "12": {
+          "added_position_groups": 279,
+          "baseline_nonzero_now_zero": 0,
+          "baseline_position_groups_split": 239,
+          "baseline_zero_recovered": 302,
+          "baseline_zero_still_zero": 7,
+          "boundary_edges": 2726,
+          "collapsed_edge_occurrences": 5,
+          "fine_position_groups_merging_baseline_positions": 1,
+          "nonmanifold_edges": 159,
+          "same_winding_edges": 0,
+          "unique_position_edges": 19268,
+          "unique_positions": 6808,
+          "zero_faces": 7
+        },
+        "6": {
+          "added_position_groups": 0,
+          "baseline_nonzero_now_zero": 0,
+          "baseline_position_groups_split": 0,
+          "baseline_zero_recovered": 0,
+          "baseline_zero_still_zero": 309,
+          "boundary_edges": 2468,
+          "collapsed_edge_occurrences": 309,
+          "fine_position_groups_merging_baseline_positions": 0,
+          "nonmanifold_edges": 409,
+          "same_winding_edges": 0,
+          "unique_position_edges": 18661,
+          "unique_positions": 6530,
+          "zero_faces": 309
+        },
+        "9": {
+          "added_position_groups": 183,
+          "baseline_nonzero_now_zero": 0,
+          "baseline_position_groups_split": 181,
+          "baseline_zero_recovered": 249,
+          "baseline_zero_still_zero": 60,
+          "boundary_edges": 2525,
+          "collapsed_edge_occurrences": 60,
+          "fine_position_groups_merging_baseline_positions": 1,
+          "nonmanifold_edges": 186,
+          "same_winding_edges": 0,
+          "unique_position_edges": 19085,
+          "unique_positions": 6712,
+          "zero_faces": 60
+        }
+      },
+      "matched_face_sets": 3,
+      "witnessed_point_rows": 13136,
+      "witnessed_triangles": 12044
+    },
+    "autodesk": {
+      "baseline_artifacts_sha256": {
+        "colors.json": "8c16b2e35ac18f9161cb42648d40945a68f6666ad648efaa895a4be1e9d21f35",
+        "diagnostics.json": "c63462e96e3f2b0018d4c645cc4ec4b59a9e0532195484fa1dc98ba137676919",
+        "model.ifc": "c04015106fea368a2f434d4ee6c7b6af0f16dd4183e182dd369af3e2586eaeac",
+        "takeoff.json": "66a19d2d6727106d8a6c93f28958aedbd30b0bd00590886bff95065e97aca2a2"
+      },
+      "by_decimal_metres": {
+        "12": {
+          "added_position_groups": 171492,
+          "baseline_nonzero_now_zero": 0,
+          "baseline_position_groups_split": 71477,
+          "baseline_zero_recovered": 102521,
+          "baseline_zero_still_zero": 1638,
+          "boundary_edges": 328848,
+          "collapsed_edge_occurrences": 1598,
+          "fine_position_groups_merging_baseline_positions": 0,
+          "nonmanifold_edges": 1314,
+          "same_winding_edges": 0,
+          "unique_position_edges": 824991,
+          "unique_positions": 343830,
+          "zero_faces": 1638
+        },
+        "6": {
+          "added_position_groups": 0,
+          "baseline_nonzero_now_zero": 0,
+          "baseline_position_groups_split": 0,
+          "baseline_zero_recovered": 0,
+          "baseline_zero_still_zero": 104159,
+          "boundary_edges": 11497,
+          "collapsed_edge_occurrences": 104101,
+          "fine_position_groups_merging_baseline_positions": 0,
+          "nonmanifold_edges": 52080,
+          "same_winding_edges": 0,
+          "unique_position_edges": 512561,
+          "unique_positions": 172338,
+          "zero_faces": 104159
+        },
+        "9": {
+          "added_position_groups": 10995,
+          "baseline_nonzero_now_zero": 5,
+          "baseline_position_groups_split": 9517,
+          "baseline_zero_recovered": 9212,
+          "baseline_zero_still_zero": 94947,
+          "boundary_edges": 42490,
+          "collapsed_edge_occurrences": 94894,
+          "fine_position_groups_merging_baseline_positions": 5,
+          "nonmanifold_edges": 49983,
+          "same_winding_edges": 0,
+          "unique_position_edges": 541868,
+          "unique_positions": 183328,
+          "zero_faces": 94952
+        }
+      },
+      "matched_face_sets": 138,
+      "witnessed_point_rows": 1301311,
+      "witnessed_triangles": 441976
+    },
+    "electrical": {
+      "baseline_artifacts_sha256": {
+        "colors.json": "490ddaaba45ba784b673ca170f2b7081fa2258ff59816838f980b30b505764df",
+        "diagnostics.json": "3679d75c8227db079d14cdb55a708f5e46ee632eba5e60f5a2c9a443cfa8ad7e",
+        "model.ifc": "e863861e1ed77159f56c31f3282d35bff3499bf5ac56132f2171c832dff25d50",
+        "takeoff.json": "819f483a71fbfab10658a54e9fe47d59e11f27522b13eaf52c291a5e9f6319cd"
+      },
+      "by_decimal_metres": {
+        "12": {
+          "added_position_groups": 0,
+          "baseline_nonzero_now_zero": 0,
+          "baseline_position_groups_split": 0,
+          "baseline_zero_recovered": 0,
+          "baseline_zero_still_zero": 0,
+          "boundary_edges": 0,
+          "collapsed_edge_occurrences": 0,
+          "fine_position_groups_merging_baseline_positions": 0,
+          "nonmanifold_edges": 0,
+          "same_winding_edges": 0,
+          "unique_position_edges": 0,
+          "unique_positions": 0,
+          "zero_faces": 0
+        },
+        "6": {
+          "added_position_groups": 0,
+          "baseline_nonzero_now_zero": 0,
+          "baseline_position_groups_split": 0,
+          "baseline_zero_recovered": 0,
+          "baseline_zero_still_zero": 0,
+          "boundary_edges": 0,
+          "collapsed_edge_occurrences": 0,
+          "fine_position_groups_merging_baseline_positions": 0,
+          "nonmanifold_edges": 0,
+          "same_winding_edges": 0,
+          "unique_position_edges": 0,
+          "unique_positions": 0,
+          "zero_faces": 0
+        },
+        "9": {
+          "added_position_groups": 0,
+          "baseline_nonzero_now_zero": 0,
+          "baseline_position_groups_split": 0,
+          "baseline_zero_recovered": 0,
+          "baseline_zero_still_zero": 0,
+          "boundary_edges": 0,
+          "collapsed_edge_occurrences": 0,
+          "fine_position_groups_merging_baseline_positions": 0,
+          "nonmanifold_edges": 0,
+          "same_winding_edges": 0,
+          "unique_position_edges": 0,
+          "unique_positions": 0,
+          "zero_faces": 0
+        }
+      },
+      "matched_face_sets": 0,
+      "witnessed_point_rows": 0,
+      "witnessed_triangles": 0
+    },
+    "housing": {
+      "baseline_artifacts_sha256": {
+        "colors.json": "a64c02a67698c5a8d044c4b2b0d6164f58eae6c4a8590831c21e2c1950850211",
+        "diagnostics.json": "9cc3b90f4b4e1daa7e7ef880e7ad249b5be1bd1800dbecfb2f3894c85a8f4f63",
+        "model.ifc": "886c5ba5dcf4c9c3452e5d23e1e096fbf9fe8518e0596c373f9eee8fb1f262d7",
+        "takeoff.json": "76596f8ed56e7fe659a9a12378500f99107a1d2cc6713f470ac44f4b528f315b"
+      },
+      "by_decimal_metres": {
+        "12": {
+          "added_position_groups": 2341,
+          "baseline_nonzero_now_zero": 0,
+          "baseline_position_groups_split": 2340,
+          "baseline_zero_recovered": 1764,
+          "baseline_zero_still_zero": 839,
+          "boundary_edges": 17851,
+          "collapsed_edge_occurrences": 839,
+          "fine_position_groups_merging_baseline_positions": 0,
+          "nonmanifold_edges": 671,
+          "same_winding_edges": 0,
+          "unique_position_edges": 418766,
+          "unique_positions": 142074,
+          "zero_faces": 839
+        },
+        "6": {
+          "added_position_groups": 0,
+          "baseline_nonzero_now_zero": 0,
+          "baseline_position_groups_split": 0,
+          "baseline_zero_recovered": 0,
+          "baseline_zero_still_zero": 2603,
+          "boundary_edges": 14452,
+          "collapsed_edge_occurrences": 2590,
+          "fine_position_groups_merging_baseline_positions": 0,
+          "nonmanifold_edges": 1943,
+          "same_winding_edges": 0,
+          "unique_position_edges": 414444,
+          "unique_positions": 139733,
+          "zero_faces": 2603
+        },
+        "9": {
+          "added_position_groups": 1885,
+          "baseline_nonzero_now_zero": 0,
+          "baseline_position_groups_split": 1885,
+          "baseline_zero_recovered": 1625,
+          "baseline_zero_still_zero": 978,
+          "boundary_edges": 16924,
+          "collapsed_edge_occurrences": 978,
+          "fine_position_groups_merging_baseline_positions": 0,
+          "nonmanifold_edges": 843,
+          "same_winding_edges": 0,
+          "unique_position_edges": 417990,
+          "unique_positions": 141618,
+          "zero_faces": 978
+        }
+      },
+      "matched_face_sets": 28,
+      "witnessed_point_rows": 192624,
+      "witnessed_triangles": 274226
+    },
+    "mechanical": {
+      "baseline_artifacts_sha256": {
+        "colors.json": "1429d22f9ee1eb4f0ea769d133566e98a4c42872ecaa78f0636c112c283d2a03",
+        "diagnostics.json": "8f6a06f6d130a0520583aa73712362c4a8b32b21fe74d1f081dcdfd937623c18",
+        "model.ifc": "539df14777ffa07bb958966ca13d69c745cede24161f3a6bee196aee6333113c",
+        "takeoff.json": "fb88c17d0852b7befb91fc002ac5922b838bd05af6c4e497f7808e11f6b23401"
+      },
+      "by_decimal_metres": {
+        "12": {
+          "added_position_groups": 326,
+          "baseline_nonzero_now_zero": 0,
+          "baseline_position_groups_split": 306,
+          "baseline_zero_recovered": 566,
+          "baseline_zero_still_zero": 0,
+          "boundary_edges": 456,
+          "collapsed_edge_occurrences": 0,
+          "fine_position_groups_merging_baseline_positions": 0,
+          "nonmanifold_edges": 0,
+          "same_winding_edges": 0,
+          "unique_position_edges": 7122,
+          "unique_positions": 2400,
+          "zero_faces": 0
+        },
+        "6": {
+          "added_position_groups": 0,
+          "baseline_nonzero_now_zero": 0,
+          "baseline_position_groups_split": 0,
+          "baseline_zero_recovered": 0,
+          "baseline_zero_still_zero": 566,
+          "boundary_edges": 286,
+          "collapsed_edge_occurrences": 566,
+          "fine_position_groups_merging_baseline_positions": 0,
+          "nonmanifold_edges": 376,
+          "same_winding_edges": 0,
+          "unique_position_edges": 6188,
+          "unique_positions": 2074,
+          "zero_faces": 566
+        },
+        "9": {
+          "added_position_groups": 326,
+          "baseline_nonzero_now_zero": 0,
+          "baseline_position_groups_split": 306,
+          "baseline_zero_recovered": 566,
+          "baseline_zero_still_zero": 0,
+          "boundary_edges": 456,
+          "collapsed_edge_occurrences": 0,
+          "fine_position_groups_merging_baseline_positions": 0,
+          "nonmanifold_edges": 0,
+          "same_winding_edges": 0,
+          "unique_position_edges": 7122,
+          "unique_positions": 2400,
+          "zero_faces": 0
+        }
+      },
+      "matched_face_sets": 3,
+      "witnessed_point_rows": 3426,
+      "witnessed_triangles": 4596
+    },
+    "office": {
+      "baseline_artifacts_sha256": {
+        "colors.json": "271546429cabc916973070c0a6760fb98320dd64417223d688803f0832f88f61",
+        "diagnostics.json": "8f81c8ec94d7b5792817d06db05d9113b097ca3cd45f2b216e542bf0d38b24fc",
+        "model.ifc": "f9fcd8e7163ab2932af06fb9aa1626550ed6a0dd49a0829fc0e92ac144e73499",
+        "takeoff.json": "56ae6c03f1e1a17caec71244d0bc1717e4b7b7348b6102fe8500e3639a6a2e18"
+      },
+      "by_decimal_metres": {
+        "12": {
+          "added_position_groups": 768,
+          "baseline_nonzero_now_zero": 0,
+          "baseline_position_groups_split": 750,
+          "baseline_zero_recovered": 359,
+          "baseline_zero_still_zero": 9004,
+          "boundary_edges": 28396,
+          "collapsed_edge_occurrences": 8991,
+          "fine_position_groups_merging_baseline_positions": 0,
+          "nonmanifold_edges": 5284,
+          "same_winding_edges": 0,
+          "unique_position_edges": 427703,
+          "unique_positions": 150556,
+          "zero_faces": 9004
+        },
+        "6": {
+          "added_position_groups": 0,
+          "baseline_nonzero_now_zero": 0,
+          "baseline_position_groups_split": 0,
+          "baseline_zero_recovered": 0,
+          "baseline_zero_still_zero": 9363,
+          "boundary_edges": 26584,
+          "collapsed_edge_occurrences": 9339,
+          "fine_position_groups_merging_baseline_positions": 0,
+          "nonmanifold_edges": 5642,
+          "same_winding_edges": 0,
+          "unique_position_edges": 426097,
+          "unique_positions": 149788,
+          "zero_faces": 9363
+        },
+        "9": {
+          "added_position_groups": 36,
+          "baseline_nonzero_now_zero": 12,
+          "baseline_position_groups_split": 34,
+          "baseline_zero_recovered": 25,
+          "baseline_zero_still_zero": 9338,
+          "boundary_edges": 26666,
+          "collapsed_edge_occurrences": 9325,
+          "fine_position_groups_merging_baseline_positions": 0,
+          "nonmanifold_edges": 5628,
+          "same_winding_edges": 0,
+          "unique_position_edges": 426159,
+          "unique_positions": 149824,
+          "zero_faces": 9350
+        }
+      },
+      "matched_face_sets": 49,
+      "witnessed_point_rows": 283962,
+      "witnessed_triangles": 285177
+    },
+    "plumbing": {
+      "baseline_artifacts_sha256": {
+        "colors.json": "cdb6e0e3b115ec73b66b0bb1e7f28a4c90d2a546dfe0b0d24689ef1a635577b3",
+        "diagnostics.json": "6d21862ee466172bfa6a4c283a26d4968d2484e42b94df8df8dbe8f469a1643a",
+        "model.ifc": "7961df0578507a5113a6da34b77fc1ceb5f4c7cd2ce71da0af0fd20b0738a8d9",
+        "takeoff.json": "cf9d0f3a796f334bb04075a5b1cbccd9cb71a9ea74c8d297b9add24a47051b11"
+      },
+      "by_decimal_metres": {
+        "12": {
+          "added_position_groups": 536,
+          "baseline_nonzero_now_zero": 0,
+          "baseline_position_groups_split": 516,
+          "baseline_zero_recovered": 952,
+          "baseline_zero_still_zero": 0,
+          "boundary_edges": 560,
+          "collapsed_edge_occurrences": 0,
+          "fine_position_groups_merging_baseline_positions": 0,
+          "nonmanifold_edges": 0,
+          "same_winding_edges": 0,
+          "unique_position_edges": 12256,
+          "unique_positions": 4122,
+          "zero_faces": 0
+        },
+        "6": {
+          "added_position_groups": 0,
+          "baseline_nonzero_now_zero": 0,
+          "baseline_position_groups_split": 0,
+          "baseline_zero_recovered": 0,
+          "baseline_zero_still_zero": 952,
+          "boundary_edges": 316,
+          "collapsed_edge_occurrences": 952,
+          "fine_position_groups_merging_baseline_positions": 0,
+          "nonmanifold_edges": 536,
+          "same_winding_edges": 0,
+          "unique_position_edges": 10706,
+          "unique_positions": 3586,
+          "zero_faces": 952
+        },
+        "9": {
+          "added_position_groups": 536,
+          "baseline_nonzero_now_zero": 0,
+          "baseline_position_groups_split": 516,
+          "baseline_zero_recovered": 952,
+          "baseline_zero_still_zero": 0,
+          "boundary_edges": 560,
+          "collapsed_edge_occurrences": 0,
+          "fine_position_groups_merging_baseline_positions": 0,
+          "nonmanifold_edges": 0,
+          "same_winding_edges": 0,
+          "unique_position_edges": 12256,
+          "unique_positions": 4122,
+          "zero_faces": 0
+        }
+      },
+      "matched_face_sets": 4,
+      "witnessed_point_rows": 5742,
+      "witnessed_triangles": 7984
+    }
+  },
+  "research_binary_sha256": "e56ec78078b6c72d592469b3a319e37f28d972fef07a77dd2f07140c7e20d625",
+  "scope": "Sparse witnessed suspect directly indexed sets only; no rewrite and no full-mesh or native-fidelity claim",
+  "witnessed_point_rows": 1800201,
+  "witnessed_triangles": 1026003
+}

@@ -272,12 +272,37 @@ the test VPS approval/rollback boundary and existing export units.
 - [x] Bounded experimental class-plan reuse: 37 actual conversions, all 148
   artifact files exact. Class-plan construction decreased 64.83%, but wall-time
   regressions/overlap prevent promotion. Preserve the experimental archive.
-- [ ] Next performance: isolate exact reuse of identical oversized shared
-  graphics closures, avoid repeated native partition reads and hold output
-  order and semantics fixed; prove repeated end-to-end improvement.
-- [ ] Next: inspect emitted indexed zero-area triangles and duplicate facets
-  against exact source witnesses; prove any cleanup leaves nondegenerate
-  facets, transforms and established quantities unchanged. Address remaining
-  MEP junction/topology failures before any closed-body volume promotion.
+- [x] M15 laboratory follow-up: isolate exact reuse of identical oversized
+  shared graphics closures and measure repeated native partition-walk savings
+  with fixed output order and semantics. Production promotion remains gated.
+- [x] M15 laboratory follow-up: inspect indexed zero-area triangles and
+  duplicate facets against exact pre-writer witnesses and topology rules. No
+  cleanup met the full candidate gate; MEP topology remains open.
 
 [M14 native source and quality-tool results](benchmark-results/M14-RESULTS.md).
+
+### M15 — source-backed geometry diagnostics and measured native-read reuse
+
+- [x] Exact decimal degeneracy audit with sparse pre-writer binary64 witness:
+  all 117,952 old warnings reproduced, 117,912 created by six-decimal
+  serialization; 40 already coincident pre-writer faces withheld.
+- [x] Independent duplicate position/index/winding audit: 231,198 additional
+  nonzero-cross duplicate-position occurrences, zero exact-index candidates;
+  preserve native normal, material and shared-body associations.
+- [x] Precision sensitivity simulation: 12 decimals recover 106,464 warnings
+  in suspect sets but increase exact-position boundary edges 6.81×; do not
+  promote a global precision change or delete source-supported surfaces.
+- [x] Bounded adjacent independent singleton closure reuse: eight walks
+  avoided on each Housing trial, 6.79% wall median improvement, 124 artifact
+  files exact. No-hit controls vary (Office +4.16%); archive, do not promote.
+- [ ] Next: locate upstream native primitive type/object/face origins and
+  measure true sliver magnitude; design a locally topology-preserving
+  coordinate/primitive approach with consistent repeated-mesh identity,
+  source part/material provenance and native positive/negative controls.
+- [ ] Next performance: extend actual repeated native-read targeting and
+  test more large fixtures; control no-hit overhead before promotion.
+- [ ] Validate specific MEP geometry and standard quantity recovery with
+  same-save reference IFCs. Keep reference-free findings separate from
+  native geometry and estimating acceptance.
+
+[M15 geometry/precision and performance results](benchmark-results/M15-RESULTS.md).

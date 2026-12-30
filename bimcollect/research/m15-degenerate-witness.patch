@@ -1,0 +1,62 @@
+--- a/src/ifc/step_writer.rs
++++ b/src/ifc/step_writer.rs
+@@ -1800,6 +1800,59 @@
+         // list are left out rather than written dangling.
+         let count = vertices_feet.len();
+         let set_id = self.id();
++        // M15 research-only source witness: print pre-STEP f64 feet bits and
++        // ordered emitted indices ONLY for decimal-exact degenerate sets.
++        // Do not change the writer, entity IDs, face order or file bytes.
++        if std::env::var_os("RVT_M15_TRIANGLE_WITNESS").as_deref()
++            == Some(std::ffi::OsStr::new("1"))
++        {
++            let grid = vertices_feet
++                .iter()
++                .map(|p| {
++                    let mut q = [0_i128; 3];
++                    for i in 0..3 {
++                        let mut rounded = String::new();
++                        push_f64_6(&mut rounded, p[i] * 0.3048);
++                        q[i] = rounded.replace('.', "").parse::<i128>().ok()?;
++                        if q[i] < -1_000_000_000_000_000_i128 || q[i] > 1_000_000_000_000_000_i128 {
++                            return None;
++                        }
++                    }
++                    Some(q)
++                })
++                .collect::<Option<Vec<_>>>();
++            let valid = |t: &super::entities::BrepTriangle| {
++                (t.0 as usize) < count && (t.1 as usize) < count && (t.2 as usize) < count
++            };
++            let suspect = grid.as_ref().is_none_or(|g| {
++                triangles.iter().filter(|t| valid(t)).any(|t| {
++                    let (a, b, c) = (g[t.0 as usize], g[t.1 as usize], g[t.2 as usize]);
++                    let u = [b[0]-a[0], b[1]-a[1], b[2]-a[2]];
++                    let v = [c[0]-a[0], c[1]-a[1], c[2]-a[2]];
++                    u[1]*v[2] == u[2]*v[1] && u[2]*v[0] == u[0]*v[2] && u[0]*v[1] == u[1]*v[0]
++                })
++            });
++            if suspect {
++                let mut witness = format!("M15W\t{set_id}\t{list_id}\t");
++                for (i,p) in vertices_feet.iter().enumerate() {
++                    if i > 0 {
++                        witness.push(',');
++                    }
++                    let _ = write!(witness, "({:016x},{:016x},{:016x})",
++                        p[0].to_bits(), p[1].to_bits(), p[2].to_bits());
++                }
++                witness.push('\t');
++                let mut first_witness = true;
++                for t in triangles.iter().filter(|t| valid(t)) {
++                    if !first_witness {
++                        witness.push(',');
++                    }
++                    first_witness = false;
++                    let _ = write!(witness, "({},{},{})", t.0+1,t.1+1,t.2+1);
++                }
++                eprintln!("{witness}");
++            }
++        }
+         let _ = write!(
+             self.out,
+             "#{set_id}=IFCTRIANGULATEDFACESET(#{list_id},$,{closed},("
