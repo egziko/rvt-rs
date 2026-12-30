@@ -408,3 +408,28 @@ the test VPS approval/rollback boundary and existing export units.
   Keep current units and no estimated quantity from open review mesh.
 
 [M19 results](benchmark-results/M19-RESULTS.md).
+
+### M20 — native Rust sink review and held-out source recovery
+
+- [x] Native feature-gated rvt-ifc review path: exact current public source
+  pins, complete owner/face census, source-only Rust trim/spline mesher;
+  no reference file or Python IFC postprocessor at conversion time.
+- [x] Actual Office8/Housing7 complete native IFC review output; all
+  1,261,817 oriented triangles, including exact selected map transforms,
+  preserved quantities/metadata/material graphs and diagnostics.
+- [x] Twelve cross-release default models 2019–2027 exact artifact control,
+  prior 2026 authored review unchanged, five invalid requests refused.
+- [x] All 66 additional sanitary holdouts examined, 46 complete source bodies,
+  20 mixed still partial; stricter native reference qualification and
+  mesh-density reduction pending, no default promotion.
+- [x] Actual mapped and direct serialized triangle parity/semantic proof
+  on all15; separate kernel sample max .031492 mm, 14/15 exact winding
+  pass and two reversed kernel triples on one occurrence explicitly
+  reported.
+- [x] Exact-owner local cache: 10.8% Office / 32.9% Housing source
+  extraction probe wall reduction on two paired runs; actual cached/
+  uncached native IFC artifacts exact. Default timing not faster.
+- [ ] Resolve downstream kernel winding and reduce recovered mesh density
+  before generalizing/potential default admission across more model types.
+
+[M20 results](benchmark-results/M20-RESULTS.md).

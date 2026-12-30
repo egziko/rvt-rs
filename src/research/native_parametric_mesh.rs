@@ -7,6 +7,21 @@ use crate::native_saved_mesh::recovery::switch_enabled;
 use crate::vector_math::distance;
 use anyhow::{Context, Result, ensure};
 use std::collections::BTreeMap;
+#[cfg(feature="unstable-research")]
+mod m19_pole;
+#[cfg(feature="unstable-research")]
+pub(crate) mod m20_mesher;
+#[cfg(feature="unstable-research")]
+mod m20_trim;
+/// Direct feature-only diagnostic for the exact selected owner scope. The
+/// mesher itself refuses calls outside the current scoped source proof.
+#[cfg(feature="unstable-research")]
+pub fn m20_probe_face(g:&ObjectGraph,carrier:usize,fi:usize)->Result<FaceMesh>{
+    m20_mesher::face(g,carrier,fi)
+}
+#[cfg(feature="unstable-research")]
+pub fn m19_with_pole_source_probe<T>(f:impl FnOnce()->T)->T { m19_pole::scoped(f) }
+
 
 #[derive(Debug, Clone)]
 pub struct ParametricMesh {
@@ -1413,7 +1428,7 @@ pub fn face_grid(g: &ObjectGraph, fi: usize) -> Result<FaceGrid> {
             // A spline profile (RE-311) is cut into the equal steps its largest
             // second difference asks for, and a step around the axis takes the
             // farthest the profile reaches.
-            Curve::Hermite { .. } => {
+            Curve::Hermite { .. } | Curve::Nurbs { .. } => {
                 let steps = profile.spline_steps(min[1], max[1], CHORD);
                 let speed = profile.speed(min[1], max[1]);
                 (
@@ -1488,7 +1503,9 @@ pub fn face_grid(g: &ObjectGraph, fi: usize) -> Result<FaceGrid> {
                             Curve::Ellipse { x_len, y_len, .. } => {
                                 ((r[1] - r[0]).abs() / angular(x_len.max(*y_len))).ceil()
                             }
-                            Curve::Hermite { .. } => c.spline_steps(r[0], r[1], CHORD) as f64,
+                            Curve::Hermite { .. } | Curve::Nurbs { .. } => {
+                                c.spline_steps(r[0], r[1], CHORD) as f64
+                            }
                         };
                         (chord, steps)
                     };
@@ -1521,7 +1538,9 @@ pub fn face_grid(g: &ObjectGraph, fi: usize) -> Result<FaceGrid> {
                         Curve::Ellipse { x_len, y_len, .. } => {
                             ((r[1] - r[0]).abs() / angular(x_len.max(*y_len))).ceil()
                         }
-                        Curve::Hermite { .. } => c.spline_steps(r[0], r[1], CHORD) as f64,
+                        Curve::Hermite { .. } | Curve::Nurbs { .. } => {
+                            c.spline_steps(r[0], r[1], CHORD) as f64
+                        }
                     }
                 };
                 let corner = |u: f64, v: f64| surface.evaluate(u, v);
@@ -1666,6 +1685,10 @@ pub fn face(g: &ObjectGraph, fi: usize) -> Result<FaceMesh> {
 }
 
 pub(crate) fn face_with_perimeter_evidence(g: &ObjectGraph, fi: usize) -> Result<(FaceMesh, bool)> {
+    #[cfg(feature="unstable-research")]
+    if m19_pole::active() && fi == 653 && g.objects.get(fi).is_some_and(|f| f.fields["m_GInfo"]["m_tag"].as_i64()==Some(14)) {
+        return Ok((m19_pole::face(g,fi)?,true));
+    }
     let grid = face_grid(g, fi)?;
     let mesh = mesh_grid(g, fi, &grid)?;
     Ok((

@@ -1,0 +1,36 @@
+{
+  "scope": "exact M20 native current source modules direct-linked with independent native record extraction (no IFC writer or reference geometry)",
+  "native_trim_station_and_analytic_knots_removed": 0,
+  "arbitrary_orientation_fallback": false,
+  "only_artificial_regular_cuts_omitted_near_native_station_or_knot": true,
+  "normalized_cut_roundoff_neighborhood": 1e-12,
+  "nonzero_physical_facet_tolerance_cull": false,
+  "models": {
+    "office": {
+      "native_repaired_distinct_faces": 420,
+      "refused_faces": 0,
+      "triangle_count": 325179,
+      "pole_faces_independent_proof": 5,
+      "max_sampled_source_sag_ft_nonpole": 0.0004908114446185763,
+      "max_sampled_source_sag_mm_nonpole": 0.14959932831974207,
+      "max_adaptive_uniform_grid": 32,
+      "max_triangles_per_nonpole_face": 5788,
+      "source_station_area_sag_guards_passed": true
+    },
+    "housing": {
+      "native_repaired_distinct_faces": 182,
+      "refused_faces": 0,
+      "triangle_count": 141231,
+      "pole_faces_independent_proof": 2,
+      "max_sampled_source_sag_ft_nonpole": 0.0004908103130981025,
+      "max_sampled_source_sag_mm_nonpole": 0.14959898343230166,
+      "max_adaptive_uniform_grid": 32,
+      "max_triangles_per_nonpole_face": 5761,
+      "source_station_area_sag_guards_passed": true
+    }
+  },
+  "actual_compiled_final_feature_probe_verified": true,
+  "actual_compiled_per_face_vertex_and_triangle_counts_equal_diagnostic": true,
+  "actual_wrong_digest_and_out_of_source_scope_controls_rejected": true,
+  "actual_complete_distinct_repaired_faces": 602
+}

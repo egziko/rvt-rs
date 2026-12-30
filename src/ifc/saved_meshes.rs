@@ -1004,6 +1004,9 @@ fn attach_impl(
     // alone (RE-577).
     let release = rf.layout_release()?;
     let strict = release < 2023;
+    let m20_selected_review = release == 2024
+        && crate::native_saved_scene::m20_review_expected_file_sha(&m12_review_faceted_ids).is_some();
+
     // Read the source record's category, never the possibly overridden IFC class.
     // An attach without a production walk cannot qualify a collapsed body.
     let categories = rf.walked_builtin_categories();
@@ -1346,6 +1349,15 @@ fn attach_impl(
     let mut place = |element: crate::native_saved_scene::SavedElement,
                      rendered: bool|
      -> anyhow::Result<()> {
+        // The ordinary projected pass stays unchanged for nonselected owners.
+        // Only a later exact full-graph direct source review may place these
+        // 2024 selected boxes. Never let the ordinary mesh infer quantities.
+        if m20_selected_review
+            && m12_review_faceted_ids.contains(&element.identity.element_id)
+            && !element.meshes.m20_review_sink_surface
+        {
+            return Ok(());
+        }
         if by_id.contains_key(&element.identity.element_id)
             || rooms.contains_key(&element.identity.element_id)
         {
@@ -1393,26 +1405,53 @@ fn attach_impl(
             return Ok(());
         }
         if element.meshes.m12_review_faceted_surface {
+            let m20 = element.meshes.m20_review_sink_surface;
             // Review-only visual experiment: never feed this mesh to a quantity,
             // host, room, structural, or ordinary save-graphics admission path.
             let Some([index]) = by_id.get(&element.identity.element_id).map(Vec::as_slice) else {
                 return Ok(());
             };
-            let allowed = matches!(
-                category,
-                Some(
-                    crate::partition_element_records::OST_PLUMBING_FIXTURES
-                        | crate::partition_element_records::OST_FURNITURE
+            let allowed = if m20 {
+                m20_selected_review
+                    && category == Some(crate::partition_element_records::OST_PLUMBING_FIXTURES)
+            } else {
+                matches!(
+                    category,
+                    Some(
+                        crate::partition_element_records::OST_PLUMBING_FIXTURES
+                            | crate::partition_element_records::OST_FURNITURE
+                    )
                 )
-            );
+            };
             let why = partial_refusal(&element.meshes, strict);
             // The independent 2026 witness is all authored facet carriers:
             // not one meshed analytic face or guessed trim. Empty native
             // geometry carriers produce no primitives and do not add a surface.
-            let pure = m12_pure_faceted_review(&element.meshes);
+            let pure = if m20 {
+                // The separate exact owner/face census has already been
+                // checked against current complete raw record digests.
+                // Repeat basic bounds before the only review writer branch.
+                let meshes = &element.meshes;
+                matches!(meshes.m12_review_faceted_carriers, 4 | 5)
+                    && meshes.primitives.len() == (if meshes.m12_review_faceted_carriers == 4 { 83 } else { 118 })
+                    && meshes.diagnostics.is_empty()
+                    && meshes.unbounded_faces == 0
+                    && meshes.empty_trim_faces == 0
+                    && !meshes.has_collapsed_ruled_profile
+                    && meshes.excluded_rendered_assets == 0
+                    && element.referenced_graph_sources.len() == 1
+                    && element.source["body_sha256"].as_str().is_some_and(|v| v.len()==64)
+                    && element.referenced_graph_sources.values().all(|v| v["body_sha256"].as_str().is_some_and(|s| s.len()==64))
+                    && meshes.primitives.iter().all(|p| !p.hidden && !p.filtered
+                        && p.regions.is_empty() && !p.vertices.is_empty() && !p.triangles.is_empty()
+                        && p.vertices.iter().flatten().all(|v| v.is_finite())
+                        && p.triangles.iter().all(|t| t.iter().all(|&i| (i as usize)<p.vertices.len())))
+            } else {
+                m12_pure_faceted_review(&element.meshes)
+            };
             if !allowed
                 || rendered
-                || release != 2026
+                || release != (if m20 { 2024 } else { 2026 })
                 || !pure
                 || !m12_review_faceted_ids.contains(&element.identity.element_id)
                 || element.meshes.unbounded_faces != 0
@@ -1426,6 +1465,15 @@ fn attach_impl(
                 ));
                 return Ok(());
             }
+            if m20
+                && (model.body_pieces.contains_key(index)
+                    || matches!(&model.entities[*index], IfcEntity::BuildingElement {
+                        representation_map_index: Some(_), ..
+                    }))
+            {
+                refusals.push((*index, "M20 review requires an unshared direct record box".into()));
+                return Ok(());
+            }
             let IfcEntity::BuildingElement {
                 ifc_type,
                 location_feet: Some(origin),
@@ -1437,7 +1485,8 @@ fn attach_impl(
             else {
                 return Ok(());
             };
-            if !matches!(ifc_type.as_str(), "IFCSANITARYTERMINAL" | "IFCFURNITURE")
+            if (m20 && ifc_type != "IFCSANITARYTERMINAL")
+                || !matches!(ifc_type.as_str(), "IFCSANITARYTERMINAL" | "IFCFURNITURE")
                 || set.name != "RvtElementRecordGeometry"
                 || !is_replaceable_box(ifc_type, &set.properties)
             {
@@ -1458,7 +1507,13 @@ fn attach_impl(
             });
             for p in &mut set.properties {
                 if p.name == "BodySource" {
-                    p.value = PropertyValue::Text("research_review_native_faceted_surface".into());
+                    p.value = PropertyValue::Text(
+                        if m20 {
+                            crate::native_saved_scene::M20_REVIEW_BODY_SOURCE
+                        } else {
+                            "research_review_native_faceted_surface"
+                        }.into());
+
                 } else if p.name == "ProfileResolved" {
                     p.value = PropertyValue::Boolean(false);
                 }
@@ -1470,8 +1525,11 @@ fn attach_impl(
             set.properties.push(Property {
                 name: "GeometryReviewPolicy".into(),
                 value: PropertyValue::Text(
-                    "M12 source-selected surface review only; not proven closed; no new quantities"
-                        .into(),
+                    if m20 {
+                        crate::native_saved_scene::M20_REVIEW_POLICY
+                    } else {
+                        "M12 source-selected surface review only; not proven closed; no new quantities"
+                    }.into(),
                 ),
             });
             // Provenance is useful to a viewer but never a quantity witness.
@@ -1964,11 +2022,23 @@ fn attach_impl(
         crate::native_saved_scene::BatchPass {
             rendered_assets: false,
             site_marking_ids: Some(&site_marking_ids),
-            m12_review_faceted_ids: Some(&m12_review_faceted_ids),
+            m12_review_faceted_ids: (!m20_selected_review).then_some(&m12_review_faceted_ids),
             quantity_auxiliary: None,
         },
         |element| place(element, false),
     )?;
+    #[cfg(feature = "unstable-research")]
+    if m20_selected_review {
+        // No added fields or full graph decode on the ordinary pass: this
+        // explicit read is bounded to the selected pinned roots and owners.
+        let reviewed = crate::native_saved_scene::m20_extract_selected_review(
+            rf, &m12_review_faceted_ids, limits.max_graph_values.get(), control,
+        )?;
+        for element in reviewed {
+            place(element, false)?;
+        }
+    }
+
     // The candidates read again at detail 3 with the rendered-asset reading
     // on. One this reading leaves empty is refused as it was at detail 3 (no
     // primitive), as is every candidate it does not reach.

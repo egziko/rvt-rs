@@ -181,9 +181,10 @@ struct Args {
     /// Fill only measured missing quantities, with provenance in the takeoff report.
     #[arg(long, requires = "takeoff_report", conflicts_with_all = ["placeholder", "diagnostic_proxies", "no_base_quantities", "anonymize"])]
     recover_quantities: bool,
-    /// Explicit native ElementId for an opt-in 2026 visual review surface.
-    /// Repeat for up to 64 IDs. Only pure authored faceted carriers are
-    /// accepted; the resulting surface is not asserted closed or quantity verified.
+    /// Explicit native ElementId for an opt-in visual review surface.
+    /// Repeat for up to 64 IDs. The 2026 lane accepts only pure authored
+    /// facets; a research build also accepts the complete measured M20 public
+    /// 2024 fixture selection. Surfaces are not asserted closed or quantity verified.
     #[arg(long = "review-faceted-id", value_name = "ELEMENT_ID",
           conflicts_with_all = ["placeholder", "diagnostic_proxies", "no_saved_meshes",
             "anonymize", "family_extrusions", "site_lines", "nested_parts", "recover_quantities"])]
@@ -348,6 +349,27 @@ fn run(args: Args) -> anyhow::Result<()> {
             args.large_model,
         ),
     )?;
+    #[cfg(feature = "unstable-research")]
+    if !args.review_faceted_ids.is_empty() && rf.basic_file_info()?.version == 2024 {
+        use sha2::{Digest, Sha256};
+        use std::io::Read;
+        let ids = args.review_faceted_ids.iter().copied().collect::<std::collections::BTreeSet<_>>();
+        anyhow::ensure!(ids.len()==args.review_faceted_ids.len(), "M20 repeated selected root");
+        let expected = rvt::research::native_saved_scene::m20_review_expected_file_sha(&ids)
+            .ok_or_else(|| anyhow::anyhow!("M20 requires the exact complete selected public root set"))?;
+        let limits = rvt::cli::open_limits(args.max_stream_bytes,args.max_inflate_bytes,args.large_model);
+        // Reopen from the very buffer whose hash has been checked, so a
+        // concurrent file edit cannot substitute different source bytes.
+        // No hashing or extra file read on ordinary exports.
+        let mut file = std::fs::File::open(&args.input)?.take(limits.max_file_bytes.saturating_add(1));
+        let mut bytes = Vec::new();
+        file.read_to_end(&mut bytes)?;
+        anyhow::ensure!((bytes.len() as u64)<=limits.max_file_bytes,"M20 source file budget exceeded");
+        let actual: String = Sha256::digest(&bytes).iter().map(|b|format!("{b:02x}")).collect();
+        anyhow::ensure!(actual==expected,
+            "M20 requires the exact pinned public source file hash");
+        rf = RevitFile::open_bytes_with_limits(bytes, limits)?;
+    }
     let open_ms = profile_start.map(|t| t.elapsed().as_secs_f64() * 1000.0);
     let export_start = args.profile_timings.then(std::time::Instant::now);
     let quality_mode = ExportQualityMode::from(args.mode);

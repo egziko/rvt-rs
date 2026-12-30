@@ -1,0 +1,549 @@
+{
+  "actual_invalid_invocations_refused_before_ifc": 5,
+  "actual_ordinary_historical_artifacts": 28,
+  "actual_ordinary_models": 7,
+  "candidate_binary_sha256": "647a7a342a547f8e3be57e7d3ae73c73515bd5df53d55d8ce78ebd14e87330bd",
+  "default_matrix": {
+    "benchmark_limitations": "Measured wall/CPU/RSS, not a speed claim unless repeated paired timing is stable without competing work. No geometry change is admitted by this default-only gate.",
+    "binary_sha256": {
+      "candidate": "647a7a342a547f8e3be57e7d3ae73c73515bd5df53d55d8ce78ebd14e87330bd"
+    },
+    "complete": true,
+    "exact_historical_artifacts": 28,
+    "historical_manifest_sha256": "653e1ceb8279a3392296aead0a9fb4810f7bd0264f4e113cdd61bd40b8343e42",
+    "models": [
+      "mechanical",
+      "plumbing",
+      "architecture",
+      "electrical",
+      "autodesk",
+      "housing",
+      "office"
+    ],
+    "negative_controls": [
+      {
+        "case": "missing-selected-office-id",
+        "cpu_seconds": 0.097809,
+        "elapsed_seconds": 0.10173885400035942,
+        "exit_code": 1,
+        "model": "office",
+        "peak_rss_kib": 71124,
+        "rejected_before_ifc": true
+      },
+      {
+        "case": "duplicate-selected-office-id",
+        "cpu_seconds": 0.042658,
+        "elapsed_seconds": 0.060971532000621664,
+        "exit_code": 1,
+        "model": "office",
+        "peak_rss_kib": 70716,
+        "rejected_before_ifc": true
+      },
+      {
+        "case": "wrong-model-selected-ids",
+        "cpu_seconds": 0.682847,
+        "elapsed_seconds": 0.7034356670001216,
+        "exit_code": 1,
+        "model": "housing",
+        "peak_rss_kib": 202840,
+        "rejected_before_ifc": true
+      },
+      {
+        "case": "selected-with-recover-quantities",
+        "cpu_seconds": 0.003922999999999999,
+        "elapsed_seconds": 0.02090961799967772,
+        "exit_code": 2,
+        "model": "office",
+        "peak_rss_kib": 57796,
+        "rejected_before_ifc": true
+      },
+      {
+        "case": "wrong-release-selected-ids",
+        "cpu_seconds": 0.025765999999999997,
+        "elapsed_seconds": 0.04102557500027615,
+        "exit_code": 1,
+        "model": "mechanical",
+        "peak_rss_kib": 57796,
+        "rejected_before_ifc": true
+      }
+    ],
+    "ordinary_runs": 7,
+    "performance": {},
+    "repeats": 1,
+    "runs": [
+      {
+        "artifact_bytes": {
+          "colors.json": 73292,
+          "diagnostics.json": 113280,
+          "model.ifc": 693417,
+          "takeoff.json": 21067
+        },
+        "artifact_sha256": {
+          "colors.json": "1429d22f9ee1eb4f0ea769d133566e98a4c42872ecaa78f0636c112c283d2a03",
+          "diagnostics.json": "8f6a06f6d130a0520583aa73712362c4a8b32b21fe74d1f081dcdfd937623c18",
+          "model.ifc": "539df14777ffa07bb958966ca13d69c745cede24161f3a6bee196aee6333113c",
+          "takeoff.json": "fb88c17d0852b7befb91fc002ac5922b838bd05af6c4e497f7808e11f6b23401"
+        },
+        "cpu_seconds": 0.872353,
+        "decoded_revit_version": 2025,
+        "elapsed_seconds": 0.8693281790001492,
+        "exact_historical_artifacts": true,
+        "exit_code": 0,
+        "lane": "candidate",
+        "model": "mechanical",
+        "peak_rss_kib": 81024,
+        "repeat": 1
+      },
+      {
+        "artifact_bytes": {
+          "colors.json": 68971,
+          "diagnostics.json": 160767,
+          "model.ifc": 1697921,
+          "takeoff.json": 54465
+        },
+        "artifact_sha256": {
+          "colors.json": "cdb6e0e3b115ec73b66b0bb1e7f28a4c90d2a546dfe0b0d24689ef1a635577b3",
+          "diagnostics.json": "6d21862ee466172bfa6a4c283a26d4968d2484e42b94df8df8dbe8f469a1643a",
+          "model.ifc": "7961df0578507a5113a6da34b77fc1ceb5f4c7cd2ce71da0af0fd20b0738a8d9",
+          "takeoff.json": "cf9d0f3a796f334bb04075a5b1cbccd9cb71a9ea74c8d297b9add24a47051b11"
+        },
+        "cpu_seconds": 1.4816319999999998,
+        "decoded_revit_version": 2025,
+        "elapsed_seconds": 1.4626582059991051,
+        "exact_historical_artifacts": true,
+        "exit_code": 0,
+        "lane": "candidate",
+        "model": "plumbing",
+        "peak_rss_kib": 78216,
+        "repeat": 1
+      },
+      {
+        "artifact_bytes": {
+          "colors.json": 172923,
+          "diagnostics.json": 138256,
+          "model.ifc": 1522497,
+          "takeoff.json": 79077
+        },
+        "artifact_sha256": {
+          "colors.json": "846fe68d91bbbb8b2a385b59ab3d02e9abeae9941b4d119f677aec8e2bd39cbc",
+          "diagnostics.json": "f718f0142b1b78e6dcb9482d8e7776c9b2d1809ea9fe60ec39b380cc7ee5ee77",
+          "model.ifc": "b522c618dbb77dad94890aa206736a8587fd624a91b1ade82801aeaa85afcf00",
+          "takeoff.json": "b957942ec226aac61b98e60229a176e933665baf804be0696f29bad4f3743908"
+        },
+        "cpu_seconds": 1.86963,
+        "decoded_revit_version": 2025,
+        "elapsed_seconds": 1.6826270480005405,
+        "exact_historical_artifacts": true,
+        "exit_code": 0,
+        "lane": "candidate",
+        "model": "architecture",
+        "peak_rss_kib": 117384,
+        "repeat": 1
+      },
+      {
+        "artifact_bytes": {
+          "colors.json": 75575,
+          "diagnostics.json": 89748,
+          "model.ifc": 368355,
+          "takeoff.json": 17412
+        },
+        "artifact_sha256": {
+          "colors.json": "490ddaaba45ba784b673ca170f2b7081fa2258ff59816838f980b30b505764df",
+          "diagnostics.json": "3679d75c8227db079d14cdb55a708f5e46ee632eba5e60f5a2c9a443cfa8ad7e",
+          "model.ifc": "e863861e1ed77159f56c31f3282d35bff3499bf5ac56132f2171c832dff25d50",
+          "takeoff.json": "819f483a71fbfab10658a54e9fe47d59e11f27522b13eaf52c291a5e9f6319cd"
+        },
+        "cpu_seconds": 3.3316799999999995,
+        "decoded_revit_version": 2025,
+        "elapsed_seconds": 3.283331460000227,
+        "exact_historical_artifacts": true,
+        "exit_code": 0,
+        "lane": "candidate",
+        "model": "electrical",
+        "peak_rss_kib": 188312,
+        "repeat": 1
+      },
+      {
+        "artifact_bytes": {
+          "colors.json": 4386758,
+          "diagnostics.json": 6083166,
+          "model.ifc": 111407903,
+          "takeoff.json": 3958242
+        },
+        "artifact_sha256": {
+          "colors.json": "8c16b2e35ac18f9161cb42648d40945a68f6666ad648efaa895a4be1e9d21f35",
+          "diagnostics.json": "c63462e96e3f2b0018d4c645cc4ec4b59a9e0532195484fa1dc98ba137676919",
+          "model.ifc": "c04015106fea368a2f434d4ee6c7b6af0f16dd4183e182dd369af3e2586eaeac",
+          "takeoff.json": "66a19d2d6727106d8a6c93f28958aedbd30b0bd00590886bff95065e97aca2a2"
+        },
+        "cpu_seconds": 20.994557,
+        "decoded_revit_version": 2023,
+        "elapsed_seconds": 17.41030772100021,
+        "exact_historical_artifacts": true,
+        "exit_code": 0,
+        "lane": "candidate",
+        "model": "autodesk",
+        "peak_rss_kib": 683580,
+        "repeat": 1
+      },
+      {
+        "artifact_bytes": {
+          "colors.json": 8924848,
+          "diagnostics.json": 1973489,
+          "model.ifc": 23118296,
+          "takeoff.json": 1839354
+        },
+        "artifact_sha256": {
+          "colors.json": "a64c02a67698c5a8d044c4b2b0d6164f58eae6c4a8590831c21e2c1950850211",
+          "diagnostics.json": "9cc3b90f4b4e1daa7e7ef880e7ad249b5be1bd1800dbecfb2f3894c85a8f4f63",
+          "model.ifc": "886c5ba5dcf4c9c3452e5d23e1e096fbf9fe8518e0596c373f9eee8fb1f262d7",
+          "takeoff.json": "76596f8ed56e7fe659a9a12378500f99107a1d2cc6713f470ac44f4b528f315b"
+        },
+        "cpu_seconds": 32.911021,
+        "decoded_revit_version": 2024,
+        "elapsed_seconds": 31.390897276000032,
+        "exact_historical_artifacts": true,
+        "exit_code": 0,
+        "lane": "candidate",
+        "model": "housing",
+        "peak_rss_kib": 1052920,
+        "repeat": 1
+      },
+      {
+        "artifact_bytes": {
+          "colors.json": 38426698,
+          "diagnostics.json": 12804426,
+          "model.ifc": 80053693,
+          "takeoff.json": 16324774
+        },
+        "artifact_sha256": {
+          "colors.json": "271546429cabc916973070c0a6760fb98320dd64417223d688803f0832f88f61",
+          "diagnostics.json": "8f81c8ec94d7b5792817d06db05d9113b097ca3cd45f2b216e542bf0d38b24fc",
+          "model.ifc": "f9fcd8e7163ab2932af06fb9aa1626550ed6a0dd49a0829fc0e92ac144e73499",
+          "takeoff.json": "56ae6c03f1e1a17caec71244d0bc1717e4b7b7348b6102fe8500e3639a6a2e18"
+        },
+        "cpu_seconds": 49.013664999999996,
+        "decoded_revit_version": 2024,
+        "elapsed_seconds": 45.4283037539999,
+        "exact_historical_artifacts": true,
+        "exit_code": 0,
+        "lane": "candidate",
+        "model": "office",
+        "peak_rss_kib": 1103780,
+        "repeat": 1
+      }
+    ],
+    "schema_version": 1,
+    "source_fixture_sha256": {
+      "architecture": "4a78bdd68e7f4dd7806060db07c222da9a810e20b3f303c17a443294b91c8ce4",
+      "autodesk": "5b2331579140cc621d23b5642d24b2b7bbb6727e26610156962909d725e44e6a",
+      "electrical": "9875e765c9f47893808c47b845a8379b8777b92510e3e0284f763cb457c9630b",
+      "housing": "b0664857d29f1f1dd854b3170937f0f90b68d97c6c18b18d0ddcdc087d46421c",
+      "mechanical": "d559720177aa0ec435133f804e7c45d60da2deb9d5585bb3d55f4830139c014b",
+      "office": "747120005b4b35c7cb66ec61158aab50ded95e052e172cb387b86cd15b31d906",
+      "plumbing": "03689df2aa426031a216e65051b9f19d3265d6fe96884dd47373b17435f9e54c"
+    }
+  },
+  "paired_default_performance": {
+    "benchmark_limitations": "Measured wall/CPU/RSS, not a speed claim unless repeated paired timing is stable without competing work. No geometry change is admitted by this default-only gate.",
+    "binary_sha256": {
+      "baseline": "1da59b1b1e1b28ab144517ad06a24a6f625cf4eb96c63ee7300a5b49b4159686",
+      "candidate": "647a7a342a547f8e3be57e7d3ae73c73515bd5df53d55d8ce78ebd14e87330bd"
+    },
+    "complete": true,
+    "exact_historical_artifacts": 32,
+    "historical_manifest_sha256": "653e1ceb8279a3392296aead0a9fb4810f7bd0264f4e113cdd61bd40b8343e42",
+    "models": [
+      "mechanical",
+      "housing"
+    ],
+    "negative_controls": [],
+    "ordinary_runs": 8,
+    "performance": {
+      "housing": {
+        "baseline_elapsed_median_seconds": 28.659282005000023,
+        "baseline_peak_rss_max_kib": 1054764,
+        "candidate_elapsed_median_seconds": 29.97532231249943,
+        "candidate_peak_rss_max_kib": 1058072,
+        "paired_cpu_ratio_median": 1.0523254934482338,
+        "paired_wall_ratio_max": 1.0672226431818332,
+        "paired_wall_ratio_median": 1.04680648518302,
+        "paired_wall_ratio_min": 1.0263903271842068,
+        "pairs": 2
+      },
+      "mechanical": {
+        "baseline_elapsed_median_seconds": 1.0150069824999264,
+        "baseline_peak_rss_max_kib": 80876,
+        "candidate_elapsed_median_seconds": 1.1921194145002119,
+        "candidate_peak_rss_max_kib": 80956,
+        "paired_cpu_ratio_median": 1.1999969443850467,
+        "paired_wall_ratio_max": 1.5965177854310084,
+        "paired_wall_ratio_median": 1.1996576760591313,
+        "paired_wall_ratio_min": 0.8027975666872541,
+        "pairs": 2
+      }
+    },
+    "repeats": 2,
+    "runs": [
+      {
+        "artifact_bytes": {
+          "colors.json": 73292,
+          "diagnostics.json": 113280,
+          "model.ifc": 693417,
+          "takeoff.json": 21067
+        },
+        "artifact_sha256": {
+          "colors.json": "1429d22f9ee1eb4f0ea769d133566e98a4c42872ecaa78f0636c112c283d2a03",
+          "diagnostics.json": "8f6a06f6d130a0520583aa73712362c4a8b32b21fe74d1f081dcdfd937623c18",
+          "model.ifc": "539df14777ffa07bb958966ca13d69c745cede24161f3a6bee196aee6333113c",
+          "takeoff.json": "fb88c17d0852b7befb91fc002ac5922b838bd05af6c4e497f7808e11f6b23401"
+        },
+        "cpu_seconds": 0.9647129999999999,
+        "decoded_revit_version": 2025,
+        "elapsed_seconds": 0.9506480239997472,
+        "exact_historical_artifacts": true,
+        "exit_code": 0,
+        "lane": "baseline",
+        "model": "mechanical",
+        "peak_rss_kib": 80876,
+        "repeat": 1
+      },
+      {
+        "artifact_bytes": {
+          "colors.json": 73292,
+          "diagnostics.json": 113280,
+          "model.ifc": 693417,
+          "takeoff.json": 21067
+        },
+        "artifact_sha256": {
+          "colors.json": "1429d22f9ee1eb4f0ea769d133566e98a4c42872ecaa78f0636c112c283d2a03",
+          "diagnostics.json": "8f6a06f6d130a0520583aa73712362c4a8b32b21fe74d1f081dcdfd937623c18",
+          "model.ifc": "539df14777ffa07bb958966ca13d69c745cede24161f3a6bee196aee6333113c",
+          "takeoff.json": "fb88c17d0852b7befb91fc002ac5922b838bd05af6c4e497f7808e11f6b23401"
+        },
+        "cpu_seconds": 1.5334320000000001,
+        "decoded_revit_version": 2025,
+        "elapsed_seconds": 1.5177264780004407,
+        "exact_historical_artifacts": true,
+        "exit_code": 0,
+        "lane": "candidate",
+        "model": "mechanical",
+        "peak_rss_kib": 80956,
+        "repeat": 1
+      },
+      {
+        "artifact_bytes": {
+          "colors.json": 8924848,
+          "diagnostics.json": 1973489,
+          "model.ifc": 23118296,
+          "takeoff.json": 1839354
+        },
+        "artifact_sha256": {
+          "colors.json": "a64c02a67698c5a8d044c4b2b0d6164f58eae6c4a8590831c21e2c1950850211",
+          "diagnostics.json": "9cc3b90f4b4e1daa7e7ef880e7ad249b5be1bd1800dbecfb2f3894c85a8f4f63",
+          "model.ifc": "886c5ba5dcf4c9c3452e5d23e1e096fbf9fe8518e0596c373f9eee8fb1f262d7",
+          "takeoff.json": "76596f8ed56e7fe659a9a12378500f99107a1d2cc6713f470ac44f4b528f315b"
+        },
+        "cpu_seconds": 31.33633,
+        "decoded_revit_version": 2024,
+        "elapsed_seconds": 29.903392234999956,
+        "exact_historical_artifacts": true,
+        "exit_code": 0,
+        "lane": "baseline",
+        "model": "housing",
+        "peak_rss_kib": 1054764,
+        "repeat": 1
+      },
+      {
+        "artifact_bytes": {
+          "colors.json": 8924848,
+          "diagnostics.json": 1973489,
+          "model.ifc": 23118296,
+          "takeoff.json": 1839354
+        },
+        "artifact_sha256": {
+          "colors.json": "a64c02a67698c5a8d044c4b2b0d6164f58eae6c4a8590831c21e2c1950850211",
+          "diagnostics.json": "9cc3b90f4b4e1daa7e7ef880e7ad249b5be1bd1800dbecfb2f3894c85a8f4f63",
+          "model.ifc": "886c5ba5dcf4c9c3452e5d23e1e096fbf9fe8518e0596c373f9eee8fb1f262d7",
+          "takeoff.json": "76596f8ed56e7fe659a9a12378500f99107a1d2cc6713f470ac44f4b528f315b"
+        },
+        "cpu_seconds": 32.370073,
+        "decoded_revit_version": 2024,
+        "elapsed_seconds": 30.69255253999927,
+        "exact_historical_artifacts": true,
+        "exit_code": 0,
+        "lane": "candidate",
+        "model": "housing",
+        "peak_rss_kib": 1058072,
+        "repeat": 1
+      },
+      {
+        "artifact_bytes": {
+          "colors.json": 73292,
+          "diagnostics.json": 113280,
+          "model.ifc": 693417,
+          "takeoff.json": 21067
+        },
+        "artifact_sha256": {
+          "colors.json": "1429d22f9ee1eb4f0ea769d133566e98a4c42872ecaa78f0636c112c283d2a03",
+          "diagnostics.json": "8f6a06f6d130a0520583aa73712362c4a8b32b21fe74d1f081dcdfd937623c18",
+          "model.ifc": "539df14777ffa07bb958966ca13d69c745cede24161f3a6bee196aee6333113c",
+          "takeoff.json": "fb88c17d0852b7befb91fc002ac5922b838bd05af6c4e497f7808e11f6b23401"
+        },
+        "cpu_seconds": 0.8764059999999999,
+        "decoded_revit_version": 2025,
+        "elapsed_seconds": 0.866512350999983,
+        "exact_historical_artifacts": true,
+        "exit_code": 0,
+        "lane": "candidate",
+        "model": "mechanical",
+        "peak_rss_kib": 80716,
+        "repeat": 2
+      },
+      {
+        "artifact_bytes": {
+          "colors.json": 73292,
+          "diagnostics.json": 113280,
+          "model.ifc": 693417,
+          "takeoff.json": 21067
+        },
+        "artifact_sha256": {
+          "colors.json": "1429d22f9ee1eb4f0ea769d133566e98a4c42872ecaa78f0636c112c283d2a03",
+          "diagnostics.json": "8f6a06f6d130a0520583aa73712362c4a8b32b21fe74d1f081dcdfd937623c18",
+          "model.ifc": "539df14777ffa07bb958966ca13d69c745cede24161f3a6bee196aee6333113c",
+          "takeoff.json": "fb88c17d0852b7befb91fc002ac5922b838bd05af6c4e497f7808e11f6b23401"
+        },
+        "cpu_seconds": 1.081352,
+        "decoded_revit_version": 2025,
+        "elapsed_seconds": 1.0793659410001055,
+        "exact_historical_artifacts": true,
+        "exit_code": 0,
+        "lane": "baseline",
+        "model": "mechanical",
+        "peak_rss_kib": 80804,
+        "repeat": 2
+      },
+      {
+        "artifact_bytes": {
+          "colors.json": 8924848,
+          "diagnostics.json": 1973489,
+          "model.ifc": 23118296,
+          "takeoff.json": 1839354
+        },
+        "artifact_sha256": {
+          "colors.json": "a64c02a67698c5a8d044c4b2b0d6164f58eae6c4a8590831c21e2c1950850211",
+          "diagnostics.json": "9cc3b90f4b4e1daa7e7ef880e7ad249b5be1bd1800dbecfb2f3894c85a8f4f63",
+          "model.ifc": "886c5ba5dcf4c9c3452e5d23e1e096fbf9fe8518e0596c373f9eee8fb1f262d7",
+          "takeoff.json": "76596f8ed56e7fe659a9a12378500f99107a1d2cc6713f470ac44f4b528f315b"
+        },
+        "cpu_seconds": 30.801628,
+        "decoded_revit_version": 2024,
+        "elapsed_seconds": 29.25809208499959,
+        "exact_historical_artifacts": true,
+        "exit_code": 0,
+        "lane": "candidate",
+        "model": "housing",
+        "peak_rss_kib": 1056708,
+        "repeat": 2
+      },
+      {
+        "artifact_bytes": {
+          "colors.json": 8924848,
+          "diagnostics.json": 1973489,
+          "model.ifc": 23118296,
+          "takeoff.json": 1839354
+        },
+        "artifact_sha256": {
+          "colors.json": "a64c02a67698c5a8d044c4b2b0d6164f58eae6c4a8590831c21e2c1950850211",
+          "diagnostics.json": "9cc3b90f4b4e1daa7e7ef880e7ad249b5be1bd1800dbecfb2f3894c85a8f4f63",
+          "model.ifc": "886c5ba5dcf4c9c3452e5d23e1e096fbf9fe8518e0596c373f9eee8fb1f262d7",
+          "takeoff.json": "76596f8ed56e7fe659a9a12378500f99107a1d2cc6713f470ac44f4b528f315b"
+        },
+        "cpu_seconds": 28.741915000000002,
+        "decoded_revit_version": 2024,
+        "elapsed_seconds": 27.41517177500009,
+        "exact_historical_artifacts": true,
+        "exit_code": 0,
+        "lane": "baseline",
+        "model": "housing",
+        "peak_rss_kib": 1053900,
+        "repeat": 2
+      }
+    ],
+    "schema_version": 1,
+    "source_fixture_sha256": {
+      "housing": "b0664857d29f1f1dd854b3170937f0f90b68d97c6c18b18d0ddcdc087d46421c",
+      "mechanical": "d559720177aa0ec435133f804e7c45d60da2deb9d5585bb3d55f4830139c014b"
+    }
+  },
+  "prior_2026_compatibility": {
+    "absent_requested_ids": 1,
+    "actual_runs": {
+      "baseline_off": {
+        "artifact_sha256": {
+          "colors.json": "cf69885186599648b97317f8a2569948181f52e7b7d604b50c0a6990ec4423af",
+          "diagnostics.json": "817cedb760fbc32b4a8a757da40ea91fe032bef1e0eec5fc19ca7ee92f7fb595",
+          "model.ifc": "308fe572f09e1b2df3525ef3dcae99e752bb801be3bd7b03208d2a7b005e67d4",
+          "takeoff.json": "075bbdca36f3544548ad6e955576855ab5f1be61d7c0bece342fbf2b7f0dead5"
+        },
+        "cpu_seconds": 10.958395,
+        "elapsed_seconds": 10.80347908099975,
+        "exit_code": 0,
+        "peak_rss_kib": 629440
+      },
+      "baseline_on": {
+        "artifact_sha256": {
+          "colors.json": "cf69885186599648b97317f8a2569948181f52e7b7d604b50c0a6990ec4423af",
+          "diagnostics.json": "4f89bd82f0da70182013ca7a46295f51a85602f01696c3a19864ae3e1a037c1f",
+          "model.ifc": "98b2c6dcbdb5a95becc583acb53882f0977445d30bd8c8d2c857a0ccb9ead078",
+          "takeoff.json": "075bbdca36f3544548ad6e955576855ab5f1be61d7c0bece342fbf2b7f0dead5"
+        },
+        "cpu_seconds": 12.320248,
+        "elapsed_seconds": 12.124431696999636,
+        "exit_code": 0,
+        "peak_rss_kib": 629008
+      },
+      "candidate_off": {
+        "artifact_sha256": {
+          "colors.json": "cf69885186599648b97317f8a2569948181f52e7b7d604b50c0a6990ec4423af",
+          "diagnostics.json": "817cedb760fbc32b4a8a757da40ea91fe032bef1e0eec5fc19ca7ee92f7fb595",
+          "model.ifc": "308fe572f09e1b2df3525ef3dcae99e752bb801be3bd7b03208d2a7b005e67d4",
+          "takeoff.json": "075bbdca36f3544548ad6e955576855ab5f1be61d7c0bece342fbf2b7f0dead5"
+        },
+        "cpu_seconds": 12.474984,
+        "elapsed_seconds": 12.327120406000176,
+        "exit_code": 0,
+        "peak_rss_kib": 629208
+      },
+      "candidate_on": {
+        "artifact_sha256": {
+          "colors.json": "cf69885186599648b97317f8a2569948181f52e7b7d604b50c0a6990ec4423af",
+          "diagnostics.json": "4f89bd82f0da70182013ca7a46295f51a85602f01696c3a19864ae3e1a037c1f",
+          "model.ifc": "98b2c6dcbdb5a95becc583acb53882f0977445d30bd8c8d2c857a0ccb9ead078",
+          "takeoff.json": "075bbdca36f3544548ad6e955576855ab5f1be61d7c0bece342fbf2b7f0dead5"
+        },
+        "cpu_seconds": 11.760539000000001,
+        "elapsed_seconds": 11.594260115999532,
+        "exit_code": 0,
+        "peak_rss_kib": 628896
+      }
+    },
+    "baseline_binary_sha256": "1da59b1b1e1b28ab144517ad06a24a6f625cf4eb96c63ee7300a5b49b4159686",
+    "candidate_binary_sha256": "647a7a342a547f8e3be57e7d3ae73c73515bd5df53d55d8ce78ebd14e87330bd",
+    "exact_old_vs_new_artifacts": 8,
+    "prior_outcomes": {
+      "actual_recovered_review_bodies": 11,
+      "actual_refused_known_bodies": 1,
+      "products_exact": 180,
+      "quantity_associations_exact": 108
+    },
+    "requested_review_count": 13,
+    "same_save_reference_sha256": "c9e2986c0f349b3aee0973a15d598c9fc82955e0b4d75b4e8ff99808be767342",
+    "saved_release": 2026,
+    "schema_version": 1,
+    "source_rvt_sha256": "eeff78f3d07dc23397d276f870f42240cb453cfdd39d965531a9d0ccc7d0a654"
+  },
+  "prior_2026_existing_review_bodies_preserved": 11,
+  "prior_2026_existing_review_compatibility_artifacts_exact": 8,
+  "schema_version": 1
+}

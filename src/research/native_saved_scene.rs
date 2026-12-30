@@ -10,6 +10,31 @@ use anyhow::{Result, ensure};
 use serde::Serialize;
 use std::collections::{BTreeMap, BTreeSet};
 use std::sync::Mutex;
+
+#[cfg(feature = "unstable-research")]
+mod m20_review;
+#[cfg(feature = "unstable-research")]
+pub use m20_review::extract as m20_extract_selected_review;
+
+/// This marker describes an explicit open visual-review surface only.
+pub(crate) const M20_REVIEW_BODY_SOURCE: &str = "research_review_native_hermite_surface";
+pub(crate) const M20_REVIEW_POLICY: &str =
+    "M20 selected native sanitary surface review only; not proven closed; no new quantities";
+
+/// Exact complete public 2024 fixture selection. No other files/IDs gain this
+/// path, and builds without the research feature keep the existing 2026 gate.
+pub fn m20_review_expected_file_sha(ids: &BTreeSet<u64>) -> Option<&'static str> {
+    #[cfg(feature = "unstable-research")]
+    {
+        m20_review::expected_file_sha(ids)
+    }
+    #[cfg(not(feature = "unstable-research"))]
+    {
+        let _ = ids;
+        None
+    }
+}
+
 /// The fields of a graphics record's objects that meshing reads, which are the
 /// only ones this pass builds ([`Options::graph_fields`], #1694). The dhat run
 /// of the pass on Autodesk's samples of Revit 2023 put 77% to 87% of its peak in

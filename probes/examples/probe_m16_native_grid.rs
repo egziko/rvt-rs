@@ -97,7 +97,7 @@ fn cylinder_replay(mesh:&FaceMesh, single_loop:bool)->Result<Value>{
 }
 fn profile_name(c:&Curve)->&'static str{match c{
     Curve::Point(_)=>"Point",Curve::Line{..}=>"Line",Curve::Arc{..}=>"Arc",
-    Curve::Ellipse{..}=>"Ellipse",Curve::Hermite{..}=>"Hermite",
+    Curve::Ellipse{..}=>"Ellipse",Curve::Hermite{..}=>"Hermite",Curve::Nurbs{..}=>"Nurbs",
 }}
 fn surf_rev_grid(g:&rvt::research::native_parameters::ObjectGraph,fi:usize,mesh:&FaceMesh)->Result<Value>{
     let grid=native_parametric_mesh::face_grid(g,fi)?;

@@ -1,0 +1,28 @@
+{
+  "scope": "one actual pinned Office shower representative; worst forward and reverse samples only",
+  "strict_1mm_gate_pass": false,
+  "continuous_reference_bound_certified": false,
+  "all_other_outliers_classified": false,
+  "results": {
+    "forward": {
+      "measured_worst_mm": 6.375404776059989,
+      "same_source_cylinder_reference_corner_residual_max_mm": 4.7786971471001705e-05,
+      "source_candidate_point_analytic_residual_mm": 0.06019091660891059,
+      "max_reference_triangle_edge_mm": 138.2228463596157,
+      "native_reference_coarse_point_radial_deficit_mm": 6.3744648920403755,
+      "source_face_class": "CylSurf",
+      "source_face_tag": 65,
+      "min_same_uv_reference_triangle_barycentric": 0.017554182799688428,
+      "same_uv_chord_distance_upper_mm": 6.404848228231051
+    },
+    "reverse": {
+      "measured_worst_mm": 6.49369577027316,
+      "same_source_cylinder_reference_corner_residual_max_mm": 4.7786971471001705e-05,
+      "source_candidate_point_analytic_residual_mm": 0.060157012489184196,
+      "max_reference_triangle_edge_mm": 138.2228463596157,
+      "native_reference_coarse_point_radial_deficit_mm": 6.553815756712768,
+      "source_face_class": "CylSurf",
+      "source_face_tag": 65
+    }
+  }
+}

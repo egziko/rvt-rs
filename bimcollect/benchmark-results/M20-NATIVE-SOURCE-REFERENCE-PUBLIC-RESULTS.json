@@ -1,0 +1,99 @@
+{
+  "scope": "M20 final native source port, exact two pinned public fixture pairs; independent source reference gate before actual IFC writer",
+  "ifc_candidate_compared": false,
+  "reference_used_only_for_validation": true,
+  "source_vertex_arrays_generated_from_actual_native_modules": true,
+  "complete_coarse_reference_chord_review_proof": true,
+  "models": {
+    "office": {
+      "complete_source_roots_accepted_visual_review_only": 8,
+      "placed_native_hybrid_source_triangles": 657554,
+      "reference_body_leaf_census_complete": true,
+      "whole_native_reference_max_mm": 4.0333095574675655,
+      "groups": {
+        "148": {
+          "occurrences": 8,
+          "max_sampled_source_to_reference_mm": 1.0768218797058742,
+          "max_sampled_reference_to_source_mm": 1.0635608768187166,
+          "max_native_vertex_to_source_mm": 0.24033633300565965,
+          "all_scoped_group_gates_passed": true
+        },
+        "149": {
+          "occurrences": 8,
+          "max_sampled_source_to_reference_mm": 4.0333095574675655,
+          "max_sampled_reference_to_source_mm": 3.754680484000111,
+          "max_native_vertex_to_source_mm": 0.11755048588017379,
+          "all_scoped_group_gates_passed": true
+        },
+        "384": {
+          "occurrences": 8,
+          "max_sampled_source_to_reference_mm": 0.38274171196310414,
+          "max_sampled_reference_to_source_mm": 0.3564529838011678,
+          "max_native_vertex_to_source_mm": 0.2814034270126806,
+          "all_scoped_group_gates_passed": true
+        },
+        "417": {
+          "occurrences": 7,
+          "max_sampled_source_to_reference_mm": 2.4553672259894026,
+          "max_sampled_reference_to_source_mm": 2.5011535393405846,
+          "max_native_vertex_to_source_mm": 0.25746504450185964,
+          "all_scoped_group_gates_passed": true
+        }
+      },
+      "reference_chord_proof": {
+        "all_outliers_classified": true,
+        "attributed_coarse_reference_chord_samples": 356,
+        "continuous_chord_or_native_surface_proof": false,
+        "forward_outlier_samples": 356,
+        "pinned_representative_only": true,
+        "unclassified_samples": 0
+      }
+    },
+    "housing": {
+      "complete_source_roots_accepted_visual_review_only": 7,
+      "placed_native_hybrid_source_triangles": 604263,
+      "reference_body_leaf_census_complete": true,
+      "whole_native_reference_max_mm": 4.033309557609041,
+      "groups": {
+        "148": {
+          "occurrences": 7,
+          "max_sampled_source_to_reference_mm": 1.0767566415162089,
+          "max_sampled_reference_to_source_mm": 1.0634999804835712,
+          "max_native_vertex_to_source_mm": 0.24032226681835733,
+          "all_scoped_group_gates_passed": true
+        },
+        "149": {
+          "occurrences": 7,
+          "max_sampled_source_to_reference_mm": 4.033309557609041,
+          "max_sampled_reference_to_source_mm": 3.7546804841733414,
+          "max_native_vertex_to_source_mm": 0.11754174223317011,
+          "all_scoped_group_gates_passed": true
+        },
+        "384": {
+          "occurrences": 7,
+          "max_sampled_source_to_reference_mm": 0.3827294327604497,
+          "max_sampled_reference_to_source_mm": 0.356442608375514,
+          "max_native_vertex_to_source_mm": 0.28139751961413256,
+          "all_scoped_group_gates_passed": true
+        },
+        "417": {
+          "occurrences": 7,
+          "max_sampled_source_to_reference_mm": 2.433769321864374,
+          "max_sampled_reference_to_source_mm": 2.448207416409757,
+          "max_native_vertex_to_source_mm": 0.2574177413113932,
+          "all_scoped_group_gates_passed": true
+        }
+      },
+      "reference_chord_proof": {
+        "all_outliers_classified": true,
+        "attributed_coarse_reference_chord_samples": 356,
+        "continuous_chord_or_native_surface_proof": false,
+        "forward_outlier_samples": 356,
+        "pinned_representative_only": true,
+        "unclassified_samples": 0
+      }
+    }
+  },
+  "total_complete_source_roots": 15,
+  "total_placed_native_hybrid_triangles": 1261817
+}

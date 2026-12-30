@@ -1,0 +1,25 @@
+{
+  "actual_rust_verified": false,
+  "models": [
+    {
+      "native_loop_comparisons": 428,
+      "results": {
+        "exact_choice": 428
+      },
+      "scope": "M19 exact refined UV data; emulation only, not executed Rust",
+      "source_sha": "747120005b4b35c7cb66ec61158aab50ded95e052e172cb387b86cd15b31d906",
+      "topology_unique_faces": 555
+    },
+    {
+      "native_loop_comparisons": 186,
+      "results": {
+        "exact_choice": 186
+      },
+      "scope": "M19 exact refined UV data; emulation only, not executed Rust",
+      "source_sha": "b0664857d29f1f1dd854b3170937f0f90b68d97c6c18b18d0ddcdc087d46421c",
+      "topology_unique_faces": 236
+    }
+  ],
+  "native_loop_comparisons": 614,
+  "same_original_endpoint_choices": true
+}

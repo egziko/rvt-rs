@@ -1,0 +1,29 @@
+{
+  "default_converter_affected": false,
+  "models": {
+    "housing": {
+      "native_ifc_control": {
+        "all_four_artifacts_byte_identical": true,
+        "same_window_pair": false,
+        "timing_caveat": "cached artifacts were generated separately; no cached/uncached speed comparison claimed",
+        "uncached": {
+          "sha256": {
+            "colors.json": "a64c02a67698c5a8d044c4b2b0d6164f58eae6c4a8590831c21e2c1950850211",
+            "diagnostics.json": "630995328944f763561c47f6262460d65cda2f2192f24a04a87291b068d17868",
+            "model.ifc": "ca82b17dcbc9e8d1947ee07451b15d72ae479554e9471376b89200ed169d0c4b",
+            "takeoff.json": "a5209f524cb662a383f2d9bd3d2edbbafe5de1269882829932eb8c8a9cf93b96"
+          },
+          "wall_seconds": 27.104425268
+        }
+      },
+      "selected_roots": 7,
+      "source_sha256": "b0664857d29f1f1dd854b3170937f0f90b68d97c6c18b18d0ddcdc087d46421c"
+    }
+  },
+  "native_converter_sha256": "647a7a342a547f8e3be57e7d3ae73c73515bd5df53d55d8ce78ebd14e87330bd",
+  "probe_binary_sha256": null,
+  "reference_geometry_used": false,
+  "schema_version": 1,
+  "scope": "M20 exact public selected native sink review cache",
+  "timing_label": "uncontrolled"
+}

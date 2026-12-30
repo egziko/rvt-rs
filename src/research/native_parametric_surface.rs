@@ -123,6 +123,261 @@ fn spline_segment(nodes: &[SplineNode], t: f64) -> (SplineNode, SplineNode) {
     (nodes[i], nodes[i + 1])
 }
 
+
+// M18 direct-source laboratory only: neither an environment variable alone
+// nor a normal IFC export can enter this lane. The caller must explicitly use
+// the feature-only direct probe wrapper; scope is local to the calling thread.
+#[cfg(feature = "unstable-research")]
+std::thread_local! {
+    static M18_NURBS_SOURCE_PROBE: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+fn m18_nurbs_source_enabled() -> bool {
+    #[cfg(feature = "unstable-research")]
+    { M18_NURBS_SOURCE_PROBE.get() }
+    #[cfg(not(feature = "unstable-research"))]
+    { false }
+}
+#[cfg(feature = "unstable-research")]
+pub fn m18_with_nurbs_source_probe<T>(f: impl FnOnce() -> T) -> T {
+    if std::env::var("RVT_M18_DIRECT_NURBS_PROBE").as_deref() != Ok("1") {
+        return f();
+    }
+    M18_NURBS_SOURCE_PROBE.with(|slot| {
+        struct Restore<'a>(&'a std::cell::Cell<bool>, bool);
+        impl Drop for Restore<'_> {
+            fn drop(&mut self) {
+                self.0.set(self.1);
+            }
+        }
+        let _restore = Restore(slot, slot.replace(true));
+        f()
+    })
+}
+
+ // M20 explicitly requested, pinned source-owner review only. The caller owns
+ // the export's source admission and passes the digest of the bounded current
+ // record; this is not an environment-variable switch or a public default.
+ // Keep the pointer identity so a nested read of another graph cannot inherit
+ // the selected owner's profile allowances.
+#[derive(Debug)]
+struct M20ReviewSurfaceScope {
+    graph: usize,
+    carrier: usize,
+    faces: std::collections::BTreeSet<usize>,
+    surfaces: std::collections::BTreeSet<usize>,
+    profiles: std::collections::BTreeSet<usize>,
+}
+
+std::thread_local! {
+    static M20_REVIEW_SURFACE_SCOPE: std::cell::RefCell<Option<M20ReviewSurfaceScope>> =
+        const { std::cell::RefCell::new(None) };
+}
+
+/// Run an explicitly qualified selected-source review carrier. M20 validates
+/// the exact current native owner hash and the carrier's own bounded pointers;
+/// callers must also prove the root/occurrence, record digest, and release.
+/// The scope is never established by a normal export or an environment switch.
+pub fn m20_with_review_surface_scope<T>(
+    g: &ObjectGraph, owner_sha: &str, carrier: usize,
+    run: impl FnOnce() -> Result<T>,
+) -> Result<T> {
+    ensure!(matches!(owner_sha,
+        "a7a235b8d88dcecaf5488db900254bc1d15e40f9261358b3cea81fdb0ea0d3c3" |
+        "49cf5804e73998645012ea6522783d50f5f9bd8957a87aac8e1b4ed4c1b031b4" |
+        "4f2d001f300b936201464c5e3bbc167ecadc5d997a63f4e26801aa0bf68edd05" |
+        "c557072f38ee902f1ecb718978956e5ab32aea475c15feb6c6e4586f36022118" |
+        "a0bc814f2838669682aac9fca84b80db33de05405a30c6ec22ed0a7685201e0b" |
+        "00944d650556a233c2e6ddc801475460a29fadd4a89919a07d7ae857984f9692" |
+        "10b532074d6db75d1c896a920b75b0dcce33f631165228c0077e277228b298cb"
+    ), "M20 unqualified review source owner");
+    let owner = g.objects.get(carrier).context("M20 missing carrier")?;
+    ensure!(owner.class_name == "Geometry", "M20 wrong carrier class");
+    let (face_count, profile_count, nurbs_count) = match carrier {
+        7 => (0, 0, 0),
+        148 => (8, 4, 0),
+        149 => (19, 6, 0),
+        384 => (56, 40, 32),
+        417 => (35, 42, 42),
+        _ => bail!("M20 unqualified review carrier"),
+    };
+    let list = owner.fields["m_pFaces"].as_array().context("M20 faces")?;
+    ensure!(list.len() == face_count, "M20 carrier face count changed");
+    if carrier == 7 {
+        ensure!(owner.fields["m_GInfo"]["m_tag"].as_i64()==Some(-1) &&
+            owner.fields["m_geometryTag"].as_i64()==Some(-1) &&
+            ["m_pEdges", "m_pFaces", "m_sharedSurfInfo"].iter().all(|name|
+            owner.fields[*name].as_array().is_some_and(|v| v.is_empty())),
+            "M20 empty carrier contains unexpected native data");
+    }
+    let mut faces = std::collections::BTreeSet::new();
+    let mut surfaces = std::collections::BTreeSet::new();
+    let mut profiles = std::collections::BTreeSet::new();
+    for ptr in list {
+        let fi = target(g, carrier, ptr)?;
+        ensure!(faces.insert(fi), "M20 duplicate selected face");
+        let face = g.objects.get(fi).context("M20 selected face missing")?;
+        ensure!(face.class_name == "Face", "M20 wrong selected face class");
+        let si = target(g, fi, &face.fields["m_pSurf"])?;
+        let surface = g.objects.get(si).context("M20 selected surface missing")?;
+        ensure!(matches!(surface.class_name.as_str(),
+            "Plane" | "CylSurf" | "SurfRev" | "RuledSurf" | "HermiteSurf"),
+            "M20 unsupported selected surface class");
+        surfaces.insert(si);
+        let fields: &[&str] = match surface.class_name.as_str() {
+            "SurfRev" => &["m_pProfileCurve"],
+            "RuledSurf" => &["m_pProfileCurve1", "m_pProfileCurve2"],
+            _ => &[],
+        };
+        for &field in fields {
+            let ci = target(g, si, &surface.fields[field])?;
+            let curve = g.objects.get(ci).context("M20 profile missing")?;
+            let expected = match carrier {
+                148 => curve.class_name == "GLine",
+                149 => curve.class_name == "GEllipse",
+                384 => matches!(curve.class_name.as_str(), "GHermiteSpline" | "GNurbSpline"),
+                417 => curve.class_name == "GNurbSpline",
+                _ => false,
+            };
+            ensure!(expected, "M20 source profile class changed");
+            profiles.insert(ci);
+        }
+    }
+    ensure!(profiles.len() == profile_count &&
+        profiles.iter().filter(|&&i| g.objects[i].class_name == "GNurbSpline").count() == nurbs_count,
+        "M20 source profile census changed");
+    let previous = M20_REVIEW_SURFACE_SCOPE.with(|slot| slot.replace(Some(M20ReviewSurfaceScope {
+        graph: g as *const _ as usize, carrier, faces, surfaces, profiles,
+    })));
+    struct Restore(Option<M20ReviewSurfaceScope>);
+    impl Drop for Restore {
+        fn drop(&mut self) {
+            M20_REVIEW_SURFACE_SCOPE.with(|slot| { slot.replace(self.0.take()); });
+        }
+    }
+    let _restore = Restore(previous);
+    run()
+}
+
+fn m20_review_profile_enabled(g: &ObjectGraph, i: usize) -> bool {
+    M20_REVIEW_SURFACE_SCOPE.with(|slot| slot.borrow().as_ref().is_some_and(|scope|
+        scope.graph == g as *const _ as usize && scope.profiles.contains(&i)))
+}
+
+#[cfg(feature = "unstable-research")]
+pub(crate) fn m20_review_face_active(g: &ObjectGraph, carrier: usize, fi: usize) -> bool {
+    M20_REVIEW_SURFACE_SCOPE.with(|slot| slot.borrow().as_ref().is_some_and(|scope|
+        scope.graph == g as *const _ as usize && scope.carrier == carrier && scope.faces.contains(&fi)))
+}
+
+fn m20_endpoint_range(g: &ObjectGraph, i: usize, nodes: &[SplineNode], nominal: [f64;2])
+    -> Option<[f64;2]>
+{
+    let scoped = M20_REVIEW_SURFACE_SCOPE.with(|slot| slot.borrow().as_ref().is_some_and(|scope|
+        scope.graph == g as *const _ as usize && scope.carrier == 384 &&
+        scope.faces.contains(&660) && scope.surfaces.contains(&1232) &&
+        scope.profiles.contains(&i)));
+    if !scoped || !matches!(i,1381|1382) || nodes.len()!=6 ||
+        nominal != [nodes[0].t,nodes[nodes.len()-1].t] ||
+        nominal != [0.,103.69277923820594] { return None; }
+    let face = g.objects.get(660)?;
+    if face.class_name != "Face" ||
+        face.fields["m_GInfo"]["m_tag"].as_i64() != Some(64) ||
+        target(g,660,&face.fields["m_pSurf"]).ok()? != 1232 {return None;}
+    let surface = g.objects.get(1232)?;
+    if surface.class_name != "RuledSurf" {return None;}
+    let field = if i==1381 {"m_pProfileCurve1"} else {"m_pProfileCurve2"};
+    if target(g,1232,&surface.fields[field]).ok()? != i {return None;}
+    let corners = surface.fields["m_Envelope"]["m_corners"].as_array()?;
+    if corners.len()!=2 {return None;}
+    let start = corner(&corners[0]).ok()?;
+    let end = corner(&corners[1]).ok()?;
+    if start != [-0.012910522825932254,0.005699535697830809] ||
+        end != [1.0129104538050637,0.993834712704013] {return None;}
+    // We restrict the endpoint segment's continuation to this measured native
+    // surface envelope, not arbitrary caller extrapolation. The native profile
+    // range remains 0..103.69 for normalized ruled coordinates and knots.
+    let span = nominal[1]-nominal[0];
+    Some([nominal[0]+start[0]*span,nominal[0]+end[0]*span])
+}
+
+#[cfg(feature = "unstable-research")]
+pub fn m18_nurbs_profile_witness(g: &ObjectGraph, index: usize) -> Result<serde_json::Value> {
+    ensure!(m18_nurbs_source_enabled(), "M18 source probe scope is not active");
+    let curve=Curve::read(g,index)?;
+    let Curve::Nurbs { degree, knots, control, range } = &curve else {
+        anyhow::bail!("not a GNurbSpline profile")
+    };
+    // Every source knot and partial active span, plus both adjacent one-sided
+    // interiors. The local-only homogeneous controls allow an independent
+    // SciPy rational evaluator; no inferred knots or profile fitting.
+    let mut times = vec![range[0],range[1]];
+    for pair in knots.windows(2) {
+        let lo=pair[0].max(range[0]);
+        let hi=pair[1].min(range[1]);
+        if hi>lo {
+            times.extend([lo,hi,lo+(hi-lo)*1e-6,lo+(hi-lo)*0.5,hi-(hi-lo)*1e-6]);
+        }
+    }
+    times.sort_by(f64::total_cmp);
+    times.dedup_by(|a,b|a.to_bits()==b.to_bits());
+    ensure!(times.len() <= 24580, "M18 source probe sample budget");
+    let samples=times.into_iter().map(|t| {
+        let point=curve.eval(t);
+        let derivative=curve.derivative(t);
+        ensure!(point.iter().chain(derivative.iter()).all(|v|v.is_finite()),
+            "nonfinite GNurbSpline position or derivative");
+        Ok(serde_json::json!({"t":t,"point":point,"derivative":derivative}))
+    }).collect::<Result<Vec<_>>>()?;
+    Ok(serde_json::json!({"degree":degree,"knots":knots,"homogeneous_control":control,
+                         "range":range,"samples":samples}))
+}
+
+/// The point of a saved `GNurbSpline` (RE-311) at `t` and how fast it moves
+/// there, both in homogeneous coordinates, by de Boor's algorithm. `control`
+/// holds more than `degree` points and `knots` their count plus `degree + 1`,
+/// never falling (a clamped spline repeats its end knots), as [`Curve::read`]
+/// checks. The knot span is found by halving, for the reason
+/// [`spline_segment`] gives.
+fn nurbs_homogeneous(degree: usize, knots: &[f64], control: &[[f64; 4]], t: f64) -> [[f64; 4]; 2] {
+    let n = control.len();
+    // The last knot at or before `t`, kept within the curve's domain
+    // `knots[degree]..knots[n]`.
+    let span = knots[..n]
+        .partition_point(|knot| *knot <= t)
+        .saturating_sub(1)
+        .clamp(degree, n - 1);
+    // Degree is bounded to 1..=5 by Curve::read; no per-sample heap allocation.
+    let mut d = [[0.; 4]; 6];
+    d[..=degree].copy_from_slice(&control[span-degree..=span]);
+    let mut speed = [0.; 4];
+    for r in 1..=degree {
+        if r == degree {
+            // The last two points, one step before they meet, give the derivative.
+            let width = knots[span + 1] - knots[span];
+            if width > 1e-300 {
+                speed = std::array::from_fn(|k| {
+                    (d[degree][k] - d[degree - 1][k]) * degree as f64 / width
+                });
+            }
+        }
+        for j in (r..=degree).rev() {
+            let i = span - degree + j;
+            let denominator = knots[i + degree - r + 1] - knots[i];
+            // A repeated knot leaves a span of no length, which takes no share.
+            let a = if denominator < 1e-300 {
+                0.
+            } else {
+                (t - knots[i]) / denominator
+            };
+            let previous = d[j - 1];
+            for (value, before) in d[j].iter_mut().zip(previous) {
+                *value = (1. - a) * before + a * *value;
+            }
+        }
+    }
+    [d[degree], speed]
+}
+
 #[derive(Debug, Clone)]
 pub enum Curve {
     /// RE-443: a null ruled-profile pointer's separately saved point.
@@ -154,6 +409,15 @@ pub enum Curve {
     /// their parameter.
     Hermite {
         nodes: Vec<SplineNode>,
+        range: [f64; 2],
+        continue_endpoint: Option<[f64;2]>,
+    },
+    /// Revit's `GNurbSpline` (RE-311): a rational B-spline of degree 1 to 5,
+    /// its control points held as `(w x, w y, w z, w)`.
+    Nurbs {
+        degree: usize,
+        knots: Vec<f64>,
+        control: Vec<[f64; 4]>,
         range: [f64; 2],
     },
 }
@@ -253,7 +517,59 @@ impl Curve {
                     range[0] >= nodes[0].t - 1e-9 && range[1] <= nodes[nodes.len() - 1].t + 1e-9,
                     "spline range outside its nodes"
                 );
-                Ok(Self::Hermite { nodes, range })
+                let continue_endpoint = m20_endpoint_range(g,i,&nodes,range);
+                Ok(Self::Hermite { nodes, range, continue_endpoint })
+            }
+            "GNurbSpline" => {
+                ensure!(m18_nurbs_source_enabled() || m20_review_profile_enabled(g,i),
+                    "unsupported parametric profile curve GNurbSpline");
+                let degree = o.fields["m_Degree"].as_u64().context("spline degree")?;
+                ensure!((1..=5).contains(&degree), "unsupported spline degree");
+                let degree = degree as usize;
+                // A closed spline is unmeasured, so it is refused.
+                ensure!(
+                    o.fields["m_Closed"].as_bool() == Some(false),
+                    "closed spline profile is unmeasured"
+                );
+                let source_knots = o.fields["m_Knots"].as_array().context("spline knots")?;
+                ensure!(source_knots.len() <= 4102, "M20 spline knot budget");
+                let knots = source_knots.iter()
+                    .map(|k| k.as_f64().filter(|k| k.is_finite()).context("spline knot"))
+                    .collect::<Result<Vec<_>>>()?;
+                let points = o.fields["m_ctrlPoints"]
+                    .as_array()
+                    .context("spline control points")?;
+                ensure!(points.len() <= 4096, "M18 spline control budget");
+                let mut control = Vec::with_capacity(points.len());
+                for c in points {
+                    let q = p(&c["m_Point"], "spline control point")?;
+                    let w = c["m_w"].as_f64().context("spline weight")?;
+                    ensure!(w.is_finite() && w > 0., "invalid spline weight");
+                    let h=[q[0] * w, q[1] * w, q[2] * w, w];
+                    ensure!(h.iter().all(|x|x.is_finite()), "nonfinite homogeneous spline control");
+                    control.push(h);
+                }
+                ensure!(
+                    control.len() > degree && knots.len() == control.len() + degree + 1,
+                    "spline knot count"
+                );
+                ensure!(
+                    knots.windows(2).all(|w| w[1] >= w[0]),
+                    "spline knots decrease"
+                );
+                let range = range(&o.fields["m_endParams"], "spline range")?;
+                ensure!(
+                    knots[degree] < knots[degree+1]
+                        && knots[control.len()-1] < knots[control.len()]
+                        && range[0] >= knots[degree] && range[1] <= knots[control.len()],
+                    "spline range outside its knots"
+                );
+                Ok(Self::Nurbs {
+                    degree,
+                    knots,
+                    control,
+                    range,
+                })
             }
             name => bail!("unsupported parametric profile curve {name}"),
         }
@@ -286,8 +602,9 @@ impl Curve {
                 *center,
                 add(mul(*x, x_len * t.cos()), mul(*y, y_len * t.sin())),
             ),
-            Self::Hermite { nodes, range } => {
-                let t = t.clamp(range[0], range[1]);
+            Self::Hermite { nodes, range, continue_endpoint } => {
+                let allowed = continue_endpoint.unwrap_or(*range);
+                let t = t.clamp(allowed[0], allowed[1]);
                 let (a, b) = spline_segment(nodes, t);
                 let d = b.t - a.t;
                 let s = (t - a.t) / d;
@@ -303,6 +620,18 @@ impl Curve {
                         + h11 * d * b.tangent[k]
                 })
             }
+            Self::Nurbs {
+                degree,
+                knots,
+                control,
+                range,
+            } => {
+                let t = t.clamp(range[0], range[1]);
+                // The weight is a sum of positive weights with shares that
+                // sum to one, so it is never zero.
+                let [h, _] = nurbs_homogeneous(*degree, knots, control, t);
+                [h[0] / h[3], h[1] / h[3], h[2] / h[3]]
+            }
         }
     }
     /// The parameter range.
@@ -312,10 +641,19 @@ impl Curve {
             Self::Line { range, .. }
             | Self::Arc { range, .. }
             | Self::Ellipse { range, .. }
-            | Self::Hermite { range, .. } => *range,
+            | Self::Hermite { range, .. }
+            | Self::Nurbs { range, .. } => *range,
         }
     }
-    fn derivative(&self, t: f64) -> Point {
+    /// Native curve knots in parameter units (no inferred uniform grid).
+    pub(crate) fn native_knots(&self) -> Vec<f64> {
+        match self {
+            Self::Hermite { nodes, .. } => nodes.iter().map(|n| n.t).collect(),
+            Self::Nurbs { knots, .. } => knots.clone(),
+            _ => self.range().to_vec(),
+        }
+    }
+    pub(crate) fn derivative(&self, t: f64) -> Point {
         match self {
             Self::Point(_) => [0.; 3],
             Self::Line { direction, .. } => *direction,
@@ -325,8 +663,9 @@ impl Curve {
             Self::Ellipse {
                 x, y, x_len, y_len, ..
             } => add(mul(*x, -x_len * t.sin()), mul(*y, y_len * t.cos())),
-            Self::Hermite { nodes, range } => {
-                let t = t.clamp(range[0], range[1]);
+            Self::Hermite { nodes, range, continue_endpoint } => {
+                let allowed = continue_endpoint.unwrap_or(*range);
+                let t = t.clamp(allowed[0], allowed[1]);
                 let (a, b) = spline_segment(nodes, t);
                 let d = b.t - a.t;
                 let s = (t - a.t) / d;
@@ -341,13 +680,23 @@ impl Curve {
                         + h11 * b.tangent[k]
                 })
             }
+            Self::Nurbs {
+                degree,
+                knots,
+                control,
+                range,
+            } => {
+                let t = t.clamp(range[0], range[1]);
+                let [h, speed] = nurbs_homogeneous(*degree, knots, control, t);
+                std::array::from_fn(|k| (speed[k] - speed[3] * h[k] / h[3]) / h[3])
+            }
         }
     }
     /// How many equal parameter steps between `lo` and `hi` hold a spline's
     /// chord error to `chord` feet (one for any other curve): by the largest
     /// second difference of 64 samples, at most 128 (`SPLINE_STEP_CAP`).
     pub fn spline_steps(&self, lo: f64, hi: f64, chord: f64) -> usize {
-        if !matches!(self, Self::Hermite { .. }) {
+        if !matches!(self, Self::Hermite { .. } | Self::Nurbs { .. }) {
             return 1;
         }
         const SAMPLES: usize = 64;
@@ -1051,3 +1400,54 @@ fn hermite_second_derivatives(
     }
     largest.map(|x| 1.25 * x)
 }
+
+#[cfg(test)]
+mod m20_tests {
+    use super::*;
+
+    #[test]
+    fn rational_quarter_circle_uses_homogeneous_weights_and_tangent() {
+        let w = std::f64::consts::FRAC_1_SQRT_2;
+        let c = Curve::Nurbs {
+            degree: 2, knots: vec![0.,0.,0.,1.,1.,1.],
+            control: vec![[1.,0.,0.,1.], [w,w,0.,w], [0.,1.,0.,1.]],
+            range: [0.,1.],
+        };
+        assert_eq!(c.native_knots(), vec![0.,0.,0.,1.,1.,1.]);
+        assert_eq!(c.eval(0.), [1.,0.,0.]);
+        assert_eq!(c.eval(1.), [0.,1.,0.]);
+        let mid = c.eval(0.5);
+        assert!((mid[0]-w).abs()<1e-12 && (mid[1]-w).abs()<1e-12);
+        let tangent = c.derivative(0.5);
+        assert!((dot(mid,tangent)).abs()<1e-12 && tangent[0]<0. && tangent[1]>0.);
+    }
+
+    #[test]
+    fn hermite_continuation_keeps_nominal_range_and_bounds_the_cubic_and_derivative() {
+        let nodes = vec![
+            SplineNode{ t:0., point:[0.,0.,0.], tangent:[0.,0.,0.] },
+            SplineNode{ t:1., point:[1.,0.,0.], tangent:[3.,0.,0.] },
+        ];
+        // Historical/default clamping stays exactly the old behavior.
+        let old = Curve::Hermite { nodes:nodes.clone(), range:[0.,1.],continue_endpoint:None };
+        assert_eq!(old.eval(-0.25),[0.,0.,0.]);
+        assert_eq!(old.eval(1.25),[1.,0.,0.]);
+        let review = Curve::Hermite { nodes,range:[0.,1.],continue_endpoint:Some([-0.25,1.25]) };
+        assert_eq!(review.range(), [0.,1.]);
+        assert_eq!(review.native_knots(),vec![0.,1.]);
+        assert!((review.eval(-0.25)[0] - (-0.25_f64).powi(3)).abs()<1e-12);
+        assert!((review.eval(1.25)[0] - 1.25_f64.powi(3)).abs()<1e-12);
+        assert!((review.derivative(-0.25)[0] - 3.*0.25_f64.powi(2)).abs()<1e-12);
+        assert_eq!(review.eval(50.),review.eval(1.25));
+    }
+
+    #[test]
+    fn unknown_owner_never_enters_review_scope() {
+        let g = ObjectGraph { consumed_bytes:0,objects:vec![],edges:vec![],lookup:Default::default() };
+        let r = m20_with_review_surface_scope(&g,"unqualified",384,|| Ok(42u32));
+        assert!(r.is_err());
+        assert!(!m20_review_profile_enabled(&g,1381));
+        assert!(M20_REVIEW_SURFACE_SCOPE.with(|slot| slot.borrow().is_none()));
+    }
+}
+

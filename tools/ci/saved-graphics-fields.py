@@ -37,6 +37,23 @@ READERS = (
     "src/research/partition_instance_transforms.rs",
     LIST_MODULE,
 )
+# The explicitly selected M20 review makes a separate complete graph read
+# (native_saved_scene/m20_review.rs), not the ordinary projection. These
+# lists are deliberately per-module and exact: an extra literal in a projected
+# reader is still a failure. Do not add these fields to the ordinary projection,
+# since pre-2023 representation recognition and memory rely on that list.
+M20_FULL_GRAPH_READS = {
+    "src/research/native_parametric_surface.rs": {
+        "m_Closed", "m_Degree", "m_Knots", "m_Point", "m_ctrlPoints",
+        "m_geometryTag", "m_sharedSurfInfo", "m_w",
+    },
+    "src/research/native_saved_scene/m20_review.rs": {
+        "m_geometryTag", "m_sharedSurfInfo",
+    },
+    "src/research/native_parametric_mesh/m20_mesher.rs": set(),
+    "src/research/native_parametric_mesh/m20_trim.rs": {"m_Degree"},
+    "src/research/native_parametric_mesh/m19_pole.rs": {"m_constructedOK"},
+}
 # Read by the decode itself and not by a reader: the check of a record against
 # its identity (src/research/native_document.rs).
 DECODE_READS = {"m_id"}
@@ -63,7 +80,15 @@ def main():
         if path == LIST_MODULE:
             text = CONSTANT.sub("", text)
         for name in NAME.findall(text):
-            read.setdefault(name, set()).add(path.rsplit("/", 1)[-1])
+            if name not in M20_FULL_GRAPH_READS.get(path, set()):
+                read.setdefault(name, set()).add(path.rsplit("/", 1)[-1])
+    # The complete-read allowlist cannot silently overlap the existing
+    # projection, absorb an arbitrary new reader field, or outlive its source.
+    for path, extras in M20_FULL_GRAPH_READS.items():
+        observed = set(NAME.findall((root / path).read_text())) - listed
+        if observed != extras:
+            raise SystemExit(f"{path}: full-graph M20 extra fields differ: "
+                             f"missing={sorted(observed-extras)} stale={sorted(extras-observed)}")
     missing = sorted(set(read) - listed)
     extra = sorted(listed - set(read) - DECODE_READS)
     for name in missing:

@@ -1,0 +1,29 @@
+{
+  "scope": "pinned M19 raw source; M20 Rust UV kernel only",
+  "reference_geometry_used": false,
+  "pole_faces_separately_validated": true,
+  "models": {
+    "office": {
+      "accepted_nonpole_distinct_repair_faces": 415,
+      "uv_triangle_count": 330507,
+      "max_uv_triangles_per_face": 5796,
+      "max_sampled_source_sag_ft": 0.0004653064979331653,
+      "max_sampled_source_sag_mm": 0.14182542057002878,
+      "every_native_trim_station_retained_within_normalized_uv_1e_10": true,
+      "trimmed_uv_area_and_domain_checks": true,
+      "full_native_cli_verified_by_this_kernel_audit": false,
+      "exact_scope_root_count": 8
+    },
+    "housing": {
+      "accepted_nonpole_distinct_repair_faces": 180,
+      "uv_triangle_count": 142310,
+      "max_uv_triangles_per_face": 5766,
+      "max_sampled_source_sag_ft": 0.00046530649793326045,
+      "max_sampled_source_sag_mm": 0.1418254205700578,
+      "every_native_trim_station_retained_within_normalized_uv_1e_10": true,
+      "trimmed_uv_area_and_domain_checks": true,
+      "full_native_cli_verified_by_this_kernel_audit": false,
+      "exact_scope_root_count": 7
+    }
+  }
+}

@@ -861,6 +861,10 @@ pub fn run_export_with_limits_and_control(
     }
     if !options.review_faceted_ids.is_empty() {
         let ids: BTreeSet<_> = options.review_faceted_ids.iter().copied().collect();
+        let saved_release = rf.basic_file_info()?.version;
+        let layout_release = rf.layout_release()?;
+        let m20 = saved_release == 2024 && layout_release == 2024
+            && crate::native_saved_scene::m20_review_expected_file_sha(&ids).is_some();
         if ids.len() != options.review_faceted_ids.len()
             || ids.contains(&0)
             || ids.len() > 64
@@ -873,11 +877,10 @@ pub fn run_export_with_limits_and_control(
             || options.family_extrusions
             || options.site_lines
             || options.nested_parts
-            || rf.basic_file_info()?.version != 2026
-            || rf.layout_release()? != 2026
+            || (!(saved_release == 2026 && layout_release == 2026) && !m20)
         {
             return Err(crate::Error::InvalidInput(
-                "visual faceted review requires 1–64 unique positive native IDs, a 2026 document with 2026 layout and ordinary saved graphics; incompatible with recovery, family extrusions, nested parts or site lines".into()));
+                "visual faceted review requires 1–64 unique positive native IDs, a 2026 document with 2026 layout or the complete measured M20 2024 pinned fixture selection (research build), and ordinary saved graphics; incompatible with recovery, family extrusions, nested parts or site lines".into()));
         }
     }
     let stops = crate::budget::Notes::open();
@@ -1066,6 +1069,14 @@ fn run_export_steps(
             }
             Err(error) => {
                 control.check()?;
+                if model.global_ids.revit_version == Some(2024)
+                    && crate::native_saved_scene::m20_review_expected_file_sha(
+                        &options.review_faceted_ids.iter().copied().collect()).is_some()
+                {
+                    return Err(crate::Error::InvalidInput(format!(
+                        "M20 selected native visual review refused; no IFC written: {error:#}"
+                    )));
+                }
                 notes.push(ExportNote::SavedMeshesSkipped {
                     error: error.to_string(),
                 });
@@ -1405,6 +1416,10 @@ fn run_export_steps(
     if !options.review_faceted_ids.is_empty() {
         use super::entities::{IfcEntity, PropertyValue, SolidShape};
         let requested: BTreeSet<u64> = options.review_faceted_ids.iter().copied().collect();
+        let m20 = model.global_ids.revit_version == Some(2024)
+            && crate::native_saved_scene::m20_review_expected_file_sha(&requested).is_some();
+        let expected_source = if m20 { crate::native_saved_scene::M20_REVIEW_BODY_SOURCE }
+            else { "research_review_native_faceted_surface" };
         let recovered: BTreeSet<u64> = model.entities.iter().filter_map(|e| {
             let IfcEntity::BuildingElement {
                 type_guid: Some(tag), solid_shape: Some(SolidShape::TriangulatedFaceSet { .. }),
@@ -1412,9 +1427,15 @@ fn run_export_steps(
             } = e else { return None };
             let id = tag.parse::<u64>().ok()?;
             (requested.contains(&id) && set.properties.iter().any(|p|
-                p.name == "BodySource" && matches!(&p.value, PropertyValue::Text(s) if s == "research_review_native_faceted_surface")))
+                p.name == "BodySource" && matches!(&p.value, PropertyValue::Text(s) if s == expected_source)))
                 .then_some(id)
         }).collect();
+        if m20 && recovered != requested {
+            return Err(crate::Error::InvalidInput(format!(
+                "M20 review requires every requested source body; no IFC written; refused {:?}",
+                requested.difference(&recovered).collect::<Vec<_>>()
+            )));
+        }
         notes.push(ExportNote::FacetedSurfaceReview {
             recovered_ids: recovered.iter().copied().collect(),
             refused_ids: requested.difference(&recovered).copied().collect(),

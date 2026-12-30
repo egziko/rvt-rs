@@ -1,0 +1,35 @@
+{
+  "office": {
+    "source_sha": "747120005b4b35c7cb66ec61158aab50ded95e052e172cb387b86cd15b31d906",
+    "source_faces": 555,
+    "distinct_review_scopes_passed": 24,
+    "unchanged_native_samples": 12104,
+    "unchanged_nurbs_surface_samples": 4017,
+    "max_unchanged_native_sample_mm": 0.0,
+    "max_unchanged_nurbs_surface_sample_mm": 0.0,
+    "continued_native_samples": 210,
+    "outside_nominal_u_samples": 40,
+    "max_actual_continuation_vs_independent_native_polynomial_mm": 1.5133528198195378e-13,
+    "max_previous_paired_sample_gap_mm": 1.278648965656532,
+    "max_actual_m20_paired_sample_gap_mm": 0.0094021088717274,
+    "unknown_owner_refused_and_nurbs_scope_restored": true,
+    "source_only_not_geometry_or_quantity_claim": true
+  },
+  "housing": {
+    "source_sha": "b0664857d29f1f1dd854b3170937f0f90b68d97c6c18b18d0ddcdc087d46421c",
+    "source_faces": 236,
+    "distinct_review_scopes_passed": 10,
+    "unchanged_native_samples": 5192,
+    "unchanged_nurbs_surface_samples": 1838,
+    "max_unchanged_native_sample_mm": 0.0,
+    "max_unchanged_nurbs_surface_sample_mm": 0.0,
+    "continued_native_samples": 84,
+    "outside_nominal_u_samples": 16,
+    "max_actual_continuation_vs_independent_native_polynomial_mm": 1.5227819005758649e-13,
+    "max_previous_paired_sample_gap_mm": 1.2786489656565239,
+    "max_actual_m20_paired_sample_gap_mm": 0.0094021088717274,
+    "unknown_owner_refused_and_nurbs_scope_restored": true,
+    "source_only_not_geometry_or_quantity_claim": true
+  }
+}
+

@@ -18,6 +18,9 @@ fn identifier(v: &Fv) -> Option<u64> {
     ["m_id", "m_id64"].iter().find_map(|k| v.get(k).and_then(identifier))
 }
 fn main() -> Result<()> {
+    rvt::research::native_parametric_surface::m18_with_nurbs_source_probe(run)
+}
+fn run() -> Result<()> {
     let args: Vec<_> = std::env::args().skip(1).collect();
     ensure!(args.len() >= 2, "usage: MODEL.rvt ID...");
     let roots = args[1..].iter().map(|s| s.parse::<u64>())
@@ -58,6 +61,7 @@ fn main() -> Result<()> {
             && r.diagnostic.is_none() && r.source.body_sha256.len()==64)
         .and_then(|r|r.graph.as_ref()).filter(|g|
             g.objects.first().is_some_and(|o|o.class_name=="GElement"));
+    let mut witnessed_nurbs_profiles=BTreeSet::new();
     for root in roots {
         let rr = records.get(&root).context("missing root graphics record")?;
         let graph=resolver(root).context("missing complete current root graph")?;
@@ -122,6 +126,16 @@ fn main() -> Result<()> {
                         Ok(Some(ci)) => {
                             let curve=g.objects.get(ci).context("missing profile object")?;
                             if curve.class_name=="GNurbSpline" {
+                                if std::env::var("RVT_M18_DIRECT_NURBS_PROBE").as_deref()==Ok("1")
+                                    && witnessed_nurbs_profiles.insert((owner,ci)) {
+                                    let w=rvt::research::native_parametric_surface::m18_nurbs_profile_witness(g,ci);
+                                    // Raw source controls and numerical samples stay local.
+                                    // The aggregate scorer publishes counts and errors only.
+                                    println!("{}",json!({"kind":"nurbs_witness","owner":owner,
+                                       "owner_sha":r.source.body_sha256,"curve_index":ci,
+                                       "witness":w.as_ref().ok(),
+                                       "error":w.as_ref().err().map(|e|format!("{e:#}"))}));
+                                }
                                 let degree=curve.fields["m_Degree"].as_u64().and_then(|v|usize::try_from(v).ok());
                                 let closed=curve.fields["m_Closed"].as_bool();
                                 let knots=curve.fields["m_Knots"].as_array()

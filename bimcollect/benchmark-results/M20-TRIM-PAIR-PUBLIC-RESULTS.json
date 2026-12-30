@@ -1,0 +1,30 @@
+{
+  "actual_compiled_scoped_evaluation": true,
+  "all_within_explicit_review_cap": true,
+  "max_native_pair_gap_mm": 0.10221822120335267,
+  "models": [
+    {
+      "exact_raw_source_topology": true,
+      "explicit_review_cap_mm": 0.12000000000000001,
+      "max_native_pair_gap_mm": 0.10221822120335267,
+      "native_null_unpaired_sides": 20,
+      "paired_native_edges_in_repaired_carriers": 888,
+      "paired_native_stations": 4582,
+      "source_sha": "747120005b4b35c7cb66ec61158aab50ded95e052e172cb387b86cd15b31d906",
+      "unique_source_faces": 555
+    },
+    {
+      "exact_raw_source_topology": true,
+      "explicit_review_cap_mm": 0.12000000000000001,
+      "max_native_pair_gap_mm": 0.10221822120331335,
+      "native_null_unpaired_sides": 8,
+      "paired_native_edges_in_repaired_carriers": 390,
+      "paired_native_stations": 2008,
+      "source_sha": "b0664857d29f1f1dd854b3170937f0f90b68d97c6c18b18d0ddcdc087d46421c",
+      "unique_source_faces": 236
+    }
+  ],
+  "paired_native_edges": 1278,
+  "paired_native_stations": 6590,
+  "solid_closure_certified": false
+}

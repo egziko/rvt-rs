@@ -979,6 +979,11 @@ pub(crate) fn shared_plane_anchor_enabled() -> bool {
 }
 
 pub(crate) fn hermite_recovery_enabled() -> bool {
+    #[cfg(feature = "unstable-research")]
+    if M20_RETAINED_HERMITE.get() {
+        return true;
+    }
+
     static ON: OnceLock<bool> = OnceLock::new();
     recovery::switch_enabled(|| {
         *ON.get_or_init(|| std::env::var_os("RVT_2085_HERMITE_RECOVERY").is_some())
@@ -990,6 +995,112 @@ fn shared_chord_subdivisions_enabled() -> bool {
     recovery::switch_enabled(|| {
         *ON.get_or_init(|| std::env::var_os("RVT_2085_SHARED_CHORD_SUBDIVISIONS").is_some())
     })
+}
+
+// Explicitly selected M19 direct source face review only. No IFC/default entry
+// can set this thread-local key. The external audited probe verifies the source
+// RVT and current bounded owner digest before entering this wrapper.
+#[cfg(feature = "unstable-research")]
+thread_local! {
+    static M19_SAVED_PLANE_SCOPE: std::cell::Cell<Option<(usize,usize)>> = const { std::cell::Cell::new(None) };
+}
+#[cfg(feature = "unstable-research")]
+pub fn m19_with_saved_plane_source_probe<T>(
+    g: &ObjectGraph, owner_sha: &str, fi: usize, run: impl FnOnce() -> Result<T>,
+) -> Result<T> {
+    if std::env::var("RVT_M19_SAVED_PLANE_SOURCE_PROBE").as_deref() != Ok("1")
+        || !matches!(fi,845|863|867) {
+        return run();
+    }
+    let owner_ok=matches!(owner_sha,
+        "a7a235b8d88dcecaf5488db900254bc1d15e40f9261358b3cea81fdb0ea0d3c3"|
+        "49cf5804e73998645012ea6522783d50f5f9bd8957a87aac8e1b4ed4c1b031b4"|
+        "c557072f38ee902f1ecb718978956e5ab32aea475c15feb6c6e4586f36022118"|
+        "a0bc814f2838669682aac9fca84b80db33de05405a30c6ec22ed0a7685201e0b"|
+        "00944d650556a233c2e6ddc801475460a29fadd4a89919a07d7ae857984f9692"|
+        "10b532074d6db75d1c896a920b75b0dcce33f631165228c0077e277228b298cb");
+    if !owner_ok { return run(); }
+    let index=PointerIndex::new(g);
+    let car=g.objects.get(417).context("M19 missing exact carrier")?;
+    ensure!(car.class_name=="Geometry","M19 carrier class changed");
+    let faces=car.fields["m_pFaces"].as_array().context("M19 carrier faces")?;
+    ensure!(faces.len()==35,"M19 carrier face count changed");
+    let mut found=0;
+    for p in faces { if index.resolve(417,p)?==Some(fi){found+=1;} }
+    ensure!(found==1,"M19 selected face absent or ambiguous");
+    let f=&g.objects[fi];
+    let expected=match fi{845=>6,863=>66,867=>70,_=>unreachable!()};
+    ensure!(f.class_name=="Face"&&f.fields["m_GInfo"]["m_tag"].as_i64()==Some(expected),"M19 face tag changed");
+    struct Restore(Option<(usize,usize)>);
+    impl Drop for Restore { fn drop(&mut self){M19_SAVED_PLANE_SCOPE.with(|c|c.set(self.0));} }
+    let previous=M19_SAVED_PLANE_SCOPE.with(|c|c.replace(Some((g as *const _ as usize,fi))));
+    let _restore=Restore(previous);
+    run()
+}
+
+#[allow(unused_variables)]
+fn m19_saved_plane_active(g:&ObjectGraph,face:usize)->bool {
+    #[cfg(feature="unstable-research")]
+    { M19_SAVED_PLANE_SCOPE.with(|c|c.get()==Some((g as *const _ as usize,face))) }
+    #[cfg(not(feature="unstable-research"))]
+    { false }
+}
+
+// Check the exact reciprocal stored edge, all sample pairs, and the
+// existing source-plane UV. Retain the original plane's points instead
+// of projecting a genuinely noncoincident adjacent curve onto it.
+// The 1e-4 ft discrete review cap is NOT a general joining tolerance
+// or a continuous shape/closed-solid certificate.
+fn m19_saved_plane_edge(
+    g:&ObjectGraph,index:&PointerIndex<'_>,face:usize,edge:usize,side:usize,original:&[[f64;2]],
+)->Result<()> {
+    let allowed:&[usize]=match face{
+        845=>&[886,890,893,897,900,901],
+        863=>&[942,943,944,945,946,947],
+        867=>&[931,934,936,948,949,952],
+        _=>&[],
+    };
+    ensure!(allowed.contains(&edge)&&side<2,"M19 unexpected exact plane edge");
+    let e=&g.objects[edge];
+    let pair=e.fields["m_pFace"].as_array().context("M19 edge pair")?;
+    ensure!(pair.len()==2&&index.resolve(edge,&pair[side])?==Some(face),"M19 face side mismatch");
+    let other=index.resolve(edge,&pair[1-side])?.context("M19 reciprocal face missing")?;
+    ensure!(other!=face,"M19 same-face edge pair refused");
+    let mut count=0;
+    for li in face_loops(g,index,other)?{
+        validate_face_loop(g,index,other,li)?;
+        for (eid,oside) in loop_edges(g,index,other,li)? {
+            if eid==edge {ensure!(oside==1-side,"M19 reciprocal side mismatch");count+=1;}
+        }
+    }
+    ensure!(count==1,"M19 missing or repeated reciprocal edge");
+    let plane_index=index.resolve(face,&g.objects[face].fields["m_pSurf"])?.context("M19 plane missing")?;
+    let plane=&g.objects[plane_index];
+    ensure!(plane.class_name=="Plane","M19 expected plane");
+    let pp=|f:&Fv,uv:[f64;2]|->Result<[f64;3]> {
+        let o=point::<3>(&f["m_origin"])?;
+        let x=point::<3>(&f["m_xVec"])?;
+        let y=point::<3>(&f["m_yVec"])?;
+        Ok(std::array::from_fn(|i|o[i]+uv[0]*x[i]+uv[1]*y[i]))
+    };
+    let si=index.resolve(other,&g.objects[other].fields["m_pSurf"])?.context("M19 neighbour surface missing")?;
+    let surf=&g.objects[si];
+    let other_surface=if surf.class_name=="Plane"{None}else{
+        ensure!(matches!(surf.class_name.as_str(),"RuledSurf"|"SurfRev"|"HermiteSurf"),"M19 unmeasured adjacent surface");
+        Some(crate::native_parametric_surface::ParametricSurface::read(g,si)?)
+    };
+    let ends=e.fields["m_firstAndLastEdgePnts"].as_array().context("M19 ends")?;
+    let mid=e.fields["m_interiorEdgePnts"].as_array().context("M19 samples")?;
+    ensure!(ends.len()==2&&original.len()==mid.len()+2,"M19 samples mismatch");
+    for (s,p) in std::iter::once(&ends[0]).chain(mid.iter()).chain(std::iter::once(&ends[1])).zip(original) {
+        ensure!(point::<2>(&s["uv"][side])?==*p,"M19 plane sample changed");
+        let q=point::<2>(&s["uv"][1-side])?;
+        let a=pp(&plane.fields,*p)?;
+        let b=match &other_surface{Some(c)=>c.evaluate(q[0],q[1])?,None=>pp(&surf.fields,q)?};
+        let d=(0..3).map(|i|(a[i]-b[i]).powi(2)).sum::<f64>();
+        ensure!(d.is_finite()&&d<1e-8,"M19 source paired sample exceeds discrete cap");
+    }
+    Ok(())
 }
 
 // Refine a particular shared edge in its curved surface's parameter domain.
@@ -1006,6 +1117,10 @@ fn refined_plane_edge(
     original: Vec<[f64; 2]>,
     limit: usize,
 ) -> Result<Vec<[f64; 2]>> {
+    if m19_saved_plane_active(g,face) {
+        m19_saved_plane_edge(g,index,face,edge_index,plane_side,&original)?;
+        return Ok(original);
+    }
     let edge = &g.objects[edge_index];
     let faces = edge.fields["m_pFace"]
         .as_array()
@@ -4319,6 +4434,10 @@ pub struct GraphicsMeshes {
     /// Local, explicit source-selected review read; never a quantity witness.
     #[serde(default, skip_serializing_if = "is_false")]
     pub m12_review_faceted_surface: bool,
+    /// Explicit pinned analytic source review, never ordinary geometry or quantity evidence.
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub m20_review_sink_surface: bool,
+
     /// One validated primitive per pure authored review carrier.
     #[serde(default, skip_serializing_if = "is_zero")]
     pub m12_review_faceted_carriers: usize,
@@ -4348,6 +4467,31 @@ pub struct GraphicsMeshes {
 fn is_zero(count: &usize) -> bool {
     *count == 0
 }
+#[cfg(feature = "unstable-research")]
+std::thread_local! {
+    static M20_RETAINED_HERMITE: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
+/// The M19 independently controlled original carrier meshes used only the
+/// Hermite recovery switch. Do not let unrelated process research flags
+/// expand this local source review.
+#[cfg(feature = "unstable-research")]
+pub(crate) fn m20_retained_graphics<'a>(
+    root: &'a ObjectGraph,
+    resolver: &dyn Fn(u64) -> Option<&'a ObjectGraph>,
+) -> GraphicsMeshes {
+    struct Restore(bool);
+    impl Drop for Restore {
+        fn drop(&mut self) {
+            M20_RETAINED_HERMITE.set(self.0);
+        }
+    }
+    let _restore = Restore(M20_RETAINED_HERMITE.replace(true));
+    recovery::with_recovery(Some(recovery::SavedMeshRecovery::Standard), || {
+        graphics_impl(root, resolver, 3, false, false, false, false)
+    })
+}
+
 /// Decode selected saved graphics. Positions and normals are in the owning
 /// document frame; length units remain Revit internal feet.
 ///
@@ -4838,7 +4982,7 @@ pub(crate) fn graphics_impl_with_auxiliary<'a>(
     }
     out
 }
-fn transform(p: &mut Primitive, m: [[f64; 4]; 4]) -> Result<()> {
+pub(crate) fn transform(p: &mut Primitive, m: [[f64; 4]; 4]) -> Result<()> {
     let a = [m[0][0], m[1][0], m[2][0]];
     let b = [m[0][1], m[1][1], m[2][1]];
     let c = [m[0][2], m[1][2], m[2][2]];

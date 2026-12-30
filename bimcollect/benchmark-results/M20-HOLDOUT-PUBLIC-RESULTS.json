@@ -1,0 +1,1186 @@
+{
+  "actual_source_reference_scored_count": 24,
+  "all_66_reference_identity_and_nonassembled_body_leaf_verified": true,
+  "all_model_local_face_count": 3670,
+  "all_selected_placed_face_count": 44963,
+  "complete_current_raw_source_witness_count": 66,
+  "complete_source_is_not_reference_or_ifc_approval": true,
+  "default_converter_changed": false,
+  "frozen_generic_passed_placed_face_count": 44203,
+  "frozen_generic_refusal_histogram": {
+    "ambiguous triangle orientation": 12,
+    "corner choice budget": 6,
+    "native loop containment ambiguous": 12,
+    "native source sample evaluation refused": 2,
+    "no simple native trim using stored endpoint choices": 4,
+    "no unique topological loop orientation": 2,
+    "node count": 1,
+    "sampled chord tolerance not met within grid budget": 17,
+    "saved UV station omitted": 1,
+    "unqualified revolution pole": 5,
+    "unqualified trim jump or gap": 56
+  },
+  "frozen_generic_source_face_summary": {
+    "passed": 3552,
+    "refused": 118,
+    "triangles": 1487273
+  },
+  "groups": {
+    "housing-3": {
+      "actual_reference_geometry_comparison": {
+        "baseline_worst_bidirectional_sample_max_mm": 221.47114427158928,
+        "reference_triangles_range": [
+          20552,
+          20552
+        ],
+        "scope": "one exact native toilet occurrence; other source-complete roots not scored",
+        "scored": 1,
+        "source_score_ranges": {
+          "reference_samples_range": [
+            63061,
+            63061
+          ],
+          "reference_to_source_mm_range": [
+            14.541093517772197,
+            14.541093517772197
+          ],
+          "reference_vertex_to_source_mm_range": [
+            1.576270652410139,
+            1.576270652410139
+          ],
+          "source_samples_range": [
+            2615577,
+            2615577
+          ],
+          "source_to_reference_mm_range": [
+            4.45726810569908,
+            4.45726810569908
+          ],
+          "source_vertex_to_reference_mm_range": [
+            4.45726810569908,
+            4.45726810569908
+          ],
+          "world_aabb_delta_mm_range": [
+            0.00023047607755302126,
+            0.00023047607755302126
+          ]
+        },
+        "source_triangles_range": [
+          869228,
+          869228
+        ],
+        "strict_gate_passes": 0
+      },
+      "actual_reference_identity_count": 6,
+      "exact_source_complete_occurrences_after_measured_repairs": 6,
+      "family": "sein\u00e4wc-istuin:WC-2",
+      "frozen_generic": {
+        "all_selected_placed_faces": 2124,
+        "complete_placed_faces": 2070,
+        "group": "housing-3",
+        "maximum_sampled_sag_mm": 0.15193723230758036,
+        "maximum_source_join_path_mm": 0.05354620028056639,
+        "raw_topology_proof": {
+          "all_raw_pointer_witnesses_complete": true,
+          "all_selected_occurrence_matrices_verified": 84,
+          "distinct_carriers": 14,
+          "exact_root_count": 6,
+          "explicit_unpaired_native_edge_sides": 11,
+          "independent_raw_empty_occurrences": 6,
+          "max_evaluated_pair_gap_ft": 0.00013164512556897086,
+          "reused_local_carrier_placements": 0,
+          "selected_carrier_occurrences": 84,
+          "unique_native_faces": 354,
+          "verified_paired_native_edges": 864
+        },
+        "refusals": {
+          "sampled chord tolerance not met within grid budget": 5,
+          "unqualified trim jump or gap": 4
+        },
+        "root_count": 6,
+        "stats": {
+          "passed": 345,
+          "refused": 9,
+          "triangles": 299454
+        },
+        "strict_general_source_complete_roots": 0,
+        "surface_face_outcomes": {
+          "HermiteSurf": {
+            "passed": 44,
+            "refused": 6
+          },
+          "Plane": {
+            "passed": 76
+          },
+          "RuledSurf": {
+            "passed": 173,
+            "refused": 3
+          },
+          "SurfRev": {
+            "passed": 52
+          }
+        },
+        "unique_local_faces": 354
+      },
+      "model": "housing",
+      "native_reference_leaf_count_range": [
+        17,
+        17
+      ]
+    },
+    "housing-4": {
+      "actual_reference_geometry_comparison": {
+        "baseline_worst_bidirectional_sample_max_mm": 614.2066214911916,
+        "reference_triangles_range": [
+          49494,
+          49494
+        ],
+        "scope": "all source-complete scoped roots",
+        "scored": 11,
+        "source_score_ranges": {
+          "reference_samples_range": [
+            153271,
+            153344
+          ],
+          "reference_to_source_mm_range": [
+            6.493695770257124,
+            6.493695770268738
+          ],
+          "reference_vertex_to_source_mm_range": [
+            1.5150785326411558,
+            1.5150785328886993
+          ],
+          "source_samples_range": [
+            636191,
+            636676
+          ],
+          "source_to_reference_mm_range": [
+            6.375404776048797,
+            6.375404776071012
+          ],
+          "source_vertex_to_reference_mm_range": [
+            6.26175250584801,
+            6.261752505870256
+          ],
+          "world_aabb_delta_mm_range": [
+            1.1947217522243363,
+            1.1947217522329994
+          ]
+        },
+        "source_triangles_range": [
+          209950,
+          209952
+        ],
+        "strict_gate_passes": 0
+      },
+      "actual_reference_identity_count": 11,
+      "exact_source_complete_occurrences_after_measured_repairs": 11,
+      "family": "Suihku 1:SU-1",
+      "frozen_generic": {
+        "all_selected_placed_faces": 16093,
+        "complete_placed_faces": 16038,
+        "group": "housing-4",
+        "maximum_sampled_sag_mm": 0.1508355488346429,
+        "maximum_source_join_path_mm": 1.5685735549646559e-06,
+        "raw_topology_proof": {
+          "all_raw_pointer_witnesses_complete": true,
+          "all_selected_occurrence_matrices_verified": 1650,
+          "distinct_carriers": 16,
+          "exact_root_count": 11,
+          "explicit_unpaired_native_edge_sides": 32,
+          "independent_raw_empty_occurrences": 11,
+          "max_evaluated_pair_gap_ft": 4.6871095996790336e-05,
+          "reused_local_carrier_placements": 1507,
+          "selected_carrier_occurrences": 143,
+          "unique_native_faces": 571,
+          "verified_paired_native_edges": 1286
+        },
+        "refusals": {
+          "ambiguous triangle orientation": 4,
+          "unqualified revolution pole": 1
+        },
+        "root_count": 11,
+        "stats": {
+          "passed": 566,
+          "refused": 5,
+          "triangles": 186254
+        },
+        "strict_general_source_complete_roots": 0,
+        "surface_face_outcomes": {
+          "ConeSurf": {
+            "passed": 5
+          },
+          "CylSurf": {
+            "passed": 275,
+            "refused": 4
+          },
+          "HermiteSurf": {
+            "passed": 1
+          },
+          "Plane": {
+            "passed": 155
+          },
+          "SurfRev": {
+            "passed": 130,
+            "refused": 1
+          }
+        },
+        "unique_local_faces": 571
+      },
+      "model": "housing",
+      "native_reference_leaf_count_range": [
+        176,
+        176
+      ]
+    },
+    "housing-5": {
+      "actual_reference_identity_count": 5,
+      "exact_source_complete_occurrences_after_measured_repairs": 0,
+      "family": "Allas LE:PA-2.LE",
+      "frozen_generic": {
+        "all_selected_placed_faces": 8530,
+        "complete_placed_faces": 8215,
+        "group": "housing-5",
+        "maximum_sampled_sag_mm": 0.15225741391052108,
+        "maximum_source_join_path_mm": 0.026709884638685868,
+        "raw_topology_proof": {
+          "all_raw_pointer_witnesses_complete": true,
+          "all_selected_occurrence_matrices_verified": 60,
+          "distinct_carriers": 12,
+          "exact_root_count": 5,
+          "explicit_unpaired_native_edge_sides": 424,
+          "independent_raw_empty_occurrences": 5,
+          "max_evaluated_pair_gap_ft": 0.0008945647712050699,
+          "reused_local_carrier_placements": 0,
+          "selected_carrier_occurrences": 60,
+          "unique_native_faces": 1706,
+          "verified_paired_native_edges": 4057
+        },
+        "refusals": {
+          "corner choice budget": 6,
+          "native source sample evaluation refused": 2,
+          "no simple native trim using stored endpoint choices": 4,
+          "node count": 1,
+          "saved UV station omitted": 1,
+          "unqualified revolution pole": 3,
+          "unqualified trim jump or gap": 46
+        },
+        "root_count": 5,
+        "stats": {
+          "passed": 1643,
+          "refused": 63,
+          "triangles": 609713
+        },
+        "strict_general_source_complete_roots": 0,
+        "surface_face_outcomes": {
+          "ConeSurf": {
+            "passed": 112,
+            "refused": 5
+          },
+          "CylSurf": {
+            "passed": 325,
+            "refused": 19
+          },
+          "HermiteSurf": {
+            "passed": 479,
+            "refused": 33
+          },
+          "Plane": {
+            "passed": 397,
+            "refused": 3
+          },
+          "RuledSurf": {
+            "passed": 145
+          },
+          "SurfRev": {
+            "passed": 185,
+            "refused": 3
+          }
+        },
+        "unique_local_faces": 1706
+      },
+      "model": "housing",
+      "native_reference_leaf_count_range": [
+        17,
+        17
+      ]
+    },
+    "office-0": {
+      "actual_reference_geometry_comparison": {
+        "baseline_worst_bidirectional_sample_max_mm": 614.2070881856879,
+        "reference_triangles_range": [
+          49494,
+          49494
+        ],
+        "scope": "all source-complete scoped roots",
+        "scored": 10,
+        "source_score_ranges": {
+          "reference_samples_range": [
+            153300,
+            153342
+          ],
+          "reference_to_source_mm_range": [
+            6.493695770244642,
+            6.493695770276224
+          ],
+          "reference_vertex_to_source_mm_range": [
+            1.5150785326453622,
+            1.5150785326775897
+          ],
+          "source_samples_range": [
+            635858,
+            636701
+          ],
+          "source_to_reference_mm_range": [
+            6.375404776037458,
+            6.375404776076867
+          ],
+          "source_vertex_to_reference_mm_range": [
+            6.261752505843615,
+            6.261752505882684
+          ],
+          "world_aabb_delta_mm_range": [
+            1.1947217522156734,
+            1.1947217522503253
+          ]
+        },
+        "source_triangles_range": [
+          209950,
+          209952
+        ],
+        "strict_gate_passes": 0
+      },
+      "actual_reference_identity_count": 10,
+      "exact_source_complete_occurrences_after_measured_repairs": 10,
+      "family": "Shower_columns_15486:SU-1",
+      "frozen_generic": {
+        "all_selected_placed_faces": 14630,
+        "complete_placed_faces": 14580,
+        "group": "office-0",
+        "maximum_sampled_sag_mm": 0.1508355488346429,
+        "maximum_source_join_path_mm": 1.5685735549646559e-06,
+        "raw_topology_proof": {
+          "all_raw_pointer_witnesses_complete": true,
+          "all_selected_occurrence_matrices_verified": 1500,
+          "distinct_carriers": 16,
+          "exact_root_count": 10,
+          "explicit_unpaired_native_edge_sides": 32,
+          "independent_raw_empty_occurrences": 10,
+          "max_evaluated_pair_gap_ft": 4.6871095996790336e-05,
+          "reused_local_carrier_placements": 1370,
+          "selected_carrier_occurrences": 130,
+          "unique_native_faces": 571,
+          "verified_paired_native_edges": 1286
+        },
+        "refusals": {
+          "ambiguous triangle orientation": 4,
+          "unqualified revolution pole": 1
+        },
+        "root_count": 10,
+        "stats": {
+          "passed": 566,
+          "refused": 5,
+          "triangles": 186254
+        },
+        "strict_general_source_complete_roots": 0,
+        "surface_face_outcomes": {
+          "ConeSurf": {
+            "passed": 5
+          },
+          "CylSurf": {
+            "passed": 275,
+            "refused": 4
+          },
+          "HermiteSurf": {
+            "passed": 1
+          },
+          "Plane": {
+            "passed": 155
+          },
+          "SurfRev": {
+            "passed": 130,
+            "refused": 1
+          }
+        },
+        "unique_local_faces": 571
+      },
+      "model": "office",
+      "native_reference_leaf_count_range": [
+        176,
+        176
+      ]
+    },
+    "office-1": {
+      "actual_reference_identity_count": 15,
+      "exact_source_complete_occurrences_after_measured_repairs": 0,
+      "family": "Sense_Public_allas:PA-3.LE",
+      "frozen_generic": {
+        "all_selected_placed_faces": 3225,
+        "complete_placed_faces": 3015,
+        "group": "office-1",
+        "maximum_sampled_sag_mm": 0.1461136130869534,
+        "maximum_source_join_path_mm": 0.05354666305110742,
+        "raw_topology_proof": {
+          "all_raw_pointer_witnesses_complete": true,
+          "all_selected_occurrence_matrices_verified": 165,
+          "distinct_carriers": 22,
+          "exact_root_count": 15,
+          "explicit_unpaired_native_edge_sides": 0,
+          "independent_raw_empty_occurrences": 15,
+          "max_evaluated_pair_gap_ft": 0.000518640857574092,
+          "reused_local_carrier_placements": 0,
+          "selected_carrier_occurrences": 165,
+          "unique_native_faces": 430,
+          "verified_paired_native_edges": 1120
+        },
+        "refusals": {
+          "native loop containment ambiguous": 12,
+          "no unique topological loop orientation": 2,
+          "sampled chord tolerance not met within grid budget": 8,
+          "unqualified trim jump or gap": 6
+        },
+        "root_count": 15,
+        "stats": {
+          "passed": 402,
+          "refused": 28,
+          "triangles": 152734
+        },
+        "strict_general_source_complete_roots": 0,
+        "surface_face_outcomes": {
+          "CylSurf": {
+            "passed": 202,
+            "refused": 2
+          },
+          "HermiteSurf": {
+            "passed": 4,
+            "refused": 8
+          },
+          "Plane": {
+            "passed": 96,
+            "refused": 12
+          },
+          "RuledSurf": {
+            "passed": 4,
+            "refused": 6
+          },
+          "SurfRev": {
+            "passed": 96
+          }
+        },
+        "unique_local_faces": 430
+      },
+      "model": "office",
+      "native_reference_leaf_count_range": [
+        10,
+        10
+      ]
+    },
+    "office-2": {
+      "actual_reference_geometry_comparison": {
+        "baseline_worst_bidirectional_sample_max_mm": 77.26255789886817,
+        "reference_triangles_range": [
+          4400,
+          4400
+        ],
+        "scope": "one representative per two exact current owners",
+        "scored": 2,
+        "source_score_ranges": {
+          "reference_samples_range": [
+            13395,
+            13395
+          ],
+          "reference_to_source_mm_range": [
+            3.767170638848694,
+            3.767170638866348
+          ],
+          "reference_vertex_to_source_mm_range": [
+            1.174902648992595,
+            1.174902648992596
+          ],
+          "source_samples_range": [
+            536065,
+            536169
+          ],
+          "source_to_reference_mm_range": [
+            3.8082122616274385,
+            3.808212261643704
+          ],
+          "source_vertex_to_reference_mm_range": [
+            3.6621575101638597,
+            3.6621575101720487
+          ],
+          "world_aabb_delta_mm_range": [
+            0.0879515994414362,
+            0.08795159944576768
+          ]
+        },
+        "source_triangles_range": [
+          180766,
+          180877
+        ],
+        "strict_gate_passes": 0
+      },
+      "actual_reference_identity_count": 19,
+      "exact_source_complete_occurrences_after_measured_repairs": 19,
+      "family": "IDO Glow washbasin 11461_11561:PA-4",
+      "frozen_generic": {
+        "all_selected_placed_faces": 361,
+        "complete_placed_faces": 285,
+        "group": "office-2",
+        "maximum_sampled_sag_mm": 0.07289288904889361,
+        "maximum_source_join_path_mm": 1.3952423601991326e-13,
+        "raw_topology_proof": {
+          "all_raw_pointer_witnesses_complete": true,
+          "all_selected_occurrence_matrices_verified": 38,
+          "distinct_carriers": 4,
+          "exact_root_count": 19,
+          "explicit_unpaired_native_edge_sides": 60,
+          "independent_raw_empty_occurrences": 19,
+          "max_evaluated_pair_gap_ft": 4.577659655882453e-16,
+          "reused_local_carrier_placements": 0,
+          "selected_carrier_occurrences": 38,
+          "unique_native_faces": 38,
+          "verified_paired_native_edges": 50
+        },
+        "refusals": {
+          "ambiguous triangle orientation": 4,
+          "sampled chord tolerance not met within grid budget": 4
+        },
+        "root_count": 19,
+        "stats": {
+          "passed": 30,
+          "refused": 8,
+          "triangles": 52864
+        },
+        "strict_general_source_complete_roots": 0,
+        "surface_face_outcomes": {
+          "HermiteSurf": {
+            "passed": 20,
+            "refused": 8
+          },
+          "Plane": {
+            "passed": 6
+          },
+          "RuledSurf": {
+            "passed": 4
+          }
+        },
+        "unique_local_faces": 38
+      },
+      "model": "office",
+      "native_reference_leaf_count_range": [
+        6,
+        6
+      ]
+    }
+  },
+  "ifc_outputs_changed": false,
+  "measured_IDO_source_evidence": {
+    "actual_face_outcomes": [
+      {
+        "exact_rational_winding_count": 0,
+        "grid_steps": [
+          {
+            "failed_triangles": 911,
+            "grid_cells": 20735,
+            "maximum_sampled_sag_mm": 0.37482247101516114,
+            "triangle_count": 41202
+          },
+          {
+            "failed_triangles": 0,
+            "grid_cells": 35397,
+            "maximum_sampled_sag_mm": 0.11070164712652406,
+            "triangle_count": 70366
+          }
+        ],
+        "sampled_sag_mm": 0.11070164712652406,
+        "source_face_tag": 8,
+        "triangles": 70362
+      },
+      {
+        "exact_rational_winding_count": 0,
+        "grid_steps": [
+          {
+            "failed_triangles": 471,
+            "grid_cells": 20590,
+            "maximum_sampled_sag_mm": 0.30625262863784297,
+            "triangle_count": 40933
+          },
+          {
+            "failed_triangles": 0,
+            "grid_cells": 30268,
+            "maximum_sampled_sag_mm": 0.13801536875192932,
+            "triangle_count": 60151
+          }
+        ],
+        "sampled_sag_mm": 0.13801536875192932,
+        "source_face_tag": 9,
+        "triangles": 60149
+      },
+      {
+        "exact_rational_winding_count": 7,
+        "grid_steps": [
+          {
+            "failed_triangles": 0,
+            "grid_cells": 6314,
+            "maximum_sampled_sag_mm": 0.07289288904882596,
+            "triangle_count": 12595
+          }
+        ],
+        "sampled_sag_mm": 0.07289288904882596,
+        "source_face_tag": 42,
+        "triangles": 11281
+      },
+      {
+        "exact_rational_winding_count": 5,
+        "grid_steps": [
+          {
+            "failed_triangles": 0,
+            "grid_cells": 6474,
+            "maximum_sampled_sag_mm": 0.07289288904868974,
+            "triangle_count": 12695
+          }
+        ],
+        "sampled_sag_mm": 0.07289288904868974,
+        "source_face_tag": 57,
+        "triangles": 12611
+      },
+      {
+        "exact_rational_winding_count": 0,
+        "grid_steps": [
+          {
+            "failed_triangles": 911,
+            "grid_cells": 20735,
+            "maximum_sampled_sag_mm": 0.374822471015086,
+            "triangle_count": 41200
+          },
+          {
+            "failed_triangles": 0,
+            "grid_cells": 35397,
+            "maximum_sampled_sag_mm": 0.1107016471265027,
+            "triangle_count": 70344
+          }
+        ],
+        "sampled_sag_mm": 0.1107016471265027,
+        "source_face_tag": 8,
+        "triangles": 70340
+      },
+      {
+        "exact_rational_winding_count": 0,
+        "grid_steps": [
+          {
+            "failed_triangles": 471,
+            "grid_cells": 20590,
+            "maximum_sampled_sag_mm": 0.306252628637762,
+            "triangle_count": 40933
+          },
+          {
+            "failed_triangles": 0,
+            "grid_cells": 30268,
+            "maximum_sampled_sag_mm": 0.13801536875189988,
+            "triangle_count": 60167
+          }
+        ],
+        "sampled_sag_mm": 0.13801536875189988,
+        "source_face_tag": 9,
+        "triangles": 60167
+      },
+      {
+        "exact_rational_winding_count": 7,
+        "grid_steps": [
+          {
+            "failed_triangles": 0,
+            "grid_cells": 6314,
+            "maximum_sampled_sag_mm": 0.07289288904882596,
+            "triangle_count": 12595
+          }
+        ],
+        "sampled_sag_mm": 0.07289288904882596,
+        "source_face_tag": 42,
+        "triangles": 11281
+      },
+      {
+        "exact_rational_winding_count": 5,
+        "grid_steps": [
+          {
+            "failed_triangles": 0,
+            "grid_cells": 6396,
+            "maximum_sampled_sag_mm": 0.07289288904868974,
+            "triangle_count": 12654
+          }
+        ],
+        "sampled_sag_mm": 0.07289288904868974,
+        "source_face_tag": 57,
+        "triangles": 12588
+      }
+    ],
+    "complete_local_faces": 38,
+    "complete_source_occurrences": 19,
+    "measured_face_repairs": 8,
+    "no_reference_geometry_input": true,
+    "not_ifc_or_quantity_claim": true,
+    "placed_triangle_count_range": [
+      180766,
+      180877
+    ],
+    "source_triangles_total_placed": 3435664
+  },
+  "measured_mixed_constant_side_evidence": {
+    "complete_source_occurrences": 0,
+    "exact_constant_side_faces": 6,
+    "maximum_sampled_sag_mm": 0.08808984128340502,
+    "new_source_triangles": 376,
+    "remaining_distinct_failures": 22,
+    "results": [
+      {
+        "sampled_sag_mm": 0.08154880917365499,
+        "tag": 587,
+        "triangles": 32
+      },
+      {
+        "sampled_sag_mm": 0.08154880917345965,
+        "tag": 594,
+        "triangles": 32
+      },
+      {
+        "sampled_sag_mm": 0.08808984128340502,
+        "tag": 608,
+        "triangles": 124
+      },
+      {
+        "sampled_sag_mm": 0.08154880917365499,
+        "tag": 587,
+        "triangles": 32
+      },
+      {
+        "sampled_sag_mm": 0.08154880917345965,
+        "tag": 594,
+        "triangles": 32
+      },
+      {
+        "sampled_sag_mm": 0.08808984128340502,
+        "tag": 608,
+        "triangles": 124
+      }
+    ],
+    "source_only": true
+  },
+  "measured_new_model_local_face_passes": 33,
+  "measured_new_placed_face_passes": 280,
+  "measured_shower_source_evidence": {
+    "housing-4": {
+      "complete_local_faces": 571,
+      "complete_source_occurrences": 11,
+      "distinct_measured_face_repairs": 5,
+      "measured_face_outcomes": [
+        {
+          "face_class": "CylSurf",
+          "max_sampled_sag_mm": 0.14891407687496355,
+          "max_source_join_mm": 3.809417879139865e-14,
+          "proof": {
+            "decimal_sign_agrees_exact_uv_at_80_and_110_digits": true,
+            "exact_binary64_uv_determinant": -3.1506624615800287e-18,
+            "exact_serialized_normal_dot_zero": true,
+            "independent_110_digit_source_normal_dot_normalized_radius": -3.1237542459248943e-18,
+            "nonzero_serialized_cross_magnitude_ft2": 1.164653174582292e-33,
+            "retained_ambiguous_rounded_triangle": 1
+          },
+          "source_triangles": 135
+        },
+        {
+          "face_class": "CylSurf",
+          "max_sampled_sag_mm": 0.06929676445592213,
+          "max_source_join_mm": 8.459899447643693e-15,
+          "proof": {
+            "decimal_sign_agrees_exact_uv_at_80_and_110_digits": true,
+            "exact_binary64_uv_determinant": -4.565593006017155e-18,
+            "exact_serialized_normal_dot_zero": true,
+            "independent_110_digit_source_normal_dot_normalized_radius": -4.55873371502101e-18,
+            "nonzero_serialized_cross_magnitude_ft2": 9.168568418142127e-20,
+            "retained_ambiguous_rounded_triangle": 1
+          },
+          "source_triangles": 218
+        },
+        {
+          "face_class": "CylSurf",
+          "max_sampled_sag_mm": 0.06929676445591376,
+          "max_source_join_mm": 1.7440529502369724e-14,
+          "proof": {
+            "decimal_sign_agrees_exact_uv_at_80_and_110_digits": true,
+            "exact_binary64_uv_determinant": -4.5655930060171615e-18,
+            "exact_serialized_normal_dot_zero": true,
+            "independent_110_digit_source_normal_dot_normalized_radius": -4.5587337150210165e-18,
+            "nonzero_serialized_cross_magnitude_ft2": 9.168568418142146e-20,
+            "retained_ambiguous_rounded_triangle": 1
+          },
+          "source_triangles": 217
+        },
+        {
+          "face_class": "CylSurf",
+          "max_sampled_sag_mm": 0.1508355488346419,
+          "max_source_join_mm": 3.4861002973229515e-15,
+          "proof": {
+            "decimal_sign_agrees_exact_uv_at_80_and_110_digits": true,
+            "exact_binary64_uv_determinant": -1.3624486320346218e-18,
+            "exact_serialized_normal_dot_zero": true,
+            "independent_110_digit_source_normal_dot_normalized_radius": -1.350812646886455e-18,
+            "nonzero_serialized_cross_magnitude_ft2": 2.7459454650761983e-36,
+            "retained_ambiguous_rounded_triangle": 1
+          },
+          "source_triangles": 135
+        },
+        {
+          "face_class": "SurfRev",
+          "max_sampled_sag_mm": 0.08903088200143867,
+          "max_source_join_mm": 1.5685735886621377e-06,
+          "proof": {
+            "canonical_chart_uses_bounded_saved_endpoint_join": true,
+            "chart_identity": "(u,v)->(u-pi,-pi-v) when v<-pi/2; split edge79 at exact axis; physical equal source sphere",
+            "crossing_count": 1,
+            "exact_source_arc_basis": true,
+            "max_chart_evaluation_difference_mm": 1.321859288694327e-16,
+            "original_edge_sample_count": 10
+          },
+          "source_triangles": 29
+        }
+      ],
+      "new_measured_local_triangles": 734,
+      "no_ifc_or_quantity_changes": true,
+      "placed_triangle_count_range": [
+        209950,
+        209952
+      ],
+      "placed_triangles_total": 2309466,
+      "source_geometry_only": true
+    },
+    "office-0": {
+      "complete_local_faces": 571,
+      "complete_source_occurrences": 10,
+      "distinct_measured_face_repairs": 5,
+      "measured_face_outcomes": [
+        {
+          "face_class": "CylSurf",
+          "max_sampled_sag_mm": 0.14891407687496355,
+          "max_source_join_mm": 3.809417879139865e-14,
+          "proof": {
+            "decimal_sign_agrees_exact_uv_at_80_and_110_digits": true,
+            "exact_binary64_uv_determinant": -3.1506624615800287e-18,
+            "exact_serialized_normal_dot_zero": true,
+            "independent_110_digit_source_normal_dot_normalized_radius": -3.1237542459248943e-18,
+            "nonzero_serialized_cross_magnitude_ft2": 1.164653174582292e-33,
+            "retained_ambiguous_rounded_triangle": 1
+          },
+          "source_triangles": 135
+        },
+        {
+          "face_class": "CylSurf",
+          "max_sampled_sag_mm": 0.06929676445592213,
+          "max_source_join_mm": 8.459899447643693e-15,
+          "proof": {
+            "decimal_sign_agrees_exact_uv_at_80_and_110_digits": true,
+            "exact_binary64_uv_determinant": -4.565593006017155e-18,
+            "exact_serialized_normal_dot_zero": true,
+            "independent_110_digit_source_normal_dot_normalized_radius": -4.55873371502101e-18,
+            "nonzero_serialized_cross_magnitude_ft2": 9.168568418142127e-20,
+            "retained_ambiguous_rounded_triangle": 1
+          },
+          "source_triangles": 218
+        },
+        {
+          "face_class": "CylSurf",
+          "max_sampled_sag_mm": 0.06929676445591376,
+          "max_source_join_mm": 1.7440529502369724e-14,
+          "proof": {
+            "decimal_sign_agrees_exact_uv_at_80_and_110_digits": true,
+            "exact_binary64_uv_determinant": -4.5655930060171615e-18,
+            "exact_serialized_normal_dot_zero": true,
+            "independent_110_digit_source_normal_dot_normalized_radius": -4.5587337150210165e-18,
+            "nonzero_serialized_cross_magnitude_ft2": 9.168568418142146e-20,
+            "retained_ambiguous_rounded_triangle": 1
+          },
+          "source_triangles": 217
+        },
+        {
+          "face_class": "CylSurf",
+          "max_sampled_sag_mm": 0.1508355488346419,
+          "max_source_join_mm": 3.4861002973229515e-15,
+          "proof": {
+            "decimal_sign_agrees_exact_uv_at_80_and_110_digits": true,
+            "exact_binary64_uv_determinant": -1.3624486320346218e-18,
+            "exact_serialized_normal_dot_zero": true,
+            "independent_110_digit_source_normal_dot_normalized_radius": -1.350812646886455e-18,
+            "nonzero_serialized_cross_magnitude_ft2": 2.7459454650761983e-36,
+            "retained_ambiguous_rounded_triangle": 1
+          },
+          "source_triangles": 135
+        },
+        {
+          "face_class": "SurfRev",
+          "max_sampled_sag_mm": 0.08903088200143867,
+          "max_source_join_mm": 1.5685735886621377e-06,
+          "proof": {
+            "canonical_chart_uses_bounded_saved_endpoint_join": true,
+            "chart_identity": "(u,v)->(u-pi,-pi-v) when v<-pi/2; split edge79 at exact axis; physical equal source sphere",
+            "crossing_count": 1,
+            "exact_source_arc_basis": true,
+            "max_chart_evaluation_difference_mm": 1.321859288694327e-16,
+            "original_edge_sample_count": 10
+          },
+          "source_triangles": 29
+        }
+      ],
+      "new_measured_local_triangles": 734,
+      "no_ifc_or_quantity_changes": true,
+      "placed_triangle_count_range": [
+        209950,
+        209952
+      ],
+      "placed_triangles_total": 2099506,
+      "source_geometry_only": true
+    }
+  },
+  "measured_toilet_source_evidence": {
+    "actual_face_outcomes": [
+      {
+        "class": "HermiteSurf",
+        "max_sampled_sag_mm": 0.14078942001885056,
+        "proof": [
+          {
+            "failed_triangles": 248,
+            "grid_cells": 22494,
+            "max_sampled_sag_mm": 0.1717104058459982,
+            "triangles": 42716
+          },
+          {
+            "failed_triangles": 0,
+            "grid_cells": 29400,
+            "max_sampled_sag_mm": 0.14078942001885056,
+            "triangles": 55424
+          }
+        ],
+        "rational_winding_count": 0,
+        "tag": 617,
+        "triangles": 55424,
+        "type": "adaptive"
+      },
+      {
+        "class": "HermiteSurf",
+        "max_sampled_sag_mm": 0.09945778675791433,
+        "proof": [
+          {
+            "failed_triangles": 46,
+            "grid_cells": 31020,
+            "max_sampled_sag_mm": 0.16058838103807802,
+            "triangles": 61574
+          },
+          {
+            "failed_triangles": 0,
+            "grid_cells": 36580,
+            "max_sampled_sag_mm": 0.09945778675791433,
+            "triangles": 72694
+          }
+        ],
+        "rational_winding_count": 0,
+        "tag": 745,
+        "triangles": 72694,
+        "type": "adaptive"
+      },
+      {
+        "class": "HermiteSurf",
+        "max_sampled_sag_mm": 0.1306545966378318,
+        "proof": {
+          "asserted_exact_constant": false,
+          "exact_rational_l1_curve_length_bound_mm": 4.312321506619974e-14,
+          "preserved_nonzero_native_curve": true,
+          "source_native_v0_knot_stations_retained": 7
+        },
+        "rational_winding_count": 0,
+        "tag": 829,
+        "triangles": 38071,
+        "type": "preserved_near_pole"
+      },
+      {
+        "class": "RuledSurf",
+        "max_sampled_sag_mm": 0.14195039101812712,
+        "proof": [
+          {
+            "failed_triangles": 1785,
+            "grid_cells": 22144,
+            "max_sampled_sag_mm": 0.2727035004489871,
+            "triangles": 44289
+          },
+          {
+            "failed_triangles": 0,
+            "grid_cells": 46080,
+            "max_sampled_sag_mm": 0.14195039101812712,
+            "triangles": 91923
+          }
+        ],
+        "rational_winding_count": 0,
+        "tag": 875,
+        "triangles": 91417,
+        "type": "adaptive"
+      },
+      {
+        "class": "HermiteSurf",
+        "max_sampled_sag_mm": 0.1300329442065768,
+        "proof": {
+          "asserted_exact_constant": false,
+          "exact_rational_l1_curve_length_bound_mm": 5.623554994109335e-14,
+          "preserved_nonzero_native_curve": true,
+          "source_native_v0_knot_stations_retained": 7
+        },
+        "rational_winding_count": 0,
+        "tag": 913,
+        "triangles": 25256,
+        "type": "preserved_near_pole"
+      },
+      {
+        "class": "RuledSurf",
+        "max_sampled_sag_mm": 0.09296618840459331,
+        "proof": [
+          {
+            "failed_triangles": 510,
+            "grid_cells": 22912,
+            "max_sampled_sag_mm": 0.3494705891703177,
+            "triangles": 45723
+          },
+          {
+            "failed_triangles": 0,
+            "grid_cells": 46336,
+            "max_sampled_sag_mm": 0.09296618840459331,
+            "triangles": 92313
+          }
+        ],
+        "rational_winding_count": 0,
+        "tag": 916,
+        "triangles": 91801,
+        "type": "adaptive"
+      },
+      {
+        "class": "HermiteSurf",
+        "max_sampled_sag_mm": 0.1306545966378318,
+        "proof": {
+          "asserted_exact_constant": false,
+          "exact_rational_l1_curve_length_bound_mm": 4.3123215066199736e-14,
+          "preserved_nonzero_native_curve": true,
+          "source_native_v0_knot_stations_retained": 7
+        },
+        "rational_winding_count": 0,
+        "tag": 987,
+        "triangles": 25867,
+        "type": "preserved_near_pole"
+      },
+      {
+        "class": "HermiteSurf",
+        "max_sampled_sag_mm": 0.1300329442065768,
+        "proof": {
+          "asserted_exact_constant": false,
+          "exact_rational_l1_curve_length_bound_mm": 7.451875834471653e-14,
+          "preserved_nonzero_native_curve": true,
+          "source_native_v0_knot_stations_retained": 7
+        },
+        "rational_winding_count": 0,
+        "tag": 990,
+        "triangles": 38537,
+        "type": "preserved_near_pole"
+      },
+      {
+        "class": "RuledSurf",
+        "max_sampled_sag_mm": 0.13538116157557553,
+        "proof": [
+          {
+            "failed_triangles": 1536,
+            "grid_cells": 22144,
+            "max_sampled_sag_mm": 1.6778325586853118,
+            "triangles": 44335
+          },
+          {
+            "failed_triangles": 1023,
+            "grid_cells": 45824,
+            "max_sampled_sag_mm": 0.5008357507374405,
+            "triangles": 91587
+          },
+          {
+            "failed_triangles": 0,
+            "grid_cells": 65522,
+            "max_sampled_sag_mm": 0.13538116157557553,
+            "triangles": 130707
+          }
+        ],
+        "rational_winding_count": 0,
+        "tag": 992,
+        "triangles": 130707,
+        "type": "adaptive"
+      }
+    ],
+    "complete_local_faces": 354,
+    "complete_source_occurrences": 6,
+    "measured_face_repairs": 9,
+    "no_reference_geometry_input": true,
+    "not_ifc_or_quantity_claim": true,
+    "placed_triangle_count_range": [
+      869228,
+      869228
+    ],
+    "remaining_local_failures": 0,
+    "remaining_placed_face_failures": 0,
+    "source_triangles_total_placed": 5215368
+  },
+  "quantities_changed": false,
+  "remaining_distinct_model_local_face_refusals": 85,
+  "remaining_placed_face_refusals": 480,
+  "remaining_trim_classification": {
+    "classification_only": true,
+    "groups": {
+      "housing-3": {
+        "face_category_memberships": {
+          "very_short_native_Hermite_path_estimate_large_uv_jump": 4
+        },
+        "max_observed_endpoint_gap_mm": 0.0,
+        "max_sampled_path_mm": 8.45998012714721e-15,
+        "maximum_numerical_Hermite_bound_mm": 5.930662013446157e-14,
+        "maximum_very_short_Hermite_path_estimate_mm": 5.930662013446157e-14,
+        "observed_successor_categories": {
+          "very_short_native_Hermite_path_estimate_large_uv_jump": 4
+        },
+        "unqualified_trim_faces": 4
+      },
+      "housing-5": {
+        "face_category_memberships": {
+          "small_sampled_physical_path_large_uv_jump_unproved": 2,
+          "unproved_reason": 18,
+          "very_short_native_Hermite_path_estimate_large_uv_jump": 26
+        },
+        "max_observed_endpoint_gap_mm": 0.025779999162249316,
+        "max_sampled_path_mm": 0.025779999162249316,
+        "maximum_numerical_Hermite_bound_mm": 0.02578025550768918,
+        "maximum_very_short_Hermite_path_estimate_mm": 1.7335841353415529e-06,
+        "observed_successor_categories": {
+          "small_sampled_physical_path_large_uv_jump_unproved": 2,
+          "unproved_reason": 18,
+          "very_short_native_Hermite_path_estimate_large_uv_jump": 26
+        },
+        "unqualified_trim_faces": 46
+      },
+      "office-1": {
+        "face_category_memberships": {
+          "exact_native_point_profile_constant_side": 6
+        },
+        "max_observed_endpoint_gap_mm": 0.0,
+        "max_sampled_path_mm": 0.0,
+        "maximum_numerical_Hermite_bound_mm": 0.0,
+        "maximum_very_short_Hermite_path_estimate_mm": 0.0,
+        "observed_successor_categories": {
+          "exact_native_point_profile_constant_side": 6
+        },
+        "unqualified_trim_faces": 6
+      }
+    },
+    "no_repairs": true
+  },
+  "scope": "Two pinned public 2024 same-save Nordic source/reference pairs; 66 other sanitary fallback shapes in six family groups, not the M19 original 15.",
+  "source_complete_holdout_count": 46,
+  "strict_actual_reference_approved_count": 0,
+  "total_complete_source_placed_triangles": 13060004
+}
