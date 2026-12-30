@@ -250,6 +250,56 @@ fn native_dimension_alternatives(parameters: &[NativeDimensionParameter]) -> Vec
     out
 }
 
+/// M11 source-native review for the measured mixed 2024-save/2023-layout
+/// type-alias case. This runs after recovery, so nominal type values cannot
+/// accidentally enter the standard quantity producer. The report copies
+/// these alternatives only to missing fields of uniquely tagged openings.
+pub(crate) fn collect_mixed_2024_opening_alias_review(
+    file: &mut crate::RevitFile,
+    model: &IfcModel,
+    evidence: &mut NativeEvidence,
+) {
+    if file.basic_file_info().ok().map(|info| info.version) != Some(2024)
+        || file.layout_release().ok() != Some(2023)
+    {
+        return;
+    }
+    let ids = opening_ids(model);
+    if ids.is_empty() {
+        return;
+    }
+    let Ok(census) = crate::research::native_opening_dimension_witness::read(file, &ids) else {
+        return;
+    };
+    for id in ids {
+        let Ok(id) = u32::try_from(id) else { continue };
+        let Some(type_id) = model.element_type_ids.get(&id).copied() else {
+            continue;
+        };
+        let Some(size) =
+            crate::research::native_opening_dimension_witness::corroborated_alias_dimensions(
+                &census,
+                u64::from(id),
+                u64::from(type_id),
+            )
+        else {
+            continue;
+        };
+        let mut alternatives = Vec::new();
+        push_opening_size(
+            &mut alternatives,
+            size,
+            "native_master_drawn_agree_nominal_width",
+            "native_master_drawn_agree_nominal_height",
+            "native_master_drawn_agree_nominal_rectangle_area",
+            "current_native_master_and_drawn_symbol_nominal_double_agreement",
+        );
+        if !alternatives.is_empty() {
+            evidence.entry(id).or_default().extend(alternatives);
+        }
+    }
+}
+
 fn alternative(
     name: &'static str,
     candidate_for: &'static str,

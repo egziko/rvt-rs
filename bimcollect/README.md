@@ -9,6 +9,12 @@ Standalone tools:
   IDs, and export supported crop-bounded 2D cut previews as SVG with a JSON
   manifest. It reports unsupported and incomplete views instead of inventing
   an authored drawing.
+- [Opening-dimension source audit](M11-OPENING-DIMENSION-AUDIT.md): strict
+  pre-deduplication native owner verification and narrow opt-in nominal
+  review evidence for corroborated mixed-release drawn/master symbol aliases;
+  [public regression results](benchmark-results/M11-OPENING-PUBLIC-RESULTS.md).
+- [Faceted-surface research](benchmark-results/M11-FACETED-SURFACE-RESEARCH.md):
+  measured native leaf geometry with explicit nonclosed/review-only limits.
 
 Based on rvt-rs v0.31.0 (Apache-2.0). This is an isolated extension, not a production BIMCollect deployment. It adds an opt-in estimating evidence report while preserving the upstream IFC, geometry, GUIDs and standard IFC quantities unchanged. The first pass exposes already-decoded wall curve / join-trimmed lengths, nominal type and opening dimensions where available, and a diagnostic equivalent section area derived from reported net volume and length. It deliberately does **not** replace a missing standard IFC `Qto_` quantity with an unverified estimate. Milestone 2 adds further evidence, conflict detection and a regression runner. Actual automatic recovery remains gated on validation.
 

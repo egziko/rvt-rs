@@ -154,3 +154,44 @@ sheet parity and full view-specific membership remain withheld.
 Optional parallel scans, writer sharing, per-face colors and configurable
 IFC export units remain separate work. Preserve m/m²/m³ export defaults.
 Private matched RVT/IFC acceptance is still deferred.
+
+### M11 — Native review evidence and standalone utilities
+
+- [x] Direct [RVT-to-Excel workbook](RVT-EXCEL.md), including explicit missing
+  quantity and review-evidence sheets, generated schedules, and saved view
+  metadata. No authored schedule cells or material breakdown inferred.
+- [x] [Native plan extractor](RVT-PLANS.md): select exact view IDs, batch
+  supported SVG cut previews, and report omissions or refusals in a manifest.
+  Full plotted-view reproduction remains outside the measured contract.
+- [x] [Strict opening owner census and mixed-layout type alias review](M11-OPENING-DIMENSION-AUDIT.md).
+  Master and drawn FamilySymbol dimensions must agree exactly; the opt-in
+  additions occur strictly after standard IFC quantity recovery. Nominal
+  dimensions remain review-only, and conflicts with geometric alternatives
+  are explicit. Do not promote to standard Qto without same-save references.
+- [x] [Faceted surface research](benchmark-results/M11-FACETED-SURFACE-RESEARCH.md):
+  independently verified the authored leaf on two matched sanitary fixtures;
+  the full body fails the strict surface/closure gate. No default recovery.
+  Tested alternate saved detail levels and the upstream B-spline port; both
+  remained refused. Next verify per-native-carrier shell identity, closure
+  and contact/overlap semantics before any new geometry or volume admission.
+
+### Complementary utility roadmap
+
+1. IFC schema/IDS quality checks using the optional independently packaged
+   [IfcOpenShell validator](https://docs.ifcopenshell.org/ifcopenshell-python/validation.html)
+   and [IfcTester](https://docs.ifcopenshell.org/ifctester.html). Syntax validity
+   is not quantity or geometry accuracy.
+2. Revision and quantity comparison: extend existing `rvt-diff` with changed
+   verified quantities, explicit unmatched identities and optional
+   [IfcDiff](https://docs.ifcopenshell.org/ifcdiff.html) support.
+3. Read-only RVT/RFA file inspector, using existing `rvt-info`, `rvt-elements`
+   and thumbnails rather than another parser.
+4. Normalized streaming JSON/Parquet analytics via optional
+   [DuckDB](https://duckdb.org/faq) (MIT), preserving units and source identity.
+5. Asset and COBie handover using [IfcFM](https://docs.ifcopenshell.org/ifcfm.html)
+   only where source properties genuinely satisfy the requested requirements.
+
+Keep IfcOpenShell ecosystem tools independently packaged with applicable
+LGPL notices/obligations. Optional previews or analytics must never replace
+authoritative geometry or quantities. Continue test-only provider integration
+once the actual Models Manager worker and authorized test VPS are available.

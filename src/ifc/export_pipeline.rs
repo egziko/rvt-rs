@@ -922,7 +922,8 @@ fn run_export_steps(
 
     finish_stage("element_provenance");
     // Collect native alternatives while the production walk is still cached.
-    let takeoff_evidence = if options.bimcollect_takeoff && options.kind == ExportKind::Document {
+    let mut takeoff_evidence = if options.bimcollect_takeoff && options.kind == ExportKind::Document
+    {
         let elements = crate::walker::walk_shared(
             rf,
             crate::walker::PRODUCTION_ELEMENT_MIN_SCORE,
@@ -1332,6 +1333,17 @@ fn run_export_steps(
     } else {
         Vec::new()
     };
+    // Mixed-release nominal evidence is review only. Calling after the
+    // recovery producer makes it impossible to promote these observations
+    // into a standard quantity, even if a future producer accepts its name.
+    if options.recover_quantities
+        && let Some(e) = takeoff_evidence.as_mut()
+    {
+        control.check()?;
+        super::bimcollect_takeoff::collect_mixed_2024_opening_alias_review(rf, &model, e);
+        control.check()?;
+    }
+
     let takeoff_report = takeoff_evidence.as_ref().map(|e| {
         let mut report = super::bimcollect_takeoff::report(&model, e, &native_dimensions);
         report.recovered_quantities = recovered;
