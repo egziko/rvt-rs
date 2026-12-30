@@ -467,14 +467,17 @@ fn native_wall_additional_proposals(model: &IfcModel) -> Vec<Proposal> {
 /// Keep the normal geometry and all ordinary graphics options untouched.
 /// The measured release cohort consists of own one-layer rectangular walls;
 /// bound unsuccessful work rather than guess unsupported dimensions.
-fn collect_legacy_wall_quantity_evidence(rf: &mut crate::RevitFile, model: &mut IfcModel) {
+fn collect_legacy_wall_quantity_evidence(
+    rf: &mut crate::RevitFile,
+    model: &mut IfcModel,
+) -> BTreeMap<u32, [f64; 3]> {
     use crate::research::native_quantity_auxiliary_faces::AuxiliaryKind;
     use std::collections::{BTreeMap, BTreeSet};
     let Some(release @ (2019 | 2020)) = model.global_ids.revit_version else {
-        return;
+        return BTreeMap::new();
     };
     if model.native_wall_quantity_evidence.is_none() {
-        return;
+        return BTreeMap::new();
     }
     let opened = super::saved_meshes::opened_hosts(&model.entities);
     let categories = rf.walked_builtin_categories();
@@ -553,13 +556,13 @@ fn collect_legacy_wall_quantity_evidence(rf: &mut crate::RevitFile, model: &mut 
         }
         candidates.insert(id, *index);
         if candidates.len() > 256 {
-            return;
+            return BTreeMap::new();
         }
     }
     // Bound the extraordinary late independent scan: no arbitrary partial
     // subset of large candidate cohorts is treated as complete.
     if candidates.is_empty() {
-        return;
+        return BTreeMap::new();
     }
     let options = crate::native_document::Options {
         releases: 2019..=2020,
@@ -569,6 +572,7 @@ fn collect_legacy_wall_quantity_evidence(rf: &mut crate::RevitFile, model: &mut 
         ..Default::default()
     };
     let mut values = BTreeMap::new();
+    let mut mitres = BTreeMap::new();
     let mut seen = BTreeSet::new();
     let result = crate::native_saved_scene::extract_in_batches_with_recovery(
         rf,
@@ -586,6 +590,7 @@ fn collect_legacy_wall_quantity_evidence(rf: &mut crate::RevitFile, model: &mut 
             };
             if !seen.insert(id) {
                 values.remove(&id);
+                mitres.remove(&id);
                 return Ok(());
             }
             if let Some(index) = candidates.get(&id)
@@ -598,6 +603,16 @@ fn collect_legacy_wall_quantity_evidence(rf: &mut crate::RevitFile, model: &mut 
                 )
             {
                 values.insert(id, proof);
+            } else if let Some(index) = candidates.get(&id)
+                && let Some(proof) = super::bimcollect_legacy_wall_recovery::read_native_mitre(
+                    model,
+                    *index,
+                    id,
+                    &element.meshes,
+                    false,
+                )
+            {
+                mitres.insert(id, proof);
             }
             Ok(())
         },
@@ -608,7 +623,9 @@ fn collect_legacy_wall_quantity_evidence(rf: &mut crate::RevitFile, model: &mut 
         for (id, proof) in values {
             evidence.entry(id).or_insert(proof);
         }
+        return mitres;
     }
+    BTreeMap::new()
 }
 
 pub(crate) fn recover(
@@ -694,9 +711,16 @@ pub(crate) fn recover(
     );
     let existing: std::collections::BTreeSet<_> =
         proposals.iter().map(|p| (p.element, p.field)).collect();
-    collect_legacy_wall_quantity_evidence(rf, model);
+    let mitres = collect_legacy_wall_quantity_evidence(rf, model);
     proposals.extend(
         super::bimcollect_legacy_wall_recovery::propose(model)
+            .into_iter()
+            .filter(|p| !existing.contains(&(p.element, p.field))),
+    );
+    let existing: std::collections::BTreeSet<_> =
+        proposals.iter().map(|p| (p.element, p.field)).collect();
+    proposals.extend(
+        super::bimcollect_legacy_wall_recovery::propose_mitre(model, &mitres)
             .into_iter()
             .filter(|p| !existing.contains(&(p.element, p.field))),
     );
@@ -756,10 +780,14 @@ fn allowed(class: &str, p: &Proposal) -> bool {
         (
             "IFCWALL" | "IFCWALLSTANDARDCASE",
             "Qto_WallBaseQuantities",
-            "GrossFootprintArea" | "GrossSideArea",
+            "GrossFootprintArea",
             "m2",
         )
         | ("IFCWALL" | "IFCWALLSTANDARDCASE", "Qto_WallBaseQuantities", "GrossVolume", "m3") => {
+            p.method == "legacy_wall_native_closed_rectangle_plan_confirmed"
+                || p.method == super::bimcollect_legacy_wall_recovery::MITRE_METHOD
+        }
+        ("IFCWALL" | "IFCWALLSTANDARDCASE", "Qto_WallBaseQuantities", "GrossSideArea", "m2") => {
             p.method == "legacy_wall_native_closed_rectangle_plan_confirmed"
         }
         (

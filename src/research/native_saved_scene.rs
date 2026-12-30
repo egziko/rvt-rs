@@ -248,6 +248,8 @@ pub(crate) struct BatchPass<'a> {
     /// The owners whose curve-only branches are sampled for site model
     /// lines. None on every other read.
     pub site_marking_ids: Option<&'a BTreeSet<u64>>,
+    /// Only the experimental IFC attachment pass supplies explicit source root IDs.
+    pub m12_review_faceted_ids: Option<&'a BTreeSet<u64>>,
     /// Independent raw retired/support-face evidence, never ordinary meshing.
     pub quantity_auxiliary: Option<(
         u32,
@@ -269,6 +271,7 @@ struct MeshRun<'a> {
     /// The owners whose curve-only branches are to be sampled for site
     /// model lines (#2424). None on every other read.
     site_marking_ids: Option<&'a BTreeSet<u64>>,
+    m12_review_faceted_ids: Option<&'a BTreeSet<u64>>,
     quantity_auxiliary: Option<(
         u32,
         crate::research::native_quantity_auxiliary_faces::AuxiliaryKind,
@@ -291,7 +294,34 @@ fn mesh_elements(
         let r = records
             .get(id)
             .ok_or_else(|| anyhow::anyhow!("graphics owner {id} was not decoded"))?;
-        let resolver = |id: u64| records.graph(id);
+        let complete_owner = |record: &Record, expected: u64| {
+            record.channel == 103
+                && record.identity.element_id == expected
+                && record.status == "complete_bounded_graph"
+                && record.diagnostic.is_none()
+                && record.source.body_sha256.len() == 64
+                && record
+                    .graph
+                    .as_ref()
+                    .and_then(|g| g.objects.first())
+                    .is_some_and(|o| o.class_name == "GElement")
+        };
+        let review = run
+            .m12_review_faceted_ids
+            .is_some_and(|ids| ids.contains(&id))
+            && complete_owner(r, id);
+        // The review lane only resolves exact complete current symbol owners.
+        // On the ordinary route the resolver remains exactly the previous one.
+        let resolver = |id: u64| {
+            if review {
+                records
+                    .get(id)
+                    .filter(|r| complete_owner(r, id))
+                    .and_then(|r| r.graph.as_ref())
+            } else {
+                records.graph(id)
+            }
+        };
         // Apply the request on the thread doing the meshing. The scope ends
         // here, before `build` calls the progress callback.
         let mut meshes =
@@ -306,6 +336,7 @@ fn mesh_elements(
                     run.pre2023,
                     run.quantity_auxiliary
                         .map(|(release, kind)| (id, release, kind)),
+                    review,
                 ),
                 None => GraphicsMeshes::default(),
             });
@@ -620,6 +651,7 @@ fn extract_impl(
         rendered_assets: false,
         pre2023: file.layout_release()? < 2023,
         site_marking_ids: None,
+        m12_review_faceted_ids: None,
         quantity_auxiliary: None,
         recovery: None,
         control,
@@ -977,6 +1009,7 @@ pub(crate) fn extract_in_batches_with_recovery(
         rendered_assets: pass.rendered_assets,
         pre2023: file.layout_release()? < 2023,
         site_marking_ids: pass.site_marking_ids,
+        m12_review_faceted_ids: pass.m12_review_faceted_ids,
         quantity_auxiliary: pass.quantity_auxiliary,
         recovery,
         control,

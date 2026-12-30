@@ -266,7 +266,137 @@ fn owner_dimensions(graph: &ObjectGraph, metadata: &SavedMetadata, class: &str) 
     Ok(Value::Object(result))
 }
 
-fn census(record: &Record) -> Value {
+/// Measured 2026 window families store instance values with a false flag in
+/// the *instance's* own m_pInstParams. Their master and drawn symbol slots
+/// carry true flags and a direct ParameterExpression redirect from nominal to
+/// rough built-in. This is a separate exact shape, never a promotion of the
+/// ordinary ambiguous-slot result. No expression is evaluated or substituted.
+fn exact_variant_slot(
+    graph: &ObjectGraph,
+    metadata: &SavedMetadata,
+    owner: usize,
+    id: i64,
+    flag: bool,
+    expression_id: Option<i64>,
+) -> Option<f64> {
+    // Count raw direct typed sets and raw projections even before dedup. The
+    // source graph owner itself is independently checked by owner_dimensions.
+    if metadata
+        .parameter_sets
+        .iter()
+        .flat_map(|s| &s.parameters)
+        .any(|p| p.serialized_parameter_id == id)
+        || metadata
+            .raw_field_parameters
+            .iter()
+            .any(|p| p.parameter_id == id)
+    {
+        return None;
+    }
+    let mut slots = metadata
+        .family_parameter_slots
+        .iter()
+        .filter(|p| p.source_object == owner && p.parameter_id == id);
+    let s = slots.next()?;
+    if slots.next().is_some() {
+        return None;
+    }
+    let mut resolved = metadata
+        .resolved_family_parameters
+        .iter()
+        .filter(|p| p.parameter_id == id);
+    let r = resolved.next()?;
+    if resolved.next().is_some()
+        || r.source_object != owner
+        || r.storage_type != "Double"
+        || !r.has_value
+        || r.definition_parameter_id != id
+        || r.raw_value != s.double_slot
+        || r.stored_instance_flag != flag
+        || s.stored_instance_flag != flag
+        || r.reporting
+        || s.reporting
+        || s.integer_slot.as_i64() != Some(0)
+        || s.element_id_slot != -1
+        || s.string_slot.as_str() != Some("")
+    {
+        return None;
+    }
+    let ptr = &s.expression_pointer;
+    let token = ptr["pointer_token"].as_u64()?;
+    let offset = usize::try_from(ptr["offset"].as_u64()?).ok()?;
+    let mut edges = graph
+        .edges
+        .iter()
+        .filter(|e| e.source_object_index == owner && e.pointer_offset == offset);
+    match expression_id {
+        None => {
+            if token != 0 || ptr["class_tag"].as_u64().is_some() || edges.next().is_some() {
+                return None;
+            }
+        }
+        Some(rough) => {
+            let edge = edges.next()?;
+            let tag = u16::try_from(ptr["class_tag"].as_u64()?).ok()?;
+            let target = graph.objects.get(edge.target_object_index)?;
+            if edges.next().is_some()
+                || token != u64::from(u32::MAX)
+                || edge.pointer_token != u32::MAX
+                || edge.target_class_tag != tag
+                || target.class_tag != tag
+                || target.token != u32::MAX
+                || target.class_name != "ParameterExpression"
+                || identifier(target.fields.get("m_paramId")?) != Some(rough)
+            {
+                return None;
+            }
+        }
+    }
+    let v = r.raw_value.as_f64()?;
+    (v.is_finite() && v > 0.0 && (v * 0.3048).is_finite()).then_some(v)
+}
+
+fn variant_scope_values(
+    graph: &ObjectGraph,
+    metadata: &SavedMetadata,
+    class: &str,
+    dimensions: &Value,
+) -> Option<[f64; 2]> {
+    let (field, flag) = match class {
+        "FamilyInstance" => ("m_pInstParams", false),
+        "FamilySymbol" => ("m_pParams", true),
+        _ => return None,
+    };
+    let owner = direct_target(graph, field, "FamilyParams").ok()??;
+    let mut out = [0.0; 2];
+    for (i, (nominal, name)) in PARAMS.into_iter().enumerate() {
+        let raw = &dimensions[name];
+        // The usual pre-dedup read must explicitly refuse this flag scope;
+        // retain that refusal even when the additional exact witness succeeds.
+        if raw["status"].as_str() != Some("ambiguous_slot_scope")
+            || raw["raw_occurrences"].as_u64() != Some(1)
+            || raw["resolved_occurrences"].as_u64() != Some(1)
+        {
+            return None;
+        }
+        let rough = match nominal {
+            -1001301 => -1001305,
+            -1001300 => -1001304,
+            _ => return None,
+        };
+        let n = exact_variant_slot(graph, metadata, owner, nominal, flag, flag.then_some(rough))?;
+        let r = exact_variant_slot(graph, metadata, owner, rough, flag, None)?;
+        // Both *saved* nominal and rough values are individually read and must
+        // agree. A missing nominal field is never filled from a rough field.
+        if n != r {
+            return None;
+        }
+        out[i] = n;
+    }
+    Some(out)
+}
+
+fn census(record: &Record, variant_scope: bool) -> Value {
     let id = record.identity.element_id;
     let class = record.class_name.as_deref().unwrap_or("unknown");
     let result = (|| -> Result<Value> {
@@ -345,12 +475,18 @@ fn census(record: &Record) -> Value {
                     .filter(|n| *n > 0 && *n != id)
             })
             .flatten();
-        Ok(
-            json!({"record_id": id, "class": class, "status": "complete_owner_census",
+        let dimensions = owner_dimensions(graph, metadata, class)?;
+        let values = variant_scope
+            .then(|| variant_scope_values(graph, metadata, class, &dimensions))
+            .flatten();
+        let mut result = json!({"record_id": id, "class": class, "status": "complete_owner_census",
             "native_master_symbol_id": native_type, "native_drawn_symbol_id": drawn,
             "native_symbol_master_id": symbol_master, "native_symbol_family_id": symbol_family,
-            "dimensions": owner_dimensions(graph, metadata, class)?}),
-        )
+            "dimensions": dimensions});
+        if variant_scope {
+            result["exact_2026_variant_owner_values_feet"] = json!(values);
+        }
+        Ok(result)
     })();
     // Error details only describe graph shape; avoid emitting file/site data.
     result.unwrap_or_else(|error| json!({"record_id": id, "class": class, "status": "owner_census_refused", "reason": error.to_string()}))
@@ -359,12 +495,26 @@ fn census(record: &Record) -> Value {
 /// Read compact pre-dedup source evidence for unique requested current owners.
 /// No IFC quantity is created by this reader.
 pub fn read(rf: &mut RevitFile, ids: &BTreeSet<u64>) -> Result<Value> {
+    read_inner(rf, ids, false)
+}
+
+/// Separate 2026 exact instance/drawn/master witness source pass. The old
+/// source census output and its ambiguity/refusal semantics are untouched.
+pub fn read_2026_window_variants(rf: &mut RevitFile, ids: &BTreeSet<u64>) -> Result<Value> {
+    read_inner(rf, ids, true)
+}
+
+fn read_inner(rf: &mut RevitFile, ids: &BTreeSet<u64>, variant_scope: bool) -> Result<Value> {
     ensure!(
         !ids.is_empty() && !ids.contains(&0),
         "IDs must be nonempty and positive"
     );
     let save_release = rf.basic_file_info()?.version;
     let layout_release = rf.layout_release()?;
+    ensure!(
+        !variant_scope || (save_release == 2026 && layout_release == 2026),
+        "2026 variant scope release mismatch"
+    );
     let opts = Options {
         selected_ids: ids.clone(),
         selected_classes: BTreeSet::from(["FamilySymbol".to_owned()]),
@@ -378,7 +528,7 @@ pub fn read(rf: &mut RevitFile, ids: &BTreeSet<u64>) -> Result<Value> {
         if records.contains_key(&id) {
             duplicate.insert(id);
         }
-        records.insert(id, census(&record));
+        records.insert(id, census(&record, variant_scope));
         Ok(())
     })?;
     for id in duplicate {
@@ -402,14 +552,80 @@ pub fn read(rf: &mut RevitFile, ids: &BTreeSet<u64>) -> Result<Value> {
     let unread = !rf.unread_streams().is_empty() || !summary.unread_partitions.is_empty();
     // A partial read cannot prove zero own observations. The independent
     // auditor refuses this flag rather than distinguishing unvisited owners.
-    Ok(json!({
+    let mut result = json!({
         "schema_version": 1,
         "saved_release": save_release,
         "layout_release": layout_release,
         "read_complete": !unread,
         "requested_ids": ids,
         "records": records
-    }))
+    });
+    if variant_scope {
+        result["exact_2026_variant_scope"] = json!(true);
+    }
+    Ok(result)
+}
+
+/// Effective nominal instance and drawn symbol must agree exactly; master's
+/// instance-default dimensions must differ on at least one axis. The emitted
+/// IFC type identity is the current master, not the drawn graphics alias.
+pub(crate) fn corroborated_2026_window_variant(
+    census: &Value,
+    instance_id: u64,
+    model_type_id: u64,
+) -> Option<[f64; 2]> {
+    if census["schema_version"].as_u64() != Some(1)
+        || census["read_complete"].as_bool() != Some(true)
+        || census["saved_release"].as_u64() != Some(2026)
+        || census["layout_release"].as_u64() != Some(2026)
+        || census["exact_2026_variant_scope"].as_bool() != Some(true)
+    {
+        return None;
+    }
+    let record = |id: u64, class: &str| -> Option<&Value> {
+        let r = census.get("records")?.get(id.to_string())?;
+        (id > 0
+            && r["record_id"].as_u64() == Some(id)
+            && r["class"].as_str() == Some(class)
+            && r["status"].as_str() == Some("complete_owner_census"))
+        .then_some(r)
+    };
+    let instance = record(instance_id, "FamilyInstance")?;
+    let master_id = instance["native_master_symbol_id"].as_u64()?;
+    let drawn_id = instance["native_drawn_symbol_id"].as_u64()?;
+    if master_id == 0
+        || drawn_id == 0
+        || master_id == drawn_id
+        || master_id == instance_id
+        || drawn_id == instance_id
+        || model_type_id != master_id
+    {
+        return None;
+    }
+    let m = record(master_id, "FamilySymbol")?;
+    let d = record(drawn_id, "FamilySymbol")?;
+    let family = m["native_symbol_family_id"].as_u64()?;
+    if family == 0
+        || d["native_symbol_family_id"].as_u64() != Some(family)
+        || d["native_symbol_master_id"].as_u64() != Some(master_id)
+    {
+        return None;
+    }
+    let values = |r: &Value| -> Option<[f64; 2]> {
+        let a = r["exact_2026_variant_owner_values_feet"].as_array()?;
+        let [w, h] = a.as_slice() else {
+            return None;
+        };
+        let v = [w.as_f64()?, h.as_f64()?];
+        v.iter()
+            .all(|x| x.is_finite() && *x > 0.0 && (x * 0.3048).is_finite())
+            .then_some(v)
+    };
+    let (own, drawn, master) = (values(instance)?, values(d)?, values(m)?);
+    if own != drawn || own == master {
+        return None;
+    }
+    (own[0] * own[1]).is_finite().then_some(own)
 }
 
 /// Only the measured mixed 2024-save/2023-layout alias case: both saved
@@ -514,6 +730,46 @@ pub(crate) fn corroborated_alias_dimensions(
 mod tests {
     use super::*;
     use crate::research::native_metadata::project;
+
+    #[test]
+    fn exact_2026_window_variant_identity_and_effective_values() {
+        let c = json!({"schema_version":1,"read_complete":true,"saved_release":2026,"layout_release":2026,"exact_2026_variant_scope":true,"records":{
+          "1":{"record_id":1,"class":"FamilyInstance","status":"complete_owner_census","native_master_symbol_id":2,"native_drawn_symbol_id":3,"exact_2026_variant_owner_values_feet":[4.0,5.0]},
+          "2":{"record_id":2,"class":"FamilySymbol","status":"complete_owner_census","native_symbol_family_id":9,"exact_2026_variant_owner_values_feet":[6.0,5.0]},
+          "3":{"record_id":3,"class":"FamilySymbol","status":"complete_owner_census","native_symbol_family_id":9,"native_symbol_master_id":2,"exact_2026_variant_owner_values_feet":[4.0,5.0]}}});
+        assert_eq!(corroborated_2026_window_variant(&c, 1, 2), Some([4.0, 5.0]));
+        assert!(corroborated_2026_window_variant(&c, 1, 3).is_none());
+        for (record, field, value) in [
+            ("1", "status", json!("partial")),
+            ("1", "native_drawn_symbol_id", json!(2)),
+            ("3", "native_symbol_master_id", json!(4)),
+            ("3", "native_symbol_family_id", json!(10)),
+            (
+                "3",
+                "exact_2026_variant_owner_values_feet",
+                json!([4.0, 4.9]),
+            ),
+            (
+                "2",
+                "exact_2026_variant_owner_values_feet",
+                json!([4.0, 5.0]),
+            ),
+            ("1", "exact_2026_variant_owner_values_feet", Value::Null),
+        ] {
+            let mut bad = c.clone();
+            bad["records"][record][field] = value;
+            assert!(corroborated_2026_window_variant(&bad, 1, 2).is_none());
+        }
+        for (field, value) in [
+            ("layout_release", json!(2025)),
+            ("read_complete", json!(false)),
+            ("exact_2026_variant_scope", json!(false)),
+        ] {
+            let mut bad = c.clone();
+            bad[field] = value;
+            assert!(corroborated_2026_window_variant(&bad, 1, 2).is_none());
+        }
+    }
 
     // These are synthetic object graph contracts, not asserted RVT layouts.
     fn pointer(token: u32, class: Option<u16>, offset: usize) -> Value {

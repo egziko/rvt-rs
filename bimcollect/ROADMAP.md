@@ -195,3 +195,37 @@ Keep IfcOpenShell ecosystem tools independently packaged with applicable
 LGPL notices/obligations. Optional previews or analytics must never replace
 authoritative geometry or quantities. Continue test-only provider integration
 once the actual Models Manager worker and authorized test VPS are available.
+
+### M12 — Reference-gated quantity and visual fidelity work
+
+- [x] [Native single-mitre wall quantities](M12-LEGACY-MITRE.md): eight
+  independently verified footprint-area and gross-volume fields on measured
+  Revit 2019 source walls; no inferred centerline or side areas.
+- [x] [2026 window variant quantities](M12-WINDOW-VARIANTS.md): 42 additional
+  standard Width/Height/Area fields for 14 independently matched windows with
+  corroborated instance, drawn-symbol and master-source records. Do not
+  interpret the ordinary ambiguous-slot case as generally resolved.
+- [x] [Explicit faceted visual review](RVT-FACETED-REVIEW.md): selected native
+  2026 element IDs only; recover independently proven source-authored pure
+  surfaces with explicit review provenance and separate refusal reporting.
+  This is not closed-solid or volume admission, and remains separate from
+  estimating quantity recovery. [Carrier research](benchmark-results/M12-NURBS-CARRIER-RESEARCH.md)
+  found intentional overlap and unresolved exact native adjacency; keep the
+  B-spline lab guard refused until source-carrier/solid proof supports more.
+- [x] [Native sheet layout](RVT-SHEETS.md), [TextNote sources](RVT-TEXT-NOTES.md)
+  and [native view context](RVT-VIEW-CONTEXT.md): measured viewport placement
+  and scale, stored note text/anchors, direct saved hidden IDs and graphic or
+  filter settings. Full effective visibility, rendered dimensions/leaders,
+  title block and actual printed sheet parity remain unverified.
+- [x] [RVT revision comparison workbook](RVT-REVISION.md): exact native
+  identity joins within explicitly asserted same-document lineage; observed
+  native changes, compatible standard Qto deltas and incomparable counts.
+  Unrelated or insufficiently anchored input pairs are refused.
+
+Next acceptance work: obtain exact same-save Revit IFC references for the
+authorized real project fixtures, investigate closed MEP bodies and exact
+native carrier adjacency, and test view visibility against a real Revit
+API oracle with filters, template inheritance and hidden controls. Add IFC
+schema/IDS checking as a separately packaged validation utility. Keep
+standard quantity authority distinct from visual-only surfaces, and retain
+the test VPS approval/rollback boundary and existing export units.

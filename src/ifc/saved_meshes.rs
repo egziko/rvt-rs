@@ -203,6 +203,82 @@ fn is_partial(meshes: &GraphicsMeshes, strict: bool) -> bool {
         .any(|diagnostic| leaves_partial(diagnostic, strict))
 }
 
+/// An explicitly requested review surface is pure authored faceted data only.
+/// This is not a closed-solid test, and must never feed quantity production.
+fn m12_pure_faceted_review(meshes: &GraphicsMeshes) -> bool {
+    meshes.m12_review_faceted_surface
+        && meshes.m12_review_faceted_carriers > 0
+        && meshes.m12_review_faceted_carriers == meshes.primitives.len()
+        && meshes.unbounded_faces == 0
+        && !meshes.has_collapsed_ruled_profile
+        && meshes
+            .primitives
+            .iter()
+            .all(|p| !p.hidden && !p.filtered && p.regions.is_empty() && !p.triangles.is_empty())
+        && meshes.diagnostics.len() <= 1
+        && meshes
+            .diagnostics
+            .iter()
+            .all(|d| d.ends_with(crate::native_graphics_traversal::NESTED_DETAIL_FILTER_DIAGNOSTIC))
+}
+
+#[cfg(test)]
+mod m12_pure_faceted_review_tests {
+    use super::*;
+    fn witness() -> GraphicsMeshes {
+        GraphicsMeshes {
+            m12_review_faceted_surface: true,
+            m12_review_faceted_carriers: 1,
+            primitives: vec![Primitive {
+                source_owner_id: Some(1),
+                object_index: 2,
+                face_tag: 3,
+                render_style_id: 0,
+                material_id: None,
+                vertices: vec![[0., 0., 0.], [1., 0., 0.], [0., 1., 0.]],
+                normals: vec![],
+                triangles: vec![[0, 1, 2]],
+                hidden: false,
+                filtered: false,
+                regions: vec![],
+            }],
+            ..GraphicsMeshes::default()
+        }
+    }
+    #[test]
+    fn pure_authored_surface_is_only_review() {
+        assert!(!m12_pure_faceted_review(&GraphicsMeshes::default()));
+        assert!(m12_pure_faceted_review(&witness()));
+    }
+    #[test]
+    fn mixed_analytic_or_hidden_or_unbounded_is_refused() {
+        let mut x = witness();
+        x.primitives.push(x.primitives[0].clone());
+        assert!(!m12_pure_faceted_review(&x));
+        let mut x = witness();
+        x.primitives[0].hidden = true;
+        assert!(!m12_pure_faceted_review(&x));
+        let mut x = witness();
+        x.unbounded_faces = 1;
+        assert!(!m12_pure_faceted_review(&x));
+        let mut x = witness();
+        x.has_collapsed_ruled_profile = true;
+        assert!(!m12_pure_faceted_review(&x));
+    }
+    #[test]
+    fn only_the_one_measured_nested_detail_diagnostic_is_tolerated() {
+        let mut x = witness();
+        let measured = crate::native_graphics_traversal::NESTED_DETAIL_FILTER_DIAGNOSTIC;
+        x.diagnostics.push(format!("object 5: {measured}"));
+        assert!(m12_pure_faceted_review(&x));
+        x.diagnostics.push(format!("object 6: {measured}"));
+        assert!(!m12_pure_faceted_review(&x));
+        let mut x = witness();
+        x.diagnostics.push("unsupported geometry".into());
+        assert!(!m12_pure_faceted_review(&x));
+    }
+}
+
 /// Whether a decoder diagnostic leaves its mesh partial (see [`is_partial`]).
 fn leaves_partial(diagnostic: &str, strict: bool) -> bool {
     use crate::native_graphics_traversal::{
@@ -243,6 +319,7 @@ fn without_rendered_content(
         crate::native_saved_scene::BatchPass {
             rendered_assets: true,
             site_marking_ids: None,
+            m12_review_faceted_ids: None,
             quantity_auxiliary: None,
         },
         |element| {
@@ -818,6 +895,7 @@ pub(crate) fn attach_for_export(
     limits: SavedMeshLimits,
     rendered_content: bool,
     site_lines: bool,
+    review_faceted_ids: &[u64],
     control: &crate::control::WalkerControl,
 ) -> anyhow::Result<SavedMeshReport> {
     attach_impl(
@@ -829,6 +907,7 @@ pub(crate) fn attach_for_export(
         AttachSwitches {
             rendered_content,
             site_lines,
+            review_faceted_ids: review_faceted_ids.iter().copied().collect(),
         },
         control,
     )
@@ -884,6 +963,7 @@ pub fn attach_scoped_with_limits_recovery_fidelity_and_control(
         AttachSwitches {
             rendered_content: fidelity.rendered_content,
             site_lines: false,
+            ..AttachSwitches::default()
         },
         control,
     )
@@ -891,10 +971,11 @@ pub fn attach_scoped_with_limits_recovery_fidelity_and_control(
 
 /// The two opt-in passes a Saved-meshes attach can carry: the rendered-asset
 /// reading (RE-300) and the site model lines (#2424).
-#[derive(Clone, Copy, Default)]
+#[derive(Clone, Default)]
 struct AttachSwitches {
     rendered_content: bool,
     site_lines: bool,
+    review_faceted_ids: BTreeSet<u64>,
 }
 
 fn attach_impl(
@@ -909,6 +990,7 @@ fn attach_impl(
     let AttachSwitches {
         rendered_content,
         site_lines,
+        review_faceted_ids: m12_review_faceted_ids,
     } = switches;
     // `RVT_RESEARCH_RENDERED_ASSETS=1` turns the rendered-content pass on in
     // any attach, as Measure can set no option.
@@ -1308,6 +1390,112 @@ fn attach_impl(
                 report.embed_partial += 1;
                 refusals.push((index, reason));
             }
+            return Ok(());
+        }
+        if element.meshes.m12_review_faceted_surface {
+            // Review-only visual experiment: never feed this mesh to a quantity,
+            // host, room, structural, or ordinary save-graphics admission path.
+            let Some([index]) = by_id.get(&element.identity.element_id).map(Vec::as_slice) else {
+                return Ok(());
+            };
+            let allowed = matches!(
+                category,
+                Some(
+                    crate::partition_element_records::OST_PLUMBING_FIXTURES
+                        | crate::partition_element_records::OST_FURNITURE
+                )
+            );
+            let why = partial_refusal(&element.meshes, strict);
+            // The independent 2026 witness is all authored facet carriers:
+            // not one meshed analytic face or guessed trim. Empty native
+            // geometry carriers produce no primitives and do not add a surface.
+            let pure = m12_pure_faceted_review(&element.meshes);
+            if !allowed
+                || rendered
+                || release != 2026
+                || !pure
+                || !m12_review_faceted_ids.contains(&element.identity.element_id)
+                || element.meshes.unbounded_faces != 0
+                || why.is_some()
+                || hosts.contains_key(&element.identity.element_id)
+            {
+                report.partial += 1;
+                refusals.push((
+                    *index,
+                    why.unwrap_or_else(|| "review faceted gate refused".into()),
+                ));
+                return Ok(());
+            }
+            let IfcEntity::BuildingElement {
+                ifc_type,
+                location_feet: Some(origin),
+                rotation_radians,
+                solid_shape,
+                property_set: Some(set),
+                ..
+            } = &mut model.entities[*index]
+            else {
+                return Ok(());
+            };
+            if !matches!(ifc_type.as_str(), "IFCSANITARYTERMINAL" | "IFCFURNITURE")
+                || set.name != "RvtElementRecordGeometry"
+                || !is_replaceable_box(ifc_type, &set.properties)
+            {
+                refusals.push((*index, "review faceted class or provenance refused".into()));
+                return Ok(());
+            }
+            let (vertices, triangles) =
+                local_mesh(&element.meshes.primitives, *origin, *rotation_radians);
+            if triangles.is_empty() {
+                refusals.push((*index, SAVED_MESH_NO_TRIANGLES.into()));
+                return Ok(());
+            }
+            report.replaced += 1;
+            report.triangles += triangles.len();
+            *solid_shape = Some(SolidShape::TriangulatedFaceSet {
+                vertices_feet: vertices,
+                triangles,
+            });
+            for p in &mut set.properties {
+                if p.name == "BodySource" {
+                    p.value = PropertyValue::Text("research_review_native_faceted_surface".into());
+                } else if p.name == "ProfileResolved" {
+                    p.value = PropertyValue::Boolean(false);
+                }
+            }
+            set.properties.push(Property {
+                name: "GeometryReviewRequired".into(),
+                value: PropertyValue::Boolean(true),
+            });
+            set.properties.push(Property {
+                name: "GeometryReviewPolicy".into(),
+                value: PropertyValue::Text(
+                    "M12 source-selected surface review only; not proven closed; no new quantities"
+                        .into(),
+                ),
+            });
+            // Provenance is useful to a viewer but never a quantity witness.
+            let mut owners = BTreeMap::new();
+            owners.insert(
+                element.identity.element_id,
+                element.source["body_sha256"].as_str().unwrap_or(""),
+            );
+            for (id, source) in &element.referenced_graph_sources {
+                owners.insert(*id, source["body_sha256"].as_str().unwrap_or(""));
+            }
+            let evidence = owners
+                .into_iter()
+                .map(|(id, sha)| format!("{id}:{sha}"))
+                .collect::<Vec<_>>()
+                .join(";");
+            set.properties.push(Property {
+                name: "GeometryReviewNativeSourceOwners".into(),
+                value: PropertyValue::Text(evidence),
+            });
+            set.properties.push(Property {
+                name: "GeometryReviewNativeCarrierCount".into(),
+                value: PropertyValue::Integer(element.meshes.m12_review_faceted_carriers as i64),
+            });
             return Ok(());
         }
         let mut mesh_body: Option<[usize; 1]> = None;
@@ -1776,6 +1964,7 @@ fn attach_impl(
         crate::native_saved_scene::BatchPass {
             rendered_assets: false,
             site_marking_ids: Some(&site_marking_ids),
+            m12_review_faceted_ids: Some(&m12_review_faceted_ids),
             quantity_auxiliary: None,
         },
         |element| place(element, false),
@@ -1799,6 +1988,7 @@ fn attach_impl(
             crate::native_saved_scene::BatchPass {
                 rendered_assets: true,
                 site_marking_ids: Some(&site_marking_ids),
+                m12_review_faceted_ids: None,
                 quantity_auxiliary: None,
             },
             |element| {

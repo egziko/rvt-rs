@@ -145,6 +145,197 @@ fn opening(
     }
 }
 
+const WINDOW_2026_SET: &str = "Qto_WindowBaseQuantities";
+const WINDOW_2026_DIMENSION: &str = "native_2026_window_instance_drawn_nominal_dimension";
+const WINDOW_2026_RECTANGLE: &str = "native_2026_window_instance_drawn_nominal_rectangle";
+
+/// The measured 2026 family case has nominal source values in its own
+/// materialized instance slots and exact drawn-symbol concordance. Even in
+/// this narrow case, cut and model bounds are only corroboration, not Qto:
+/// two native reference cuts include the measured 150 mm extra sill height.
+fn corroborates_2026_window_cut(native: &NativeEvidence, id: u32, size: [f64; 2]) -> bool {
+    let Some(rows) = native.get(&id) else {
+        return false;
+    };
+    let read = |name: &str, field: &str, source: &str| -> Option<f64> {
+        let mut r = rows.iter().filter(|r| r.name == name);
+        let v = r.next()?;
+        if r.next().is_some()
+            || v.candidate_for != field
+            || v.quantity.unit != "m"
+            || v.quantity.source != source
+            || !v.review_required
+        {
+            return None;
+        }
+        positive(v.quantity.value)
+    };
+    let Some(cw) = read("cut_solid_width", "Width", "decoded_cut_solid_extents") else {
+        return false;
+    };
+    let Some(ch) = read("cut_solid_height", "Height", "decoded_cut_solid_extents") else {
+        return false;
+    };
+    let Some(bw) = read("instance_box_width", "Width", "decoded_instance_local_box") else {
+        return false;
+    };
+    let Some(bh) = read(
+        "instance_box_height",
+        "Height",
+        "decoded_instance_local_box",
+    ) else {
+        return false;
+    };
+    let Some(sw) = read("symbol_wire_width", "Width", "decoded_symbol_wire") else {
+        return false;
+    };
+    let [w, h] = size.map(|v| v * FT);
+    let close = |a: f64, b: f64| (a - b).abs() <= 1e-6;
+    [cw, bw, sw].into_iter().all(|x| close(x, w))
+        && close(ch, bh)
+        && (close(ch, h) || close(ch - h, 0.15))
+}
+
+fn propose_2026_window_variants(
+    rf: &mut crate::RevitFile,
+    model: &IfcModel,
+    native_dimensions: &NativeDimensionRead,
+    native: &NativeEvidence,
+) -> Vec<Proposal> {
+    if rf.basic_file_info().ok().map(|i| i.version) != Some(2026)
+        || rf.layout_release().ok() != Some(2026)
+    {
+        return Vec::new();
+    }
+    let placements = step_writer::placements(model);
+    let mut tags = BTreeMap::<u32, usize>::new();
+    let mut sets = BTreeMap::<usize, Vec<&PropertySet>>::new();
+    for (i, e) in model.entities.iter().enumerate() {
+        match e {
+            IfcEntity::BuildingElement {
+                type_guid: Some(tag),
+                ..
+            } if !matches!(
+                placements.get(i),
+                Some(Some(Placement::Folded | Placement::Opening { .. }))
+            ) =>
+            {
+                if let Ok(id) = tag.parse::<u32>() {
+                    *tags.entry(id).or_default() += 1;
+                }
+            }
+            IfcEntity::ElementPropertySet { element, set } if set.name == WINDOW_2026_SET => {
+                sets.entry(*element).or_default().push(set)
+            }
+            _ => {}
+        }
+    }
+    let mut candidates = BTreeMap::<u64, (usize, u64, [f64; 2])>::new();
+    for (element, e) in model.entities.iter().enumerate() {
+        let IfcEntity::BuildingElement {
+            ifc_type,
+            type_guid: Some(tag),
+            ..
+        } = e
+        else {
+            continue;
+        };
+        if ifc_type != "IFCWINDOW"
+            || matches!(
+                placements.get(element),
+                Some(Some(Placement::Folded | Placement::Opening { .. }))
+            )
+        {
+            continue;
+        }
+        let Ok(id) = tag.parse::<u32>() else {
+            continue;
+        };
+        if tags.get(&id) != Some(&1) {
+            continue;
+        }
+        let qto = match sets.get(&element).map(Vec::as_slice) {
+            None => None,
+            Some([s]) => Some(*s),
+            _ => continue,
+        };
+        // Only the observed fully missing triplet. Existing partial Qto or
+        // duplicate/unresolved field is not a licence to fill in the rest.
+        if !["Width", "Height", "Area"]
+            .into_iter()
+            .all(|f| missing(qto, f))
+        {
+            continue;
+        }
+        let Some(type_id) = model.element_type_ids.get(&id).copied() else {
+            continue;
+        };
+        let Some(values) = native_dimensions.by_id.get(&id) else {
+            continue;
+        };
+        if values.len() != 2
+            || !values.iter().all(|p| {
+                p.identity_basis == "native_instance_id"
+                    && identified_dimension(p, id, Some(type_id))
+            })
+        {
+            continue;
+        }
+        let (Some(w), Some(h)) = (
+            values.iter().find(|p| p.field == "Width"),
+            values.iter().find(|p| p.field == "Height"),
+        ) else {
+            continue;
+        };
+        let size = [w.raw_value_feet, h.raw_value_feet];
+        if !corroborates_2026_window_cut(native, id, size) {
+            continue;
+        }
+        candidates.insert(u64::from(id), (element, u64::from(type_id), size));
+    }
+    if candidates.is_empty() {
+        return Vec::new();
+    }
+    let ids = candidates.keys().copied().collect();
+    let Ok(census) =
+        crate::research::native_opening_dimension_witness::read_2026_window_variants(rf, &ids)
+    else {
+        return Vec::new();
+    };
+    let mut out = Vec::new();
+    for (id, (element, master, prior)) in candidates {
+        let Some(size) =
+            crate::research::native_opening_dimension_witness::corroborated_2026_window_variant(
+                &census, id, master,
+            )
+        else {
+            continue;
+        };
+        if size != prior {
+            continue;
+        }
+        let [w, h] = size.map(|v| v * FT);
+        let Some(area) = positive(w * h) else {
+            continue;
+        };
+        for (field, value, unit, method) in [
+            ("Width", w, "m", WINDOW_2026_DIMENSION),
+            ("Height", h, "m", WINDOW_2026_DIMENSION),
+            ("Area", area, "m2", WINDOW_2026_RECTANGLE),
+        ] {
+            out.push(Proposal {
+                element,
+                qto_set: WINDOW_2026_SET,
+                field,
+                value,
+                unit,
+                method,
+            });
+        }
+    }
+    out
+}
+
 fn slab_volume(shape: Option<&SolidShape>, source: &str) -> Option<(f64, &'static str)> {
     let (feet, method) = match shape? {
         SolidShape::TriangulatedFaceSet {
@@ -1694,6 +1885,9 @@ pub(crate) fn propose(
     native: &NativeEvidence,
     revit_version: u32,
 ) -> Vec<Proposal> {
+    if revit_version == 2026 {
+        return propose_2026_window_variants(rf, model, native_dimensions, native);
+    }
     if !matches!(revit_version, 2024 | 2025) {
         return Vec::new();
     }

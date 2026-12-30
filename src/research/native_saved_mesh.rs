@@ -4316,6 +4316,12 @@ pub struct GraphicsMeshes {
     /// Body admission still requires the owning element's measured category.
     #[serde(default, skip_serializing_if = "is_false")]
     pub has_collapsed_ruled_profile: bool,
+    /// Local, explicit source-selected review read; never a quantity witness.
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub m12_review_faceted_surface: bool,
+    /// One validated primitive per pure authored review carrier.
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub m12_review_faceted_carriers: usize,
     pub primitives: Vec<Primitive>,
     pub diagnostics: Vec<String>,
     pub unbounded_faces: usize,
@@ -4437,6 +4443,7 @@ pub(crate) fn graphics_impl<'a>(
         rendered_assets,
         pre2023,
         None,
+        false,
     )
 }
 
@@ -4457,6 +4464,7 @@ pub(crate) fn graphics_impl_with_auxiliary<'a>(
         u32,
         crate::research::native_quantity_auxiliary_faces::AuxiliaryKind,
     )>,
+    m12_review_faceted: bool,
 ) -> GraphicsMeshes {
     use crate::research::native_quantity_auxiliary_faces::AuxiliaryFaceIndex;
     let selection = crate::native_graphics_traversal::select_graphics_impl(
@@ -4647,10 +4655,20 @@ pub(crate) fn graphics_impl_with_auxiliary<'a>(
                 // facet, follows the winding. Every other class, binding and
                 // release stays refused.
                 let topology_class = topology.class_name.as_str();
+                // An isolated experimental read of explicitly selected owner IDs.
+                // Do not widen any other class or binding and never affect the
+                // default/quantity/rendered-content routes.
+                let review = m12_review_faceted
+                    && !pre2023
+                    && !selected.rendered_asset_mesh
+                    && !selected.hidden
+                    && !selected.filtered
+                    && topology_class == "FacetedTopology8";
                 ensure!(
                     topology_class == "FacetedTopology0"
                         || (pre2023 && topology_class == "FacetedTopology9")
-                        || (selected.rendered_asset_mesh && topology_class == "FacetedTopology8"),
+                        || (selected.rendered_asset_mesh && topology_class == "FacetedTopology8")
+                        || review,
                     "unsupported faceted topology"
                 );
                 let f = &topology.fields;
@@ -4700,7 +4718,28 @@ pub(crate) fn graphics_impl_with_auxiliary<'a>(
                         "unsupported normal cardinality"
                     );
                 }
-                if selected.rendered_asset_mesh && topology_class == "FacetedTopology8" {
+                if review {
+                    // This lane is intentionally more conservative than RE-629.
+                    // Every authored vertex participates, facet identity is unique,
+                    // and the preceding binding/winding checks still apply.
+                    ensure!(
+                        vertices.len() <= 1_000_000 && triangles.len() <= 1_000_000,
+                        "review facet budget"
+                    );
+                    let mut used = BTreeSet::new();
+                    let mut unique = BTreeSet::new();
+                    for t in &triangles {
+                        used.extend(t.iter().copied());
+                        let mut key = *t;
+                        key.sort_unstable();
+                        ensure!(unique.insert(key), "duplicate review facet");
+                    }
+                    ensure!(used.len() == vertices.len(), "unreferenced review points");
+                    out.m12_review_faceted_surface = true;
+                    out.m12_review_faceted_carriers += 1;
+                }
+                if (selected.rendered_asset_mesh || review) && topology_class == "FacetedTopology8"
+                {
                     // Binding 2 stores normals per facet, whereas Primitive
                     // normals are per vertex. Their validated winding already
                     // encodes face direction. Keep the authored indexed facets.

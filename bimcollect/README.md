@@ -27,6 +27,12 @@ Standalone tools:
   [public regression results](benchmark-results/M11-OPENING-PUBLIC-RESULTS.md).
 - [Faceted-surface research](benchmark-results/M11-FACETED-SURFACE-RESEARCH.md):
   measured native leaf geometry with explicit nonclosed/review-only limits.
+- [M12 single-mitre wall quantities](M12-LEGACY-MITRE.md) and
+  [2026 window variant quantities](M12-WINDOW-VARIANTS.md): narrowly
+  source- and reference-verified missing standard quantity recovery.
+- [Explicit faceted-surface review](RVT-FACETED-REVIEW.md): opt-in visual IFC
+  recovery for selected 2026 native IDs, not certified closed solids or
+  quantity authority. See the [combined M12 results](benchmark-results/M12-RESULTS.md).
 
 Based on rvt-rs v0.31.0 (Apache-2.0). This is an isolated extension, not a production BIMCollect deployment. It adds an opt-in estimating evidence report while preserving the upstream IFC, geometry, GUIDs and standard IFC quantities unchanged. The first pass exposes already-decoded wall curve / join-trimmed lengths, nominal type and opening dimensions where available, and a diagnostic equivalent section area derived from reported net volume and length. It deliberately does **not** replace a missing standard IFC `Qto_` quantity with an unverified estimate. Milestone 2 adds further evidence, conflict detection and a regression runner. Actual automatic recovery remains gated on validation.
 

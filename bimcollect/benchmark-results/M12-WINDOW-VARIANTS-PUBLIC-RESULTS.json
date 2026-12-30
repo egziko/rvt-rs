@@ -1,0 +1,15 @@
+{
+  "all_other_diagnostics_preserved": true,
+  "all_prior_report_evidence_preserved": true,
+  "diagnostic_model_entity_delta": 14,
+  "master_types": 4,
+  "native_own_drawn_variant_matches": 14,
+  "new_quantity_relationships": 14,
+  "new_window_quantity_sets": 14,
+  "nominal_height_with_measured_sill_cut_difference": 2,
+  "prior_quantities_and_non_qto_graph_preserved": true,
+  "same_save_reference_identity_count": 128,
+  "verified_new_standard_quantities": 42,
+  "window_families": 3,
+  "worst_source_to_candidate_relative_error": 0.0
+}

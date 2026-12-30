@@ -84,6 +84,9 @@ pub struct ExportOptions {
     pub saved_meshes: SavedMeshChoice,
     /// Per-graph resource limits for the Saved mesh pass.
     pub saved_mesh_limits: SavedMeshLimits,
+    /// Explicit selected native IDs for the opt-in visual surface review. No
+    /// standard IFC quantity or solid-closure assertion is derived from it.
+    pub review_faceted_ids: Vec<u64>,
     /// What the Saved mesh pass reads beyond the export's own measured
     /// behaviour ([`SavedMeshFidelity`], off by default). Available with
     /// `unstable-research`.
@@ -178,6 +181,7 @@ impl Default for ExportOptions {
             mode: ExportQualityMode::Scaffold,
             saved_meshes: SavedMeshChoice::Default,
             saved_mesh_limits: SavedMeshLimits::default(),
+            review_faceted_ids: Vec::new(),
             #[cfg(feature = "unstable-research")]
             saved_mesh_fidelity: SavedMeshFidelity::default(),
             family_extrusions: false,
@@ -217,6 +221,13 @@ impl ExportOptions {
     #[must_use]
     pub fn with_mode(mut self, mode: ExportQualityMode) -> Self {
         self.mode = mode;
+        self
+    }
+
+    /// Explicit selected native element IDs for review-only faceted surfaces.
+    #[must_use]
+    pub fn with_review_faceted_ids(mut self, ids: Vec<u64>) -> Self {
+        self.review_faceted_ids = ids;
         self
     }
 
@@ -371,6 +382,12 @@ pub enum ExportNote {
         partial: usize,
         /// Triangles written in all.
         triangles: usize,
+    },
+    /// The final requested visual-only source IDs and the ones refused.
+    /// A fully authored surface is not a certified closed solid or a Qto.
+    FacetedSurfaceReview {
+        recovered_ids: Vec<u64>,
+        refused_ids: Vec<u64>,
     },
     /// The saved graphics could not be read; the bodies are unchanged.
     #[non_exhaustive]
@@ -610,6 +627,15 @@ impl fmt::Display for ExportNote {
                     "{replaced} of {candidates} {what} drawn from their saved graphics ({triangles} triangles); {partial} kept their box, their saved graphics not decoding whole"
                 )
             }
+            Self::FacetedSurfaceReview {
+                recovered_ids,
+                refused_ids,
+            } => {
+                write!(
+                    f,
+                    "visual-only authored surfaces, not certified solids or quantities: recovered IDs {recovered_ids:?}; refused IDs {refused_ids:?}"
+                )
+            }
             Self::SavedMeshesSkipped { error } => {
                 write!(f, "saved graphics not read, bodies unchanged: {error}")
             }
@@ -833,6 +859,27 @@ pub fn run_export_with_limits_and_control(
     {
         return Err(crate::Error::InvalidInput("quantity recovery requires document export and takeoff evidence, with base quantities enabled".into()));
     }
+    if !options.review_faceted_ids.is_empty() {
+        let ids: BTreeSet<_> = options.review_faceted_ids.iter().copied().collect();
+        if ids.len() != options.review_faceted_ids.len()
+            || ids.contains(&0)
+            || ids.len() > 64
+            || options.kind != ExportKind::Document
+            || matches!(
+                options.saved_meshes,
+                SavedMeshChoice::Off | SavedMeshChoice::DoorsAndWindows
+            )
+            || options.recover_quantities
+            || options.family_extrusions
+            || options.site_lines
+            || options.nested_parts
+            || rf.basic_file_info()?.version != 2026
+            || rf.layout_release()? != 2026
+        {
+            return Err(crate::Error::InvalidInput(
+                "visual faceted review requires 1–64 unique positive native IDs, a 2026 document with 2026 layout and ordinary saved graphics; incompatible with recovery, family extrusions, nested parts or site lines".into()));
+        }
+    }
     let stops = crate::budget::Notes::open();
     let run = run_export_steps(rf, options, limits, control);
     rf.keep_budget_stops(stops.close());
@@ -991,6 +1038,7 @@ fn run_export_steps(
             options.saved_mesh_limits,
             rendered_content,
             options.site_lines,
+            &options.review_faceted_ids,
             control,
         ) {
             Ok(report) => {
@@ -1354,6 +1402,24 @@ fn run_export_steps(
         report
     });
     finish_stage("build_takeoff_report");
+    if !options.review_faceted_ids.is_empty() {
+        use super::entities::{IfcEntity, PropertyValue, SolidShape};
+        let requested: BTreeSet<u64> = options.review_faceted_ids.iter().copied().collect();
+        let recovered: BTreeSet<u64> = model.entities.iter().filter_map(|e| {
+            let IfcEntity::BuildingElement {
+                type_guid: Some(tag), solid_shape: Some(SolidShape::TriangulatedFaceSet { .. }),
+                property_set: Some(set), ..
+            } = e else { return None };
+            let id = tag.parse::<u64>().ok()?;
+            (requested.contains(&id) && set.properties.iter().any(|p|
+                p.name == "BodySource" && matches!(&p.value, PropertyValue::Text(s) if s == "research_review_native_faceted_surface")))
+                .then_some(id)
+        }).collect();
+        notes.push(ExportNote::FacetedSurfaceReview {
+            recovered_ids: recovered.iter().copied().collect(),
+            refused_ids: requested.difference(&recovered).copied().collect(),
+        });
+    }
     Ok(ExportRun {
         model,
         diagnostics,

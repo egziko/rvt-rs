@@ -1,0 +1,374 @@
+diff --git a/probes/examples/probe_1683_ruled_grids.rs b/probes/examples/probe_1683_ruled_grids.rs
+--- a/probes/examples/probe_1683_ruled_grids.rs
++++ b/probes/examples/probe_1683_ruled_grids.rs
+@@ -47,7 +47,7 @@ fn range_steps(curve: &Curve) -> f64 {
+         Curve::Ellipse { x_len, y_len, .. } => {
+             ((r[1] - r[0]).abs() / angular(x_len.max(*y_len))).ceil()
+         }
+-        Curve::Hermite { .. } => curve.spline_steps(r[0], r[1], CHORD) as f64,
++        Curve::Hermite { .. } | Curve::Nurbs { .. } => curve.spline_steps(r[0], r[1], CHORD) as f64,
+     }
+ }
+ 
+@@ -75,6 +75,16 @@ fn kind(curve: &Curve) -> String {
+             nodes.len(),
+             (range[1] - range[0]).abs()
+         ),
++        Curve::Nurbs {
++            degree,
++            control,
++            range,
++            ..
++        } => format!(
++            "B-spline of degree {degree} and {} control points over {:.3}",
++            control.len(),
++            (range[1] - range[0]).abs()
++        ),
+     }
+ }
+ 
+diff --git a/src/ifc/saved_meshes.rs b/src/ifc/saved_meshes.rs
+--- a/src/ifc/saved_meshes.rs
++++ b/src/ifc/saved_meshes.rs
+@@ -152,6 +152,8 @@ pub const REDIRECTED_ROOF_PROPERTY: &str = "RedirectedRoof";
+ /// RE-443: only duct fittings meet the measured native-reference body bound.
+ const COLLAPSED_RULED_CATEGORY_REFUSAL: &str =
+     "collapsed ruled profile outside the measured duct fittings";
++/// Why a body with a face that a B-spline draws keeps its box where its mesh isn't closed (RE-311).
++const OPEN_SPLINE_MESH_REFUSAL: &str = "a mesh with a B-spline profile doesn't close";
+ 
+ /// How far above its base a wall's saved mesh must start, and below its top,
+ /// for [`attach_scoped_with_control`] to draw a wall that embeds a curtain
+@@ -1311,14 +1313,21 @@ fn attach_impl(
+                 .insert(element.identity.element_id);
+             return Ok(());
+         }
+-        if element.meshes.has_collapsed_ruled_profile
++        let refusal = if element.meshes.has_collapsed_ruled_profile
+             && category != Some(crate::partition_element_records::OST_DUCT_FITTING)
+         {
++            Some(COLLAPSED_RULED_CATEGORY_REFUSAL)
++        } else if element.meshes.has_spline_profile {
++            let (vertices, triangles) = local_mesh(&element.meshes.primitives, [0.0; 3], None);
++            closed_mesh_volume(&vertices, &triangles).is_none().then_some(OPEN_SPLINE_MESH_REFUSAL)
++        } else {
++            None
++        };
++        if let Some(refusal) = refusal {
+             // Preserve an existing decoder refusal for a body already partial.
+-            // Complete bodies outside the measured category keep their boxes;
++            // Complete bodies that are refused here keep their boxes;
+             // their meshes must not supply quantities or raised wall bodies either.
+-            let reason = partial_refusal(&element.meshes, strict)
+-                .unwrap_or_else(|| COLLAPSED_RULED_CATEGORY_REFUSAL.into());
++            let reason = partial_refusal(&element.meshes, strict).unwrap_or_else(|| refusal.into());
+             if let Some(indices) = by_id.get(&element.identity.element_id) {
+                 report.partial += indices.len();
+                 refusals.extend(indices.iter().map(|index| (*index, reason.clone())));
+diff --git a/src/research/native_parametric_mesh.rs b/src/research/native_parametric_mesh.rs
+--- a/src/research/native_parametric_mesh.rs
++++ b/src/research/native_parametric_mesh.rs
+@@ -1413,7 +1413,7 @@ pub fn face_grid(g: &ObjectGraph, fi: usize) -> Result<FaceGrid> {
+             // A spline profile (RE-311) is cut into the equal steps its largest
+             // second difference asks for, and a step around the axis takes the
+             // farthest the profile reaches.
+-            Curve::Hermite { .. } => {
++            Curve::Hermite { .. } | Curve::Nurbs { .. } => {
+                 let steps = profile.spline_steps(min[1], max[1], CHORD);
+                 let speed = profile.speed(min[1], max[1]);
+                 (
+@@ -1488,7 +1488,9 @@ pub fn face_grid(g: &ObjectGraph, fi: usize) -> Result<FaceGrid> {
+                             Curve::Ellipse { x_len, y_len, .. } => {
+                                 ((r[1] - r[0]).abs() / angular(x_len.max(*y_len))).ceil()
+                             }
+-                            Curve::Hermite { .. } => c.spline_steps(r[0], r[1], CHORD) as f64,
++                            Curve::Hermite { .. } | Curve::Nurbs { .. } => {
++                                c.spline_steps(r[0], r[1], CHORD) as f64
++                            }
+                         };
+                         (chord, steps)
+                     };
+@@ -1521,7 +1523,9 @@ pub fn face_grid(g: &ObjectGraph, fi: usize) -> Result<FaceGrid> {
+                         Curve::Ellipse { x_len, y_len, .. } => {
+                             ((r[1] - r[0]).abs() / angular(x_len.max(*y_len))).ceil()
+                         }
+-                        Curve::Hermite { .. } => c.spline_steps(r[0], r[1], CHORD) as f64,
++                        Curve::Hermite { .. } | Curve::Nurbs { .. } => {
++                            c.spline_steps(r[0], r[1], CHORD) as f64
++                        }
+                     }
+                 };
+                 let corner = |u: f64, v: f64| surface.evaluate(u, v);
+diff --git a/src/research/native_parametric_surface.rs b/src/research/native_parametric_surface.rs
+--- a/src/research/native_parametric_surface.rs
++++ b/src/research/native_parametric_surface.rs
+@@ -123,6 +123,50 @@ fn spline_segment(nodes: &[SplineNode], t: f64) -> (SplineNode, SplineNode) {
+     (nodes[i], nodes[i + 1])
+ }
+ 
++/// The point of a saved `GNurbSpline` (RE-311) at `t` and how fast it moves
++/// there, both in homogeneous coordinates, by de Boor's algorithm. `control`
++/// holds more than `degree` points and `knots` their count plus `degree + 1`,
++/// never falling (a clamped spline repeats its end knots), as [`Curve::read`]
++/// checks. The knot span is found by halving, for the reason
++/// [`spline_segment`] gives.
++fn nurbs_homogeneous(degree: usize, knots: &[f64], control: &[[f64; 4]], t: f64) -> [[f64; 4]; 2] {
++    let n = control.len();
++    // The last knot at or before `t`, kept within the curve's domain
++    // `knots[degree]..knots[n]`.
++    let span = knots[..n]
++        .partition_point(|knot| *knot <= t)
++        .saturating_sub(1)
++        .clamp(degree, n - 1);
++    let mut d = control[span - degree..=span].to_vec();
++    let mut speed = [0.; 4];
++    for r in 1..=degree {
++        if r == degree {
++            // The last two points, one step before they meet, give the derivative.
++            let width = knots[span + 1] - knots[span];
++            if width > 1e-300 {
++                speed = std::array::from_fn(|k| {
++                    (d[degree][k] - d[degree - 1][k]) * degree as f64 / width
++                });
++            }
++        }
++        for j in (r..=degree).rev() {
++            let i = span - degree + j;
++            let denominator = knots[i + degree - r + 1] - knots[i];
++            // A repeated knot leaves a span of no length, which takes no share.
++            let a = if denominator < 1e-300 {
++                0.
++            } else {
++                (t - knots[i]) / denominator
++            };
++            let previous = d[j - 1];
++            for (value, before) in d[j].iter_mut().zip(previous) {
++                *value = (1. - a) * before + a * *value;
++            }
++        }
++    }
++    [d[degree], speed]
++}
++
+ #[derive(Debug, Clone)]
+ pub enum Curve {
+     /// RE-443: a null ruled-profile pointer's separately saved point.
+@@ -156,6 +200,14 @@ pub enum Curve {
+         nodes: Vec<SplineNode>,
+         range: [f64; 2],
+     },
++    /// Revit's `GNurbSpline` (RE-311): a rational B-spline of degree 1 to 5,
++    /// its control points held as `(w x, w y, w z, w)`.
++    Nurbs {
++        degree: usize,
++        knots: Vec<f64>,
++        control: Vec<[f64; 4]>,
++        range: [f64; 2],
++    },
+ }
+ 
+ impl Curve {
+@@ -255,6 +307,51 @@ impl Curve {
+                 );
+                 Ok(Self::Hermite { nodes, range })
+             }
++            "GNurbSpline" => {
++                let degree = o.fields["m_Degree"].as_u64().context("spline degree")?;
++                ensure!((1..=5).contains(&degree), "unsupported spline degree");
++                let degree = degree as usize;
++                // A closed spline is unmeasured, so it is refused.
++                ensure!(
++                    o.fields["m_Closed"].as_bool() == Some(false),
++                    "closed spline profile is unmeasured"
++                );
++                let knots = o.fields["m_Knots"]
++                    .as_array()
++                    .context("spline knots")?
++                    .iter()
++                    .map(|k| k.as_f64().filter(|k| k.is_finite()).context("spline knot"))
++                    .collect::<Result<Vec<_>>>()?;
++                let points = o.fields["m_ctrlPoints"]
++                    .as_array()
++                    .context("spline control points")?;
++                let mut control = Vec::with_capacity(points.len());
++                for c in points {
++                    let q = p(&c["m_Point"], "spline control point")?;
++                    let w = c["m_w"].as_f64().context("spline weight")?;
++                    ensure!(w.is_finite() && w > 0., "invalid spline weight");
++                    control.push([q[0] * w, q[1] * w, q[2] * w, w]);
++                }
++                ensure!(
++                    control.len() > degree && knots.len() == control.len() + degree + 1,
++                    "spline knot count"
++                );
++                ensure!(
++                    knots.windows(2).all(|w| w[1] >= w[0]),
++                    "spline knots decrease"
++                );
++                let range = range(&o.fields["m_endParams"], "spline range")?;
++                ensure!(
++                    range[0] >= knots[degree] - 1e-9 && range[1] <= knots[control.len()] + 1e-9,
++                    "spline range outside its knots"
++                );
++                Ok(Self::Nurbs {
++                    degree,
++                    knots,
++                    control,
++                    range,
++                })
++            }
+             name => bail!("unsupported parametric profile curve {name}"),
+         }
+     }
+@@ -303,6 +400,18 @@ impl Curve {
+                         + h11 * d * b.tangent[k]
+                 })
+             }
++            Self::Nurbs {
++                degree,
++                knots,
++                control,
++                range,
++            } => {
++                let t = t.clamp(range[0], range[1]);
++                // The weight is a sum of positive weights with shares that
++                // sum to one, so it is never zero.
++                let [h, _] = nurbs_homogeneous(*degree, knots, control, t);
++                [h[0] / h[3], h[1] / h[3], h[2] / h[3]]
++            }
+         }
+     }
+     /// The parameter range.
+@@ -312,7 +421,8 @@ impl Curve {
+             Self::Line { range, .. }
+             | Self::Arc { range, .. }
+             | Self::Ellipse { range, .. }
+-            | Self::Hermite { range, .. } => *range,
++            | Self::Hermite { range, .. }
++            | Self::Nurbs { range, .. } => *range,
+         }
+     }
+     fn derivative(&self, t: f64) -> Point {
+@@ -341,13 +451,23 @@ impl Curve {
+                         + h11 * b.tangent[k]
+                 })
+             }
++            Self::Nurbs {
++                degree,
++                knots,
++                control,
++                range,
++            } => {
++                let t = t.clamp(range[0], range[1]);
++                let [h, speed] = nurbs_homogeneous(*degree, knots, control, t);
++                std::array::from_fn(|k| (speed[k] - speed[3] * h[k] / h[3]) / h[3])
++            }
+         }
+     }
+     /// How many equal parameter steps between `lo` and `hi` hold a spline's
+     /// chord error to `chord` feet (one for any other curve): by the largest
+     /// second difference of 64 samples, at most 128 (`SPLINE_STEP_CAP`).
+     pub fn spline_steps(&self, lo: f64, hi: f64, chord: f64) -> usize {
+-        if !matches!(self, Self::Hermite { .. }) {
++        if !matches!(self, Self::Hermite { .. } | Self::Nurbs { .. }) {
+             return 1;
+         }
+         const SAMPLES: usize = 64;
+diff --git a/src/research/native_saved_mesh.rs b/src/research/native_saved_mesh.rs
+--- a/src/research/native_saved_mesh.rs
++++ b/src/research/native_saved_mesh.rs
+@@ -1643,6 +1643,16 @@ fn face_loops(g: &ObjectGraph, index: &PointerIndex<'_>, face: usize) -> Result<
+     Ok(loops)
+ }
+ 
++/// Whether a `GNurbSpline` draws the surface `si` (RE-311): it's turned about an axis, or one
++/// of the two that a ruled surface runs between.
++fn has_spline_profile(g: &ObjectGraph, index: &PointerIndex<'_>, si: usize) -> bool {
++    let fields = &g.objects[si].fields;
++    ["m_pProfileCurve", "m_pProfileCurve1", "m_pProfileCurve2"]
++        .iter()
++        .filter_map(|name| index.resolve(si, fields.get(name)?).ok()?)
++        .any(|curve| g.objects[curve].class_name == "GNurbSpline")
++}
++
+ /// Whether the edge `e`'s face other than `face` is a spline (`HermiteSurf`).
+ fn leads_to_spline(
+     g: &ObjectGraph,
+@@ -4317,6 +4327,10 @@ pub struct GraphicsMeshes {
+     /// Body admission still requires the owning element's measured category.
+     #[serde(default, skip_serializing_if = "is_false")]
+     pub has_collapsed_ruled_profile: bool,
++    /// A face read is drawn by a `GNurbSpline` (RE-311). A body with one is drawn
++    /// only where its mesh closes.
++    #[serde(default, skip_serializing_if = "is_false")]
++    pub has_spline_profile: bool,
+     pub primitives: Vec<Primitive>,
+     pub diagnostics: Vec<String>,
+     pub unbounded_faces: usize,
+@@ -4537,6 +4551,7 @@ pub(crate) fn graphics_impl<'a>(
+                                 {
+                                     out.has_collapsed_ruled_profile = true;
+                                 }
++                                out.has_spline_profile |= has_spline_profile(g, index, si);
+                             }
+                             let mut whole = primitive(whole);
+                             whole.regions = regions.into_iter().map(primitive).collect();
+diff --git a/src/research/native_saved_scene.rs b/src/research/native_saved_scene.rs
+--- a/src/research/native_saved_scene.rs
++++ b/src/research/native_saved_scene.rs
+@@ -36,11 +36,15 @@ use std::sync::Mutex;
+ /// 2022 declare exactly those three, and no export reads that route).
+ pub const SAVED_GRAPHICS_FIELDS: &[&str] = &[
+     "m_3x3",
++    "m_Closed",
++    "m_Degree",
+     "m_Envelope",
+     "m_GInfo",
+     "m_GRepId",
++    "m_Knots",
+     "m_NodeArray",
+     "m_Periodic",
++    "m_Point",
+     "m_Point1",
+     "m_Point2",
+     "m_Trf",
+@@ -50,6 +54,7 @@ pub const SAVED_GRAPHICS_FIELDS: &[&str] = &[
+     "m_center",
+     "m_comp",
+     "m_corners",
++    "m_ctrlPoints",
+     "m_dir",
+     "m_dirVec",
+     "m_elementId",
+@@ -107,6 +112,7 @@ pub const SAVED_GRAPHICS_FIELDS: &[&str] = &[
+     "m_uParams",
+     "m_vParams",
+     "m_value",
++    "m_w",
+     "m_xLen",
+     "m_xVec",
+     "m_yLen",
+diff --git a/src/ifc/bimcollect_opening_slab_recovery.rs b/src/ifc/bimcollect_opening_slab_recovery.rs
+--- a/src/ifc/bimcollect_opening_slab_recovery.rs
++++ b/src/ifc/bimcollect_opening_slab_recovery.rs
+@@ -829,3 +829,4 @@
+     if meshes.primitives.is_empty()
+         || meshes.has_collapsed_ruled_profile
++        || meshes.has_spline_profile
+         || !matches!(meshes.unbounded_faces, 0 | 3)
+diff --git a/src/ifc/bimcollect_legacy_wall_recovery.rs b/src/ifc/bimcollect_legacy_wall_recovery.rs
+--- a/src/ifc/bimcollect_legacy_wall_recovery.rs
++++ b/src/ifc/bimcollect_legacy_wall_recovery.rs
+@@ -121,3 +121,4 @@
+         || model.body_pieces.contains_key(&index)
+         || meshes.has_collapsed_ruled_profile
++        || meshes.has_spline_profile
+         || !matches!(meshes.unbounded_faces, 0 | 2)
+diff --git a/src/ifc/bimcollect_space_recovery.rs b/src/ifc/bimcollect_space_recovery.rs
+--- a/src/ifc/bimcollect_space_recovery.rs
++++ b/src/ifc/bimcollect_space_recovery.rs
+@@ -29,3 +29,4 @@
+     if !mesh.diagnostics.is_empty()
+         || mesh.unbounded_faces > 0
++        || mesh.has_spline_profile
+         || mesh.rejected_filters > 0
