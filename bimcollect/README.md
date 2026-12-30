@@ -2,6 +2,16 @@
 
 Standalone tools:
 
+- [Native MEP network report](RVT-MEP-NETWORK.md): exact saved connector
+  references, reciprocal mechanical/plumbing joins, and independently
+  corroborated flow-system and electrical circuit memberships; no inference
+  from proximity or IFC reference required.
+- [IFC output quality audit](RVT-IFC-QUALITY.md): structural checks, output
+  quantity/sidecar agreement and serialized mesh topology warnings without a
+  native reference IFC. This is self-consistency, not source accuracy.
+- [Native generator conformance research](M14-GENERATOR-CONFORMANCE.md):
+  bounded source-only seam audit preserving existing vertices and area;
+  never claims complete closed solids or quantity authority.
 - [RVT to Excel](RVT-EXCEL.md): direct native `.xlsx` inventory and parameters,
   optional generated element/room schedules and separately labeled IFC takeoff
   evidence. No Revit installation required.

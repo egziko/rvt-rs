@@ -254,3 +254,30 @@ the test VPS approval/rollback boundary and existing export units.
   test-VPS integration before any production deployment.
 
 [M13 measurements and research](benchmark-results/M13-RESULTS.md).
+
+### M14 — native-source work without a matching reference IFC
+
+- [x] Standalone source-supported MEP network report: distinguish reciprocal
+  connector links, flow-system memberships, electrical circuit memberships,
+  unresolved references and unknown source evidence. No geometric proximity
+  links or IFC quantity promotions.
+- [x] Standalone IFC output self-consistency audit: validate declared identity,
+  schema attributes (optional), dimensional units and takeoff agreement;
+  report direct indexed-mesh degenerates and open-edge evidence separately.
+  Do not conflate internal consistency with native model accuracy.
+- [x] Independent source-only generator seam conformance kernel and bridge:
+  bounded complete opposite-winding neighbor chain, unchanged vertices and
+  non-regressing topology. Retain research-only status until full-body
+  native-reference and topology gates pass.
+- [x] Bounded experimental class-plan reuse: 37 actual conversions, all 148
+  artifact files exact. Class-plan construction decreased 64.83%, but wall-time
+  regressions/overlap prevent promotion. Preserve the experimental archive.
+- [ ] Next performance: isolate exact reuse of identical oversized shared
+  graphics closures, avoid repeated native partition reads and hold output
+  order and semantics fixed; prove repeated end-to-end improvement.
+- [ ] Next: inspect emitted indexed zero-area triangles and duplicate facets
+  against exact source witnesses; prove any cleanup leaves nondegenerate
+  facets, transforms and established quantities unchanged. Address remaining
+  MEP junction/topology failures before any closed-body volume promotion.
+
+[M14 native source and quality-tool results](benchmark-results/M14-RESULTS.md).

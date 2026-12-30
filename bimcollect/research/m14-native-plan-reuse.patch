@@ -1,0 +1,261 @@
+--- a/src/research/native_parameters.rs
++++ b/src/research/native_parameters.rs
+@@ -230,6 +230,9 @@
+     limit: usize,
+     /// How many times the cache was emptied for passing its limit.
+     clears: usize,
++    // Research measurement only: counts construction attempts, not cache hits.
++    #[cfg(all(feature = "unstable-research", not(target_arch = "wasm32")))]
++    builds: usize,
+ }
+ /// What a [`PlanCache`] holds by default, as a sum of plan costs: an estimate
+ /// of about 60 bytes for each unit. Measured over 88 files of Revit 2015 to
+@@ -259,6 +262,8 @@
+             cost: 0,
+             limit,
+             clears: 0,
++            #[cfg(all(feature = "unstable-research", not(target_arch = "wasm32")))]
++            builds: 0,
+         }
+     }
+     fn clear_plans(&mut self) {
+@@ -303,6 +308,10 @@
+     pub fn clears(&self) -> usize {
+         self.clears
+     }
++    #[cfg(all(feature = "unstable-research", not(target_arch = "wasm32")))]
++    pub(crate) fn builds(&self) -> usize {
++        self.builds
++    }
+ }
+ /// [`decode_graph_with_catalog_usage`], or [`decode_graph_projected`] where
+ /// `keep` is given, taking the class plans from `plans` and leaving there those
+@@ -995,6 +1004,10 @@
+             );
+             return Ok(Rc::clone(plan));
+         }
++        #[cfg(all(feature = "unstable-research", not(target_arch = "wasm32")))]
++        {
++            self.plans.builds = self.plans.builds.saturating_add(1);
++        }
+         // The lineage borrows the registry's classes: cloning them, every
+         // field name with them, for each object decoded was most of a
+         // graph's allocations (#1237).
+--- a/src/research/native_document.rs
++++ b/src/research/native_document.rs
+@@ -1149,6 +1149,186 @@
+     );
+     Ok(records)
+ }
++
++/// Experimental, native-only schema plan reuse during one synchronous export.
++/// Only immutable schema plans, not decoded records or file data, are retained.
++#[cfg(all(feature = "unstable-research", not(target_arch = "wasm32")))]
++pub(crate) mod plan_reuse {
++    use crate::{RevitFile, native_parameters::PlanCache};
++    use std::{cell::RefCell, ops::{Deref, DerefMut}};
++
++    // Same cost model as the existing per-pass PlanCache. A smaller retained
++    // bound (~15 MiB by its estimate, not a hard allocation byte limit).
++    // Existing projection-count and tag-domain caps continue to apply.
++    const RETAINED_COST: usize = 256_000;
++
++    struct State {
++        owner: usize,
++        reuse: bool,
++        stats: bool,
++        cache: Option<PlanCache>,
++        started: usize,
++        completed: usize,
++        warm_passes: usize,
++        constructions: usize,
++        clears: usize,
++        max_entries: usize,
++        max_cost: usize,
++    }
++    thread_local! {
++        static ACTIVE: RefCell<Option<State>> = const { RefCell::new(None) };
++    }
++    fn key(file: &RevitFile) -> usize {
++        // Identity only, never dereferenced. The synchronous export keeps
++        // its exclusive &mut RevitFile alive for the whole scope.
++        file as *const RevitFile as usize
++    }
++    pub(crate) struct Scope {
++        previous: Option<State>,
++        active: bool,
++    }
++    impl Scope {
++        pub(crate) fn begin(file: &RevitFile) -> Self {
++            let reuse = std::env::var("RVT_PERF_REUSE_NATIVE_PLANS").as_deref() == Ok("1");
++            let stats = std::env::var("RVT_PERF_PLAN_STATS").as_deref() == Ok("1");
++            Self::start(key(file), reuse, stats)
++        }
++        fn start(owner: usize, reuse: bool, stats: bool) -> Self {
++            if !reuse && !stats {
++                return Self { previous: None, active: false };
++            }
++            let state = State {
++                owner, reuse, stats,
++                cache: reuse.then(|| PlanCache::with_limit(RETAINED_COST)),
++                started: 0, completed: 0, warm_passes: 0, constructions: 0,
++                clears: 0, max_entries: 0, max_cost: 0,
++            };
++            let previous = ACTIVE.with(|active| active.replace(Some(state)));
++            Self { previous, active: true }
++        }
++    }
++    impl Drop for Scope {
++        fn drop(&mut self) {
++            if !self.active {
++                return;
++            }
++            let state = ACTIVE.with(|active| active.replace(self.previous.take()));
++            if let Some(s) = state.filter(|s| s.stats) {
++                use std::io::Write as _;
++                // A diagnostics failure must not change export behavior.
++                let _ = writeln!(std::io::stderr().lock(),
++                    "rvt-native-plan-cache: {{\"reuse\":{},\"started\":{},\"completed\":{},\"warm_passes\":{},\"plan_constructions\":{},\"cache_clears\":{},\"max_entries\":{},\"max_cost\":{}}}",
++                    s.reuse, s.started, s.completed, s.warm_passes, s.constructions,
++                    s.clears, s.max_entries, s.max_cost);
++            }
++        }
++    }
++
++    pub(super) struct Pass {
++        owner: usize,
++        borrowed: bool,
++        builds_before: usize,
++        clears_before: usize,
++        plans: PlanCache,
++    }
++    impl Pass {
++        pub(super) fn acquire(file: &RevitFile) -> Self {
++            Self::acquire_key(key(file))
++        }
++        fn acquire_key(owner: usize) -> Self {
++            // Do not hold a RefCell borrow across parsing, callback or I/O.
++            // A reentrant pass while the cache is leased gets the normal
++            // independent cache. Another file always does too.
++            let cached = ACTIVE.with(|active| {
++                let mut slot = active.borrow_mut();
++                let state = slot.as_mut().filter(|s| s.owner == owner)?;
++                state.started = state.started.saturating_add(1);
++                let cache = state.cache.take();
++                if cache.as_ref().is_some_and(|p| p.entries() != 0) {
++                    state.warm_passes = state.warm_passes.saturating_add(1);
++                }
++                cache
++            });
++            let borrowed = cached.is_some();
++            let plans = cached.unwrap_or_default();
++            Self {
++                owner, borrowed,
++                builds_before: plans.builds(),
++                clears_before: plans.clears(),
++                plans,
++            }
++        }
++        pub(super) fn finish(self) {
++            // Only successful passes return the retained cache. Every early
++            // return, cancellation or callback failure drops it and disables
++            // reuse for any later pass in this scope. No plan holds record
++            // bytes, and decoder checks its schema checksum/exact projections.
++            ACTIVE.with(|active| {
++                let mut slot = active.borrow_mut();
++                let Some(state) = slot.as_mut().filter(|s| s.owner == self.owner) else {
++                    return;
++                };
++                state.completed = state.completed.saturating_add(1);
++                state.constructions = state.constructions.saturating_add(
++                    self.plans.builds().saturating_sub(self.builds_before));
++                state.clears = state.clears.saturating_add(
++                    self.plans.clears().saturating_sub(self.clears_before));
++                state.max_entries = state.max_entries.max(self.plans.entries());
++                state.max_cost = state.max_cost.max(self.plans.cost());
++                if self.borrowed {
++                    state.cache = Some(self.plans);
++                }
++            });
++        }
++    }
++    impl Deref for Pass {
++        type Target = PlanCache;
++        fn deref(&self) -> &Self::Target { &self.plans }
++    }
++    impl DerefMut for Pass {
++        fn deref_mut(&mut self) -> &mut Self::Target { &mut self.plans }
++    }
++
++    #[cfg(test)]
++    mod tests {
++        use super::*;
++        #[test]
++        fn lease_is_owner_bound_and_nested_scope_is_restored() {
++            let outer = Scope::start(1, true, false);
++            let p = Pass::acquire_key(1);
++            assert!(p.borrowed);
++            assert!(!Pass::acquire_key(1).borrowed);
++            assert!(!Pass::acquire_key(2).borrowed);
++            {
++                let _inner = Scope::start(2, true, false);
++                assert!(!Pass::acquire_key(1).borrowed);
++                let inner = Pass::acquire_key(2);
++                assert!(inner.borrowed);
++                inner.finish();
++            }
++            p.finish();
++            let again = Pass::acquire_key(1);
++            assert!(again.borrowed);
++            again.finish();
++            drop(outer);
++            assert!(!Pass::acquire_key(1).borrowed);
++        }
++        #[test]
++        fn unsuccessful_pass_drops_retained_cache_and_stats_only_never_leases() {
++            {
++                let _scope = Scope::start(1, true, false);
++                let p = Pass::acquire_key(1);
++                assert!(p.borrowed);
++                // Model an error path: finish is intentionally not called.
++                drop(p);
++                assert!(!Pass::acquire_key(1).borrowed);
++            }
++            let _scope = Scope::start(1, false, false);
++            assert!(!Pass::acquire_key(1).borrowed);
++        }
++    }
++}
++
+ fn extract_records(
+     file: &mut RevitFile,
+     options: &Options,
+@@ -1343,6 +1523,9 @@
+         );
+     }
+     // The class plans of the pass's decodes, made once for each class (#1335).
++    #[cfg(all(feature = "unstable-research", not(target_arch = "wasm32")))]
++    let mut plans = plan_reuse::Pass::acquire(file);
++    #[cfg(not(all(feature = "unstable-research", not(target_arch = "wasm32"))))]
+     let mut plans = native_parameters::PlanCache::default();
+     let mut seen = BTreeSet::new();
+     let mut seen_ids = BTreeSet::new();
+@@ -1672,5 +1855,7 @@
+         file.note_value_source(element_id, source);
+     }
+     summary.selected_ids_without_records = selected.difference(&seen_ids).copied().collect();
++    #[cfg(all(feature = "unstable-research", not(target_arch = "wasm32")))]
++    plans.finish();
+     Ok(summary)
+ }
+--- a/src/ifc/export_pipeline.rs
++++ b/src/ifc/export_pipeline.rs
+@@ -880,6 +880,8 @@
+                 "visual faceted review requires 1–64 unique positive native IDs, a 2026 document with 2026 layout and ordinary saved graphics; incompatible with recovery, family extrusions, nested parts or site lines".into()));
+         }
+     }
++    #[cfg(all(feature = "unstable-research", not(target_arch = "wasm32")))]
++    let _plan_scope = crate::native_document::plan_reuse::Scope::begin(rf);
+     let stops = crate::budget::Notes::open();
+     let run = run_export_steps(rf, options, limits, control);
+     rf.keep_budget_stops(stops.close());
