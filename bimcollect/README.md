@@ -18,6 +18,9 @@ Standalone tools:
 - [Native TextNote source metadata](RVT-TEXT-NOTES.md): recover exact stored
   note content, owner-view identities, and anchors; retain richer RTF as
   source evidence rather than guessing rendered annotation styles.
+- [Native saved view context](RVT-VIEW-CONTEXT.md): link direct hidden IDs,
+  view parameters, graphic overrides and filter bindings to the same-source
+  plan manifest. Stored context is not evaluated Revit visibility.
 - [Opening-dimension source audit](M11-OPENING-DIMENSION-AUDIT.md): strict
   pre-deduplication native owner verification and narrow opt-in nominal
   review evidence for corroborated mixed-release drawn/master symbol aliases;

@@ -764,8 +764,11 @@ impl Camera {
 }
 
 fn crop_box(box_: &Value, active: &Value, flags: Option<&Value>) -> Option<CropBox> {
-    // `m_viewerFlags` bit 0 says the crop region is on; `m_boundActive` says
-    // which of the box's six bounds bound the view.
+    // Legacy crop admission uses bit 0 and the individual `m_boundActive`
+    // bounds. On the pinned #1117 Revit 2020 API fixture, flags 7 and 5
+    // distinguish active/inactive crop regions by bit 1, not bit 0.
+    // Bit 0 is constant there; a hidden-boundary control is still missing.
+    // Keep the existing admission until independently measured per-release.
     if flags
         .and_then(Value::as_u64)
         .is_some_and(|flags| flags & 1 == 0)
