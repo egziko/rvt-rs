@@ -1,0 +1,620 @@
+--- a/src/research/native_document.rs
++++ b/src/research/native_document.rs
+@@ -1149,6 +1149,332 @@
+     );
+     Ok(records)
+ }
++// M26 research-only lane: only the expensive graph decode is sent to
++// workers. All route/identity selection, metadata, accounting and user
++// callbacks stay serial. No environment switch in a normal build.
++const M26_BATCH_RECORDS: usize = 4;
++const M26_BATCH_BODY_BYTES: usize = 512 * 1024;
++const M26_RECORD_BODY_BYTES: usize = 128 * 1024;
++const M26_BATCH_GRAPH_VALUES: usize = 400_000;
++const M26_BATCH_GRAPH_OBJECTS: usize = 400_000;
++const M26_SPREAD_BYTES: usize = 32 * 1024;
++
++fn m26_requested_workers(value: Option<&str>, available: usize) -> usize {
++    let wanted = match value {
++        Some("2") => 2,
++        Some("4") => 4,
++        _ => 1,
++    };
++    wanted.min(available.max(1))
++}
++
++fn m26_worker_count() -> usize {
++    if !cfg!(feature = "unstable-research") || cfg!(target_arch = "wasm32") {
++        return 1;
++    }
++    let value = std::env::var("RVT_PERF_NATIVE_WORKERS").ok();
++    if !matches!(value.as_deref(), Some("2" | "4")) {
++        return 1;
++    }
++    let available = std::thread::available_parallelism().map_or(1, |n| n.get());
++    m26_requested_workers(value.as_deref(), available)
++}
++
++type GraphResult = Result<(ObjectGraph, native_parameters::GraphUsage)>;
++
++struct PendingGraph<'a> {
++    identity: &'a Identity,
++    class_name: Option<String>,
++    source: GroupSource,
++    offset: usize,
++    body: Vec<u8>,
++    projected: Option<&'static [&'static str]>,
++    limits: native_parameters::GraphLimits,
++}
++
++fn m26_can_queue(bytes: usize, limits: native_parameters::GraphLimits) -> bool {
++    // Larger/custom-budget records take the original immediate decoder.
++    bytes <= M26_RECORD_BODY_BYTES
++        && limits.max_values <= M26_BATCH_GRAPH_VALUES
++        && limits.max_objects <= M26_BATCH_GRAPH_OBJECTS
++}
++
++fn m26_batch_fits(
++    pending: &[PendingGraph<'_>],
++    bytes: usize,
++    limits: native_parameters::GraphLimits,
++) -> bool {
++    pending.len() < M26_BATCH_RECORDS
++        && pending.iter().map(|p| p.body.len()).sum::<usize>() + bytes
++            <= M26_BATCH_BODY_BYTES
++        && pending.iter().map(|p| p.limits.max_values).sum::<usize>() + limits.max_values
++            <= M26_BATCH_GRAPH_VALUES
++        && pending.iter().map(|p| p.limits.max_objects).sum::<usize>() + limits.max_objects
++            <= M26_BATCH_GRAPH_OBJECTS
++}
++
++// Scoped threads borrow only immutable inputs. A failed OS thread creation
++// falls back to doing that chunk on the caller. Join in original order, not
++// completion order. The caller never emits from a worker.
++fn m26_ordered_map<T: Sync, R: Send>(
++    items: &[T],
++    workers: usize,
++    make: impl Fn(&[T]) -> Vec<R> + Sync,
++) -> Vec<R> {
++    let workers = workers.min(items.len());
++    if workers < 2 {
++        return make(items);
++    }
++    let chunk = items.len().div_ceil(workers);
++    std::thread::scope(|scope| {
++        let mut results = Vec::with_capacity(workers);
++        // At most workers, including the caller's share.
++        let mut chunks = items.chunks(chunk);
++        let first = chunks.next().expect("parallel chunks are nonempty");
++        for part in chunks {
++            let make = &make;
++            match std::thread::Builder::new().spawn_scoped(scope, move || make(part)) {
++                Ok(thread) => results.push(Ok(thread)),
++                Err(_) => results.push(Err(make(part))),
++            }
++        }
++        let mut out = make(first);
++        for result in results {
++            match result {
++                Ok(thread) => out.extend(
++                    thread.join().unwrap_or_else(|panic| std::panic::resume_unwind(panic)),
++                ),
++                Err(values) => out.extend(values),
++            }
++        }
++        out
++    })
++}
++
++#[allow(clippy::too_many_arguments)]
++fn m26_flush_graphs(
++    pending: &mut Vec<PendingGraph<'_>>,
++    workers: usize,
++    name: &str,
++    options: &Options,
++    registry: &schema_registry::Registry,
++    definitions: &crate::native_parameter_definitions::Registry,
++    plans: &mut native_parameters::PlanCache,
++    summary: &mut Summary,
++    emit: &mut impl FnMut(Record) -> Result<()>,
++) -> Result<()> {
++    if pending.is_empty() {
++        return Ok(());
++    }
++    // If a callback refuses, these pending records must not be re-emitted
++    // while the walk propagates the error.
++    let jobs = std::mem::take(pending);
++    let bytes: usize = jobs.iter().map(|p| p.body.len()).sum();
++    let n = workers.min(jobs.len());
++    if n < 2 || bytes < M26_SPREAD_BYTES {
++        // For a small batch retain the ordinary pass-local plan cache and
++        // interleave decoding with emission, rather than buffering graphs.
++        for job in jobs {
++            let decoded = native_parameters::decode_graph_cached(
++                &job.body, registry, &job.limits,
++                summary.extensible_storage_catalog.as_ref(), job.projected, plans,
++            );
++            finish_graph_record(
++                job.identity, job.class_name, &job.source, job.offset, name,
++                &job.body, job.projected, options, definitions, summary, decoded, emit,
++            )?;
++        }
++        return Ok(());
++    }
++    let catalog = summary.extensible_storage_catalog.as_ref();
++    let made = m26_ordered_map(&jobs, n, |part| {
++        // A projected table is keyed by its full field list as before. Rc
++        // plans never cross threads. Including the serial half-cache, the
++        // aggregate held plan-cost allowance remains the previous default.
++        let mut local = native_parameters::PlanCache::with_limit(
++            native_parameters::PLAN_CACHE_COST / (2 * workers),
++        );
++        part.iter().map(|job| {
++            // Budget notes are thread-local. Replay only when this result is
++            // consumed, so a preceding callback error discards later notes.
++            let notes = crate::budget::Notes::open();
++            let decoded = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
++                native_parameters::decode_graph_cached(
++                    &job.body, registry, &job.limits, catalog, job.projected, &mut local,
++                )
++            }));
++            // Never reuse a possibly incomplete plan after a caught panic.
++            // The ordered consumer resumes that panic at the record's turn.
++            if decoded.is_err() {
++                local = native_parameters::PlanCache::with_limit(
++                    native_parameters::PLAN_CACHE_COST / (2 * workers),
++                );
++            }
++            (decoded, notes.close())
++        }).collect()
++    });
++    ensure!(made.len() == jobs.len(), "native graph worker result count disagrees");
++    note_event("parallel native graph batch", std::panic::Location::caller());
++    for (job, (decoded, stops)) in jobs.into_iter().zip(made) {
++        for (what, count) in stops {
++            for _ in 0..count {
++                crate::budget::stopped(what);
++            }
++        }
++        let decoded = decoded.unwrap_or_else(|panic| std::panic::resume_unwind(panic));
++        finish_graph_record(
++            job.identity, job.class_name, &job.source, job.offset, name,
++            &job.body, job.projected, options, definitions, summary, decoded, emit,
++        )?;
++    }
++    Ok(())
++}
++
++// This is the former serial decoder's post-decode block, unchanged except
++// for its arguments. Keep identity validation, metadata, provenance, tally
++// and emit on the original thread, in native record order.
++#[allow(clippy::too_many_arguments)]
++fn finish_graph_record(
++    identity: &Identity,
++    class_name: Option<String>,
++    source: &GroupSource,
++    offset: usize,
++    name: &str,
++    body: &[u8],
++    projected: Option<&[&str]>,
++    options: &Options,
++    definitions: &crate::native_parameter_definitions::Registry,
++    summary: &mut Summary,
++    decoded: GraphResult,
++    emit: &mut impl FnMut(Record) -> Result<()>,
++) -> Result<()> {
++    let id = identity.element_id;
++    let decoded = decoded.and_then(|(graph, usage)| {
++        if source.channel == 102 {
++            let root = graph
++                .objects
++                .first()
++                .ok_or_else(|| anyhow::anyhow!("empty owner graph"))?;
++            let saved_id =
++                crate::native_metadata::identifier(&root.fields["m_id"])?;
++            ensure!(
++                u64::try_from(saved_id).ok() == Some(id),
++                "serialized owner identity disagrees with indexed record {id}"
++            );
++        }
++        Ok((graph, usage))
++    });
++    let (status, diagnostic, graph) = match decoded {
++        Ok((graph, usage)) => {
++            summary.max_graph_objects_observed =
++                summary.max_graph_objects_observed.max(usage.objects);
++            summary.max_graph_values_observed =
++                summary.max_graph_values_observed.max(usage.values);
++            summary.complete_graph_records += 1;
++            ("complete_bounded_graph", None, Some(graph))
++        }
++        Err(e) => {
++            summary.unsupported_graph_records += 1;
++            summary.refused_graph_ids.push(id);
++            if let Some(class_name) = &class_name {
++                *summary
++                    .refused_graph_classes
++                    .entry(class_name.clone())
++                    .or_default() += 1;
++            }
++            ("unsupported_graph", Some(e.to_string()), None)
++        }
++    };
++    let coverage = summary
++        .classes
++        .entry(
++            class_name
++                .clone()
++                .unwrap_or_else(|| "<unregistered>".into()),
++        )
++        .or_default();
++    coverage.records += 1;
++    coverage.body_bytes += body.len() as u64;
++    if graph.is_some() {
++        coverage.complete_graphs += 1;
++        coverage.complete_graph_body_bytes += body.len() as u64;
++    } else {
++        coverage.unsupported_graphs += 1;
++        *coverage
++            .diagnostics
++            .entry(diagnostic.clone().unwrap_or_default())
++            .or_default() += 1;
++    }
++    let (saved_metadata, metadata_diagnostic) =
++        match graph.as_ref().filter(|_| projected.is_none()).map(|graph| {
++            crate::native_metadata::project_with_definitions(graph, definitions)
++        }) {
++            Some(Ok(value)) => (Some(value), None),
++            Some(Err(error)) => (None, Some(error.to_string())),
++            None => (None, None),
++        };
++    summary.projected_metadata_records += usize::from(saved_metadata.is_some());
++    summary.unsupported_metadata_records +=
++        usize::from(metadata_diagnostic.is_some());
++    summary.emitted_records += 1;
++    let (derived_default_ifc_guid, derived_identifier_diagnostic) = if options
++        .record_extras
++    {
++        match crate::native_metadata::derive_default_ifc_guid(&identity.unique_id) {
++            Ok(value) => (Some(value), None),
++            Err(error) => (None, Some(error.to_string())),
++        }
++    } else {
++        (None, None)
++    };
++    let (effective_ifc_parameter, effective_ifc_parameter_diagnostic) = match (
++        class_name.as_deref(),
++        saved_metadata.as_ref(),
++        derived_default_ifc_guid.as_deref(),
++    ) {
++        (Some(class), Some(metadata), Some(default_guid)) => {
++            match crate::native_metadata::effective_ifc_parameter(
++                class,
++                metadata,
++                default_guid,
++                definitions,
++            ) {
++                Ok(value) => (value, None),
++                Err(error) => (None, Some(error.to_string())),
++            }
++        }
++        _ => (None, None),
++    };
++    emit(Record {
++        identity: identity.clone(),
++        derived_default_ifc_guid,
++        derived_identifier_diagnostic,
++        effective_ifc_parameter,
++        effective_ifc_parameter_diagnostic,
++        channel: source.channel,
++        class_name,
++        status: status.into(),
++        diagnostic,
++        source: RecordSource {
++            stream: name.to_string(),
++            group: source.clone(),
++            group_record_offset: offset,
++            body_bytes: body.len(),
++            body_sha256: if options.record_extras {
++                lower_hex(&Sha256::digest(body))
++            } else {
++                String::new()
++            },
++        },
++        graph,
++        saved_metadata,
++        metadata_diagnostic,
++        base: None,
++        body: options.keep_body.then(|| body.to_vec()),
++    })?;
++    Ok(())
++}
++
+ fn extract_records(
+     file: &mut RevitFile,
+     options: &Options,
+@@ -1342,8 +1668,20 @@
+             },
+         );
+     }
+-    // The class plans of the pass's decodes, made once for each class (#1335).
+-    let mut plans = native_parameters::PlanCache::default();
++    // Definitions, raw body retention and record-extras passes keep the
++    // immediate serial path. Only exact, current decoded graph jobs may queue.
++    let workers = if definitions_only || options.keep_body || options.record_extras {
++        1
++    } else {
++        m26_worker_count()
++    };
++    // Cache cost is a proxy, not a hard process-memory measurement. Candidate
++    // workers share the remaining half of the existing fixed allowance.
++    let mut plans = if workers > 1 {
++        native_parameters::PlanCache::with_limit(native_parameters::PLAN_CACHE_COST / 2)
++    } else {
++        native_parameters::PlanCache::default()
++    };
+     let mut seen = BTreeSet::new();
+     let mut seen_ids = BTreeSet::new();
+     let mut definition_owners: BTreeMap<u16, bool> = BTreeMap::new();
+@@ -1366,6 +1704,7 @@
+         // The embedded-content groups the walk does not inflate, counted as
+         // the walk of every group counts them.
+         let mut refused_content_groups = 0;
++        let mut pending = Vec::new();
+         let stats = native_segments::walk_selected(
+             &prepared,
+             inflated.as_deref(),
+@@ -1485,6 +1824,14 @@
+                             .as_ref()
+                             .is_some_and(|c| graph_classes.contains(c))
+                         {
++                            // A base-only record is emitted immediately,
++                            // after every earlier queued graph.
++                            if workers > 1 {
++                                m26_flush_graphs(
++                                    &mut pending, workers, &name, options, registry,
++                                    definitions, &mut plans, &mut summary, &mut emit,
++                                )?;
++                            }
+                             let base = crate::native_element::decode_base(body, registry);
+                             summary.emitted_records += 1;
+                             emit(Record {
+@@ -1526,6 +1873,43 @@
+                         max_objects: graph_budget(options.max_graph_objects, body.len()),
+                         ..Default::default()
+                     };
++                    if workers > 1 && m26_can_queue(body.len(), limits) {
++                        if !m26_batch_fits(&pending, body.len(), limits) {
++                            m26_flush_graphs(
++                                &mut pending, workers, &name, options, registry,
++                                definitions, &mut plans, &mut summary, &mut emit,
++                            )?;
++                        }
++                        // Only internal pure selectors are supported by this
++                        // opt-in research lane. Evaluate after any prior flush.
++                        let projected = options
++                            .graph_fields
++                            .and_then(|fields| fields(class_name.as_deref()?));
++                        pending.push(PendingGraph {
++                            identity,
++                            class_name,
++                            source: source.clone(),
++                            offset,
++                            body: body.to_vec(),
++                            projected,
++                            limits,
++                        });
++                        // Bound work ahead of an emitter/cancellation even
++                        // when there are few later selected records.
++                        if pending.len() == M26_BATCH_RECORDS {
++                            m26_flush_graphs(
++                                &mut pending, workers, &name, options, registry,
++                                definitions, &mut plans, &mut summary, &mut emit,
++                            )?;
++                        }
++                        continue;
++                    }
++                    if workers > 1 {
++                        m26_flush_graphs(
++                            &mut pending, workers, &name, options, registry,
++                            definitions, &mut plans, &mut summary, &mut emit,
++                        )?;
++                    }
+                     let projected = options
+                         .graph_fields
+                         .and_then(|fields| fields(class_name.as_deref()?));
+@@ -1537,133 +1921,23 @@
+                         projected,
+                         &mut plans,
+                     );
+-                    let decoded = decoded.and_then(|(graph, usage)| {
+-                        if source.channel == 102 {
+-                            let root = graph
+-                                .objects
+-                                .first()
+-                                .ok_or_else(|| anyhow::anyhow!("empty owner graph"))?;
+-                            let saved_id =
+-                                crate::native_metadata::identifier(&root.fields["m_id"])?;
+-                            ensure!(
+-                                u64::try_from(saved_id).ok() == Some(id),
+-                                "serialized owner identity disagrees with indexed record {id}"
+-                            );
+-                        }
+-                        Ok((graph, usage))
+-                    });
+-                    let (status, diagnostic, graph) = match decoded {
+-                        Ok((graph, usage)) => {
+-                            summary.max_graph_objects_observed =
+-                                summary.max_graph_objects_observed.max(usage.objects);
+-                            summary.max_graph_values_observed =
+-                                summary.max_graph_values_observed.max(usage.values);
+-                            summary.complete_graph_records += 1;
+-                            ("complete_bounded_graph", None, Some(graph))
+-                        }
+-                        Err(e) => {
+-                            summary.unsupported_graph_records += 1;
+-                            summary.refused_graph_ids.push(id);
+-                            if let Some(class_name) = &class_name {
+-                                *summary
+-                                    .refused_graph_classes
+-                                    .entry(class_name.clone())
+-                                    .or_default() += 1;
+-                            }
+-                            ("unsupported_graph", Some(e.to_string()), None)
+-                        }
+-                    };
+-                    let coverage = summary
+-                        .classes
+-                        .entry(
+-                            class_name
+-                                .clone()
+-                                .unwrap_or_else(|| "<unregistered>".into()),
+-                        )
+-                        .or_default();
+-                    coverage.records += 1;
+-                    coverage.body_bytes += body.len() as u64;
+-                    if graph.is_some() {
+-                        coverage.complete_graphs += 1;
+-                        coverage.complete_graph_body_bytes += body.len() as u64;
+-                    } else {
+-                        coverage.unsupported_graphs += 1;
+-                        *coverage
+-                            .diagnostics
+-                            .entry(diagnostic.clone().unwrap_or_default())
+-                            .or_default() += 1;
+-                    }
+-                    let (saved_metadata, metadata_diagnostic) =
+-                        match graph.as_ref().filter(|_| projected.is_none()).map(|graph| {
+-                            crate::native_metadata::project_with_definitions(graph, definitions)
+-                        }) {
+-                            Some(Ok(value)) => (Some(value), None),
+-                            Some(Err(error)) => (None, Some(error.to_string())),
+-                            None => (None, None),
+-                        };
+-                    summary.projected_metadata_records += usize::from(saved_metadata.is_some());
+-                    summary.unsupported_metadata_records +=
+-                        usize::from(metadata_diagnostic.is_some());
+-                    summary.emitted_records += 1;
+-                    let (derived_default_ifc_guid, derived_identifier_diagnostic) = if options
+-                        .record_extras
+-                    {
+-                        match crate::native_metadata::derive_default_ifc_guid(&identity.unique_id) {
+-                            Ok(value) => (Some(value), None),
+-                            Err(error) => (None, Some(error.to_string())),
+-                        }
+-                    } else {
+-                        (None, None)
+-                    };
+-                    let (effective_ifc_parameter, effective_ifc_parameter_diagnostic) = match (
+-                        class_name.as_deref(),
+-                        saved_metadata.as_ref(),
+-                        derived_default_ifc_guid.as_deref(),
+-                    ) {
+-                        (Some(class), Some(metadata), Some(default_guid)) => {
+-                            match crate::native_metadata::effective_ifc_parameter(
+-                                class,
+-                                metadata,
+-                                default_guid,
+-                                definitions,
+-                            ) {
+-                                Ok(value) => (value, None),
+-                                Err(error) => (None, Some(error.to_string())),
+-                            }
+-                        }
+-                        _ => (None, None),
+-                    };
+-                    emit(Record {
+-                        identity: identity.clone(),
+-                        derived_default_ifc_guid,
+-                        derived_identifier_diagnostic,
+-                        effective_ifc_parameter,
+-                        effective_ifc_parameter_diagnostic,
+-                        channel: source.channel,
+-                        class_name,
+-                        status: status.into(),
+-                        diagnostic,
+-                        source: RecordSource {
+-                            stream: name.clone(),
+-                            group: source.clone(),
+-                            group_record_offset: offset,
+-                            body_bytes: body.len(),
+-                            body_sha256: if options.record_extras {
+-                                lower_hex(&Sha256::digest(body))
+-                            } else {
+-                                String::new()
+-                            },
+-                        },
+-                        graph,
+-                        saved_metadata,
+-                        metadata_diagnostic,
+-                        base: None,
+-                        body: options.keep_body.then(|| body.to_vec()),
+-                    })?;
++                    finish_graph_record(
++                        identity, class_name, source, offset, &name, body,
++                        projected, options, definitions, &mut summary, decoded, &mut emit,
++                    )?;
++
+                 }
+                 Ok(())
+             },
++        );
++        // If a later record/partition framing error stopped the walk,
++        // earlier selected jobs still precede it, as in the serial path.
++        // A preceding callback error must win over that later walk error.
++        m26_flush_graphs(
++            &mut pending, workers, &name, options, registry,
++            definitions, &mut plans, &mut summary, &mut emit,
+         )?;
++        let stats = stats?;
+         summary.skipped_embedded_content_groups += refused_content_groups;
+         count_walk(inflated.as_deref(), &stats);
+         summary.partitions.insert(name, stats);
+@@ -1674,3 +1948,47 @@
+     summary.selected_ids_without_records = selected.difference(&seen_ids).copied().collect();
+     Ok(summary)
+ }
++
++
++#[cfg(test)]
++mod m26_parallel_graph_tests {
++    use super::*;
++
++    #[test]
++    fn opt_in_workers_are_strict_and_bounded() {
++        assert_eq!(m26_requested_workers(None, 8), 1);
++        assert_eq!(m26_requested_workers(Some("1"), 8), 1);
++        assert_eq!(m26_requested_workers(Some("8"), 8), 1);
++        assert_eq!(m26_requested_workers(Some("4"), 3), 3);
++        assert_eq!(m26_requested_workers(Some("2"), 0), 1);
++        assert_eq!(m26_requested_workers(Some("4"), 8), 4);
++    }
++
++    #[test]
++    fn ordered_chunks_are_identical_to_serial() {
++        let items: Vec<usize> = (0..37).collect();
++        for n in [1,2,3,4] {
++            let got = m26_ordered_map(&items, n, |part| {
++                // Earlier chunks may finish later.
++                if part.first() == Some(&0) {
++                    std::thread::yield_now();
++                }
++                part.iter().map(|n| n * 3).collect()
++            });
++            assert_eq!(got, items.iter().map(|n| n * 3).collect::<Vec<_>>());
++        }
++    }
++
++    #[test]
++    fn oversize_records_are_not_queued() {
++        let limits = native_parameters::GraphLimits::default();
++        assert!(m26_can_queue(M26_RECORD_BODY_BYTES, limits));
++        assert!(!m26_can_queue(M26_RECORD_BODY_BYTES + 1, limits));
++        assert!(!m26_can_queue(1, native_parameters::GraphLimits {
++            max_values: M26_BATCH_GRAPH_VALUES + 1, ..limits
++        }));
++        assert!(!m26_can_queue(1, native_parameters::GraphLimits {
++            max_objects: M26_BATCH_GRAPH_OBJECTS + 1, ..limits
++        }));
++    }
++}
