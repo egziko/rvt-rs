@@ -5459,7 +5459,22 @@ fn ifc_export_override(decoded: &DecodedElement) -> Option<&'static category_map
         .iter()
         .find_map(|(name, value)| match (name.as_str(), value) {
             (crate::partition_schema_mvp::IFC_EXPORT_AS_FIELD, InstanceField::String(text)) => {
-                category_map::lookup_export_override_for(text, &decoded.class)
+                let ramp = text.eq_ignore_ascii_case("IfcRampFlight");
+                let landing = text.eq_ignore_ascii_case("IfcSlab.LANDING");
+                if ramp || landing {
+                    // Own 2026 Foundation Floor witness from the current
+                    // parameter scanner, not a class name, slope or type.
+                    let witnessed = release == Some(2026)
+                        && decoded.class == "StructuralFoundation"
+                        && decoded.fields.iter().any(|(name, value)|
+                            name == crate::partition_schema_mvp::REVIT_CLASS_FIELD
+                                && matches!(value, InstanceField::String(class) if class == "Floor"))
+                        && decoded.fields.iter().any(|(name, value)|
+                            name == crate::partition_schema_mvp::IFC_FOUNDATION_RAMP_OVERRIDE_FIELD
+                                && matches!(value, InstanceField::String(own) if own.eq_ignore_ascii_case(text)));
+                    if !witnessed { return None; }
+                }
+                category_map::lookup_export_override_for(if landing { "IfcSlab" } else { text }, &decoded.class)
             }
             _ => None,
         })
@@ -5739,6 +5754,13 @@ pub const SAVED_MESH_NO_MESH: &str = "no_saved_mesh";
 /// [`SAVED_MESH_REFUSAL_PROPERTY`] of a room whose outline is approximate and whose
 /// saved mesh is no closed solid (RE-529).
 pub const SAVED_MESH_NOT_CLOSED: &str = "not_a_closed_solid";
+
+/// Refusal reasons for an along-axis beam kept without saved-mesh geometry
+/// (upstream #2282). These describe the existing comparison, not a new
+/// geometry or quantity admission policy.
+pub const SAVED_MESH_BEAM_NOT_WHOLE: &str = "open_mesh_does_not_cover_the_beam";
+pub const SAVED_MESH_BEAM_SLANTED: &str = "sloped_beam_with_a_curved_face_cut_at_a_slant";
+pub const SAVED_MESH_BEAM_NOT_COMPARED: &str = "beam_not_compared_with_its_mesh";
 
 /// [`SAVED_MESH_REFUSAL_PROPERTY`] of an element whose saved mesh holds no
 /// triangle.
@@ -9299,6 +9321,38 @@ fn floor_boundary_annotation_from_decoded(decoded: &DecodedElement) -> Option<Pr
 #[cfg(test)]
 mod tests {
     use super::square_corner_count;
+
+    #[test]
+    fn foundation_ramp_override_needs_exact_own_current_floor_witness() {
+        use super::{DecodedElement, InstanceField, ifc_export_override};
+        use crate::partition_schema_mvp as mvp;
+        let make = |category: &str, native_class: &str, release: u32, value: &str, own: Option<&str>| {
+            let mut fields = vec![
+                (mvp::REVIT_CLASS_FIELD.into(), InstanceField::String(native_class.into())),
+                (mvp::IFC_EXPORT_AS_FIELD.into(), InstanceField::String(value.into())),
+                (mvp::IFC_EXPORT_RELEASE_FIELD.into(), InstanceField::Integer { value: i64::from(release), signed: false, size: 4 }),
+            ];
+            if let Some(own) = own {
+                fields.push((mvp::IFC_FOUNDATION_RAMP_OVERRIDE_FIELD.into(), InstanceField::String(own.into())));
+            }
+            DecodedElement { id: Some(17), class: category.into(), fields, byte_range: 0..1, provenance: Default::default() }
+        };
+        let kind = |e: &DecodedElement| ifc_export_override(e).map(|mapping| mapping.ifc_type);
+        assert_eq!(kind(&make("StructuralFoundation", "Floor", 2026, "IfcRampFlight", Some("IfcRampFlight"))), Some("IFCRAMPFLIGHT"));
+        assert_eq!(kind(&make("StructuralFoundation", "Floor", 2026, "IfcSlab.LANDING", Some("IfcSlab.LANDING"))), Some("IFCSLAB"));
+        for e in [
+            make("StructuralFoundation", "Floor", 2026, "IfcRampFlight", None),
+            make("StructuralFoundation", "Floor", 2024, "IfcRampFlight", Some("IfcRampFlight")),
+            make("StructuralFoundation", "Floor", 2027, "IfcRampFlight", Some("IfcRampFlight")),
+            make("StructuralFoundation", "FamilyInstance", 2026, "IfcRampFlight", Some("IfcRampFlight")),
+            make("Floor", "Floor", 2026, "IfcRampFlight", Some("IfcRampFlight")),
+            make("StructuralFoundation", "Floor", 2026, "IfcSlab.LANDING", None),
+            make("StructuralFoundation", "Floor", 2026, "IfcSlab.LANDING", Some("IfcRampFlight")),
+            make("StructuralFoundation", "Floor", 2026, "IfcSlab.ROOF", Some("IfcSlab.ROOF")),
+        ] {
+            assert_eq!(kind(&e), None);
+        }
+    }
 
     #[test]
     fn mullion_recovery_solver_does_not_lower_default_floor() {

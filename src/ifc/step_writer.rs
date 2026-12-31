@@ -440,6 +440,7 @@ pub(super) fn type_entity_for(
         | "IFCCURTAINWALL"
         | "IFCFOOTING"
         | "IFCRAMP"
+        | "IFCRAMPFLIGHT"
         | "IFCROOF"
         | "IFCSTAIR"
         | "IFCSTAIRFLIGHT"
@@ -592,6 +593,15 @@ pub fn type_objects(model: &IfcModel) -> TypeObjects {
         ) else {
             continue;
         };
+        // Measured standalone Foundation Floor override flights have their
+        // own native floor type. Synthetic children of a native Ramp
+        // container still get no type object, as before.
+        if ifc_type.eq_ignore_ascii_case("IFCRAMPFLIGHT")
+            && (model.global_ids.revit_version != Some(2026)
+                || property_text("RevitClass").as_deref() != Some("Floor"))
+        {
+            continue;
+        }
         let Some((entity_name, tail)) =
             type_entity_for(&ifc_type.to_ascii_uppercase(), predefined_type.as_deref())
         else {
@@ -850,6 +860,7 @@ fn revit_ifc_type_entity_name(step_name: &str) -> Option<&'static str> {
         "IFCCURTAINWALLTYPE" => "IfcCurtainWallType",
         "IFCFOOTINGTYPE" => "IfcFootingType",
         "IFCRAMPTYPE" => "IfcRampType",
+        "IFCRAMPFLIGHTTYPE" => "IfcRampFlightType",
         "IFCROOFTYPE" => "IfcRoofType",
         "IFCSTAIRTYPE" => "IfcStairType",
         "IFCSTAIRFLIGHTTYPE" => "IfcStairFlightType",
@@ -6257,6 +6268,44 @@ pub(crate) fn every_storey_holds_an_element(model: &IfcModel) -> bool {
 #[cfg(test)]
 mod tests {
     use super::holds_non_finite;
+
+    #[test]
+    fn standalone_ramp_floor_types_do_not_type_generated_ramp_children() {
+        use super::{IfcModel, type_objects};
+        use crate::ifc::entities::{IfcEntity, Property, PropertySet, PropertyValue};
+        let row = |tag: u32, native_class: &str| IfcEntity::BuildingElement {
+            ifc_type: "IFCRAMPFLIGHT".into(),
+            name: "Test".into(),
+            type_guid: Some(tag.to_string()),
+            predefined_type: Some("NOTDEFINED".into()),
+            storey_index: None,
+            material_index: None,
+            property_set: Some(PropertySet {
+                name: "RvtElementRecordGeometry".into(),
+                properties: [("RevitClass", native_class), ("FamilyName", "Floor"), ("TypeName", "Test")]
+                    .into_iter().map(|(k, v)| Property { name: k.into(), value: PropertyValue::Text(v.into()) }).collect()
+            }),
+            location_feet: None,
+            rotation_radians: None,
+            extrusion: None,
+            host_element_index: None,
+            material_layer_set_index: None,
+            material_profile_set_index: None,
+            solid_shape: None,
+            representation_map_index: None,
+        };
+        let mut model = IfcModel::default();
+        model.global_ids.revit_version = Some(2026);
+        model.entities = vec![row(17, "Floor"), row(18, "Ramp")];
+        model.element_type_ids.insert(17, 55);
+        model.element_type_ids.insert(18, 56);
+        let plan = type_objects(&model);
+        assert_eq!(plan.groups.len(), 1);
+        assert_eq!(plan.groups[0].entity, "IFCRAMPFLIGHTTYPE");
+        assert_eq!(plan.groups[0].elements, vec![0]);
+        model.global_ids.revit_version = Some(2024);
+        assert!(type_objects(&model).groups.is_empty());
+    }
 
     #[test]
     fn a_nan_attribute_is_found() {

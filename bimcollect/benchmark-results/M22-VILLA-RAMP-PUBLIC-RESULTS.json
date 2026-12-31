@@ -1,0 +1,52 @@
+{
+  "all_element_guid_count": 301,
+  "all_ifc_root_guids_unique": true,
+  "all_non_wall_cut_occurrence_qtos_unchanged": true,
+  "baseline_sha256": "f8a8d522d7711c479ce5e1f7c4a09c6eaa7f110a84414b1d9157bcdbc3d1593c",
+  "candidate_sha256": "20742339b8e4fc452fa460d981f96d2b76a346bddcca226eb93f154701f389a1",
+  "exact_reference_classes_and_predefined": 10,
+  "intrinsic_occurrence_properties_unchanged": true,
+  "intrinsic_type_properties_unchanged": true,
+  "ordinary_foundation_negative_controls": 4,
+  "reference_sha256": "09be4b008b095ff862408ac2f2b26c045e1fde181088a92b4352f710e2f70de5",
+  "schema_version": 1,
+  "source_owned_landing_slabs": 6,
+  "source_owned_ramp_flights": 4,
+  "source_sha256": "a7c15b99cf075087f0a3540d0603473b85c2f0a05a285765166d5489fea3e078",
+  "typed_groups_exact_to_reference": {
+    "1oD2B4r6zj7XUrZbocwRW1": {
+      "elements": [
+        316053,
+        315934
+      ],
+      "entity": "IfcSlabType",
+      "predefined": "LANDING",
+      "tag": "315441"
+    },
+    "24BCqRc2DZw57bgnKbJvCo": {
+      "elements": [
+        316933,
+        316926,
+        316940,
+        316947
+      ],
+      "entity": "IfcSlabType",
+      "predefined": "LANDING",
+      "tag": "315437"
+    },
+    "3uvJTzTy95vvWwoLbygOGl": {
+      "elements": [
+        315941,
+        316045,
+        315926,
+        316060
+      ],
+      "entity": "IfcRampFlightType",
+      "predefined": "NOTDEFINED",
+      "tag": "315441"
+    }
+  },
+  "unchanged_oriented_world_kernel_geometry": 290,
+  "unreadable_both": 8,
+  "wall_cut_scope_separately_audited": true
+}

@@ -1,0 +1,117 @@
+{
+  "independent_2026_flowbim": {
+    "eligible_count": 0,
+    "source_sha256": "eeff78f3d07dc23397d276f870f42240cb453cfdd39d965531a9d0ccc7d0a654",
+    "unread_streams": 0
+  },
+  "ordinary_foundation_negative_tags": [
+    315572,
+    315579,
+    315594,
+    315613
+  ],
+  "positives": [
+    {
+      "exact_own_literal": "IfcRampFlight",
+      "native_tag": 315926,
+      "native_type_id": 315441,
+      "observed_decoded_fields": {
+        "m_ifc_export_as": "String(\"IfcRampFlight\")",
+        "m_revit_class": "String(\"Floor\")"
+      }
+    },
+    {
+      "exact_own_literal": "IfcSlab.LANDING",
+      "native_tag": 315934,
+      "native_type_id": 315441,
+      "observed_decoded_fields": {
+        "m_ifc_export_as": "String(\"IfcSlab.LANDING\")",
+        "m_ifc_predefined_type": "String(\"LANDING\")",
+        "m_revit_class": "String(\"Floor\")"
+      }
+    },
+    {
+      "exact_own_literal": "IfcRampFlight",
+      "native_tag": 315941,
+      "native_type_id": 315441,
+      "observed_decoded_fields": {
+        "m_ifc_export_as": "String(\"IfcRampFlight\")",
+        "m_revit_class": "String(\"Floor\")"
+      }
+    },
+    {
+      "exact_own_literal": "IfcRampFlight",
+      "native_tag": 316045,
+      "native_type_id": 315441,
+      "observed_decoded_fields": {
+        "m_ifc_export_as": "String(\"IfcRampFlight\")",
+        "m_revit_class": "String(\"Floor\")"
+      }
+    },
+    {
+      "exact_own_literal": "IfcSlab.LANDING",
+      "native_tag": 316053,
+      "native_type_id": 315441,
+      "observed_decoded_fields": {
+        "m_ifc_export_as": "String(\"IfcSlab.LANDING\")",
+        "m_ifc_predefined_type": "String(\"LANDING\")",
+        "m_revit_class": "String(\"Floor\")"
+      }
+    },
+    {
+      "exact_own_literal": "IfcRampFlight",
+      "native_tag": 316060,
+      "native_type_id": 315441,
+      "observed_decoded_fields": {
+        "m_ifc_export_as": "String(\"IfcRampFlight\")",
+        "m_revit_class": "String(\"Floor\")"
+      }
+    },
+    {
+      "exact_own_literal": "IfcSlab.LANDING",
+      "native_tag": 316926,
+      "native_type_id": 315437,
+      "observed_decoded_fields": {
+        "m_ifc_export_as": "String(\"IfcSlab.LANDING\")",
+        "m_ifc_predefined_type": "String(\"LANDING\")",
+        "m_revit_class": "String(\"Floor\")"
+      }
+    },
+    {
+      "exact_own_literal": "IfcSlab.LANDING",
+      "native_tag": 316933,
+      "native_type_id": 315437,
+      "observed_decoded_fields": {
+        "m_ifc_export_as": "String(\"IfcSlab.LANDING\")",
+        "m_ifc_predefined_type": "String(\"LANDING\")",
+        "m_revit_class": "String(\"Floor\")"
+      }
+    },
+    {
+      "exact_own_literal": "IfcSlab.LANDING",
+      "native_tag": 316940,
+      "native_type_id": 315437,
+      "observed_decoded_fields": {
+        "m_ifc_export_as": "String(\"IfcSlab.LANDING\")",
+        "m_ifc_predefined_type": "String(\"LANDING\")",
+        "m_revit_class": "String(\"Floor\")"
+      }
+    },
+    {
+      "exact_own_literal": "IfcSlab.LANDING",
+      "native_tag": 316947,
+      "native_type_id": 315437,
+      "observed_decoded_fields": {
+        "m_ifc_export_as": "String(\"IfcSlab.LANDING\")",
+        "m_ifc_predefined_type": "String(\"LANDING\")",
+        "m_revit_class": "String(\"Floor\")"
+      }
+    }
+  ],
+  "reference_not_used_by_converter": true,
+  "release": 2026,
+  "schema_version": 1,
+  "source_gate": "current declared owner, checksum-verified native DataObject, exact built-in key, own direct literal, native Floor in StructuralFoundation, 2026 only",
+  "source_sha256": "a7c15b99cf075087f0a3540d0603473b85c2f0a05a285765166d5489fea3e078",
+  "unread_streams": 0
+}

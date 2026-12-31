@@ -802,9 +802,13 @@ fn allowed(class: &str, p: &Proposal) -> bool {
         | ("IFCWINDOW", "Qto_WindowBaseQuantities", "Width" | "Height", "m")
         | ("IFCDOOR", "Qto_DoorBaseQuantities", "Area", "m2")
         | ("IFCWINDOW", "Qto_WindowBaseQuantities", "Area", "m2") => true,
-        ("IFCDOOR", "Qto_DoorBaseQuantities", "Perimeter", "m")
-        | ("IFCWINDOW", "Qto_WindowBaseQuantities", "Perimeter", "m") => {
+        ("IFCDOOR", "Qto_DoorBaseQuantities", "Perimeter", "m") => {
             p.method == super::bimcollect_opening_slab_recovery::LEGACY_OPENING_PERIMETER
+        }
+        ("IFCWINDOW", "Qto_WindowBaseQuantities", "Perimeter", "m") => {
+            matches!(p.method,
+                super::bimcollect_opening_slab_recovery::LEGACY_OPENING_PERIMETER
+                | super::bimcollect_opening_slab_recovery::WINDOW_2027_PERIMETER)
         }
         ("IFCSLAB", "Qto_SlabBaseQuantities", "NetVolume" | "GrossVolume", "m3")
         | ("IFCSLAB", "Qto_SlabBaseQuantities", "Width" | "Depth" | "Perimeter" | "Length", "m") => {

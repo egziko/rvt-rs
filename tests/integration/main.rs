@@ -157,8 +157,12 @@ mod old_add_in_data;
 mod old_save_revit_class;
 #[path = "../old_wall_types.rs"]
 mod old_wall_types;
+#[path = "../older_area_is_external.rs"]
+mod older_area_is_external;
 #[path = "../one_member_partitions.rs"]
 mod one_member_partitions;
+#[path = "../open_difat_chain.rs"]
+mod open_difat_chain;
 #[path = "../opening_cut_limits.rs"]
 mod opening_cut_limits;
 #[path = "../opening_solids.rs"]

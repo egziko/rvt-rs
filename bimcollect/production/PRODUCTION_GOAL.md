@@ -98,3 +98,18 @@ A new corpus exposed ramp classes and a swept-solid body failure, and
 includes independent native reference defects; no broad quantity rule is
 promoted. The next work follows the existing release gates; no live
 production provider has been changed.
+
+## M22 progress
+
+Actual scoped 2026 native opening repair restores the previously erased
+reference wall without changing its three existing standardized quantities.
+Four true ramp flights and six landings match explicit source-owned native
+IFC overrides, with native intrinsic parameter preservation and exact
+other geometry. 22 additional verified 2027 window Perimeters, 50 older
+Area metadata values with explicit reference-convention scope, 28 beam
+refusal diagnostics and strict DIFAT repair controls passed. 12 ordinary
+feature-capable regressions remain qualified; 436 Rust library tests and
+all feature test targets compile, and 810 Python tests ran with two skips.
+Normal non-feature parity is a separate gate. The new realistic MEP source remains not qualified for
+accuracy: 86 valve approximations and the candidate/vendor identity
+namespace need source-proven resolution. See [M22 results](../benchmark-results/M22-RESULTS.md).

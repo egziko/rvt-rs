@@ -1,0 +1,193 @@
+{
+  "difat": {
+    "patch": "difat-m22.patch",
+    "sha256": "e35ab3b093505b19efff778c3ef889b81e62b2d3b42c6436ef20ce073d95008c",
+    "files": [
+      {
+        "path": "changelog.d/fixed/open-difat-chain.md",
+        "base_sha256": null,
+        "candidate_sha256": "0da306bfa86cb28542ddcbac15a6182a7e4ef0c7454d934bc3c1dd9295b163cc"
+      },
+      {
+        "path": "src/difat.rs",
+        "base_sha256": null,
+        "candidate_sha256": "f101bbd8029bdcb0db175f831491c74573b7c7ae56c2a9e24c32cb448bb5d37d"
+      },
+      {
+        "path": "src/lib.rs",
+        "base_sha256": "09de16be1829749a8f7b3ebfb17a25a75de85128d35a02a3ed873245378325ff",
+        "candidate_sha256": "4acffb807f7111c47678b4af3bc1d547da64dbc7ea114779534185b357ce8ee9"
+      },
+      {
+        "path": "src/reader.rs",
+        "base_sha256": "d78fa7c8392df1e62f55d03ff7ac911ca8522d77276900c5b5a07553df81cd82",
+        "candidate_sha256": "a4673bae1891d2c557b9e2eba5e756eaa1d5902bc8e1a14a35a1a9dd96b7fbbe"
+      },
+      {
+        "path": "tests/integration/main.rs",
+        "base_sha256": "66e8fb6a7030d8ec4e4d67b52443d641fcf85ff51f757f6cbbc30d38defc9c1c",
+        "candidate_sha256": "1747e20646be50cc854c651b1e6508aae0dc96b8f5e6fdcc9bf7829c48d0774b"
+      },
+      {
+        "path": "tests/open_difat_chain.rs",
+        "base_sha256": null,
+        "candidate_sha256": "3ead3d73e4911c04306de96965c659fe4487fd5757d24b3a5a8fc4e294855f30"
+      },
+      {
+        "path": "tools/ci/test-targets.txt",
+        "base_sha256": "283a3c58cb1401b41164a976c7c682069dbc951d9e134c74e84738b05a75e0f2",
+        "candidate_sha256": "e8388ff8f131780f91be6100778c7aa4fe7fb2f8071d7ba78025abbfd8e42587"
+      }
+    ]
+  },
+  "area": {
+    "patch": "area-m22.patch",
+    "sha256": "dfc4ece5045765444494aa7f293b7f486bc0d2e6ee0e3f85605bd12b57851783",
+    "files": [
+      {
+        "path": "changelog.d/fixed/older-area-isexternal.md",
+        "base_sha256": null,
+        "candidate_sha256": "e838050cc7ae6ef5fb48e9b19db5e5353c520fd295b3985e09987b847c770a86"
+      },
+      {
+        "path": "src/research/partition_schema_mvp.rs",
+        "base_sha256": "7846750118820046a9e4fad1c78806c8db36c270545279be092d6935605f2c20",
+        "candidate_sha256": "f05bcf63f9d5392b5d7a7c61cfaeeee96f400d0f47a75e63612e9cdfc8be3784"
+      },
+      {
+        "path": "tests/integration/main.rs",
+        "base_sha256": "66e8fb6a7030d8ec4e4d67b52443d641fcf85ff51f757f6cbbc30d38defc9c1c",
+        "candidate_sha256": "91acf912402e27cdca04edc48cee8d53525570ae9976fbc1bfa76eb1a753be6e"
+      },
+      {
+        "path": "tests/older_area_is_external.rs",
+        "base_sha256": null,
+        "candidate_sha256": "794077aa374e4702a8d6632b2641c0bd799db51feac6e1e0a1e624045c815ad1"
+      },
+      {
+        "path": "tools/ci/test-targets.txt",
+        "base_sha256": "283a3c58cb1401b41164a976c7c682069dbc951d9e134c74e84738b05a75e0f2",
+        "candidate_sha256": "5051178df3edebe4d4c269ca3adca2417dbaf46d5cf3769d4e61f16477ce9a23"
+      }
+    ]
+  },
+  "beam": {
+    "patch": "beam-m22.patch",
+    "sha256": "694e89eff4856d670bd6cb06201a43601c52feea6e020e4432d44d2c8993939a",
+    "files": [
+      {
+        "path": "changelog.d/changed/m22-beam-saved-mesh-refusals.md",
+        "base_sha256": null,
+        "candidate_sha256": "86c0b0f8c7c6f10f37f5c9e5cae009a10220e3285d5fc92fe9b684dc261b91b5"
+      },
+      {
+        "path": "src/ifc/export_content.rs",
+        "base_sha256": "2d1739d36bb2ccc188e53ede642d9c43674bec786ff16268473da7a30aa90f45",
+        "candidate_sha256": "daeb4c3f55292ad5c8bc07730fa1cc32dc2bcb0f98ca71bc45c8366958eaa819"
+      },
+      {
+        "path": "src/ifc/mesh_beam_ends.rs",
+        "base_sha256": "a5e88d7df802eecade4511f719d423452df77e48803c46c34f2a8be42bc02aa3",
+        "candidate_sha256": "6474ef13a9766033c0eaaa57ff6e5995a051b34974509d26885c37d567905c73"
+      },
+      {
+        "path": "src/ifc/saved_meshes.rs",
+        "base_sha256": "24201960f6a38b1266b296f074ff5c1cf0522d16afb4a9517612520ed83da057",
+        "candidate_sha256": "374e1153f06c56ec963af68e366a7735ae0b551f64ae76e44a6928df673633e0"
+      }
+    ]
+  },
+  "combined": {
+    "patch": "combined-m22.patch",
+    "sha256": "6f2b518c68fc2ae0633c04ef2d06622f8678c637b46059681668135e2682e3fc",
+    "files": [
+      {
+        "path": "changelog.d/changed/m22-beam-saved-mesh-refusals.md",
+        "base_sha256": null,
+        "candidate_sha256": "86c0b0f8c7c6f10f37f5c9e5cae009a10220e3285d5fc92fe9b684dc261b91b5"
+      },
+      {
+        "path": "changelog.d/fixed/older-area-isexternal.md",
+        "base_sha256": null,
+        "candidate_sha256": "e838050cc7ae6ef5fb48e9b19db5e5353c520fd295b3985e09987b847c770a86"
+      },
+      {
+        "path": "changelog.d/fixed/open-difat-chain.md",
+        "base_sha256": null,
+        "candidate_sha256": "0da306bfa86cb28542ddcbac15a6182a7e4ef0c7454d934bc3c1dd9295b163cc"
+      },
+      {
+        "path": "src/difat.rs",
+        "base_sha256": null,
+        "candidate_sha256": "f101bbd8029bdcb0db175f831491c74573b7c7ae56c2a9e24c32cb448bb5d37d"
+      },
+      {
+        "path": "src/ifc/export_content.rs",
+        "base_sha256": "2d1739d36bb2ccc188e53ede642d9c43674bec786ff16268473da7a30aa90f45",
+        "candidate_sha256": "daeb4c3f55292ad5c8bc07730fa1cc32dc2bcb0f98ca71bc45c8366958eaa819"
+      },
+      {
+        "path": "src/ifc/mesh_beam_ends.rs",
+        "base_sha256": "a5e88d7df802eecade4511f719d423452df77e48803c46c34f2a8be42bc02aa3",
+        "candidate_sha256": "6474ef13a9766033c0eaaa57ff6e5995a051b34974509d26885c37d567905c73"
+      },
+      {
+        "path": "src/ifc/saved_meshes.rs",
+        "base_sha256": "24201960f6a38b1266b296f074ff5c1cf0522d16afb4a9517612520ed83da057",
+        "candidate_sha256": "374e1153f06c56ec963af68e366a7735ae0b551f64ae76e44a6928df673633e0"
+      },
+      {
+        "path": "src/lib.rs",
+        "base_sha256": "09de16be1829749a8f7b3ebfb17a25a75de85128d35a02a3ed873245378325ff",
+        "candidate_sha256": "4acffb807f7111c47678b4af3bc1d547da64dbc7ea114779534185b357ce8ee9"
+      },
+      {
+        "path": "src/reader.rs",
+        "base_sha256": "d78fa7c8392df1e62f55d03ff7ac911ca8522d77276900c5b5a07553df81cd82",
+        "candidate_sha256": "a4673bae1891d2c557b9e2eba5e756eaa1d5902bc8e1a14a35a1a9dd96b7fbbe"
+      },
+      {
+        "path": "src/research/partition_schema_mvp.rs",
+        "base_sha256": "7846750118820046a9e4fad1c78806c8db36c270545279be092d6935605f2c20",
+        "candidate_sha256": "f05bcf63f9d5392b5d7a7c61cfaeeee96f400d0f47a75e63612e9cdfc8be3784"
+      },
+      {
+        "path": "tests/integration/main.rs",
+        "base_sha256": "66e8fb6a7030d8ec4e4d67b52443d641fcf85ff51f757f6cbbc30d38defc9c1c",
+        "candidate_sha256": "baf2c187941d0580db92cb7e036c41755a9e52d05acf682d4440e8f456aca31e"
+      },
+      {
+        "path": "tests/older_area_is_external.rs",
+        "base_sha256": null,
+        "candidate_sha256": "794077aa374e4702a8d6632b2641c0bd799db51feac6e1e0a1e624045c815ad1"
+      },
+      {
+        "path": "tests/open_difat_chain.rs",
+        "base_sha256": null,
+        "candidate_sha256": "3ead3d73e4911c04306de96965c659fe4487fd5757d24b3a5a8fc4e294855f30"
+      },
+      {
+        "path": "tools/ci/test-targets.txt",
+        "base_sha256": "283a3c58cb1401b41164a976c7c682069dbc951d9e134c74e84738b05a75e0f2",
+        "candidate_sha256": "27a3b58ad99f5a005d4968bdca4ebd3a1a43dc1f5658da4507ad8a51e960d9d2"
+      }
+    ]
+  },
+  "additional_public_test_files": [
+    {
+      "source": "audit_m22_property_recovery.py",
+      "destination": "bimcollect/audit_m22_property_recovery.py",
+      "sha256": "002bf44515a86394c461eeca46bf7c2356724c978925736415c3a2a20b06a0ae"
+    },
+    {
+      "source": "test_audit_m22_property_recovery.py",
+      "destination": "bimcollect/test_audit_m22_property_recovery.py",
+      "sha256": "1346eb268986ac45c98477cfb409267f881fc8b998a637eab53a647e58265e89"
+    },
+    {
+      "source": "M22-UPSTREAM-REVIEW.md",
+      "destination": "bimcollect/M22-UPSTREAM-REVIEW.md",
+      "sha256": "fcfce8d11bca53bbd7739e7edf38ba26486ffde21591226b0bc54b4f94fac4e6"
+    }
+  ]
+}

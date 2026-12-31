@@ -1,0 +1,26 @@
+{
+  "actual_candidate_export_verified": false,
+  "candidate_net_wall_volume_m3": 0.13414999999997498,
+  "exclusive_target_representation_entities_after": 9,
+  "exclusive_target_representation_entities_before": 7,
+  "gross_wall_bounds_max_delta_m": 1.7763568394002505e-15,
+  "in_memory_replay_only": true,
+  "native_reference_net_wall_volume_m3": 0.1341499999999495,
+  "net_wall_bounds_max_delta_m": 1.7763568394002505e-15,
+  "net_wall_vertex_sets_equal_rounded_1um": true,
+  "non_target_graph_fingerprints_exact": 17441,
+  "opening_bounds_max_delta_m": 5.329070518200751e-15,
+  "other_walls_same_mesh": 39,
+  "prior_sha256": "f8a8d522d7711c479ce5e1f7c4a09c6eaa7f110a84414b1d9157bcdbc3d1593c",
+  "reference_sha256": "09be4b008b095ff862408ac2f2b26c045e1fde181088a92b4352f710e2f70de5",
+  "schema_version": 1,
+  "source_native_base_m": 0.15,
+  "source_native_rectangle_m": [
+    2.89,
+    3.1
+  ],
+  "source_sha256": "a7c15b99cf075087f0a3540d0603473b85c2f0a05a285765166d5489fea3e078",
+  "wall_triangles_after": 28,
+  "wall_triangles_before": 0,
+  "wall_triangles_reference": 28
+}

@@ -6,6 +6,11 @@
 /// decides which values the IFC writer honours.
 pub const IFC_EXPORT_AS_FIELD: &str = "m_ifc_export_as";
 
+/// The exact own export-override literal from a 2026 native Foundation Floor:
+/// `IfcRampFlight` or `IfcSlab.LANDING`. It is only a source-witness gate
+/// for the scoped writer, never synthesized from names or geometry.
+pub const IFC_FOUNDATION_RAMP_OVERRIDE_FIELD: &str = "m_ifc_foundation_ramp_override";
+
 /// Field naming the IFC predefined type an element's or its type's export
 /// parameters set (RE-45). The IFC writer uses it only when it is an
 /// enumerator of the entity the element exports as.

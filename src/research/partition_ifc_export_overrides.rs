@@ -350,6 +350,21 @@ fn export_parameter_value(buf: &[u8], at: usize, key: i64) -> Option<String> {
     Some(value)
 }
 
+/// The one compound instance value measured on Revit 2026 native Foundation
+/// Floor landings. Never accept an arbitrary dotted IFC name or a type value.
+/// This parser is called only for pre-qualified owners in checksum-verified
+/// data objects; ordinary export parameter scans remain unchanged.
+fn scoped_own_landing_value(buf: &[u8], at: usize, end: usize) -> Option<String> {
+    const VALUE: &str = "IfcSlab.LANDING";
+    let n = le_bytes::u32_at(buf, at)? as usize;
+    if n != VALUE.len() || at.checked_add(4 + n * 2)? > end {
+        return None;
+    }
+    let bytes = buf.get(at + 4..at + 4 + n * 2)?;
+    let value = String::from_utf16(&le_bytes::u16_units(bytes).collect::<Vec<_>>()).ok()?;
+    value.eq_ignore_ascii_case(VALUE).then_some(value)
+}
+
 /// The value a family gives one of the export parameters of its types, where `hit`
 /// is the parameter's id in the type's `FamilyParams` (RE-536): there the value stands
 /// before the id, `u32 n · n UTF-16 units · f64 · i32 · i64 ElementId · i64
@@ -406,10 +421,10 @@ fn parameters_by_header(
     declared: &BTreeSet<u32>,
     keys: &[i64],
 ) -> PartitionParameters {
-    collect_export_parameters(buf, declared, keys, |hit| {
+    collect_export_parameters(buf, declared, keys, &BTreeSet::new(), |hit| {
         let from = hit.saturating_sub(EXPORT_PARAMETER_WINDOW);
         let start = memchr::memmem::rfind(&buf[from..hit], header)?;
-        le_bytes::u64_at(buf, from + start + header.len()).and_then(|id| u32::try_from(id).ok())
+        le_bytes::u64_at(buf, from + start + header.len()).and_then(|id| u32::try_from(id).ok()).map(|id| (id, buf.len()))
     })
 }
 
@@ -430,7 +445,7 @@ pub fn find_export_parameters_in_objects(
     objects: &[(usize, crate::partition_room_parameters::DataObject)],
     declared: &BTreeSet<u32>,
 ) -> BTreeMap<u32, ExportParameters> {
-    parameters_in_objects(buf, objects, declared, &EXPORT_KEYS).0
+    parameters_in_objects(buf, objects, declared, &EXPORT_KEYS, &BTreeSet::new()).0
 }
 
 /// [`find_export_parameters_in_objects`], with the keys it dropped.
@@ -439,12 +454,13 @@ fn parameters_in_objects(
     objects: &[(usize, crate::partition_room_parameters::DataObject)],
     declared: &BTreeSet<u32>,
     keys: &[i64],
+    landing_floors: &BTreeSet<u32>,
 ) -> PartitionParameters {
     use crate::partition_room_parameters::DATA_OBJECT_HEADER;
-    collect_export_parameters(buf, declared, keys, |hit| {
+    collect_export_parameters(buf, declared, keys, landing_floors, |hit| {
         let index = objects.partition_point(|(p, _)| *p <= hit).checked_sub(1)?;
         let (p, object) = objects[index];
-        (hit >= p + DATA_OBJECT_HEADER && hit + 8 <= object.end).then_some(object.element_id)
+        (hit >= p + DATA_OBJECT_HEADER && hit + 8 <= object.end).then_some((object.element_id, object.end))
     })
 }
 
@@ -455,17 +471,26 @@ fn collect_export_parameters(
     buf: &[u8],
     declared: &BTreeSet<u32>,
     keys: &[i64],
-    owner_of: impl Fn(usize) -> Option<u32>,
+    landing_floors: &BTreeSet<u32>,
+    owner_of: impl Fn(usize) -> Option<(u32, usize)>,
 ) -> PartitionParameters {
     let mut found: BTreeMap<(u32, i64), Option<String>> = BTreeMap::new();
     for &key in keys {
         for hit in memchr::memmem::find_iter(buf, &key.to_le_bytes()) {
             let Some(value) = export_parameter_value(buf, hit + 8, key)
                 .or_else(|| family_parameter_value(buf, hit, key))
+                .or_else(|| {
+                    if key != IFC_EXPORT_ELEMENT_AS || landing_floors.is_empty() {
+                        return None;
+                    }
+                    let (owner, end) = owner_of(hit)?;
+                    landing_floors.contains(&owner)
+                        .then(|| scoped_own_landing_value(buf, hit + 8, end))?
+                })
             else {
                 continue;
             };
-            let Some(owner) = owner_of(hit).filter(|owner| declared.contains(owner)) else {
+            let Some((owner, _)) = owner_of(hit).filter(|(owner, _)| declared.contains(owner)) else {
                 continue;
             };
             match found.get_mut(&(owner, key)) {
@@ -524,7 +549,23 @@ pub fn scan_export_parameters(
     revit_version: u32,
     declared: &BTreeSet<u32>,
 ) -> Result<BTreeMap<u32, ExportParameters>> {
-    scan_parameters(rf, revit_version, declared, &EXPORT_KEYS)
+    scan_parameters(rf, revit_version, declared, &EXPORT_KEYS, &BTreeSet::new())
+}
+
+/// As the ordinary scan, with the exact measured compound landing value
+/// accepted only from a selected set of current 2026 native Foundation Floor
+/// owners. The complete raw value, duplicate conflict and current-copy
+/// semantics remain the same as the other parameters.
+pub(crate) fn scan_export_parameters_for_own_landings(
+    rf: &mut RevitFile,
+    revit_version: u32,
+    declared: &BTreeSet<u32>,
+    landing_floors: &BTreeSet<u32>,
+) -> Result<BTreeMap<u32, ExportParameters>> {
+    if revit_version != 2026 || landing_floors.is_empty() {
+        return scan_export_parameters(rf, revit_version, declared);
+    }
+    scan_parameters(rf, revit_version, declared, &EXPORT_KEYS, landing_floors)
 }
 
 /// The GlobalId each element stores in its own [`IFC_GUID`] parameter (RE-540), read as
@@ -534,7 +575,7 @@ pub fn scan_element_global_ids(
     revit_version: u32,
     declared: &BTreeSet<u32>,
 ) -> Result<BTreeMap<u32, String>> {
-    let read = scan_parameters(rf, revit_version, declared, &[IFC_GUID])?;
+    let read = scan_parameters(rf, revit_version, declared, &[IFC_GUID], &BTreeSet::new())?;
     Ok(read
         .into_iter()
         .filter_map(|(id, parameters)| Some((id, parameters.global_id?)))
@@ -546,6 +587,7 @@ fn scan_parameters(
     revit_version: u32,
     declared: &BTreeSet<u32>,
     keys: &[i64],
+    landing_floors: &BTreeSet<u32>,
 ) -> Result<BTreeMap<u32, ExportParameters>> {
     let Some(header) = crate::partition_names::element_data_header(revit_version) else {
         return Ok(BTreeMap::new());
@@ -561,7 +603,7 @@ fn scan_parameters(
             let Ok(objects) = rf.memoised_partition_data_objects(&stream) else {
                 continue;
             };
-            parameters_in_objects(inflated.bytes(), &objects, declared, keys)
+            parameters_in_objects(inflated.bytes(), &objects, declared, keys, landing_floors)
         } else {
             parameters_by_header(inflated.bytes(), &header, declared, keys)
         };
@@ -658,4 +700,39 @@ fn scan_parameters(
         }
     }
     Ok(merged)
+}
+
+
+#[cfg(test)]
+mod scoped_foundation_landing_tests {
+    use super::*;
+
+    #[test]
+    fn exact_owned_dotted_landing_is_scoped_and_conflicts_are_refused() {
+        let key = IFC_EXPORT_ELEMENT_AS.to_le_bytes();
+        let make = |value: &str| {
+            let units: Vec<u16> = value.encode_utf16().collect();
+            let mut buf = key.to_vec();
+            buf.extend_from_slice(&(units.len() as u32).to_le_bytes());
+            for unit in units { buf.extend_from_slice(&unit.to_le_bytes()); }
+            buf
+        };
+        let good = make("IfcSlab.LANDING");
+        let declared = BTreeSet::from([17u32]);
+        let allowed = BTreeSet::from([17u32]);
+        let scan = |buf: &[u8], owners: &BTreeSet<u32>, end: usize| {
+            collect_export_parameters(buf, &declared, &[IFC_EXPORT_ELEMENT_AS], owners,
+                |_| Some((17, end))).0
+        };
+        assert!(scan(&good, &BTreeSet::new(), good.len()).is_empty());
+        assert_eq!(scan(&good, &allowed, good.len())[&17].export_as.as_deref(), Some("IfcSlab.LANDING"));
+        assert!(scan(&good, &allowed, good.len() - 2).is_empty());
+        for value in ["IfcSlab.ROOF", "IfcRampFlight.SPIRAL", "IfcSlabType.LANDING", "IfcSlab.LANDING.EXTRA"] {
+            let buf = make(value);
+            assert!(scan(&buf, &allowed, buf.len()).is_empty());
+        }
+        let mut conflicting = good.clone();
+        conflicting.extend(make("IfcRampFlight"));
+        assert!(scan(&conflicting, &allowed, conflicting.len()).is_empty());
+    }
 }

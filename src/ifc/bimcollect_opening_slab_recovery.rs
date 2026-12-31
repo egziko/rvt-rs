@@ -469,6 +469,91 @@ fn propose_legacy_openings(
     out
 }
 
+pub(super) const WINDOW_2027_PERIMETER: &str = "native_2027_window_closed_rectangular_cut_perimeter";
+
+/// A distinct missing-only 2027 window lane. The two independently measured
+/// house/office cases already carry standard nominal Width and Height; only
+/// exact current native owner/cut confirmation may add Perimeter. Doors
+/// are deliberately not eligible: the same source contains nominal/cut
+/// differences and no verified native standard door perimeter.
+fn propose_2027_window_perimeters(
+    rf: &mut crate::RevitFile,
+    model: &IfcModel,
+    native_dimensions: &NativeDimensionRead,
+    native: &NativeEvidence,
+) -> Vec<Proposal> {
+    if rf.basic_file_info().ok().map(|i| i.version) != Some(2027)
+        || rf.layout_release().ok() != Some(2027)
+    {
+        return Vec::new();
+    }
+    let placements = step_writer::placements(model);
+    let emitted = |i| !matches!(placements.get(i), Some(Some(Placement::Folded | Placement::Opening { .. })));
+    let mut tags = BTreeMap::<u32, usize>::new();
+    let mut sets = BTreeMap::<usize, Vec<&PropertySet>>::new();
+    for (i, e) in model.entities.iter().enumerate() {
+        match e {
+            IfcEntity::BuildingElement { type_guid: Some(tag), .. } if emitted(i) => {
+                if let Ok(id) = tag.parse::<u32>() {
+                    *tags.entry(id).or_default() += 1;
+                }
+            }
+            IfcEntity::ElementPropertySet { element, set } if set.name == WINDOW_2026_SET => {
+                sets.entry(*element).or_default().push(set);
+            }
+            _ => {}
+        }
+    }
+    let mut candidates = BTreeMap::<u64, (usize, u64, [f64; 2])>::new();
+    for (element, e) in model.entities.iter().enumerate() {
+        let IfcEntity::BuildingElement { ifc_type, type_guid: Some(tag), .. } = e else { continue };
+        if ifc_type != "IFCWINDOW" || !emitted(element) { continue; }
+        let Ok(id) = tag.parse::<u32>() else { continue };
+        if tags.get(&id) != Some(&1) { continue; }
+        let Some([qto]) = sets.get(&element).map(Vec::as_slice) else { continue };
+        if !missing(Some(qto), "Perimeter") || !missing(Some(qto), "Area") { continue; }
+        let Some(type_id) = model.element_type_ids.get(&id).copied() else { continue };
+        let Some(values) = native_dimensions.by_id.get(&id) else { continue };
+        if values.len() != 2 || !values.iter().all(|p| {
+            p.identity_basis == "native_and_model_type_id" && identified_dimension(p, id, Some(type_id))
+        }) { continue; }
+        let (Some(w), Some(h)) = (values.iter().find(|p| p.field == "Width"), values.iter().find(|p| p.field == "Height")) else { continue };
+        let size = [w.raw_value_feet, h.raw_value_feet];
+        let agrees = |a: f64, b: f64| positive(a).is_some() && positive(b).is_some() && (a-b).abs() <= 1e-9;
+        let held = |field: &str, value: f64| {
+            let mut matches = qto.properties.iter().filter(|p| p.name == field);
+            let Some(p) = matches.next() else { return false; };
+            if matches.next().is_some() { return false; }
+            match &p.value {
+                PropertyValue::LengthFeet(v) | PropertyValue::PositiveLengthFeet(v) => agrees(*v, value),
+                _ => false,
+            }
+        };
+        if !held("Width",size[0]) || !held("Height", size[1]) { continue; }
+        let Some(overall) = model.filler_sizes.get(&element) else { continue };
+        let Some(rows) = native.get(&id) else { continue };
+        let cut = |name: &str, field: &str, value: f64| {
+            let mut same = rows.iter().filter(|r| r.name == name);
+            let Some(row) = same.next() else { return false; };
+            same.next().is_none() && row.candidate_for == field && row.quantity.unit == "m"
+                && row.quantity.source == "decoded_cut_loop" && row.review_required
+                && agrees(row.quantity.value, value)
+        };
+        if !agrees(overall.width_feet,size[0]) || !agrees(overall.height_feet,size[1])
+            || !cut("opening_profile_width","Width",size[0]*FT)
+            || !cut("opening_profile_height","Height",size[1]*FT) { continue; }
+        candidates.insert(u64::from(id),(element,u64::from(type_id),size));
+    }
+    if candidates.is_empty() { return Vec::new(); }
+    let ids = candidates.keys().copied().collect();
+    let Ok(census) = crate::research::native_opening_dimension_witness::read_2027_window_perimeters(rf,&ids) else { return Vec::new(); };
+    candidates.into_iter().filter_map(|(id,(element,type_id,size))| {
+        let perimeter = crate::research::native_opening_dimension_witness::corroborated_2027_window_perimeter(&census,id,type_id,size)?;
+        Some(Proposal { element,qto_set:WINDOW_2026_SET,field:"Perimeter",
+            value:perimeter*FT,unit:"m",method:WINDOW_2027_PERIMETER })
+    }).collect()
+}
+
 fn slab_volume(shape: Option<&SolidShape>, source: &str) -> Option<(f64, &'static str)> {
     let (feet, method) = match shape? {
         SolidShape::TriangulatedFaceSet {
@@ -2023,6 +2108,9 @@ pub(crate) fn propose(
     }
     if revit_version == 2026 {
         return propose_2026_window_variants(rf, model, native_dimensions, native);
+    }
+    if revit_version == 2027 {
+        return propose_2027_window_perimeters(rf, model, native_dimensions, native);
     }
     if !matches!(revit_version, 2024 | 2025) {
         return Vec::new();

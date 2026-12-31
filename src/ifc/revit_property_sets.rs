@@ -291,6 +291,33 @@ fn grouped<'a>(parameters: impl Iterator<Item = &'a ElementParameter>) -> (Group
     ((sets, local_only), left_out)
 }
 
+/// The measured Revit native built-in visibility policy follows the native
+/// category, not the IFC label, for the exact admitted 2026 foundation-floor
+/// ramp override. Keep the same native properties as before the semantic
+/// reclassification (including Height Offset From Level, -1001951).
+/// Standard IFC property sets are unaffected. No generated native Ramp child,
+/// non-floor category, other release or shared/ambiguous Tag uses this lane.
+fn intrinsic_visibility_class<'a>(
+    ifc_type: &'a str,
+    record: Option<&PropertySet>,
+    category: Option<&str>,
+    release: Option<u32>,
+    unique_tag: bool,
+) -> &'a str {
+    if ifc_type == "IFCRAMPFLIGHT"
+        && release == Some(2026)
+        && unique_tag
+        && category == Some("Structural Foundations")
+        && record.is_some_and(|set| set.name == "RvtElementRecordGeometry"
+            && set.properties.iter().any(|p| p.name == "RevitClass"
+                && matches!(&p.value, PropertyValue::Text(value) if value == "Floor")))
+    {
+        "IFCSLAB"
+    } else {
+        ifc_type
+    }
+}
+
 /// Give `model`'s building elements and their type objects Revit's own
 /// property sets from the parameters `file` saves; an element whose type has
 /// no type object takes its type's sets itself, named with [`TYPE_SUFFIX`]. A
@@ -346,7 +373,20 @@ pub(crate) fn attach_counting_local_only(
         let ifc_type = indices
             .first()
             .and_then(|&index| match &model.entities[index] {
-                IfcEntity::BuildingElement { ifc_type, .. } => Some(ifc_type.clone()),
+                IfcEntity::BuildingElement { ifc_type, property_set, .. } => {
+                    let native_category = held.get(&(index, "Other".to_owned()))
+                        .and_then(|&position| match &model.entities[position] {
+                            IfcEntity::ElementPropertySet { set, .. } => set.properties.iter()
+                                .find_map(|p| match &p.value {
+                                    PropertyValue::Label(value) | PropertyValue::Text(value)
+                                        if p.name == "Category" => Some(value.as_str()),
+                                    _ => None,
+                                }),
+                            _ => None,
+                        });
+                    Some(intrinsic_visibility_class(ifc_type, property_set.as_ref(),
+                        native_category, model.global_ids.revit_version, indices.len() == 1).to_owned())
+                }
                 _ => None,
             });
         let shown = |p: &&ElementParameter| {
@@ -453,4 +493,33 @@ fn merge_element_set(
             properties: properties.to_vec(),
         },
     });
+}
+
+
+#[cfg(test)]
+mod foundation_ramp_native_properties_tests {
+    use super::*;
+
+    #[test]
+    fn native_floor_redirect_preserves_slab_builtin_visibility_only() {
+        let make = |class: &str| PropertySet {
+            name: "RvtElementRecordGeometry".into(),
+            properties: vec![Property { name: "RevitClass".into(),
+                value: PropertyValue::Text(class.into()) }],
+        };
+        let floor = make("Floor");
+        let ramp = make("Ramp");
+        let foundation = Some("Structural Foundations");
+        assert_eq!(intrinsic_visibility_class("IFCRAMPFLIGHT", Some(&floor), foundation, Some(2026), true), "IFCSLAB");
+        for class in [
+            intrinsic_visibility_class("IFCRAMPFLIGHT", Some(&ramp), foundation, Some(2026), true),
+            intrinsic_visibility_class("IFCRAMPFLIGHT", Some(&floor), Some("Floors"), Some(2026), true),
+            intrinsic_visibility_class("IFCRAMPFLIGHT", Some(&floor), foundation, Some(2024), true),
+            intrinsic_visibility_class("IFCRAMPFLIGHT", Some(&floor), foundation, Some(2026), false),
+            intrinsic_visibility_class("IFCRAMPFLIGHT", None, foundation, Some(2026), true),
+        ] {
+            assert_eq!(class, "IFCRAMPFLIGHT");
+        }
+        assert_eq!(intrinsic_visibility_class("IFCSLAB", Some(&floor), foundation, Some(2026), true), "IFCSLAB");
+    }
 }

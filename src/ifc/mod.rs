@@ -116,6 +116,7 @@ mod mesh_beam_ends;
 mod mesh_volume;
 mod mesh_wall_ends;
 mod mesh_wall_quantities;
+mod m22_opening_cut_repair;
 mod multistory_stairs;
 mod nested_parts;
 mod opening_solids;
@@ -258,6 +259,12 @@ pub struct IfcModel {
     /// entry gets an opening the shape of its own body.
     #[serde(default)]
     pub opening_cuts: std::collections::BTreeMap<usize, entities::OpeningCut>,
+    /// Prior ordinary cutter envelopes of the source-repaired 2026 doors,
+    /// by filler entity index. Quantity qualification alone must retain
+    /// the old evidence until a separate native Qto oracle qualifies new
+    /// values; geometry writers always use opening_cuts. Internal only.
+    #[serde(skip)]
+    pub quantity_opening_cut_overrides: std::collections::BTreeMap<usize, entities::OpeningCut>,
     /// The solid a door's or window's family cuts out of its wall, by index into `entities` of
     /// the door or window and in its frame: its opening's body in the IFC, in place of the box of
     /// `opening_cuts` (RE-558). An [`entities::IfcEntity::WallCutOpening`] it makes in a second
@@ -1422,6 +1429,7 @@ impl Exporter for PlaceholderExporter {
             type_entity_sets: Default::default(),
             material_constituent_sets: Vec::new(),
             opening_cuts: Default::default(),
+            quantity_opening_cut_overrides: Default::default(),
             opening_solids: Default::default(),
             body_pieces: Default::default(),
             storey_properties: Default::default(),
@@ -1932,9 +1940,9 @@ fn export_rvt_doc_reporting(
     // a second wall and a curtain wall cut in a wall, which nothing fills.
     let early_opening_cuts = policy
         .include_geometry
-        .then(|| opening_cuts_through_hosts(&entities, &record_handoffs));
+        .then(|| opening_cuts_through_hosts(rf, &entities, &record_handoffs));
     let wall_cut_openings_left_out = match &early_opening_cuts {
-        Some(cuts) => {
+        Some((cuts, _)) => {
             wall_cut_openings::attach_wall_cut_openings(rf, &mut entities, cuts, &record_handoffs)
         }
         None => Default::default(),
@@ -1971,8 +1979,8 @@ fn export_rvt_doc_reporting(
     material_constituent_sets.extend(layer_constituent_sets);
     let material_profile_sets =
         material_profile_sets_from_sections(&mut entities, &mut material_constituent_sets);
-    let opening_cuts = early_opening_cuts
-        .unwrap_or_else(|| opening_cuts_through_hosts(&entities, &record_handoffs));
+    let (opening_cuts, quantity_opening_cut_overrides) = early_opening_cuts
+        .unwrap_or_else(|| opening_cuts_through_hosts(rf, &entities, &record_handoffs));
     let filler_sizes = filler_sizes_from_handoffs(&record_handoffs);
     // RE-542: which way each door opens.
     door_operations::attach(rf, &mut entities, &filler_sizes);
@@ -2022,6 +2030,7 @@ fn export_rvt_doc_reporting(
         type_entity_sets,
         material_constituent_sets,
         opening_cuts,
+        quantity_opening_cut_overrides,
         opening_solids: Default::default(),
         body_pieces,
         storey_properties,
@@ -2113,9 +2122,13 @@ fn apply_placement_origins(
 /// at an angle to the element, or curved, is thick on both axes and keeps
 /// the body-shaped opening.
 fn opening_cuts_through_hosts(
+    rf: &mut crate::RevitFile,
     entities: &[entities::IfcEntity],
     record_handoffs: &std::collections::BTreeMap<usize, Vec<entities::Property>>,
-) -> std::collections::BTreeMap<usize, entities::OpeningCut> {
+) -> (
+    std::collections::BTreeMap<usize, entities::OpeningCut>,
+    std::collections::BTreeMap<usize, entities::OpeningCut>,
+) {
     const MAX_THICKNESS_FEET: f64 = 3.0;
     let mut cuts = std::collections::BTreeMap::new();
     for (index, entity) in entities.iter().enumerate() {
@@ -2212,7 +2225,8 @@ fn opening_cuts_through_hosts(
             cuts.insert(index, cut);
         }
     }
-    cuts
+    let previous = m22_opening_cut_repair::repair_erasing_door_cuts(rf, entities, record_handoffs, &mut cuts);
+    (cuts, previous)
 }
 
 /// The extents along X, Y and Z of the solid a door's or window's symbol

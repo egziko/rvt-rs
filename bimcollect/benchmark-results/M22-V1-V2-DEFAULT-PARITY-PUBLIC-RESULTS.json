@@ -1,0 +1,12 @@
+{
+  "all_previous_independent_semantic_audits_exact": true,
+  "exact_models": 12,
+  "exact_ordinary_artifacts": 48,
+  "exact_recovery_off_artifacts": 8,
+  "negative_controls_rejected_each": 5,
+  "schema_version": 1,
+  "v1_candidate_binary_sha256": "75abb963939434be25b770811ad90cb2d8273890964b7084d49b498fd147b7bc",
+  "v1_report_sha256": "a4b555ddf06f965bb18bd2f1081afb3a2609383b945694cb9f841d0adccea4fa",
+  "v2_candidate_binary_sha256": "eb87e57a50017230d82673891c7488558f286073dbaf18fa8ceec03211b4393c",
+  "v2_report_sha256": "33f0adbe53c17debd4b69d4d523617c280014ebd5bf5c0f6cdd934f3a0bb1e16"
+}

@@ -288,6 +288,7 @@ fn synthetic_structural_ifc_has_expected_entity_counts() {
         type_entity_sets: Default::default(),
         material_constituent_sets: Vec::new(),
         opening_cuts: Default::default(),
+        quantity_opening_cut_overrides: Default::default(),
         opening_solids: Default::default(),
         body_pieces: Default::default(),
         storey_properties: Default::default(),

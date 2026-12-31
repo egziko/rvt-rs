@@ -63,7 +63,8 @@ use super::entities::{
 };
 use super::export_content::{
     BEAM_AXIS_BODY_SOURCE, BEAM_BOX_BODY_SOURCE, INSTANCE_ORIENTED_BODY_SOURCE,
-    INSTANCE_TURNED_BODY_SOURCE, RECORD_BBOX_BODY_SOURCE, SAVED_MESH_ELEMENT_ID_SHARED,
+    INSTANCE_TURNED_BODY_SOURCE, RECORD_BBOX_BODY_SOURCE, SAVED_MESH_BEAM_NOT_COMPARED,
+    SAVED_MESH_ELEMENT_ID_SHARED,
     SAVED_MESH_NO_GRAPHICS, SAVED_MESH_NO_MESH, SAVED_MESH_NO_TRIANGLES,
     SAVED_MESH_NOT_CANDIDATE_PREFIX, SAVED_MESH_NOT_CLOSED, SAVED_MESH_NOT_OFFERED_PREFIX,
     SAVED_MESH_PARTIAL_PREFIX, SAVED_MESH_REFUSAL_PROPERTY, SLAB_SHAPE_REFUSAL_PROPERTY,
@@ -1456,8 +1457,9 @@ fn attach_impl(
         {
             return Ok(());
         }
-        if by_id.contains_key(&element.identity.element_id)
-            || rooms.contains_key(&element.identity.element_id)
+        if [&by_id, &rooms, &beam_lines]
+            .iter()
+            .any(|kind| kind.contains_key(&element.identity.element_id))
         {
             seen.insert(element.identity.element_id);
         }
@@ -1494,6 +1496,9 @@ fn attach_impl(
                 .unwrap_or_else(|| COLLAPSED_RULED_CATEGORY_REFUSAL.into());
             if let Some(indices) = by_id.get(&element.identity.element_id) {
                 report.partial += indices.len();
+                refusals.extend(indices.iter().map(|index| (*index, reason.clone())));
+            }
+            if let Some(indices) = beam_lines.get(&element.identity.element_id) {
                 refusals.extend(indices.iter().map(|index| (*index, reason.clone())));
             }
             if let Some(&index) = hosts.get(&element.identity.element_id) {
@@ -1729,7 +1734,9 @@ fn attach_impl(
             .get(&element.identity.element_id)
             .map(Vec::as_slice)
         {
-            let whole = partial_refusal(&element.meshes, strict).is_none();
+            let refused = partial_refusal(&element.meshes, strict);
+            let whole = refused.is_none();
+            refusals.extend(refused.map(|reason| (*index, reason)));
             // #2158: a body many times the beam's own mesh across its line
             // is a record box that holds more than the beam: drawn from its
             // mesh, as a box is.
@@ -1758,10 +1765,30 @@ fn attach_impl(
                 } else if let Some(found) = beam_mesh_quantities(primitives) {
                     beams.push((*index, found));
                 }
-                if let Some(BeamMesh::Ends(shifts)) = read {
-                    beam_ends.push((*index, shifts));
-                }
+                let kept = match read {
+                    Some(BeamMesh::Ends(shifts)) => {
+                        beam_ends.push((*index, shifts));
+                        None
+                    }
+                    Some(BeamMesh::Kept(reason)) => Some(reason),
+                    None => Some(SAVED_MESH_BEAM_NOT_COMPARED),
+                    Some(BeamMesh::Same | BeamMesh::Other) => None,
+                };
+                // An empty mesh already has a refusal. Crucially, the
+                // former None outcomes still reach beam_mesh_quantities,
+                // and neither the old geometry nor its Qto gating is changed.
+                refusals.extend(
+                    kept.filter(|_| !primitives.is_empty())
+                        .map(|reason| (*index, reason.to_string())),
+                );
             }
+        }
+        if let Some(several @ [_, _, ..]) = beam_lines
+            .get(&element.identity.element_id)
+            .map(Vec::as_slice)
+        {
+            let shared = SAVED_MESH_ELEMENT_ID_SHARED.to_string();
+            refusals.extend(several.iter().map(|index| (*index, shared.clone())));
         }
         // #1710: a column whose mesh is a vertical prism of another section
         // than its type's rectangle is drawn from its mesh, as a box is.
@@ -2239,7 +2266,7 @@ fn attach_impl(
     add_plate_widths(model, &plate_widths);
     add_covering_areas(model, &covering_areas);
     // #1645: a candidate the scene held no graphics for keeps its box too.
-    for (id, indices) in by_id.iter().chain(&rooms) {
+    for (id, indices) in by_id.iter().chain(&rooms).chain(&beam_lines) {
         if !seen.contains(id) {
             refusals.extend(
                 indices
@@ -3605,6 +3632,35 @@ struct WallOpenings {
     boxes: Vec<OpeningBox>,
 }
 
+/// The new exact native 2026 cutter restores geometry independently of IFC
+/// quantity semantics. For this one repaired filler use its previous
+/// ordinary envelope only in the historical saved-wall quantity gate, so
+/// new side/gross/height/footprint quantities cannot become authoritative
+/// merely because the corrected cutter now explains the mesh jambs.
+fn wall_quantity_cut(model: &IfcModel, index: usize) -> Option<&super::entities::OpeningCut> {
+    model.quantity_opening_cut_overrides.get(&index)
+        .or_else(|| model.opening_cuts.get(&index))
+}
+
+#[cfg(test)]
+mod m22_cut_quantity_controls {
+    use super::*;
+    use crate::ifc::entities::OpeningCut;
+    #[test]
+    fn m22_only_repaired_cut_uses_prior_quantity_envelope() {
+        let mut m=IfcModel::default();
+        let old=OpeningCut{x_dim_feet:10.,y_dim_feet:1.,centre_feet:[0.;2],z_range_feet:None};
+        let corrected=OpeningCut{x_dim_feet:9.,y_dim_feet:1.,centre_feet:[0.;2],z_range_feet:Some([1.,9.])};
+        m.opening_cuts.insert(1,corrected);
+        m.opening_cuts.insert(2,corrected);
+        m.quantity_opening_cut_overrides.insert(1,old);
+        assert_eq!(wall_quantity_cut(&m,1),Some(&old));
+        assert_eq!(wall_quantity_cut(&m,2),Some(&corrected));
+        assert_eq!(wall_quantity_cut(&m,3),None);
+        assert_eq!(m.opening_cuts.get(&1),Some(&corrected));
+    }
+}
+
 /// #1046: each wall's frame, by its index in `model.entities`, and the boxes of
 /// the openings written in it: the rectangle of every element the wall hosts,
 /// with the axis across the wall cut to the wall's thickness, placed on that
@@ -3660,7 +3716,7 @@ fn wall_frame_and_openings(model: &IfcModel) -> BTreeMap<usize, WallOpenings> {
         if (2.0 * turn).sin().abs() > OPENING_TURN_TOLERANCE {
             continue;
         }
-        let cut = model.opening_cuts.get(&index);
+        let cut = wall_quantity_cut(model, index);
         let [x_dim, y_dim] = cut.map_or([body.width_feet, body.depth_feet], |cut| {
             [cut.x_dim_feet, cut.y_dim_feet]
         });

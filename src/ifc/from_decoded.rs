@@ -363,6 +363,7 @@ pub fn build_ifc_model(inputs: &[ElementInput<'_>], options: BuilderOptions) -> 
         type_entity_sets: Default::default(),
         material_constituent_sets: Vec::new(),
         opening_cuts: Default::default(),
+        quantity_opening_cut_overrides: Default::default(),
         opening_solids: Default::default(),
         body_pieces: Default::default(),
         storey_properties: Default::default(),

@@ -400,7 +400,7 @@ fn variant_scope_values(
 /// exact channel-102 root edge resolves one closed four-line CurveLoop.
 /// No token-only fallback, bounding rectangle, diagonal, repeated corner,
 /// partial line, or arbitrary projected shape qualifies. This helper is
-/// invoked only by the 2022 opt-in legacy owner census, not default export.
+/// invoked only by exact 2022/2027 opt-in owner censuses, not default export.
 fn cut_loop_target(g: &ObjectGraph, source: usize, p: &Fv, class: &str) -> Option<usize> {
     let offset = usize::try_from(p["offset"].as_u64()?).ok()?;
     let token = u32::try_from(p["pointer_token"].as_u64()?).ok()?;
@@ -517,7 +517,7 @@ fn rectangular_cut_ends(ends: [[[f64; 3]; 2]; 4]) -> Option<([f64; 2], f64)> {
     Some(([w, h], perimeter))
 }
 
-fn census(record: &Record, variant_scope: bool, perimeter_scope: bool) -> Value {
+fn census(record: &Record, variant_scope: bool, perimeter_scope: Option<&str>) -> Value {
     let id = record.identity.element_id;
     let class = record.class_name.as_deref().unwrap_or("unknown");
     let result = (|| -> Result<Value> {
@@ -607,8 +607,10 @@ fn census(record: &Record, variant_scope: bool, perimeter_scope: bool) -> Value 
         if variant_scope {
             result["exact_2026_variant_owner_values_feet"] = json!(values);
         }
-        if perimeter_scope && class == "FamilySymbol" {
-            result["exact_2022_rectangular_cut_feet"] = json!(source_rectangular_cut(graph));
+        if let Some(field) = perimeter_scope
+            && class == "FamilySymbol"
+        {
+            result[field] = json!(source_rectangular_cut(graph));
         }
         Ok(result)
     })();
@@ -619,19 +621,25 @@ fn census(record: &Record, variant_scope: bool, perimeter_scope: bool) -> Value 
 /// Read compact pre-dedup source evidence for unique requested current owners.
 /// No IFC quantity is created by this reader.
 pub fn read(rf: &mut RevitFile, ids: &BTreeSet<u64>) -> Result<Value> {
-    read_inner(rf, ids, false, false)
+    read_inner(rf, ids, false, false, false)
 }
 
 /// Separate 2026 exact instance/drawn/master witness source pass. The old
 /// source census output and its ambiguity/refusal semantics are untouched.
 pub fn read_2026_window_variants(rf: &mut RevitFile, ids: &BTreeSet<u64>) -> Result<Value> {
-    read_inner(rf, ids, true, false)
+    read_inner(rf, ids, true, false, false)
 }
 
 /// Exact 32-bit saved/layout opening scope, separately calibrated against
 /// original native exports. Never widens the mixed 2024/23 or 2026 reader.
 pub fn read_legacy_openings(rf: &mut RevitFile, ids: &BTreeSet<u64>) -> Result<Value> {
-    read_inner(rf, ids, false, true)
+    read_inner(rf, ids, false, true, false)
+}
+
+/// Dedicated exact 2027 current-owner rectangular cut scope. No ordinary
+/// nominal witness or other release automatically acquires perimeter proof.
+pub fn read_2027_window_perimeters(rf: &mut RevitFile, ids: &BTreeSet<u64>) -> Result<Value> {
+    read_inner(rf, ids, false, false, true)
 }
 
 fn read_inner(
@@ -639,6 +647,7 @@ fn read_inner(
     ids: &BTreeSet<u64>,
     variant_scope: bool,
     legacy_scope: bool,
+    perimeter_2027_scope: bool,
 ) -> Result<Value> {
     ensure!(
         !ids.is_empty() && !ids.contains(&0),
@@ -654,6 +663,17 @@ fn read_inner(
         !legacy_scope || (matches!(save_release, 2020 | 2022) && save_release == layout_release),
         "legacy opening scope release mismatch"
     );
+    ensure!(
+        !perimeter_2027_scope || (save_release == 2027 && layout_release == 2027),
+        "2027 window perimeter scope release mismatch"
+    );
+    let perimeter_field = if perimeter_2027_scope {
+        Some("exact_2027_rectangular_cut_feet")
+    } else if legacy_scope && save_release == 2022 {
+        Some("exact_2022_rectangular_cut_feet")
+    } else {
+        None
+    };
     let opts = Options {
         selected_ids: ids.clone(),
         selected_classes: BTreeSet::from(["FamilySymbol".to_owned()]),
@@ -667,7 +687,7 @@ fn read_inner(
         if records.contains_key(&id) {
             duplicate.insert(id);
         }
-        records.insert(id, census(&record, variant_scope, legacy_scope && save_release == 2022));
+        records.insert(id, census(&record, variant_scope, perimeter_field));
         Ok(())
     })?;
     for id in duplicate {
@@ -704,6 +724,9 @@ fn read_inner(
     }
     if legacy_scope {
         result["exact_legacy_opening_scope"] = json!(true);
+    }
+    if perimeter_2027_scope {
+        result["exact_2027_window_perimeter_scope"] = json!(true);
     }
     Ok(result)
 }
@@ -782,9 +805,39 @@ pub(crate) fn corroborated_2022_opening_perimeter(
         return None;
     }
     let nominal = corroborated_legacy_opening(census, instance_id, model_type_id)?;
+    corroborated_rectangular_perimeter(census, instance_id, nominal, "exact_2022_rectangular_cut_feet")
+}
+
+/// 2027's independently measured rectangular *windows* can have their
+/// already-held standard Width and Height corroborated here. No release
+/// widening of the 2022 nominal quantity recovery lane.
+pub(crate) fn corroborated_2027_window_perimeter(
+    census: &Value,
+    instance_id: u64,
+    model_type_id: u64,
+    nominal: [f64; 2],
+) -> Option<f64> {
+    if census["schema_version"].as_u64() != Some(1)
+        || census["read_complete"].as_bool() != Some(true)
+        || census["saved_release"].as_u64() != Some(2027)
+        || census["layout_release"].as_u64() != Some(2027)
+        || census["exact_2027_window_perimeter_scope"].as_bool() != Some(true)
+        || corroborated_type_sized_owner(census, instance_id, model_type_id)? != nominal
+    {
+        return None;
+    }
+    corroborated_rectangular_perimeter(census, instance_id, nominal, "exact_2027_rectangular_cut_feet")
+}
+
+fn corroborated_rectangular_perimeter(
+    census: &Value,
+    instance_id: u64,
+    nominal: [f64; 2],
+    field: &str,
+) -> Option<f64> {
     let records = census.get("records")?;
     let drawn_id = records.get(instance_id.to_string())?["native_drawn_symbol_id"].as_u64()?;
-    let exact = records.get(drawn_id.to_string())?.get("exact_2022_rectangular_cut_feet")?;
+    let exact = records.get(drawn_id.to_string())?.get(field)?;
     let [size, perimeter] = exact.as_array()?.as_slice() else { return None; };
     let [width, height] = size.as_array()?.as_slice() else { return None; };
     let size = [width.as_f64()?, height.as_f64()?];
@@ -816,6 +869,16 @@ pub(crate) fn corroborated_legacy_opening(
     {
         return None;
     }
+    corroborated_type_sized_owner(census, instance_id, model_type_id)
+}
+
+/// Shared raw current owner identity predicate. Each caller must prove its
+/// own release and census mode before reaching this function.
+fn corroborated_type_sized_owner(
+    census: &Value,
+    instance_id: u64,
+    model_type_id: u64,
+) -> Option<[f64; 2]> {
     let record = |id: u64, class: &str| -> Option<&Value> {
         let r = census.get("records")?.get(id.to_string())?;
         (id > 0 && r["record_id"].as_u64() == Some(id)
@@ -1060,6 +1123,22 @@ mod tests {
         assert!(corroborated_2022_opening_perimeter(&old_release,1,2).is_none());
         let mut incomplete=rect.clone();incomplete["read_complete"]=json!(false);
         assert!(corroborated_2022_opening_perimeter(&incomplete,1,2).is_none());
+        let mut window = rect.clone();
+        window["saved_release"] = json!(2027); window["layout_release"] = json!(2027);
+        window["exact_legacy_opening_scope"] = json!(false);
+        window["exact_2027_window_perimeter_scope"] = json!(true);
+        window["records"]["3"]["exact_2027_rectangular_cut_feet"] = json!([[4.0,5.0],18.0]);
+        assert_eq!(corroborated_2027_window_perimeter(&window,1,2,[4.,5.]),Some(18.));
+        assert!(corroborated_2027_window_perimeter(&window,1,2,[4.,5.1]).is_none());
+        assert!(corroborated_legacy_opening(&window,1,2).is_none());
+        assert!(corroborated_2022_opening_perimeter(&window,1,2).is_none());
+        let mut invalid=window.clone();
+        invalid["exact_2027_window_perimeter_scope"]=json!(false);
+        assert!(corroborated_2027_window_perimeter(&invalid,1,2,[4.,5.]).is_none());
+        let mut invalid_cut=window.clone();
+        invalid_cut["records"]["3"]["exact_2027_rectangular_cut_feet"]=json!([[4.,5.1],18.2]);
+        assert!(corroborated_2027_window_perimeter(&invalid_cut,1,2,[4.,5.]).is_none());
+        assert!(corroborated_2027_window_perimeter(&rect,1,2,[4.,5.]).is_none());
         let mut unsupported = house.clone();
         unsupported["saved_release"] = json!(2023);
         unsupported["layout_release"] = json!(2023);

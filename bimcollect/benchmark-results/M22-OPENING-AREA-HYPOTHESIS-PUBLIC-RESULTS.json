@@ -1,0 +1,274 @@
+{
+  "area_promotion": false,
+  "body_source_or_qto_generalization_certified": false,
+  "cases": [
+    {
+      "candidate_ifc_sha256": "83dfa4cbd1917307347fbcf2056afc9358d1e5af89e4d8fd70be8c76c0d3aa13",
+      "candidate_takeoff_sha256": "e6c95bacaa83dfef6cd7e10059ee0e45f0a90c55ad8e84f19caabea38c7837a2",
+      "case": "house22",
+      "classes": {
+        "IfcDoor": {
+          "candidate_body_source_counts": {
+            "saved_graphics_mesh": 3
+          },
+          "candidate_half_surface_to_native_qto_max_ratio": 1.0000002324168311,
+          "candidate_half_surface_to_native_qto_min_ratio": 0.9999993027493079,
+          "candidate_mesh_triangles": 396,
+          "degenerate_kernel_triangles_count": 0,
+          "matched_both_half_surface_and_reference_count": 3,
+          "max_candidate_half_surface_qto_abs_error_m2": 3.962400282553347e-06,
+          "max_reference_half_surface_qto_abs_error_m2": 8.881784197001252e-16,
+          "missing_standard_candidate_area_count": 3,
+          "occurrences": 3,
+          "ref_half_surface_to_native_qto_max_ratio": 1.0000000000000002,
+          "ref_half_surface_to_native_qto_min_ratio": 0.9999999999999999,
+          "reference_mesh_triangles": 396,
+          "source_approximation_flag_false_count": 3,
+          "unique_candidate_type_guid_count": 2
+        },
+        "IfcWindow": {
+          "candidate_body_source_counts": {
+            "saved_graphics_mesh": 12
+          },
+          "candidate_half_surface_to_native_qto_max_ratio": 1.0000000000000155,
+          "candidate_half_surface_to_native_qto_min_ratio": 1.0000000000000155,
+          "candidate_mesh_triangles": 2160,
+          "degenerate_kernel_triangles_count": 0,
+          "matched_both_half_surface_and_reference_count": 12,
+          "max_candidate_half_surface_qto_abs_error_m2": 5.417888360170764e-14,
+          "max_reference_half_surface_qto_abs_error_m2": 4.440892098500626e-16,
+          "missing_standard_candidate_area_count": 12,
+          "occurrences": 12,
+          "ref_half_surface_to_native_qto_max_ratio": 1.0000000000000002,
+          "ref_half_surface_to_native_qto_min_ratio": 1.0000000000000002,
+          "reference_mesh_triangles": 2160,
+          "source_approximation_flag_false_count": 12,
+          "unique_candidate_type_guid_count": 1
+        }
+      },
+      "ifcopenshell_version": "0.9.0.post1",
+      "native_source_geometry_certified": false,
+      "quantity_promoted": false,
+      "reference_ifc_sha256": "7d0a01d7258256977aa95726a07b48c971ff4d0fc01d2049e6e9129e5ba33be5",
+      "research_only": true,
+      "schema_version": 1,
+      "source_rvt_sha256": "59216547964bf69855fb14260cd52fa41c2d0e2ffba63c96ec4ca33d2307788f",
+      "standard_area_semantics_certified": false
+    },
+    {
+      "candidate_ifc_sha256": "8fe7aa2eb5cd2eb1923185997c34493e73b12ed59cff972895fc3ac471fabb2f",
+      "candidate_takeoff_sha256": "1a512c6f3ca9cf89e89c4fc99401717fe1760ead4532f950eda02dcb273e08e9",
+      "case": "office22",
+      "classes": {
+        "IfcDoor": {
+          "candidate_body_source_counts": {
+            "saved_graphics_mesh": 4
+          },
+          "candidate_half_surface_to_native_qto_max_ratio": 1.0000002324168311,
+          "candidate_half_surface_to_native_qto_min_ratio": 0.9999993027493079,
+          "candidate_mesh_triangles": 528,
+          "degenerate_kernel_triangles_count": 0,
+          "matched_both_half_surface_and_reference_count": 4,
+          "max_candidate_half_surface_qto_abs_error_m2": 3.962400282553347e-06,
+          "max_reference_half_surface_qto_abs_error_m2": 8.881784197001252e-16,
+          "missing_standard_candidate_area_count": 4,
+          "occurrences": 4,
+          "ref_half_surface_to_native_qto_max_ratio": 1.0000000000000002,
+          "ref_half_surface_to_native_qto_min_ratio": 0.9999999999999999,
+          "reference_mesh_triangles": 528,
+          "source_approximation_flag_false_count": 4,
+          "unique_candidate_type_guid_count": 2
+        },
+        "IfcWindow": {
+          "candidate_body_source_counts": {
+            "saved_graphics_mesh": 10
+          },
+          "candidate_half_surface_to_native_qto_max_ratio": 1.0000000000000155,
+          "candidate_half_surface_to_native_qto_min_ratio": 1.0000000000000155,
+          "candidate_mesh_triangles": 1800,
+          "degenerate_kernel_triangles_count": 0,
+          "matched_both_half_surface_and_reference_count": 10,
+          "max_candidate_half_surface_qto_abs_error_m2": 5.417888360170764e-14,
+          "max_reference_half_surface_qto_abs_error_m2": 4.440892098500626e-16,
+          "missing_standard_candidate_area_count": 10,
+          "occurrences": 10,
+          "ref_half_surface_to_native_qto_max_ratio": 1.0000000000000002,
+          "ref_half_surface_to_native_qto_min_ratio": 1.0000000000000002,
+          "reference_mesh_triangles": 1800,
+          "source_approximation_flag_false_count": 10,
+          "unique_candidate_type_guid_count": 1
+        }
+      },
+      "ifcopenshell_version": "0.9.0.post1",
+      "native_source_geometry_certified": false,
+      "quantity_promoted": false,
+      "reference_ifc_sha256": "3a2057868fbdc10463ce4661ed78ce03b925e6b80cc614538feba48c89f9bb64",
+      "research_only": true,
+      "schema_version": 1,
+      "source_rvt_sha256": "1b421b8b717a030acb5eef600191b62d1bcbc9eae2f095c4193e2ba78f2c639e",
+      "standard_area_semantics_certified": false
+    },
+    {
+      "candidate_ifc_sha256": "a041325ef002d7bfec8d3a560d383a8c1f9dcfe89790cfd02693168f357cd8a2",
+      "candidate_takeoff_sha256": "713e60f027cae4a2ce4bdad5a50fef5e62847409595c4bbf03af5a1e034b9213",
+      "case": "house27",
+      "classes": {
+        "IfcDoor": {
+          "candidate_body_source_counts": {
+            "saved_graphics_mesh": 3
+          },
+          "candidate_half_surface_to_native_qto_max_ratio": 0.700088644672577,
+          "candidate_half_surface_to_native_qto_min_ratio": 0.5435524392071551,
+          "candidate_mesh_triangles": 4632,
+          "degenerate_kernel_triangles_count": 0,
+          "matched_both_half_surface_and_reference_count": 0,
+          "max_candidate_half_surface_qto_abs_error_m2": 2.3464992710552814,
+          "max_reference_half_surface_qto_abs_error_m2": 2.3464539235810853,
+          "missing_standard_candidate_area_count": 3,
+          "occurrences": 3,
+          "ref_half_surface_to_native_qto_max_ratio": 0.700100028144383,
+          "ref_half_surface_to_native_qto_min_ratio": 0.5435612603238885,
+          "reference_mesh_triangles": 2280,
+          "source_approximation_flag_false_count": 3,
+          "unique_candidate_type_guid_count": 2
+        },
+        "IfcWindow": {
+          "candidate_body_source_counts": {
+            "saved_graphics_mesh": 12
+          },
+          "candidate_half_surface_to_native_qto_max_ratio": 1.0000000000012963,
+          "candidate_half_surface_to_native_qto_min_ratio": 1.0000000000012963,
+          "candidate_mesh_triangles": 2112,
+          "degenerate_kernel_triangles_count": 0,
+          "matched_both_half_surface_and_reference_count": 12,
+          "max_candidate_half_surface_qto_abs_error_m2": 3.2955860262973147e-12,
+          "max_reference_half_surface_qto_abs_error_m2": 0.0,
+          "missing_standard_candidate_area_count": 12,
+          "occurrences": 12,
+          "ref_half_surface_to_native_qto_max_ratio": 1.0,
+          "ref_half_surface_to_native_qto_min_ratio": 1.0,
+          "reference_mesh_triangles": 2112,
+          "source_approximation_flag_false_count": 12,
+          "unique_candidate_type_guid_count": 1
+        }
+      },
+      "ifcopenshell_version": "0.9.0.post1",
+      "native_source_geometry_certified": false,
+      "quantity_promoted": false,
+      "reference_ifc_sha256": "63d65f7382e223a0c3f327461668a906be3b8fb772ab5e516521b479ba76f9c9",
+      "research_only": true,
+      "schema_version": 1,
+      "source_rvt_sha256": "7d1301e1a924996ad56ace01ec30246cb8e26d355a38b2f70db526a01321ccca",
+      "standard_area_semantics_certified": false
+    },
+    {
+      "candidate_ifc_sha256": "11893098ab5ec6a17cf847053f186af37551b1423a25c17334fc0c1a212fe9f3",
+      "candidate_takeoff_sha256": "e7c8185b720bdcae35eb1bca1061bdbe6420922d0340b3b5b616bc255919998f",
+      "case": "office27",
+      "classes": {
+        "IfcDoor": {
+          "candidate_body_source_counts": {
+            "saved_graphics_mesh": 4
+          },
+          "candidate_half_surface_to_native_qto_max_ratio": 0.700088644672577,
+          "candidate_half_surface_to_native_qto_min_ratio": 0.5435524392071551,
+          "candidate_mesh_triangles": 6176,
+          "degenerate_kernel_triangles_count": 0,
+          "matched_both_half_surface_and_reference_count": 0,
+          "max_candidate_half_surface_qto_abs_error_m2": 2.3464992710552814,
+          "max_reference_half_surface_qto_abs_error_m2": 2.3464539235810853,
+          "missing_standard_candidate_area_count": 4,
+          "occurrences": 4,
+          "ref_half_surface_to_native_qto_max_ratio": 0.700100028144383,
+          "ref_half_surface_to_native_qto_min_ratio": 0.5435612603238885,
+          "reference_mesh_triangles": 3040,
+          "source_approximation_flag_false_count": 4,
+          "unique_candidate_type_guid_count": 2
+        },
+        "IfcWindow": {
+          "candidate_body_source_counts": {
+            "saved_graphics_mesh": 10
+          },
+          "candidate_half_surface_to_native_qto_max_ratio": 1.0000000000012963,
+          "candidate_half_surface_to_native_qto_min_ratio": 1.0000000000012963,
+          "candidate_mesh_triangles": 1760,
+          "degenerate_kernel_triangles_count": 0,
+          "matched_both_half_surface_and_reference_count": 10,
+          "max_candidate_half_surface_qto_abs_error_m2": 3.2955860262973147e-12,
+          "max_reference_half_surface_qto_abs_error_m2": 0.0,
+          "missing_standard_candidate_area_count": 10,
+          "occurrences": 10,
+          "ref_half_surface_to_native_qto_max_ratio": 1.0,
+          "ref_half_surface_to_native_qto_min_ratio": 1.0,
+          "reference_mesh_triangles": 1760,
+          "source_approximation_flag_false_count": 10,
+          "unique_candidate_type_guid_count": 1
+        }
+      },
+      "ifcopenshell_version": "0.9.0.post1",
+      "native_source_geometry_certified": false,
+      "quantity_promoted": false,
+      "reference_ifc_sha256": "79a8128eff2915d6c72faba02a2ec43f3e8f242e7ec9cda74bf67960ae464897",
+      "research_only": true,
+      "schema_version": 1,
+      "source_rvt_sha256": "c1266621e6044daf1d1d6ff49b395c398287f26fca4374350db13bf74eaa3b4a",
+      "standard_area_semantics_certified": false
+    },
+    {
+      "candidate_ifc_sha256": "f8a8d522d7711c479ce5e1f7c4a09c6eaa7f110a84414b1d9157bcdbc3d1593c",
+      "candidate_takeoff_sha256": "f3a4a9f318b14ea4bb5894afccaed14c0ac6dac5403c60b70fc037751d7826c1",
+      "case": "villa26",
+      "classes": {
+        "IfcDoor": {
+          "candidate_body_source_counts": {
+            "saved_graphics_mesh": 19
+          },
+          "candidate_half_surface_to_native_qto_max_ratio": 1.9830822842212636,
+          "candidate_half_surface_to_native_qto_min_ratio": 1.1967985731605353,
+          "candidate_mesh_triangles": 33612,
+          "degenerate_kernel_triangles_count": 0,
+          "matched_both_half_surface_and_reference_count": 0,
+          "max_candidate_half_surface_qto_abs_error_m2": 2.2709200765511186,
+          "max_reference_half_surface_qto_abs_error_m2": 2.2709482196272353,
+          "missing_standard_candidate_area_count": 0,
+          "occurrences": 19,
+          "ref_half_surface_to_native_qto_max_ratio": 1.9830944673710977,
+          "ref_half_surface_to_native_qto_min_ratio": 1.1967988642688263,
+          "reference_mesh_triangles": 28764,
+          "source_approximation_flag_false_count": 19,
+          "unique_candidate_type_guid_count": 4
+        },
+        "IfcWindow": {
+          "candidate_body_source_counts": {
+            "saved_graphics_mesh": 9
+          },
+          "candidate_half_surface_to_native_qto_max_ratio": 1.6724899108792555,
+          "candidate_half_surface_to_native_qto_min_ratio": 1.3376900101050755,
+          "candidate_mesh_triangles": 1872,
+          "degenerate_kernel_triangles_count": 0,
+          "matched_both_half_surface_and_reference_count": 0,
+          "max_candidate_half_surface_qto_abs_error_m2": 11.978219300363143,
+          "max_reference_half_surface_qto_abs_error_m2": 11.978229015477254,
+          "missing_standard_candidate_area_count": 0,
+          "occurrences": 9,
+          "ref_half_surface_to_native_qto_max_ratio": 1.6724904921664492,
+          "ref_half_surface_to_native_qto_min_ratio": 1.3376903085534548,
+          "reference_mesh_triangles": 1872,
+          "source_approximation_flag_false_count": 9,
+          "unique_candidate_type_guid_count": 3
+        }
+      },
+      "ifcopenshell_version": "0.9.0.post1",
+      "native_source_geometry_certified": false,
+      "quantity_promoted": false,
+      "reference_ifc_sha256": "09be4b008b095ff862408ac2f2b26c045e1fde181088a92b4352f710e2f70de5",
+      "research_only": true,
+      "schema_version": 1,
+      "source_rvt_sha256": "a7c15b99cf075087f0a3540d0603473b85c2f0a05a285765166d5489fea3e078",
+      "standard_area_semantics_certified": false
+    }
+  ],
+  "research_only": true,
+  "schema_version": 1,
+  "scope_limit": "Paired authored 2022/2027 house/office controls repeat families; half-surface is observed exporter convention and fails all 28 independent public Villa Savoye 2026 openings. Native source body ownership and independent held-out family evidence are still required."
+}

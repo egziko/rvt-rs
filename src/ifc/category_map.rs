@@ -899,6 +899,14 @@ pub const EXPORT_OVERRIDE_TARGETS: &[Mapping] = &[
         ifc_type: "IFCGEOGRAPHICELEMENT",
         predefined_type: None,
     },
+    // Villa Savoye's four 2026 Foundation Floors carry their own
+    // IfcRampFlight override. The actual decoded source/release/ownership
+    // witness is required in export_content::ifc_export_override.
+    Mapping {
+        revit_class: "IfcRampFlight",
+        ifc_type: "IFCRAMPFLIGHT",
+        predefined_type: Some("NOTDEFINED"),
+    },
     // #1989: a gutter's own value, the only class it is acted on for (a pipe
     // is an `IfcPipeSegment` already). Its `PredefinedType` is the element's
     // own or its type's where it is an enumerator ([`predefined_type_for`]).
@@ -931,6 +939,7 @@ const OVERRIDE_CLASS_LIMITS: &[(&str, &[&str])] = &[
         ],
     ),
     ("IfcPipeSegment", &["Gutter"]),
+    ("IfcRampFlight", &["StructuralFoundation"]),
 ];
 
 /// The Revit classes an [`EXPORT_OVERRIDE_TARGETS`] value is not acted on for,

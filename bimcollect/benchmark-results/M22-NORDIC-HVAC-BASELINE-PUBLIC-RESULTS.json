@@ -1,0 +1,564 @@
+{
+  "candidate_artifact_hashes": {
+    "colors.json": "a5eb1d206b5e642996aba3595c6c18909e6358b9453794f83f4fcc30307cc5e9",
+    "diagnostics.json": "a7615df6fdeed41915682859398192c8fde136d1c29c33cea2b2b40feb392a41",
+    "model.ifc": "8e16327d6867f923f0495a654495b5d6be8aa69762d620d0d0f31a446daa208d",
+    "takeoff.json": "d8364d0a5eff54d5b7901791f8efc68fad6d080b35c4fffb39e11cfe72341d84"
+  },
+  "candidate_binary_sha256": "0976be67ce3009a6a776f114096aaa801b5ea0bf86c5f27b1a60e5075a0bf323",
+  "candidate_box_refusal_diagnostics": {
+    "record_box_decision_counts_by_class": {
+      "IFCCOVERING": 4,
+      "IFCFLOWTERMINAL": 1,
+      "IFCVALVE": 86
+    },
+    "saved_mesh_not_used_decisions": 91,
+    "saved_mesh_not_used_sanitized_reason_by_class": {
+      "IFCCOVERING": {
+        "collapsed_ruled_outside_measured_duct_fittings": 4
+      },
+      "IFCFLOWTERMINAL": {
+        "collapsed_ruled_outside_measured_duct_fittings": 1
+      },
+      "IFCVALVE": {
+        "partial_disconnected_uv_boundary": 15,
+        "partial_triangulated_area_mismatch": 71
+      }
+    }
+  },
+  "candidate_color_observations": {
+    "elements": 7211,
+    "elements_with_color": 1156,
+    "elements_with_native_match": 1156,
+    "elements_with_saved_mesh_parts": 0,
+    "model_materials": 241,
+    "model_materials_with_color": 240,
+    "model_materials_with_native_match": 240,
+    "native_materials": 240,
+    "native_materials_with_color": 240,
+    "saved_mesh_parts": 0,
+    "saved_mesh_parts_with_color": 0
+  },
+  "candidate_explicit_body_source_by_class": {
+    "IFCAIRTERMINAL": {
+      "saved_graphics_mesh": 110
+    },
+    "IFCBUILDINGELEMENTPROXY": {
+      "saved_graphics_mesh": 273
+    },
+    "IFCCOVERING": {
+      "partition_element_record_bbox": 4,
+      "saved_graphics_mesh": 1359
+    },
+    "IFCDUCTFITTING": {
+      "saved_graphics_mesh": 447
+    },
+    "IFCDUCTSEGMENT": {
+      "native_duct_line": 701
+    },
+    "IFCFLOWTERMINAL": {
+      "partition_element_record_bbox": 1,
+      "saved_graphics_mesh": 86
+    },
+    "IFCPIPEFITTING": {
+      "saved_graphics_mesh": 1728
+    },
+    "IFCPIPESEGMENT": {
+      "partition_pipe_axis": 2132
+    },
+    "IFCVALVE": {
+      "partition_element_record_bbox": 86,
+      "saved_graphics_mesh": 284
+    }
+  },
+  "candidate_explicit_box_source_by_class": {
+    "IFCCOVERING": 4,
+    "IFCFLOWTERMINAL": 1,
+    "IFCVALVE": 86
+  },
+  "candidate_only_kernel_smoke": {
+    "aggregate": {
+      "declared_body": 128,
+      "explicit_box_source": 5,
+      "finite_mesh": 128,
+      "kernel_triangles_total": 94545,
+      "selected_attempted": 128
+    },
+    "attempted": 128,
+    "by_class": {
+      "IFCAIRTERMINAL": {
+        "declared_body": 15,
+        "explicit_box_source": 0,
+        "finite_mesh": 15,
+        "kernel_triangles_total": 13400,
+        "selected_attempted": 15
+      },
+      "IFCBUILDINGELEMENTPROXY": {
+        "declared_body": 15,
+        "explicit_box_source": 0,
+        "finite_mesh": 15,
+        "kernel_triangles_total": 10328,
+        "selected_attempted": 15
+      },
+      "IFCCOVERING": {
+        "declared_body": 14,
+        "explicit_box_source": 0,
+        "finite_mesh": 14,
+        "kernel_triangles_total": 8096,
+        "selected_attempted": 14
+      },
+      "IFCDUCTFITTING": {
+        "declared_body": 14,
+        "explicit_box_source": 0,
+        "finite_mesh": 14,
+        "kernel_triangles_total": 18284,
+        "selected_attempted": 14
+      },
+      "IFCDUCTSEGMENT": {
+        "declared_body": 14,
+        "explicit_box_source": 0,
+        "finite_mesh": 14,
+        "kernel_triangles_total": 1548,
+        "selected_attempted": 14
+      },
+      "IFCFLOWTERMINAL": {
+        "declared_body": 14,
+        "explicit_box_source": 1,
+        "finite_mesh": 14,
+        "kernel_triangles_total": 23804,
+        "selected_attempted": 14
+      },
+      "IFCPIPEFITTING": {
+        "declared_body": 14,
+        "explicit_box_source": 0,
+        "finite_mesh": 14,
+        "kernel_triangles_total": 7077,
+        "selected_attempted": 14
+      },
+      "IFCPIPESEGMENT": {
+        "declared_body": 14,
+        "explicit_box_source": 0,
+        "finite_mesh": 14,
+        "kernel_triangles_total": 1400,
+        "selected_attempted": 14
+      },
+      "IFCVALVE": {
+        "declared_body": 14,
+        "explicit_box_source": 4,
+        "finite_mesh": 14,
+        "kernel_triangles_total": 10608,
+        "selected_attempted": 14
+      }
+    },
+    "candidate_population": 7211,
+    "elapsed_seconds_shared": 18.713150422998297,
+    "geometry_accuracy_claim": false,
+    "matched_reference": false,
+    "planned": 128,
+    "sample_selection": "same deterministic per-class round robin over candidate GUIDs",
+    "status": "bounded_complete"
+  },
+  "candidate_port_graph_self_consistency_not_accuracy": {
+    "candidate_distribution_ports": 11925,
+    "candidate_rel_connects_ports": 5925,
+    "degree_zero_ports_by_nested_owner_class": {
+      "IFCAIRTERMINAL": 1,
+      "IFCBUILDINGELEMENTPROXY": 2,
+      "IFCDUCTSEGMENT": 8,
+      "IFCPIPEFITTING": 5,
+      "IFCPIPESEGMENT": 42,
+      "IFCVALVE": 17
+    },
+    "duplicate_endpoint_pairs": 0,
+    "invalid_endpoint_relationships": 0,
+    "native_connectivity_accuracy_claim": false,
+    "note": "Candidate IFC internal graph only; vendor reference has zero port relations; degree zero may be intentional.",
+    "port_connection_degree_counts": {
+      "0": 75,
+      "1": 11850
+    },
+    "ports_with_exactly_one_nested_owner": 11925,
+    "ports_with_multiple_nested_owners": 0,
+    "ports_with_no_nested_owner": 0,
+    "same_owner_connection_relationships": 0,
+    "self_loop_relationships": 0,
+    "unique_port_guids": 11925,
+    "unowned_endpoint_relationships": 0
+  },
+  "candidate_quantity_observations_not_accuracy": {
+    "accuracy_claim": false,
+    "coverage_by_class": {
+      "IFCBUILDINGELEMENTPROXY": {
+        "elements": 273,
+        "expected_fields": 273,
+        "missing_fields": 198,
+        "missing_fields_with_review_alternative": 0,
+        "reported_fields": 75
+      },
+      "IFCCOVERING": {
+        "elements": 1363,
+        "expected_fields": 1363,
+        "missing_fields": 1363,
+        "missing_fields_with_review_alternative": 0,
+        "reported_fields": 0
+      },
+      "IFCDUCTSEGMENT": {
+        "elements": 701,
+        "expected_fields": 701,
+        "missing_fields": 0,
+        "missing_fields_with_review_alternative": 0,
+        "reported_fields": 701
+      },
+      "IFCPIPESEGMENT": {
+        "elements": 2132,
+        "expected_fields": 6396,
+        "missing_fields": 0,
+        "missing_fields_with_review_alternative": 0,
+        "reported_fields": 6396
+      }
+    },
+    "expected_profile_fields": 8733,
+    "missing_profile_fields": 1561,
+    "missing_with_review_alternative": 0,
+    "recovered_count": 73,
+    "recovered_fields": {
+      "IFCBUILDINGELEMENTPROXY|Qto_BuildingElementProxyQuantities|NetSurfaceArea": 73
+    },
+    "reference_quantity_comparison": "not performed (no explicit IFC Qto reference)",
+    "reported_profile_fields": 7172,
+    "sidecar_consistency": {
+      "reported_values": 7245,
+      "reported_values_match_ifc_with_serialization_tolerance": 7245,
+      "rows": 4469
+    },
+    "supplemental_review_only_count": 0,
+    "takeoff_box_by_class": {
+      "IFCCOVERING": 4
+    }
+  },
+  "diagnostics": {
+    "confidence": {
+      "has_diagnostic_proxies": false,
+      "has_geometry": true,
+      "has_project_metadata": true,
+      "has_typed_elements": true,
+      "level": "geometry",
+      "score": 1.0,
+      "unexported_element_records": 0,
+      "warning_count": 3
+    },
+    "decoded": {
+      "diagnostic_proxy_candidates": 6,
+      "elements_below_min_confidence": 0,
+      "mean_element_confidence": 0.80318266,
+      "parameter_value_count": 14433,
+      "production_class_counts": {
+        "Duct": 701,
+        "DuctAccessory": 162,
+        "DuctFitting": 447,
+        "DuctInsulation": 173,
+        "DuctTerminal": 110,
+        "GenericModel": 1,
+        "Material": 240,
+        "MechanicalEquipment": 110,
+        "Pipe": 2132,
+        "PipeAccessory": 370,
+        "PipeFitting": 1728,
+        "PipeInsulation": 1190,
+        "PlumbingFixture": 87
+      },
+      "production_walker_elements": 7451
+    },
+    "export_decision_dropped": 0,
+    "export_decision_reasons": {
+      "body_is_record_box": {
+        "dropped": 0,
+        "recorded": 91,
+        "stage": "body_left_as_box",
+        "total": 91
+      },
+      "low_confidence_schema_scan_candidate": {
+        "dropped": 0,
+        "recorded": 6,
+        "stage": "element_skipped",
+        "total": 6
+      },
+      "saved_mesh_not_used": {
+        "dropped": 0,
+        "recorded": 91,
+        "stage": "body_left_as_box",
+        "total": 91
+      }
+    },
+    "exported": {
+      "body_sources": {
+        "native_duct_line": 701,
+        "partition_element_record_bbox": 91,
+        "partition_pipe_axis": 2132,
+        "saved_graphics_mesh": 4287
+      },
+      "bounding_box_bodies": 91,
+      "bounding_box_spaces": 0,
+      "building_elements": 7211,
+      "building_elements_carried_by_parts": 0,
+      "building_elements_with_geometry": 7211,
+      "by_ifc_type": {
+        "IFCAIRTERMINAL": 110,
+        "IFCBUILDINGELEMENTPROXY": 273,
+        "IFCCOVERING": 1363,
+        "IFCDUCTFITTING": 447,
+        "IFCDUCTSEGMENT": 701,
+        "IFCFLOWTERMINAL": 87,
+        "IFCPIPEFITTING": 1728,
+        "IFCPIPESEGMENT": 2132,
+        "IFCVALVE": 370
+      },
+      "port_joins_left_out": {},
+      "saved_mesh_refusals": {
+        "collapsed ruled profile outside the measured duct fittings": 5,
+        "partial: disconnected UV boundary": 15,
+        "partial: triangulated area mismatch: #.#################### vs #.####################": 71
+      },
+      "storey_count": 8,
+      "total_entities": 81845
+    },
+    "formats_latest_integrity": {
+      "checksum_tail_stripping": "enabled",
+      "inflated_bytes": 470502,
+      "integrity_status": "ok",
+      "page_boundary_detected": true,
+      "schema_scan_truncated": false,
+      "schema_scanned_bytes": 470502,
+      "stored_bytes": 173230,
+      "stream": "Formats/Latest"
+    },
+    "input": {
+      "build": "20231029_1515(x64)",
+      "release_support": {
+        "capability": "typed-project-elements",
+        "status": "partial"
+      },
+      "revit_version": 2024,
+      "stream_count": 14
+    },
+    "skipped": [
+      {
+        "classes": {
+          "HostObjAttr": 6
+        },
+        "count": 6,
+        "reason": "low_confidence_schema_scan_candidate"
+      }
+    ],
+    "source_coverage_exporter_observation_only": {
+      "decoded_element_fraction": 0.15433212,
+      "exported_element_fraction": 0.96778953,
+      "geometry_element_fraction": 1.0,
+      "notes": "Measured from export diagnostics counts only (production walker, exported building elements, ElementIds declared by Global/ElemTable). Not a converter-grade completeness claim.",
+      "status": "measured"
+    },
+    "unsupported_feature_count": 4,
+    "warning_count": 3
+  },
+  "geometry": {
+    "aggregate": {},
+    "attempted_sample_count": 0,
+    "by_class": {},
+    "elapsed_seconds_shared": 1.3133001630194485e-05,
+    "limits_pair_count": 128,
+    "limits_wall_seconds_checked_between_pairs": 75,
+    "matching_population": 0,
+    "max_aabb_span_delta_m": null,
+    "max_world_aabb_delta_m": null,
+    "planned_sample_count": 0,
+    "selection": "deterministic per-class round robin sorted SHA256 of unique GlobalId, at most specified cap; not random representative estimation",
+    "status": "no_independently_matched_guid_class_pairs"
+  },
+  "identity": {
+    "candidate": {
+      "duplicate_guid_values": 0,
+      "missing_or_invalid_guid_rows": 0,
+      "rows_with_duplicate_guid": 0,
+      "total": 7211,
+      "unique_guid_rows": 7211
+    },
+    "candidate_classes": {
+      "IFCAIRTERMINAL": 110,
+      "IFCBUILDINGELEMENTPROXY": 273,
+      "IFCCOVERING": 1363,
+      "IFCDUCTFITTING": 447,
+      "IFCDUCTSEGMENT": 701,
+      "IFCFLOWTERMINAL": 87,
+      "IFCPIPEFITTING": 1728,
+      "IFCPIPESEGMENT": 2132,
+      "IFCVALVE": 370
+    },
+    "candidate_openings": 0,
+    "guid_class_mismatch": {},
+    "matched_body_presence": {},
+    "matched_class_counts": {},
+    "matched_tag_observation": {},
+    "reference": {
+      "duplicate_guid_values": 0,
+      "missing_or_invalid_guid_rows": 0,
+      "rows_with_duplicate_guid": 0,
+      "total": 7211,
+      "unique_guid_rows": 7211
+    },
+    "reference_classes": {
+      "IFCAIRTERMINAL": 110,
+      "IFCBUILDINGELEMENTPROXY": 1,
+      "IFCCOIL": 1,
+      "IFCCOVERING": 1363,
+      "IFCDAMPER": 33,
+      "IFCDUCTFITTING": 541,
+      "IFCDUCTSEGMENT": 701,
+      "IFCDUCTSILENCER": 33,
+      "IFCFAN": 8,
+      "IFCFILTER": 2,
+      "IFCFLOWMETER": 15,
+      "IFCPIPEFITTING": 1894,
+      "IFCPIPESEGMENT": 2132,
+      "IFCSANITARYTERMINAL": 50,
+      "IFCSPACEHEATER": 71,
+      "IFCVALVE": 219,
+      "IFCWASTETERMINAL": 37
+    },
+    "reference_openings": 0,
+    "unique_candidate_only": 7211,
+    "unique_exact_guid": 0,
+    "unique_exact_guid_and_exact_class": 0,
+    "unique_reference_only": 7211,
+    "unique_unmatched_candidate_classes": {
+      "IFCAIRTERMINAL": 110,
+      "IFCBUILDINGELEMENTPROXY": 273,
+      "IFCCOVERING": 1363,
+      "IFCDUCTFITTING": 447,
+      "IFCDUCTSEGMENT": 701,
+      "IFCFLOWTERMINAL": 87,
+      "IFCPIPEFITTING": 1728,
+      "IFCPIPESEGMENT": 2132,
+      "IFCVALVE": 370
+    },
+    "unique_unmatched_reference_classes": {
+      "IFCAIRTERMINAL": 110,
+      "IFCBUILDINGELEMENTPROXY": 1,
+      "IFCCOIL": 1,
+      "IFCCOVERING": 1363,
+      "IFCDAMPER": 33,
+      "IFCDUCTFITTING": 541,
+      "IFCDUCTSEGMENT": 701,
+      "IFCDUCTSILENCER": 33,
+      "IFCFAN": 8,
+      "IFCFILTER": 2,
+      "IFCFLOWMETER": 15,
+      "IFCPIPEFITTING": 1894,
+      "IFCPIPESEGMENT": 2132,
+      "IFCSANITARYTERMINAL": 50,
+      "IFCSPACEHEATER": 71,
+      "IFCVALVE": 219,
+      "IFCWASTETERMINAL": 37
+    }
+  },
+  "ifc_declared_geometry": {
+    "candidate": {
+      "all_elements_or_spaces_with_body": 7211,
+      "with_body_by_exact_class": {
+        "IFCAIRTERMINAL": 110,
+        "IFCBUILDINGELEMENTPROXY": 273,
+        "IFCCOVERING": 1363,
+        "IFCDUCTFITTING": 447,
+        "IFCDUCTSEGMENT": 701,
+        "IFCFLOWTERMINAL": 87,
+        "IFCPIPEFITTING": 1728,
+        "IFCPIPESEGMENT": 2132,
+        "IFCVALVE": 370
+      }
+    },
+    "reference": {
+      "all_elements_or_spaces_with_body": 7211,
+      "with_body_by_exact_class": {
+        "IFCAIRTERMINAL": 110,
+        "IFCBUILDINGELEMENTPROXY": 1,
+        "IFCCOIL": 1,
+        "IFCCOVERING": 1363,
+        "IFCDAMPER": 33,
+        "IFCDUCTFITTING": 541,
+        "IFCDUCTSEGMENT": 701,
+        "IFCDUCTSILENCER": 33,
+        "IFCFAN": 8,
+        "IFCFILTER": 2,
+        "IFCFLOWMETER": 15,
+        "IFCPIPEFITTING": 1894,
+        "IFCPIPESEGMENT": 2132,
+        "IFCSANITARYTERMINAL": 50,
+        "IFCSPACEHEATER": 71,
+        "IFCVALVE": 219,
+        "IFCWASTETERMINAL": 37
+      }
+    }
+  },
+  "ifc_structure_observations": {
+    "candidate": {
+      "IfcBuildingStorey": 8,
+      "IfcDistributionPort": 11925,
+      "IfcDistributionSystem": 43,
+      "IfcElementQuantity": 2908,
+      "IfcProject": 1,
+      "IfcRelConnectsPortToElement": 0,
+      "IfcRelConnectsPorts": 5925
+    },
+    "reference": {
+      "IfcBuildingStorey": 8,
+      "IfcDistributionPort": 0,
+      "IfcDistributionSystem": 43,
+      "IfcElementQuantity": 0,
+      "IfcProject": 1,
+      "IfcRelConnectsPortToElement": 0,
+      "IfcRelConnectsPorts": 0
+    }
+  },
+  "length_unit_scale_to_m": {
+    "candidate": 1.0,
+    "reference": 0.001
+  },
+  "limits": [
+    "Exact unique GlobalId plus exact class only; no tag/property/name/point proximity identity fallback.",
+    "Unmatched GUIDs and class counts are observations, not omissions from same-save reference; different vendor exporter and exact revision not established.",
+    "No quantities or symbol connectivity accuracy claimed from this reference.",
+    "Bounded deterministic world-space AABB checks without registration, not topology/surface/volume/solid accuracy."
+  ],
+  "reference_ifc_sha256": "25f3f21240fbe3c4ed7b2cc90d5072fd81d0535f1bbed911ca653d7d92d88c46",
+  "run": {
+    "exit_code": 0,
+    "limit_address_bytes": 5905580032,
+    "limit_file_bytes": 1073741824,
+    "peak_rss_kib": 1520868,
+    "source_date_epoch": 946684800,
+    "system_seconds": 6.165642,
+    "timed_out": false,
+    "timeout_seconds": 180,
+    "user_seconds": 34.875968,
+    "wall_seconds_shared": 37.344396931999654
+  },
+  "rvt_sha256": "7b8fec73381b87f4d44d6265ec0ac568deefd641ad93df796ca0f4eac47e24ba",
+  "schema_version": 1,
+  "schemas": {
+    "candidate": "IFC4",
+    "reference": "IFC4"
+  },
+  "scope": "Public Nordic HVAC Housing Concrete Building Permit discipline baseline; no native Autodesk Qto/connectivity ground truth and same native save not established",
+  "status": "conversion_complete_bounded_observation",
+  "unqualified_tag_namespace_observation": {
+    "candidate_nonempty_rows": 7211,
+    "candidate_numeric_tag_rows": 7211,
+    "candidate_unique_tags": 7211,
+    "exact_tag_overlap_only_when_unique_in_both": 7211,
+    "note": "The vendor IFC numeric Tag and native export Tag namespaces overlap. No independent reference native owner field has been established; this is not used for pairing.",
+    "reference_nonempty_rows": 7211,
+    "reference_numeric_tag_rows": 7211,
+    "reference_property_names_suggesting_explicit_native_id": 0,
+    "reference_unique_tags": 7211,
+    "used_for_geometry_quantity_class_identity_comparison": false
+  }
+}

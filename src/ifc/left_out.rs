@@ -157,6 +157,7 @@ pub(super) fn leave_out(
     for index in &gone {
         model.material_layer_usages.remove(index);
         model.opening_cuts.remove(index);
+        model.quantity_opening_cut_overrides.remove(index);
         model.opening_solids.remove(index);
         model.filler_sizes.remove(index);
         model.part_materials.remove(index);

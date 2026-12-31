@@ -39,7 +39,21 @@ pub(super) fn attach_ifc_export_overrides(
         Ok(records) => crate::elem_table::declared_ids(&records),
         Err(_) => return,
     };
-    let parameters = ieo::scan_export_parameters(rf, revit_version, &declared).unwrap_or_default();
+    // Villa Savoye's 2026 native Foundation Floors alone have measured own
+    // IfcRampFlight and the exact dotted IfcSlab.LANDING spelling. Do not
+    // infer a ramp from a type name, a sloping mesh, or a type-level value.
+    let landing_floors: BTreeSet<u32> = if revit_version == 2026 {
+        lists.iter().flat_map(|elements| elements.iter())
+            .filter(|element| element.class == "StructuralFoundation"
+                && element.fields.iter().any(|(name, value)| name == REVIT_CLASS_FIELD
+                    && matches!(value, InstanceField::String(class) if class == "Floor")))
+            .filter_map(|element| element.id)
+            .collect()
+    } else {
+        BTreeSet::new()
+    };
+    let parameters = ieo::scan_export_parameters_for_own_landings(
+        rf, revit_version, &declared, &landing_floors).unwrap_or_default();
     if parameters.is_empty() {
         return;
     }
@@ -58,6 +72,17 @@ pub(super) fn attach_ifc_export_overrides(
                     _ => None,
                 })
                 .and_then(|id| parameters.get(&id));
+            let predefined = own.effective_predefined_type(of_type);
+            let own_foundation_override = element.id.filter(|id| landing_floors.contains(id))
+                .and_then(|_| own.export_as.as_deref())
+                .filter(|value| (value.eq_ignore_ascii_case("IfcRampFlight")
+                    && predefined.as_deref().is_none_or(|s| s.eq_ignore_ascii_case("NOTDEFINED")))
+                    || (value.eq_ignore_ascii_case("IfcSlab.LANDING")
+                    && predefined.as_deref().is_none_or(|s| s.eq_ignore_ascii_case("LANDING"))));
+            if let Some(value) = own_foundation_override {
+                element.fields.push((IFC_FOUNDATION_RAMP_OVERRIDE_FIELD.into(),
+                    InstanceField::String(value.to_owned())));
+            }
             if let Some(entity) = own.effective_export_as(of_type) {
                 element
                     .fields
@@ -71,7 +96,13 @@ pub(super) fn attach_ifc_export_overrides(
                     },
                 ));
             }
-            if let Some(predefined) = own.effective_predefined_type(of_type) {
+            let predefined = if own_foundation_override.is_some_and(|value|
+                value.eq_ignore_ascii_case("IfcSlab.LANDING")) {
+                Some("LANDING".to_owned())
+            } else {
+                predefined
+            };
+            if let Some(predefined) = predefined {
                 element.fields.push((
                     IFC_PREDEFINED_TYPE_FIELD.into(),
                     InstanceField::String(predefined),

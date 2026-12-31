@@ -1,0 +1,179 @@
+{
+  "bounded_grid_closed_connected_valid_count": 3,
+  "candidate_binary_sha256": "eb87e57a50017230d82673891c7488558f286073dbaf18fa8ceec03211b4393c",
+  "exact_closed_connected_valid_count": 1,
+  "exact_feature_rlib_sha256": "a34f0469b4fe522d41b49b52354d547872dcc906d5edc8fc6e6f8778c997055f",
+  "max_abs_signed_source_reference_error_m3": 1.7763568394002505e-15,
+  "promotion": false,
+  "raw_scene_unread_streams": 0,
+  "reason": "Raw independent native scene contains unbounded faces, three prewriter exact-position meshes lack closed directed incidence, one remains two components after bounded alias grouping; no exact native selection/solid quantity proof.",
+  "reference_quantity_comparison_count": 4,
+  "reference_sha256": "09be4b008b095ff862408ac2f2b26c045e1fde181088a92b4352f710e2f70de5",
+  "rows": [
+    {
+      "abs_signed_source_reference_error_m3": 1.7763568394002505e-15,
+      "all_carrier_faces_planar": false,
+      "all_emitted_primitives_exact_planar_carrier_link": true,
+      "decoder_diagnostics_count": 0,
+      "empty_trim_faces": 0,
+      "global_id": "3uvJTzTy95vvWwoLbygOO8",
+      "native_tag": 315926,
+      "raw_independent_scene_status": "partial_saved_graphics",
+      "reference_netvolume_m3": 1.8036373073806928,
+      "selected_primitives": 8,
+      "source_body": "saved_graphics_mesh",
+      "source_topology": {
+        "bounded_grid_diagnostic": {
+          "bad_directed_edge_incidence": 0,
+          "connected_components": 2,
+          "max_position_alias_gap_feet": 3.553147333202946e-15,
+          "signed_volume_m3": 1.803637307380691,
+          "source_vertices": 44,
+          "triangles": 22,
+          "unique_positions": 15,
+          "valid": false,
+          "weld_grid_feet": 1e-06,
+          "zero_triangles": 0
+        },
+        "exact": {
+          "bad_directed_edge_incidence": 26,
+          "connected_components": 4,
+          "max_position_alias_gap_feet": 0.0,
+          "signed_volume_m3": 1.803637307380691,
+          "source_vertices": 44,
+          "triangles": 22,
+          "unique_positions": 27,
+          "valid": false,
+          "weld_grid_feet": null,
+          "zero_triangles": 0
+        }
+      },
+      "unbounded_faces": 1
+    },
+    {
+      "abs_signed_source_reference_error_m3": 1.3322676295501878e-15,
+      "all_carrier_faces_planar": true,
+      "all_emitted_primitives_exact_planar_carrier_link": true,
+      "decoder_diagnostics_count": 0,
+      "empty_trim_faces": 0,
+      "global_id": "3uvJTzTy95vvWwoLbygOOx",
+      "native_tag": 315941,
+      "raw_independent_scene_status": "partial_saved_graphics",
+      "reference_netvolume_m3": 1.913546038118758,
+      "selected_primitives": 6,
+      "source_body": "saved_graphics_mesh",
+      "source_topology": {
+        "bounded_grid_diagnostic": {
+          "bad_directed_edge_incidence": 0,
+          "connected_components": 1,
+          "max_position_alias_gap_feet": 3.972054645195637e-15,
+          "signed_volume_m3": 1.9135460381187592,
+          "source_vertices": 32,
+          "triangles": 20,
+          "unique_positions": 12,
+          "valid": true,
+          "weld_grid_feet": 1e-06,
+          "zero_triangles": 0
+        },
+        "exact": {
+          "bad_directed_edge_incidence": 8,
+          "connected_components": 1,
+          "max_position_alias_gap_feet": 0.0,
+          "signed_volume_m3": 1.9135460381187592,
+          "source_vertices": 32,
+          "triangles": 20,
+          "unique_positions": 14,
+          "valid": false,
+          "weld_grid_feet": null,
+          "zero_triangles": 0
+        }
+      },
+      "unbounded_faces": 8
+    },
+    {
+      "abs_signed_source_reference_error_m3": 6.661338147750939e-16,
+      "all_carrier_faces_planar": true,
+      "all_emitted_primitives_exact_planar_carrier_link": true,
+      "decoder_diagnostics_count": 0,
+      "empty_trim_faces": 0,
+      "global_id": "3uvJTzTy95vvWwoLbygOQJ",
+      "native_tag": 316045,
+      "raw_independent_scene_status": "partial_saved_graphics",
+      "reference_netvolume_m3": 1.9135460381187632,
+      "selected_primitives": 6,
+      "source_body": "saved_graphics_mesh",
+      "source_topology": {
+        "bounded_grid_diagnostic": {
+          "bad_directed_edge_incidence": 0,
+          "connected_components": 1,
+          "max_position_alias_gap_feet": 0.0,
+          "signed_volume_m3": 1.913546038118764,
+          "source_vertices": 34,
+          "triangles": 22,
+          "unique_positions": 13,
+          "valid": true,
+          "weld_grid_feet": 1e-06,
+          "zero_triangles": 0
+        },
+        "exact": {
+          "bad_directed_edge_incidence": 0,
+          "connected_components": 1,
+          "max_position_alias_gap_feet": 0.0,
+          "signed_volume_m3": 1.913546038118764,
+          "source_vertices": 34,
+          "triangles": 22,
+          "unique_positions": 13,
+          "valid": true,
+          "weld_grid_feet": null,
+          "zero_triangles": 0
+        }
+      },
+      "unbounded_faces": 4
+    },
+    {
+      "abs_signed_source_reference_error_m3": 6.661338147750939e-16,
+      "all_carrier_faces_planar": true,
+      "all_emitted_primitives_exact_planar_carrier_link": true,
+      "decoder_diagnostics_count": 0,
+      "empty_trim_faces": 0,
+      "global_id": "3uvJTzTy95vvWwoLbygOQ2",
+      "native_tag": 316060,
+      "raw_independent_scene_status": "partial_saved_graphics",
+      "reference_netvolume_m3": 1.9135460381187548,
+      "selected_primitives": 6,
+      "source_body": "saved_graphics_mesh",
+      "source_topology": {
+        "bounded_grid_diagnostic": {
+          "bad_directed_edge_incidence": 0,
+          "connected_components": 1,
+          "max_position_alias_gap_feet": 3.552713678800501e-15,
+          "signed_volume_m3": 1.9135460381187555,
+          "source_vertices": 32,
+          "triangles": 20,
+          "unique_positions": 12,
+          "valid": true,
+          "weld_grid_feet": 1e-06,
+          "zero_triangles": 0
+        },
+        "exact": {
+          "bad_directed_edge_incidence": 4,
+          "connected_components": 1,
+          "max_position_alias_gap_feet": 0.0,
+          "signed_volume_m3": 1.9135460381187555,
+          "source_vertices": 32,
+          "triangles": 20,
+          "unique_positions": 13,
+          "valid": false,
+          "weld_grid_feet": null,
+          "zero_triangles": 0
+        }
+      },
+      "unbounded_faces": 8
+    }
+  ],
+  "schema_version": 1,
+  "scope": "source-only prewriter diagnostic, no promoted quantities, M22 ordinary conversion",
+  "source_probe_sha256": "f742adaed05f4031f9e6a8554a97acf8a435599005a26c13fa0e7938674e09da",
+  "source_sha256": "a7c15b99cf075087f0a3540d0603473b85c2f0a05a285765166d5489fea3e078",
+  "source_unread_streams": 0
+}

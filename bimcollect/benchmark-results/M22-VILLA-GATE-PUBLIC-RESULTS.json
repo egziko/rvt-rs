@@ -1,0 +1,246 @@
+{
+  "admitted": 0,
+  "models": {
+    "villa-gate": {
+      "audit": {
+        "error_count": 0,
+        "findings": {
+          "error": {},
+          "info": {},
+          "warning": {
+            "exact_zero_area_triangle": 8
+          }
+        },
+        "occurrence_count": 271,
+        "status": "pass_with_warnings",
+        "warning_count": 8
+      },
+      "bindings": {
+        "artifact_sha256": {
+          "colors": "4acdead0e4c82c8aaadec55b3cf33b6f3410e4051f5700f1aca59906d945fd99",
+          "diagnostics": "6aa726360c0b262786c1bbbe84fd60bf6dcdb9172f89a23b3b36644753dce06b",
+          "ifc": "a8976e0435516d2f11cb97293830e70ba2c5f50e1b2ce0dc7afd0c1f74ca2422",
+          "takeoff": "a7d0d5c57b36e977303f88e425e2ba20d08803ca1089f292b3021bb776a53009"
+        },
+        "converter_sha256": "75abb963939434be25b770811ad90cb2d8273890964b7084d49b498fd147b7bc",
+        "input_sha256": "a7c15b99cf075087f0a3540d0603473b85c2f0a05a285765166d5489fea3e078",
+        "policy_sha256": "7da816f9a2cc72eca38ebdf18f6a9d7ae1bdda615c199c6277b3a476321a2484"
+      },
+      "quantity_coverage": {
+        "by_class": {
+          "IFCCOLUMN": {
+            "expected": 136,
+            "fraction": 0.25,
+            "positive": 34,
+            "reported": 34
+          },
+          "IFCCURTAINWALL": {
+            "expected": 6,
+            "fraction": 0.6666666666666666,
+            "positive": 4,
+            "reported": 4
+          },
+          "IFCDOOR": {
+            "expected": 57,
+            "fraction": 1.0,
+            "positive": 57,
+            "reported": 57
+          },
+          "IFCMEMBER": {
+            "expected": 312,
+            "fraction": 0.8525641025641025,
+            "positive": 266,
+            "reported": 266
+          },
+          "IFCPLATE": {
+            "expected": 48,
+            "fraction": 0.8125,
+            "positive": 39,
+            "reported": 39
+          },
+          "IFCRAILING": {
+            "expected": 22,
+            "fraction": 0.5454545454545454,
+            "positive": 12,
+            "reported": 12
+          },
+          "IFCRAMPFLIGHT": {
+            "expected": 8,
+            "fraction": 0.0,
+            "positive": 0,
+            "reported": 0
+          },
+          "IFCSLAB": {
+            "expected": 40,
+            "fraction": 0.0,
+            "positive": 0,
+            "reported": 0
+          },
+          "IFCSPACE": {
+            "expected": 85,
+            "fraction": 0.4,
+            "positive": 34,
+            "reported": 34
+          },
+          "IFCSTAIRFLIGHT": {
+            "expected": 12,
+            "fraction": 0.0,
+            "positive": 0,
+            "reported": 0
+          },
+          "IFCWALL": {
+            "expected": 320,
+            "fraction": 0.7875,
+            "positive": 252,
+            "reported": 252
+          },
+          "IFCWINDOW": {
+            "expected": 27,
+            "fraction": 1.0,
+            "positive": 27,
+            "reported": 27
+          }
+        },
+        "expected": 1073,
+        "fraction": 0.6756756756756757,
+        "positive": 725,
+        "reported": 725
+      },
+      "reasons": [
+        "insufficient_class_quantity_coverage:IFCSLAB",
+        "insufficient_class_quantity_coverage:IFCWALL",
+        "insufficient_quantity_coverage",
+        "limit_box_bodies",
+        "limit_diag_warnings",
+        "limit_uncut_openings",
+        "source_not_qualified",
+        "unapproved_ifc_audit_warning",
+        "unapproved_unsupported_features"
+      ],
+      "revit_version": 2026,
+      "status": "fallback"
+    },
+    "villa-gate-v2": {
+      "audit": {
+        "error_count": 0,
+        "findings": {
+          "error": {},
+          "info": {},
+          "warning": {
+            "exact_zero_area_triangle": 8
+          }
+        },
+        "occurrence_count": 271,
+        "status": "pass_with_warnings",
+        "warning_count": 8
+      },
+      "bindings": {
+        "artifact_sha256": {
+          "colors": "4acdead0e4c82c8aaadec55b3cf33b6f3410e4051f5700f1aca59906d945fd99",
+          "diagnostics": "f0f96ec7dfbee5364be8e75eb526ce3c49c6c7d66258834f8dabe7141c0c3c58",
+          "ifc": "20742339b8e4fc452fa460d981f96d2b76a346bddcca226eb93f154701f389a1",
+          "takeoff": "d0e8efadde32c8568ed08d7d086c431b0c3c8ee2b4f0e80b8b09d1af5a61be03"
+        },
+        "converter_sha256": "eb87e57a50017230d82673891c7488558f286073dbaf18fa8ceec03211b4393c",
+        "input_sha256": "a7c15b99cf075087f0a3540d0603473b85c2f0a05a285765166d5489fea3e078",
+        "policy_sha256": "ccf10041fcf381081a9513a4727d4aca919d02d6fe17ec740508b68f5bdec074"
+      },
+      "quantity_coverage": {
+        "by_class": {
+          "IFCCOLUMN": {
+            "expected": 136,
+            "fraction": 0.25,
+            "positive": 34,
+            "reported": 34
+          },
+          "IFCCURTAINWALL": {
+            "expected": 6,
+            "fraction": 0.6666666666666666,
+            "positive": 4,
+            "reported": 4
+          },
+          "IFCDOOR": {
+            "expected": 57,
+            "fraction": 1.0,
+            "positive": 57,
+            "reported": 57
+          },
+          "IFCMEMBER": {
+            "expected": 312,
+            "fraction": 0.8525641025641025,
+            "positive": 266,
+            "reported": 266
+          },
+          "IFCPLATE": {
+            "expected": 48,
+            "fraction": 0.8125,
+            "positive": 39,
+            "reported": 39
+          },
+          "IFCRAILING": {
+            "expected": 22,
+            "fraction": 0.5454545454545454,
+            "positive": 12,
+            "reported": 12
+          },
+          "IFCRAMPFLIGHT": {
+            "expected": 8,
+            "fraction": 0.0,
+            "positive": 0,
+            "reported": 0
+          },
+          "IFCSLAB": {
+            "expected": 40,
+            "fraction": 0.0,
+            "positive": 0,
+            "reported": 0
+          },
+          "IFCSPACE": {
+            "expected": 85,
+            "fraction": 0.4,
+            "positive": 34,
+            "reported": 34
+          },
+          "IFCSTAIRFLIGHT": {
+            "expected": 12,
+            "fraction": 0.0,
+            "positive": 0,
+            "reported": 0
+          },
+          "IFCWALL": {
+            "expected": 320,
+            "fraction": 0.771875,
+            "positive": 247,
+            "reported": 247
+          },
+          "IFCWINDOW": {
+            "expected": 27,
+            "fraction": 1.0,
+            "positive": 27,
+            "reported": 27
+          }
+        },
+        "expected": 1073,
+        "fraction": 0.6710158434296365,
+        "positive": 720,
+        "reported": 720
+      },
+      "reasons": [
+        "insufficient_class_quantity_coverage:IFCSLAB",
+        "insufficient_class_quantity_coverage:IFCWALL",
+        "insufficient_quantity_coverage",
+        "limit_box_bodies",
+        "limit_diag_warnings",
+        "limit_uncut_openings",
+        "source_not_qualified",
+        "unapproved_ifc_audit_warning",
+        "unapproved_unsupported_features"
+      ],
+      "revit_version": 2026,
+      "status": "fallback"
+    }
+  },
+  "production_qualification": false,
+  "schema_version": 1,
+  "scope": "public pinned Villa Savoye; empty source-qualified policy; shadow/admission diagnostic only"
+}
