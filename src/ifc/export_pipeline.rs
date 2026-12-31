@@ -87,6 +87,8 @@ pub struct ExportOptions {
     /// Explicit selected native IDs for the opt-in visual surface review. No
     /// standard IFC quantity or solid-closure assertion is derived from it.
     pub review_faceted_ids: Vec<u64>,
+    /// Strict direct-cell, source-proven 2024 multistory visual review; never automatic.
+    pub review_multistory: bool,
     /// What the Saved mesh pass reads beyond the export's own measured
     /// behaviour ([`SavedMeshFidelity`], off by default). Available with
     /// `unstable-research`.
@@ -182,6 +184,7 @@ impl Default for ExportOptions {
             saved_meshes: SavedMeshChoice::Default,
             saved_mesh_limits: SavedMeshLimits::default(),
             review_faceted_ids: Vec::new(),
+            review_multistory: false,
             #[cfg(feature = "unstable-research")]
             saved_mesh_fidelity: SavedMeshFidelity::default(),
             family_extrusions: false,
@@ -228,6 +231,13 @@ impl ExportOptions {
     #[must_use]
     pub fn with_review_faceted_ids(mut self, ids: Vec<u64>) -> Self {
         self.review_faceted_ids = ids;
+        self
+    }
+
+    /// Enable the narrowly scoped M30 source-proven multistory review.
+    #[must_use]
+    pub fn with_review_multistory(mut self, enabled: bool) -> Self {
+        self.review_multistory = enabled;
         self
     }
 
@@ -459,6 +469,9 @@ pub enum ExportNote {
         /// them.
         left_out: usize,
     },
+    /// Strict source-proven direct multistory review; no copied IFC Qto emitted.
+    #[non_exhaustive]
+    M30MultistoryReview { copies: usize, products: usize },
     /// The multistory stairs could not be read; no copy was written.
     #[non_exhaustive]
     MultistoryStairsSkipped {
@@ -680,6 +693,7 @@ impl fmt::Display for ExportNote {
                 f,
                 "{copies} multistory stair copies written in {groups} groups ({entities} entities; their GlobalIds are derived from their originals', not Revit's; {left_out} spans or stairs left uncopied)"
             ),
+            Self::M30MultistoryReview { copies, products } => write!(f, "{copies} direct native multistory stair copies ({products} building products) in explicit visual review; no quantities added for copies"),
             Self::MultistoryStairsSkipped { error } => {
                 write!(f, "multistory stairs written once: {error}")
             }
@@ -852,6 +866,20 @@ pub fn run_export_with_limits_and_control(
     // A reader that stops at its work budget in any step is kept with the
     // file, and the diagnostics report every stop it holds (#1833): a step
     // that reads back what an earlier export memoised stops nowhere itself.
+    if options.review_multistory {
+        #[cfg(not(feature = "unstable-research"))]
+        return Err(crate::Error::InvalidInput("M30 direct multistory review requires an unstable-research build".into()));
+        #[cfg(feature = "unstable-research")]
+        if options.kind != ExportKind::Document
+            || matches!(options.saved_meshes, SavedMeshChoice::Off | SavedMeshChoice::DoorsAndWindows)
+            || !options.review_faceted_ids.is_empty() || options.family_extrusions
+            || options.site_lines || options.site || options.nested_parts
+            || options.phase.is_some() || options.saved_mesh_fidelity.rendered_content
+            || std::env::vars_os().any(|(k,_)|k.to_string_lossy().starts_with("RVT_"))
+        {
+            return Err(crate::Error::InvalidInput("M30 requires an ordinary complete document export, saved graphics and no ambient research switches".into()));
+        }
+    }
     if options.recover_quantities
         && (!options.bimcollect_takeoff
             || options.no_base_quantities
@@ -1007,7 +1035,13 @@ fn run_export_steps(
     // handle still holds the partitions' inflated copies, which the
     // saved-graphics pass below lets go: a read after it inflates the whole
     // file again for these records alone.
-    let multistory = if options.kind == ExportKind::Document {
+    #[cfg(feature = "unstable-research")]
+    let m30_multistory = if options.review_multistory {
+        Some(super::m30_multistory_review::read(rf, &model).map_err(|error| {
+            crate::Error::InvalidInput(format!("M30 source preflight refused; no IFC written: {error:#}"))
+        })?)
+    } else { None };
+    let multistory = if options.kind == ExportKind::Document && !options.review_multistory {
         super::multistory_stairs::read(rf, &model)
     } else {
         Ok(None)
@@ -1319,6 +1353,32 @@ fn run_export_steps(
     // groups were read above; the copies are written after the passes above, so
     // that a copy is its original as they left it, and before the base
     // quantities are left out, which reaches the copies too.
+    // In the explicit review lane, preserve the original single-owner quantity
+    // recovery before introducing repeated tags. The normal path still runs
+    // recovery in its historic position, unchanged. The reviewed copies are
+    // added before final provenance/decisions/diagnostics and takeoff reports.
+    #[cfg(feature = "unstable-research")]
+    let m30_recovered = if let Some(review) = m30_multistory {
+        control.check()?;
+        if takeoff_evidence.is_some() && !options.revit_property_sets {
+            match super::bimcollect_takeoff::read_native_dimensions(rf, &model) {
+                Ok(read) => native_dimensions = read,
+                Err(_) => control.check()?,
+            }
+        }
+        let recovered = if options.recover_quantities {
+            takeoff_evidence.as_ref().map(|e| {
+                super::bimcollect_quantity_recovery::recover(rf, &mut model, e, &native_dimensions)
+            }).unwrap_or_default()
+        } else { Vec::new() };
+        let (copies, products) = super::m30_multistory_review::attach(&mut model, review)
+            .map_err(|error| crate::Error::InvalidInput(format!("M30 source geometry/identity review refused; no IFC written: {error:#}")))?;
+        recount_exported(&mut diagnostics, &model);
+        notes.push(ExportNote::M30MultistoryReview { copies, products });
+        Some(recovered)
+    } else { None };
+    #[cfg(not(feature = "unstable-research"))]
+    let m30_recovered = None;
     match multistory {
         Ok(Some(read)) => {
             let report = super::multistory_stairs::attach(&mut model, &read);
@@ -1378,14 +1438,16 @@ fn run_export_steps(
     finish_stage("finalize_model");
     // A takeoff-only native evidence read is separate from the export. Its
     // resource reads must not change the already-finalized IFC diagnostics.
-    if takeoff_evidence.is_some() && !options.revit_property_sets {
+    if takeoff_evidence.is_some() && !options.revit_property_sets && !options.review_multistory {
         control.check()?;
         match super::bimcollect_takeoff::read_native_dimensions(rf, &model) {
             Ok(read) => native_dimensions = read,
             Err(_) => control.check()?,
         }
     }
-    let recovered = if options.recover_quantities {
+    let recovered = if let Some(entries) = m30_recovered {
+        entries
+    } else if options.recover_quantities {
         control.check()?;
         let entries = takeoff_evidence
             .as_ref()
@@ -1400,6 +1462,12 @@ fn run_export_steps(
     } else {
         Vec::new()
     };
+    #[cfg(feature = "unstable-research")]
+    if options.review_multistory {
+        super::m30_multistory_review::verify_no_copied_qto(&model).map_err(|error| {
+            crate::Error::InvalidInput(format!("M30 copied quantity refusal; no IFC written: {error:#}"))
+        })?;
+    }
     // Mixed-release nominal evidence is review only. Calling after the
     // recovery producer makes it impossible to promote these observations
     // into a standard quantity, even if a future producer accepts its name.

@@ -193,6 +193,10 @@ struct Args {
           conflicts_with_all = ["placeholder", "diagnostic_proxies", "no_saved_meshes",
             "anonymize", "family_extrusions", "site_lines", "nested_parts", "recover_quantities"])]
     review_faceted_ids: Vec<u64>,
+    /// Review direct native multistory stairs of the measured Revit 2024 straight-stair profile.
+    /// Requires unstable-research; no standard IFC quantities are added for copies.
+    #[arg(long, conflicts_with_all = ["placeholder", "diagnostic_proxies", "no_saved_meshes", "anonymize", "family_extrusions", "site_lines", "nested_parts", "review_faceted_ids"])]
+    review_multistory: bool,
     /// Write a BIMCollect native material/element color evidence JSON sidecar.
     /// Includes project material names and IDs; not anonymized. Does not
     /// alter IFC geometry, quantities, or material associations.
@@ -589,6 +593,7 @@ fn export_options(args: &Args) -> ExportOptions {
         .with_saved_meshes(saved_meshes)
         .with_saved_mesh_limits(limits)
         .with_review_faceted_ids(args.review_faceted_ids.clone())
+        .with_review_multistory(args.review_multistory)
         .with_family_extrusions(args.family_extrusions)
         .with_revit_property_sets(args.revit_property_sets)
         .with_revit_set_placement(args.revit_set_placement)

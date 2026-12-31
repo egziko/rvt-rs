@@ -599,7 +599,7 @@ fn note_refusal(model: &mut IfcModel, index: usize, reason: String) {
 
 /// The vertices and triangles of `primitives`, in the frame of an element at
 /// `origin` turned `rotation_radians`, feet.
-fn local_mesh<'a>(
+pub(super) fn local_mesh<'a>(
     primitives: impl IntoIterator<Item = &'a Primitive>,
     origin: [f64; 3],
     rotation_radians: Option<f64>,
