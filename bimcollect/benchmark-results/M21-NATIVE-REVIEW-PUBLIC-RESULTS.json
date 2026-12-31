@@ -1,0 +1,47 @@
+{
+  "actual_models": {
+    "housing": {
+      "ifc_bytes": 29434795,
+      "ifc_sha256": "2c99e7de42861982f1e236989d5be86c09e41b4cad014517f23c3b47ec772ffd",
+      "m20_ifc_bytes": 32737720,
+      "report": "M21-NATIVE-HOUSING-PUBLIC-RESULTS.json",
+      "report_sha256": "a95c7ec54bb8970bf6a03ea0dbc0313eee1eb39dd5e3175bbd7d11ad50e6ee99",
+      "source_triangles": 424377
+    },
+    "office": {
+      "ifc_bytes": 91509705,
+      "ifc_sha256": "5e069cda34b3439ead26c21a5b13e7c95101e06bd19e862780b4dd41b85f1f4f",
+      "m20_ifc_bytes": 97669947,
+      "report": "M21-NATIVE-OFFICE-PUBLIC-RESULTS.json",
+      "report_sha256": "aa6dba2b0b35af4ea954d566258327d0c91c30d6d8a4a41ee76f2fdfa726ddf5",
+      "source_triangles": 466561
+    }
+  },
+  "all_kernel_gates_pass": true,
+  "candidate_cli_binary_sha256": "eca8794c4003ca7422f9b9fd6ae88bc565d0c6054ee3ad964191ad878b18fedd",
+  "closed_solid_certified": false,
+  "default_promotion": false,
+  "intermediate_refusal": "v1 exact postcondition recognized only single TFS and refused all selected before IFC; v2 exact native carrier shape+marker gate fixed that without ordinary path change",
+  "native_probe_binary_sha256": "27be43f52018eddaa05a9e4920a4f3f251f0734dd80621e30753315a16329881",
+  "production_claim": false,
+  "production_nonfeature_binary_sha256": "0976be67ce3009a6a776f114096aaa801b5ea0bf86c5f27b1a60e5075a0bf323",
+  "schema_version": 1,
+  "scope": "exact public pinned 2024 Nordic source geometry, explicit visual review only",
+  "totals": {
+    "actual_carrier_leaves": 59,
+    "exact_kernel_vertex_subsets": true,
+    "kernel_max_reversed_altitude_mm": 0.000813397914085456,
+    "kernel_meaningful_exact_reversed": 0,
+    "kernel_sampled_surface_max_mm": 0.0059343593856790635,
+    "kernel_sub_bound_reversed": 36,
+    "kernel_triangles": 869794,
+    "m20_source_triangles": 1261817,
+    "outside_representations_exact": 15497,
+    "products_exact": 15512,
+    "quantity_associations_exact": 13921,
+    "selected_roots": 15,
+    "serialized_source_corner_max_mm": 0.0030469972104274295,
+    "source_triangle_reduction_fraction": 0.29392455482847357,
+    "source_triangles": 890938
+  }
+}

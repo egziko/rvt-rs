@@ -1,0 +1,43 @@
+{
+  "scope": "pinned source-only M19 raw; M20/M21 Rust UV kernels",
+  "reference_geometry_used": false,
+  "full_native_cli_verified_by_this_kernel_audit": false,
+  "models": {
+    "office": {
+      "faces": 415,
+      "compact_faces": 234,
+      "reason_counts": {
+        "accepted": 234,
+        "not smaller/not applicable": 181
+      },
+      "before_uv_triangles": 330507,
+      "after_uv_triangles": 210545,
+      "reduction_percent": 36.29635680938679,
+      "max_uv_triangles_per_face": 3568,
+      "exact_previously_represented_native_stations_preserved": 8770,
+      "max_normalized_uv_area_error": 5.551115123125783e-16,
+      "max_normalized_uv_sample_outside_distance": 2.002469380833582e-16,
+      "max_sampled_source_sag_ft": 0.0004653064979331653,
+      "max_sampled_source_sag_mm": 0.14182542057002878,
+      "exact_scope_root_count": 8
+    },
+    "housing": {
+      "faces": 180,
+      "compact_faces": 104,
+      "reason_counts": {
+        "accepted": 104,
+        "not smaller/not applicable": 76
+      },
+      "before_uv_triangles": 142310,
+      "after_uv_triangles": 90638,
+      "reduction_percent": 36.30946525191484,
+      "max_uv_triangles_per_face": 3538,
+      "exact_previously_represented_native_stations_preserved": 3715,
+      "max_normalized_uv_area_error": 4.440892098500626e-16,
+      "max_normalized_uv_sample_outside_distance": 1.9265452036004254e-16,
+      "max_sampled_source_sag_ft": 0.00046530649793326045,
+      "max_sampled_source_sag_mm": 0.1418254205700578,
+      "exact_scope_root_count": 7
+    }
+  }
+}

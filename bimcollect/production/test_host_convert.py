@@ -98,9 +98,14 @@ class HostConvert(unittest.TestCase):
         self.out = self.d / "result 'with spaces';.ifc"
 
     def call(self, mode="ok", admit=True, extra=(), input_path=None, write_input=True,
-             converter_pin=None, gate_pin=None, policy_pin=None):
+             converter_pin=None, gate_pin=None, policy_pin=None, qualify=True):
         if write_input:
             self.src.write_text(mode)
+        # The synthetic gate protocol double accepts this synthetic record.
+        # The real gate independently requires all exact artifact pins and
+        # independently approved reference qualification.
+        self.policy.write_text(json.dumps({"schema_version":1, "converter_sha256":sha(self.exe),
+                               "qualified_sources":{sha(self.src):{}} if qualify else {}}))
         args = [sys.executable, str(HOST), "--input", str(input_path or self.src),
                 "--output", str(self.out), "--converter", str(self.exe),
                 "--converter-sha256", converter_pin or sha(self.exe), "--gate", str(self.gate),
@@ -132,6 +137,16 @@ class HostConvert(unittest.TestCase):
         p = self.call(admit=False)
         self.assertEqual(p.returncode, 3, p.stdout + p.stderr)
         self.assertIn('"event":"shadow_admitted"', p.stdout)
+
+    def test_unqualified_canary_skips_conversion_shadow_still_runs(self):
+        p = self.call("crash", qualify=False)
+        self.assertEqual(p.returncode, 2)
+        self.assertIn('"reason":"source_not_qualified"', p.stdout)
+        self.assertNotIn('"event":"converter_finished"', p.stdout)
+        p = self.call("crash", admit=False, qualify=False)
+        self.assertEqual(p.returncode, 2)
+        self.assertIn('"reason":"converter_failed"', p.stdout)
+        self.assertIn('"event":"converter_finished"', p.stdout)
 
     def test_converter_refusals(self):
         for mode, reason in [("crash", "converter_failed"), ("missing", "artifact_ifc_invalid"),

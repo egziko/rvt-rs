@@ -1,0 +1,155 @@
+{
+  "archive_url": "https://cdn2.gopublic.dk/socialboligstyrelsennordic/Media/638596535832776143/HVAC.zip",
+  "official_url": "https://www.nordicsustainableconstruction.com/Media/638596535832776143/HVAC.zip",
+  "archive_bytes": 869825296,
+  "etag": "\"1dd634f3a04ef90\"",
+  "directory_tail_sha256": "0e0071ad891eff6e5e829cc2d5e7391b29b3d816df5b8f65fb78afbc1640a4f2",
+  "license": "CC-BY-SA-4.0",
+  "member_sha256": "not measured; full member fetch and hash required before admission",
+  "models": [
+    {
+      "path": "HVAC/IFC/ELE_NordicLCA_Housing_Concrete_BuildingPermit.ifc",
+      "uncompressed_bytes": 1359714,
+      "compressed_bytes": 245925,
+      "crc32": "e50dfe81",
+      "zip_local_offset": 2674337,
+      "method": 8,
+      "ifc_header": "ISO-10303-21;\r\nHEADER;\r\nFILE_DESCRIPTION (('ViewDefinition[ReferenceView_V1.2]'), '2;1');\r\nFILE_NAME ('ELE_NordicLCA_Housing_Concrete_BuildingPermit.ifc (Edited by Simplebim 10.0 SR7)', '2024-04-30T14:10:50', (), (), 'BSProLib (Ver:2023.7.0.17)', $, '-');\r\nFILE_SCHEMA (('IFC4'));\r\nENDSEC;",
+      "prefix_only": true
+    },
+    {
+      "path": "HVAC/IFC/ELE_NordicLCA_Housing_Timber_BuildingPermit.ifc",
+      "uncompressed_bytes": 1440329,
+      "compressed_bytes": 257002,
+      "crc32": "c8ea31fc",
+      "zip_local_offset": 2920350,
+      "method": 8,
+      "ifc_header": "ISO-10303-21;\r\nHEADER;\r\nFILE_DESCRIPTION (('ViewDefinition[ReferenceView_V1.2]'), '2;1');\r\nFILE_NAME ('ELE_NordicLCA_Housing_Timber_BuildingPermit.ifc (Edited by Simplebim 10.0 SR7)', '2024-04-30T15:37:49', (), (), 'BSProLib (Ver:2023.7.0.17)', $, '-');\r\nFILE_SCHEMA (('IFC4'));\r\nENDSEC;",
+      "prefix_only": true
+    },
+    {
+      "path": "HVAC/IFC/ELE_NordicLCA_Office_Concrete_BuildingPermit.ifc",
+      "uncompressed_bytes": 3656694,
+      "compressed_bytes": 651179,
+      "crc32": "d41a2f59",
+      "zip_local_offset": 3177438,
+      "method": 8,
+      "ifc_header": "ISO-10303-21;\r\nHEADER;\r\nFILE_DESCRIPTION (('ViewDefinition[ReferenceView_V1.2]'), '2;1');\r\nFILE_NAME ('ELE_NordicLCA_Office_Concrete_BuildingPermit.ifc (Edited by Simplebim 10.0 SR7)', '2024-06-03T11:06:45', (), (), 'BSProLib (Ver:2023.7.0.17)', $, '-');\r\nFILE_SCHEMA (('IFC4'));\r\nENDSEC;",
+      "prefix_only": true
+    },
+    {
+      "path": "HVAC/IFC/ELE_NordicLCA_Office_Timber_BuildingPermit.ifc",
+      "uncompressed_bytes": 6253677,
+      "compressed_bytes": 877794,
+      "crc32": "9f14935f",
+      "zip_local_offset": 3828704,
+      "method": 8,
+      "ifc_header": "ISO-10303-21;\r\nHEADER;\r\nFILE_DESCRIPTION (('ViewDefinition[ReferenceView_V1.2]'), '2;1');\r\nFILE_NAME ('ELE_NordicLCA_Office_Timber_BuildingPermit.ifc (Edited by Simplebim 10.1)', '2024-06-05T08:38:58', (), (), 'BSProLib (Ver:2023.7.0.17)', $, '-');\r\nFILE_SCHEMA (('IFC4'));\r\nENDSEC;",
+      "prefix_only": true
+    },
+    {
+      "path": "HVAC/IFC/HVAC_NordicLCA_Housing_Concrete_BuildingPermit.ifc",
+      "uncompressed_bytes": 95939873,
+      "compressed_bytes": 20009559,
+      "crc32": "52c25cb9",
+      "zip_local_offset": 4706583,
+      "method": 8,
+      "ifc_header": "ISO-10303-21;\r\nHEADER;\r\nFILE_DESCRIPTION(('ViewDefinition[ReferenceView_V1.2]','ExchangeRequirement[BuildingService]'), '2;1');\r\nFILE_NAME('HVAC_NordicLCA_Housing_Concrete_BuildingPermit.ifc','2024-06-11T09:44:14',(' '),(' '),'BSProLib (Ver:2023.7.0.17)',' ','-');\r\nFILE_SCHEMA(('IFC4'));\r\nENDSEC;",
+      "prefix_only": true
+    },
+    {
+      "path": "HVAC/IFC/HVAC_NordicLCA_Housing_Timber_BuildingPermit.ifc",
+      "uncompressed_bytes": 118146967,
+      "compressed_bytes": 24517137,
+      "crc32": "b300b94f",
+      "zip_local_offset": 24716231,
+      "method": 8,
+      "ifc_header": "ISO-10303-21;\r\nHEADER;\r\nFILE_DESCRIPTION(('ViewDefinition[ReferenceView_V1.2]','ExchangeRequirement[BuildingService]'), '2;1');\r\nFILE_NAME('HVAC_NordicLCA_Housing_Timber_BuildingPermit.ifc','2024-06-05T16:23:22',(' '),(' '),'BSProLib (Ver:2023.7.0.17)',' ','-');\r\nFILE_SCHEMA(('IFC4'));\r\nENDSEC;",
+      "prefix_only": true
+    },
+    {
+      "path": "HVAC/IFC/HVAC_NordicLCA_Office_Concrete_BuildingPermit.ifc",
+      "uncompressed_bytes": 344545776,
+      "compressed_bytes": 55987326,
+      "crc32": "9f6a3dd6",
+      "zip_local_offset": 49233455,
+      "method": 8,
+      "ifc_header": "ISO-10303-21;\r\nHEADER;\r\nFILE_DESCRIPTION(('ViewDefinition[ReferenceView_V1.2]','ExchangeRequirement[BuildingService]'), '2;1');\r\nFILE_NAME('HVAC_NordicLCA_Office_Concrete_BuildingPermit.ifc','2024-06-05T11:07:36',(' '),(' '),'BSProLib (Ver:2023.7.0.17)',' ','-');\r\nFILE_SCHEMA(('IFC4'));\r\nENDSEC;",
+      "prefix_only": true
+    },
+    {
+      "path": "HVAC/IFC/HVAC_NordicLCA_Office_Timber_BuildingPermit.ifc",
+      "uncompressed_bytes": 403631472,
+      "compressed_bytes": 64970786,
+      "crc32": "477875ee",
+      "zip_local_offset": 105220869,
+      "method": 8,
+      "ifc_header": "ISO-10303-21;\r\nHEADER;\r\nFILE_DESCRIPTION(('ViewDefinition[ReferenceView_V1.2]','ExchangeRequirement[BuildingService]'), '2;1');\r\nFILE_NAME('HVAC_NordicLCA_Office_Timber_BuildingPermit.ifc','2024-06-05T13:27:45',(' '),(' '),'BSProLib (Ver:2023.7.0.17)',' ','-');\r\nFILE_SCHEMA(('IFC4'));\r\nENDSEC;",
+      "prefix_only": true
+    },
+    {
+      "path": "HVAC/MAGICAD-FOR-REVIT/ELE_NordicLCA_Housing_Concrete_BuildingPermit.rvt",
+      "uncompressed_bytes": 56946688,
+      "compressed_bytes": 54491139,
+      "crc32": "a862a3e5",
+      "zip_local_offset": 170191794,
+      "method": 8
+    },
+    {
+      "path": "HVAC/MAGICAD-FOR-REVIT/ELE_NordicLCA_Housing_Timber_BuildingPermit.rvt",
+      "uncompressed_bytes": 56942592,
+      "compressed_bytes": 54486253,
+      "crc32": "aef1fc09",
+      "zip_local_offset": 224683035,
+      "method": 8
+    },
+    {
+      "path": "HVAC/MAGICAD-FOR-REVIT/ELE_NordicLCA_Office_Concrete_BuildingPermit.rvt",
+      "uncompressed_bytes": 43417600,
+      "compressed_bytes": 41406843,
+      "crc32": "09eb2912",
+      "zip_local_offset": 279169388,
+      "method": 8
+    },
+    {
+      "path": "HVAC/MAGICAD-FOR-REVIT/ELE_NordicLCA_Office_Timber_BuildingPermit.rvt",
+      "uncompressed_bytes": 43364352,
+      "compressed_bytes": 41342348,
+      "crc32": "3a053955",
+      "zip_local_offset": 320576332,
+      "method": 8
+    },
+    {
+      "path": "HVAC/MAGICAD-FOR-REVIT/HVAC_NordicLCA_Housing_Concrete_BuildingPermit.rvt",
+      "uncompressed_bytes": 89026560,
+      "compressed_bytes": 85414098,
+      "crc32": "26e12394",
+      "zip_local_offset": 361918779,
+      "method": 8
+    },
+    {
+      "path": "HVAC/MAGICAD-FOR-REVIT/HVAC_NordicLCA_Housing_Timber_BuildingPermit.rvt",
+      "uncompressed_bytes": 97501184,
+      "compressed_bytes": 93618310,
+      "crc32": "f72e1bf6",
+      "zip_local_offset": 447332980,
+      "method": 8
+    },
+    {
+      "path": "HVAC/MAGICAD-FOR-REVIT/HVAC_NordicLCA_Office_Concrete_BuildingPermit.rvt",
+      "uncompressed_bytes": 162643968,
+      "compressed_bytes": 155945098,
+      "crc32": "4be2907c",
+      "zip_local_offset": 540951391,
+      "method": 8
+    },
+    {
+      "path": "HVAC/MAGICAD-FOR-REVIT/HVAC_NordicLCA_Office_Timber_BuildingPermit.rvt",
+      "uncompressed_bytes": 172077056,
+      "compressed_bytes": 164869196,
+      "crc32": "1074ee15",
+      "zip_local_offset": 696896591,
+      "method": 8
+    }
+  ]
+}

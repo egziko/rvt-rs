@@ -123,12 +123,15 @@ def exact_retained(rows,controls,h,selections,carriers):
                 "actual retained native source arrays differ from prior decoder")
     return retained
 
-def candidate_body(model,e,frame,tag_by_guid,witness):
+def candidate_body(model,e,frame,tag_by_guid,witness,source_groups=None):
     """Only direct/open tessellation or exact same-owner selected nested map.
 
     Resolve the map graph and every inverse user independently of kernel mesh.
     A map cannot hide a changed foreign element, type-owned representation,
-    nonrigid transform, unsupported leaf or a Closed=True claim.
+    nonrigid transform, unsupported leaf or a Closed=True claim. Multiple
+    Tessellation items are admitted only with independently matched, complete
+    native carrier groups and an oriented per-leaf bijection, not merely a
+    relaxed aggregate triangle count.
     """
     ref=gate.ref
     site_id,unit,frame_transform=frame
@@ -186,13 +189,14 @@ def candidate_body(model,e,frame,tag_by_guid,witness):
     def walk(rep,m,active):
         rid=rep.id();require(rid not in active and len(active)<8,"cyclic/deep candidate Body map")
         require(rep.is_a()=="IfcShapeRepresentation" and rep.RepresentationIdentifier=="Body"
-                and rep.ContextOfItems==body.ContextOfItems and len(rep.Items)==1,
+                and rep.ContextOfItems==body.ContextOfItems and bool(rep.Items),
                 "unexpected candidate Body leaf/representation context")
         active=active|{rid}
-        item=rep.Items[0]
-        require(set(model.get_inverse(item))=={rep},"shared/styled candidate Body item")
-        if item.is_a()=="IfcMappedItem":
-            require(rep.RepresentationType=="MappedRepresentation","wrong outer mapped representation type")
+        if rep.RepresentationType=="MappedRepresentation":
+            require(len(rep.Items)==1 and rep.Items[0].is_a()=="IfcMappedItem",
+                    "actual mapped representation must contain exactly one mapped item")
+            item=rep.Items[0]
+            require(set(model.get_inverse(item))=={rep},"shared/styled candidate mapped item")
             native_map=item.MappingSource
             require(native_map.is_a()=="IfcRepresentationMap","unsupported native map source")
             inner=native_map.MappedRepresentation
@@ -205,26 +209,56 @@ def candidate_body(model,e,frame,tag_by_guid,witness):
             matrices.append(mm)
             walk(inner,gate.rigid(m@mm),active)
             return
-        require(item.is_a()=="IfcTriangulatedFaceSet" and rep.RepresentationType=="Tessellation"
-                and item.Closed is not True and not item.Normals and not item.PnIndex,
-                "not an actual open candidate triangle set")
-        require(item.id() not in visited,"repeated candidate leaf")
-        visited.add(item.id())
-        v=np.asarray(item.Coordinates.CoordList,dtype=float);t=np.asarray(item.CoordIndex)
-        require(v.ndim==2 and v.shape[1:]==(3,) and len(v)>0 and np.isfinite(v).all()
-                and t.ndim==2 and t.shape[1:]==(3,) and t.dtype.kind in "iu"
-                and len(t)>12 and t.min()>=1 and t.max()<=len(v),"bad actual serialized source triangle arrays")
-        world=(v[t-1]@m[:3,:3].T+m[:3,3])*unit
-        if np.linalg.det(m[:3,:3])<0:world=world[:,[0,2,1]]
-        tris.append(ref.wc.checked_triangles(frame_transform(world.reshape(-1,3)).reshape(-1,3,3)))
+        require(rep.RepresentationType=="Tessellation","unexpected candidate leaf representation")
+        if len(rep.Items)>1:
+            require(source_groups is not None
+                    and len(rep.Items)==len(source_groups)==witness[str(tag)]["carrier_count"]-1
+                    and len(rep.Items) in (3,4),"unwitnessed native carrier partition")
+        for item in rep.Items:
+            require(set(model.get_inverse(item))=={rep},"shared/styled candidate Body item")
+            require(item.is_a()=="IfcTriangulatedFaceSet"
+                    and item.Closed is not True and not item.Normals and not item.PnIndex,
+                    "not an actual open candidate triangle set")
+            require(item.id() not in visited,"repeated candidate leaf")
+            visited.add(item.id())
+            v=np.asarray(item.Coordinates.CoordList,dtype=float);t=np.asarray(item.CoordIndex)
+            require(v.ndim==2 and v.shape[1:]==(3,) and len(v)>0 and np.isfinite(v).all()
+                    and t.ndim==2 and t.shape[1:]==(3,) and t.dtype.kind in "iu"
+                    and len(t)>0 and t.min()>=1 and t.max()<=len(v),"bad actual serialized source triangle arrays")
+            world=(v[t-1]@m[:3,:3].T+m[:3,3])*unit
+            if np.linalg.det(m[:3,:3])<0:world=world[:,[0,2,1]]
+            tris.append(ref.wc.checked_triangles(frame_transform(world.reshape(-1,3)).reshape(-1,3,3)))
     walk(body,root,set())
     body_again,leaves=ref.wc.body_leaf_items(e)
-    require(body_again==body and set(leaves)==visited and len(tris)==1,"actual Body leaf scope mismatch")
+    require(body_again==body and set(leaves)==visited and len(tris)==len(leaves),
+            "actual Body leaf scope mismatch")
+    checked_partitions=[]
+    if len(tris)>1:
+        # Match complete physical leaves to unique independent native carrier
+        # triangle sets, including orientation/placement. The reference files
+        # are never used to create the partition or alter its coordinates.
+        require(source_groups is not None and len(source_groups)==len(tris),
+                "missing native carrier partition evidence")
+        remaining=dict(source_groups)
+        for tri in tris:
+            matched=[]
+            for carrier,source in remaining.items():
+                if len(tri)!=len(source):continue
+                q=ref.oriented_subset(tri,source,ref.wc.WRITER_CORNER_MM)
+                if q["left_unmatched"]==q["right_unmatched"]==0:
+                    matched.append((carrier,q))
+            require(len(matched)==1,"unmatched or ambiguous actual native carrier leaf")
+            carrier,q=matched[0];del remaining[carrier]
+            checked_partitions.append({"native_owner":carrier[0],"native_carrier":carrier[1],
+                                       "triangle_bijection":q})
+        require(not remaining,"omitted native carrier leaf")
     result=np.concatenate(tris)
+    require(len(result)>12,"only a replacement box or empty Body")
     fact={"mapped":bool(matrices),"mapping_depth":len(matrices),
           "same_native_symbol_selected_users":len(mapped_users) if matrices else 1,
           "all_mapping_transforms_rigid":True,"all_leaf_closed_flags_not_true":True,
-          "serialized_triangles":len(result)}
+          "serialized_triangles":len(result),"body_leaf_count":len(tris),
+          "native_carrier_partitions":checked_partitions}
     return result,fact
 
 def kernel_native_diagnostic(k,d):
@@ -310,7 +344,7 @@ def verify_candidate_native(a,meshes,witness,tags,metrics):
     mappings=[]
     for t,groups in meshes.items():
         p=ref.product(cm,t,tags[t])
-        d,fact=candidate_body(cm,p,cf,tagged,witness)
+        d,fact=candidate_body(cm,p,cf,tagged,witness,groups)
         src=np.concatenate(list(groups.values()))
         correspond=ref.oriented_subset(d,src,ref.wc.WRITER_CORNER_MM)
         require(correspond["left_unmatched"]==correspond["right_unmatched"]==0,
@@ -328,7 +362,7 @@ def verify_candidate_native(a,meshes,witness,tags,metrics):
         frame=ref.site_frame(model)
         counts={}
         for t,guid in scope_tags.items():
-            _,f=candidate_body(model,ref.product(model,t,guid),frame,tagged,witness)
+            _,f=candidate_body(model,ref.product(model,t,guid),frame,tagged,witness,meshes[t])
             counts[t]=f["serialized_triangles"]
         return counts
     # Reuse the fully exact graph/quantity/diagnostics/metadata gate. Only its

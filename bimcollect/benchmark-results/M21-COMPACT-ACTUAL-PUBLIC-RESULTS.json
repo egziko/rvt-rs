@@ -1,0 +1,76 @@
+{
+  "default_converter_affected": false,
+  "kernel_winding_qualified_by_this_report": false,
+  "model_reports": {
+    "housing": {
+      "after_ifc_bytes": 29755198,
+      "after_ifc_sha256": "c075ea77acce075dba42a457880ede16f583e5e053b1028283149c7be92fa6a1",
+      "all_relationships_types_units_context_exact": true,
+      "before_ifc_bytes": 32737720,
+      "before_ifc_sha256": "ca82b17dcbc9e8d1947ee07451b15d72ae479554e9471376b89200ed169d0c4b",
+      "candidate_binary_sha256": "9a48f762d8fd6e36149f5295ade81dd9cad60140686c7dfc9072193ff2c12824",
+      "direct_occurrences": 1,
+      "exact_diagnostic_delta_only": true,
+      "exact_placements_product_metadata": 1770,
+      "exact_quantity_associations": 1257,
+      "exact_retained_native_faces": 189,
+      "exact_takeoff_color_sidecars": {
+        "colors.json": "a64c02a67698c5a8d044c4b2b0d6164f58eae6c4a8590831c21e2c1950850211",
+        "takeoff.json": "a5209f524cb662a383f2d9bd3d2edbbafe5de1269882829932eb8c8a9cf93b96"
+      },
+      "exact_unrelated_representations": 1763,
+      "ifc_size_reduction_percent": 9.110353439396512,
+      "mapped_occurrences": 6,
+      "new_placed_source_triangles": 424377,
+      "old_placed_source_triangles": 604263,
+      "placed_triangle_reduction_percent": 29.769487789257333,
+      "probe_binary_sha256": "bd5129bc5837631d1270d4a6c62ab533d66c7e47439636686f00a3c041fa0b05",
+      "serialized_oriented_source_triangles": 424377,
+      "source_probe_output_sha256": "e13b3e186a4c31538f2f986d89b59dd5bdd10f90571a380467196ce15d54e4af",
+      "source_reference_gates_passed": true,
+      "source_roots": 7,
+      "source_writer_gate_sha256": "fce3dc01607fdeefb0aa3f26ea1defb73669a910e9232bd8e75406a1474ef193"
+    },
+    "office": {
+      "after_ifc_bytes": 92097409,
+      "after_ifc_sha256": "beb497f311d48d584b7ebf98328b4597b2c420052a1c49b5139d6d42698226ab",
+      "all_relationships_types_units_context_exact": true,
+      "before_ifc_bytes": 97669947,
+      "before_ifc_sha256": "097ed8178545a2955db005cc575229098e24bd88d82034364edaf339d4655715",
+      "candidate_binary_sha256": "9a48f762d8fd6e36149f5295ade81dd9cad60140686c7dfc9072193ff2c12824",
+      "direct_occurrences": 4,
+      "exact_diagnostic_delta_only": true,
+      "exact_placements_product_metadata": 13742,
+      "exact_quantity_associations": 12664,
+      "exact_retained_native_faces": 216,
+      "exact_takeoff_color_sidecars": {
+        "colors.json": "271546429cabc916973070c0a6760fb98320dd64417223d688803f0832f88f61",
+        "takeoff.json": "cb438fb91afea1d651174366cbada8bd94cefb83849510d26661bba3fe23d549"
+      },
+      "exact_unrelated_representations": 13734,
+      "ifc_size_reduction_percent": 5.705478677079656,
+      "mapped_occurrences": 4,
+      "new_placed_source_triangles": 466561,
+      "old_placed_source_triangles": 657554,
+      "placed_triangle_reduction_percent": 29.04597949369938,
+      "probe_binary_sha256": "bd5129bc5837631d1270d4a6c62ab533d66c7e47439636686f00a3c041fa0b05",
+      "serialized_oriented_source_triangles": 466561,
+      "source_probe_output_sha256": "774b699fea41c89a7b418ca58620b77e2619e064fa25d99daab26e00e13fdfcc",
+      "source_reference_gates_passed": true,
+      "source_roots": 8,
+      "source_writer_gate_sha256": "914797c9c33767e47ecaa4ae20774ff0c79a1ce3b33fb8ae51c974c97a1e4d8f"
+    }
+  },
+  "scope": "M21 compact UV mesh actual native Rust selected review, before kernel carrier partition",
+  "totals": {
+    "exact_placements_product_metadata": 15512,
+    "exact_quantity_associations": 13921,
+    "exact_retained_native_faces": 405,
+    "exact_unrelated_representations": 15497,
+    "new_placed_source_triangles": 890938,
+    "old_placed_source_triangles": 1261817,
+    "placed_triangle_reduction_percent": 29.392455482847357,
+    "serialized_oriented_source_triangles": 890938,
+    "source_roots": 15
+  }
+}

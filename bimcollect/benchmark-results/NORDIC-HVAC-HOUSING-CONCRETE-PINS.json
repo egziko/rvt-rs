@@ -1,0 +1,45 @@
+{
+  "archive_url": "https://cdn2.gopublic.dk/socialboligstyrelsennordic/Media/638596535832776143/HVAC.zip",
+  "archive_bytes": 869825296,
+  "etag": "\"1dd634f3a04ef90\"",
+  "official_url": "https://www.nordicsustainableconstruction.com/Media/638596535832776143/HVAC.zip",
+  "license": "CC-BY-SA-4.0",
+  "source_native_application": "MagiCAD for Revit 2024 (official specification)",
+  "reference_exporter": "BSProLib 2023.7.0.17 (IFC header, MagiCAD exporter; NOT native Autodesk Revit Qto truth)",
+  "same_save_status": "official corresponding design version; exact native revision not demonstrated",
+  "members": [
+    {
+      "path": "HVAC/IFC/HVAC_NordicLCA_Housing_Concrete_BuildingPermit.ifc",
+      "bytes": 95939873,
+      "sha256": "25f3f21240fbe3c4ed7b2cc90d5072fd81d0535f1bbed911ca653d7d92d88c46",
+      "zip_crc32": "52c25cb9"
+    },
+    {
+      "path": "HVAC/MAGICAD-FOR-REVIT/HVAC_NordicLCA_Housing_Concrete_BuildingPermit.rvt",
+      "bytes": 89026560,
+      "sha256": "7b8fec73381b87f4d44d6265ec0ac568deefd641ad93df796ca0f4eac47e24ba",
+      "zip_crc32": "26e12394"
+    }
+  ],
+  "note": "Only selected members fetched and verified, not full archive; ETag and archive byte counts are observations, SHA256 pins member content; archive hash unmeasured.",
+  "bounded_rvt_basic_file_info": {
+    "format": 2024,
+    "build": "20231029_1515(x64)",
+    "unique_document_increments": 2
+  },
+  "ifc_streaming_step_declaration_counts": {
+    "IFCPIPESEGMENT": 2132,
+    "IFCDUCTSEGMENT": 701,
+    "IFCPIPEFITTING": 1894,
+    "IFCDUCTFITTING": 541,
+    "IFCSANITARYTERMINAL": 50,
+    "IFCAIRTERMINAL": 110,
+    "IFCWASTETERMINAL": 37,
+    "IFCVALVE": 219,
+    "IFCFLOWMETER": 15,
+    "IFCELEMENTQUANTITY": 0,
+    "IFCDISTRIBUTIONPORT": 0,
+    "IFCRELCONNECTSPORTS": 0
+  },
+  "limits": "Streaming declaration census only, not semantic validation. No native Autodesk Qto/connectivity reference. No conversion performed."
+}

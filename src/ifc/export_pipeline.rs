@@ -1422,11 +1422,35 @@ fn run_export_steps(
             else { "research_review_native_faceted_surface" };
         let recovered: BTreeSet<u64> = model.entities.iter().filter_map(|e| {
             let IfcEntity::BuildingElement {
-                type_guid: Some(tag), solid_shape: Some(SolidShape::TriangulatedFaceSet { .. }),
+                type_guid: Some(tag), solid_shape: Some(shape),
                 property_set: Some(set), ..
             } = e else { return None };
+            // M20 conservatively partitions the exact same open source facets
+            // into native carrier items. Preserve this fail-closed final guard:
+            // only 3/4 nonempty, finite, in-bounds tessellated leaves, with the
+            // independently witnessed extra empty carrier in the marker.
+            // The older M12 branch still requires one triangulated face set.
+            let shape_ok = if m20 {
+                if let SolidShape::Compound(items) = shape {
+                    matches!(items.len(), 3 | 4)
+                        && set.properties.iter().any(|p|
+                            p.name == "GeometryReviewNativeCarrierCount"
+                                && matches!(&p.value, PropertyValue::Integer(n)
+                                    if *n == (items.len() + 1) as i64))
+                        && items.iter().all(|item| matches!(item,
+                            SolidShape::TriangulatedFaceSet { vertices_feet, triangles }
+                            if !vertices_feet.is_empty() && !triangles.is_empty()
+                                && vertices_feet.iter().flatten().all(|v| v.is_finite())
+                                && triangles.iter().all(|t| [t.0,t.1,t.2].into_iter()
+                                    .all(|i| (i as usize) < vertices_feet.len()))))
+                } else {
+                    false
+                }
+            } else {
+                matches!(shape, SolidShape::TriangulatedFaceSet { .. })
+            };
             let id = tag.parse::<u64>().ok()?;
-            (requested.contains(&id) && set.properties.iter().any(|p|
+            (shape_ok && requested.contains(&id) && set.properties.iter().any(|p|
                 p.name == "BodySource" && matches!(&p.value, PropertyValue::Text(s) if s == expected_source)))
                 .then_some(id)
         }).collect();

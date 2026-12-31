@@ -204,3 +204,15 @@ digest and existing destination. The hash-locked wheel dependencies can be
 installed offline (without needing a Docker daemon). Full container image
 build, application worker integration, VPS execution, and viewer/load
 acceptance remain to be performed in the actual target environment.
+
+### Qualified-route preflight
+
+The canary/admission route also checks the exact staged source hash against
+the pinned policy **before** invoking the native converter. An unknown file
+returns fallback immediately, sparing the native conversion and quality-gate
+budget; the incumbent remains authoritative. The preflight is never an
+admission decision: a known source must still pass all post-conversion
+artifact, policy, native diagnostic, IFC and sidecar checks. The default
+shadow route intentionally runs unknown inputs for engineering comparison;
+it never publishes even if its gate accepts. The operator must explicitly
+budget shadow work and keep it separate from authoritative result storage.

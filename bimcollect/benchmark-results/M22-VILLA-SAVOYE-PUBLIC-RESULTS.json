@@ -1,0 +1,466 @@
+{
+  "artifact_hashes": {
+    "colors.json": "ca9e33e772e2b5a9873493615983d2f14d409b4d609af4c37637c1c8e588af95",
+    "diagnostics.json": "9aba7b98dd94a6ada9593a01d8d9d6b69819e7a7c02526cf41ce4e8307198649",
+    "model.ifc": "f8a8d522d7711c479ce5e1f7c4a09c6eaa7f110a84414b1d9157bcdbc3d1593c",
+    "takeoff.json": "f3a4a9f318b14ea4bb5894afccaed14c0ac6dac5403c60b70fc037751d7826c1"
+  },
+  "candidate_binary_sha256": "eca8794c4003ca7422f9b9fd6ae88bc565d0c6054ee3ad964191ad878b18fedd",
+  "candidate_profile": {
+    "geometry": {
+      "diagnostic_exported": {
+        "body_sources": {
+          "partition_element_record_bbox": 19,
+          "partition_element_record_join_trimmed": 35,
+          "partition_wall_arc": 8,
+          "partition_wall_centreline": 1,
+          "saved_graphics_mesh": 208
+        },
+        "bounding_box_bodies": 2,
+        "bounding_box_spaces": 0,
+        "building_elements": 271,
+        "building_elements_carried_by_parts": 8,
+        "building_elements_with_geometry": 263,
+        "saved_mesh_refusals": {
+          "not_a_candidate: whole_drawn_by_its_parts": 2
+        },
+        "wall_cut_openings_left_out": {
+          "door_opening_box_not_read": 1
+        }
+      },
+      "maximum_aabb_delta_m": 0.001016347911023452,
+      "sidecar_box_by_class": {
+        "IFCSPACE": 17
+      },
+      "world_aabb_aggregate": {
+        "both_aabb_max_delta_le_10mm": 258,
+        "both_aabb_max_delta_le_1mm": 256,
+        "both_body_kernel": 258,
+        "candidate_body_declared_but_kernel_missing": 1,
+        "candidate_body_kernel_missing": 1,
+        "candidate_triangles": 102072,
+        "exact_class_matched": 267,
+        "neither_body_kernel": 8,
+        "reference_triangles": 50300
+      },
+      "world_aabb_by_class": {
+        "IFCCOLUMN": {
+          "both_aabb_max_delta_gt_10mm": 0,
+          "both_aabb_max_delta_le_10mm": 34,
+          "both_aabb_max_delta_le_1mm": 34,
+          "both_body_kernel": 34,
+          "candidate_triangles": 45560,
+          "exact_class_matched": 34,
+          "reference_triangles": 4080
+        },
+        "IFCCURTAINWALL": {
+          "exact_class_matched": 6,
+          "neither_body_kernel": 6
+        },
+        "IFCDOOR": {
+          "both_aabb_max_delta_gt_10mm": 0,
+          "both_aabb_max_delta_le_10mm": 19,
+          "both_aabb_max_delta_le_1mm": 19,
+          "both_body_kernel": 19,
+          "candidate_triangles": 33612,
+          "exact_class_matched": 19,
+          "reference_triangles": 28764
+        },
+        "IFCMEMBER": {
+          "both_aabb_max_delta_gt_10mm": 0,
+          "both_aabb_max_delta_le_10mm": 78,
+          "both_aabb_max_delta_le_1mm": 78,
+          "both_body_kernel": 78,
+          "candidate_triangles": 1040,
+          "exact_class_matched": 78,
+          "reference_triangles": 1040
+        },
+        "IFCPLATE": {
+          "both_aabb_max_delta_gt_10mm": 0,
+          "both_aabb_max_delta_le_10mm": 24,
+          "both_aabb_max_delta_le_1mm": 24,
+          "both_body_kernel": 24,
+          "candidate_triangles": 288,
+          "exact_class_matched": 24,
+          "reference_triangles": 288
+        },
+        "IFCRAILING": {
+          "both_aabb_max_delta_gt_10mm": 0,
+          "both_aabb_max_delta_le_10mm": 22,
+          "both_aabb_max_delta_le_1mm": 22,
+          "both_body_kernel": 22,
+          "candidate_triangles": 5384,
+          "exact_class_matched": 22,
+          "reference_triangles": 5384
+        },
+        "IFCSLAB": {
+          "both_aabb_max_delta_gt_10mm": 0,
+          "both_aabb_max_delta_le_10mm": 10,
+          "both_aabb_max_delta_le_1mm": 10,
+          "both_body_kernel": 10,
+          "candidate_triangles": 1884,
+          "exact_class_matched": 10,
+          "reference_triangles": 1116
+        },
+        "IFCSPACE": {
+          "both_aabb_max_delta_gt_10mm": 0,
+          "both_aabb_max_delta_le_10mm": 17,
+          "both_aabb_max_delta_le_1mm": 17,
+          "both_body_kernel": 17,
+          "candidate_triangles": 3632,
+          "exact_class_matched": 17,
+          "reference_triangles": 2268
+        },
+        "IFCSTAIR": {
+          "exact_class_matched": 2,
+          "neither_body_kernel": 2
+        },
+        "IFCSTAIRFLIGHT": {
+          "both_aabb_max_delta_gt_10mm": 0,
+          "both_aabb_max_delta_le_10mm": 6,
+          "both_aabb_max_delta_le_1mm": 6,
+          "both_body_kernel": 6,
+          "candidate_triangles": 584,
+          "exact_class_matched": 6,
+          "reference_triangles": 584
+        },
+        "IFCWALL": {
+          "both_aabb_max_delta_gt_10mm": 0,
+          "both_aabb_max_delta_le_10mm": 39,
+          "both_aabb_max_delta_le_1mm": 37,
+          "both_body_kernel": 39,
+          "candidate_body_declared_but_kernel_missing": 1,
+          "candidate_body_kernel_missing": 1,
+          "candidate_triangles": 8216,
+          "exact_class_matched": 40,
+          "reference_triangles": 4904
+        },
+        "IFCWINDOW": {
+          "both_aabb_max_delta_gt_10mm": 0,
+          "both_aabb_max_delta_le_10mm": 9,
+          "both_aabb_max_delta_le_1mm": 9,
+          "both_body_kernel": 9,
+          "candidate_triangles": 1872,
+          "exact_class_matched": 9,
+          "reference_triangles": 1872
+        }
+      }
+    },
+    "identity": {
+      "candidate_nonopenings_and_spaces": 271,
+      "candidate_only": 0,
+      "candidate_openings_separate": 30,
+      "class_mismatch": {
+        "IFCRAMPFLIGHT -> IFCSLAB": 4
+      },
+      "exact_class_tag_audit": {
+        "both_absent": 17,
+        "same_nonempty": 250
+      },
+      "exact_guid": 271,
+      "exact_guid_and_class": 267,
+      "exact_opening_guids_separate": 2,
+      "reference_nonopenings_and_spaces": 271,
+      "reference_only": 0,
+      "reference_openings_separate": 35
+    },
+    "limits": "Exact GlobalId+class match; duplicate tags not keys. Explicit instance SI Qto only, no known-defect exceptions for this new holdout; 1%/1e-5 SI abs. AABB world-space sanity only, not precise surfaces/volume/closed-solid proof; kernel failures distinguished from no body where possible. Pair shows same release and count-of-saves 5 but exact VersionGUID not independently matched; no production qualification.",
+    "quantity": {
+      "all_explicit_candidate": 720,
+      "all_explicit_reference": 1304,
+      "authority": {
+        "candidate_values": 720,
+        "class_mismatch_reference_values": 24,
+        "comparable_values": 720,
+        "missing_candidate": 560,
+        "outside_1pct": 62,
+        "reference_values": 1280,
+        "within_1pct": 658
+      },
+      "authority_by_class": {
+        "IFCCOLUMN": {
+          "candidate_values": 34,
+          "comparable_values": 34,
+          "missing_candidate": 204,
+          "reference_values": 238,
+          "within_1pct": 34
+        },
+        "IFCCURTAINWALL": {
+          "candidate_values": 4,
+          "comparable_values": 4,
+          "missing_candidate": 26,
+          "reference_values": 30,
+          "within_1pct": 4
+        },
+        "IFCDOOR": {
+          "candidate_values": 57,
+          "comparable_values": 57,
+          "reference_values": 57,
+          "within_1pct": 57
+        },
+        "IFCMEMBER": {
+          "candidate_values": 266,
+          "comparable_values": 266,
+          "missing_candidate": 46,
+          "outside_1pct": 62,
+          "reference_values": 312,
+          "within_1pct": 204
+        },
+        "IFCPLATE": {
+          "candidate_values": 39,
+          "comparable_values": 39,
+          "missing_candidate": 57,
+          "reference_values": 96,
+          "within_1pct": 39
+        },
+        "IFCRAILING": {
+          "candidate_values": 12,
+          "comparable_values": 12,
+          "missing_candidate": 10,
+          "reference_values": 22,
+          "within_1pct": 12
+        },
+        "IFCRAMPFLIGHT": {
+          "class_mismatch_reference_unresolved": 0,
+          "class_mismatch_reference_values": 24
+        },
+        "IFCSLAB": {
+          "candidate_values": 0,
+          "class_mismatch_candidate_unresolved": 0,
+          "class_mismatch_candidate_values": 0,
+          "comparable_values": 0,
+          "missing_candidate": 76,
+          "reference_values": 76
+        },
+        "IFCSPACE": {
+          "candidate_values": 34,
+          "comparable_values": 34,
+          "missing_candidate": 68,
+          "reference_values": 102,
+          "within_1pct": 34
+        },
+        "IFCSTAIR": {
+          "candidate_values": 0,
+          "comparable_values": 0,
+          "reference_values": 0
+        },
+        "IFCSTAIRFLIGHT": {
+          "candidate_values": 0,
+          "comparable_values": 0,
+          "missing_candidate": 12,
+          "reference_values": 12
+        },
+        "IFCWALL": {
+          "candidate_values": 247,
+          "comparable_values": 247,
+          "missing_candidate": 61,
+          "reference_values": 308,
+          "within_1pct": 247
+        },
+        "IFCWINDOW": {
+          "candidate_values": 27,
+          "comparable_values": 27,
+          "reference_values": 27,
+          "within_1pct": 27
+        }
+      },
+      "candidate_report_profile_counts": {
+        "expected": 1081,
+        "missing": 361,
+        "missing_with_review_alternative": 18,
+        "present_positive": 720,
+        "present_zero": 0,
+        "sidecar_missing": 361,
+        "sidecar_reported": 720,
+        "unresolved": 0
+      },
+      "candidate_report_sidecar_consistency": {
+        "ifc_values_exact_unit_value": 720
+      },
+      "recovered": {
+        "confirmed_wall_footprint_width_native_length_agreement": {
+          "rows": 5,
+          "within_1pct": 5
+        },
+        "native_saved_mesh_projected_end_planes": {
+          "outside_1pct": 62,
+          "rows": 62
+        }
+      },
+      "reference_profile": {
+        "candidate_values": 720,
+        "class_mismatch_reference_values": 8,
+        "comparable_values": 720,
+        "missing_candidate": 299,
+        "outside_1pct": 62,
+        "reference_values": 1019,
+        "within_1pct": 658
+      },
+      "reference_profile_by_class": {
+        "IFCCOLUMN": {
+          "candidate_values": 34,
+          "comparable_values": 34,
+          "missing_candidate": 102,
+          "reference_values": 136,
+          "within_1pct": 34
+        },
+        "IFCCURTAINWALL": {
+          "candidate_values": 4,
+          "comparable_values": 4,
+          "missing_candidate": 2,
+          "reference_values": 6,
+          "within_1pct": 4
+        },
+        "IFCDOOR": {
+          "candidate_values": 57,
+          "comparable_values": 57,
+          "reference_values": 57,
+          "within_1pct": 57
+        },
+        "IFCMEMBER": {
+          "candidate_values": 266,
+          "comparable_values": 266,
+          "missing_candidate": 46,
+          "outside_1pct": 62,
+          "reference_values": 312,
+          "within_1pct": 204
+        },
+        "IFCPLATE": {
+          "candidate_values": 39,
+          "comparable_values": 39,
+          "missing_candidate": 9,
+          "reference_values": 48,
+          "within_1pct": 39
+        },
+        "IFCRAILING": {
+          "candidate_values": 12,
+          "comparable_values": 12,
+          "missing_candidate": 10,
+          "reference_values": 22,
+          "within_1pct": 12
+        },
+        "IFCRAMPFLIGHT": {
+          "class_mismatch_reference_unresolved": 0,
+          "class_mismatch_reference_values": 8
+        },
+        "IFCSLAB": {
+          "candidate_values": 0,
+          "class_mismatch_candidate_unresolved": 0,
+          "class_mismatch_candidate_values": 0,
+          "comparable_values": 0,
+          "missing_candidate": 40,
+          "reference_values": 40
+        },
+        "IFCSPACE": {
+          "candidate_values": 34,
+          "comparable_values": 34,
+          "missing_candidate": 17,
+          "reference_values": 51,
+          "within_1pct": 34
+        },
+        "IFCSTAIR": {
+          "candidate_values": 0,
+          "comparable_values": 0,
+          "reference_values": 0
+        },
+        "IFCSTAIRFLIGHT": {
+          "candidate_values": 0,
+          "comparable_values": 0,
+          "missing_candidate": 12,
+          "reference_values": 12
+        },
+        "IFCWALL": {
+          "candidate_values": 247,
+          "comparable_values": 247,
+          "missing_candidate": 61,
+          "reference_values": 308,
+          "within_1pct": 247
+        },
+        "IFCWINDOW": {
+          "candidate_values": 27,
+          "comparable_values": 27,
+          "reference_values": 27,
+          "within_1pct": 27
+        }
+      },
+      "separate_member_geometry_oracle": {
+        "counts": {
+          "profile_within_1pct": 62,
+          "raw_reference_qto_disagrees_with_own_profile": 62,
+          "strict_geometry_oracle_candidates": 62
+        },
+        "max_candidate_area_error_m2": 2.732189474663471e-16,
+        "note": "New narrow holdout evidence only; no blanket Qto exception. The conventional raw IFC counts are unchanged.",
+        "range_raw_reference_qto_over_reference_profile_area": [
+          4.302441114718117,
+          83.66666666666669
+        ]
+      },
+      "supplemental_review_only_rows": 48
+    },
+    "reference_schema": "IFC4",
+    "schema": "IFC4"
+  },
+  "fixture": "Strategie-Digitali Villa Savoye Revit 2026 public first test",
+  "production_binary_parity": {
+    "all_four_byte_exact": true,
+    "artifact_hashes": {
+      "colors.json": "ca9e33e772e2b5a9873493615983d2f14d409b4d609af4c37637c1c8e588af95",
+      "diagnostics.json": "9aba7b98dd94a6ada9593a01d8d9d6b69819e7a7c02526cf41ce4e8307198649",
+      "model.ifc": "f8a8d522d7711c479ce5e1f7c4a09c6eaa7f110a84414b1d9157bcdbc3d1593c",
+      "takeoff.json": "f3a4a9f318b14ea4bb5894afccaed14c0ac6dac5403c60b70fc037751d7826c1"
+    },
+    "binary_sha256": "0976be67ce3009a6a776f114096aaa801b5ea0bf86c5f27b1a60e5075a0bf323",
+    "same_ordinary_flags_epoch_required": true
+  },
+  "reference_commit": "19adc62833a8a27da763004dbc3db0db5bb3c624",
+  "reference_ifc_sha256": "09be4b008b095ff862408ac2f2b26c045e1fde181088a92b4352f710e2f70de5",
+  "rvt_sha256": "a7c15b99cf075087f0a3540d0603473b85c2f0a05a285765166d5489fea3e078",
+  "schema_version": 1,
+  "separate_wall_cut_audit": {
+    "aggregate_sha256": "2027aa96ac624f0fb83bee62d7a981762ad27d46eb3ca319d033da48530d0ff6",
+    "result": {
+      "candidate_sha256": "f8a8d522d7711c479ce5e1f7c4a09c6eaa7f110a84414b1d9157bcdbc3d1593c",
+      "counts": {
+        "candidate_opening_aabb_encompasses_wall_aabb": 1,
+        "candidate_zero_triangles_reference_nonzero": 1,
+        "exact_guid_wall_count": 40,
+        "gross_wall_bounds_equal_after_disable_openings": 1,
+        "one_unique_same_tag_opening_in_each_exact_host": 1,
+        "reference_opening_aabb_encompasses_wall_aabb": 0
+      },
+      "limits": "Kernel subtraction on/off proves zero vs positive mesh; AABB containment supports diagnosis, not exact Boolean/solid proof. No source-native cut derivation asserted. Exact GUID host and unique same-Tag opening under both hosts. No raw model coordinates or IDs.",
+      "observations": [
+        {
+          "candidate_opening_aabb_span_minus_host_extent_m": [
+            0.02699999999999747,
+            8.881784197001252e-16,
+            0.04673600000000011
+          ],
+          "gross_without_subtraction_candidate": 12,
+          "gross_without_subtraction_reference": 12,
+          "max_gross_wall_aabb_delta_m": 1.7763568394002505e-15,
+          "reference_opening_aabb_span_minus_host_extent_m": [
+            -0.07300000000000395,
+            8.881784197001252e-16,
+            -0.14999999999999858
+          ],
+          "wall_triangles_with_subtraction_candidate": 0,
+          "wall_triangles_with_subtraction_reference": 28
+        }
+      ],
+      "reference_sha256": "09be4b008b095ff862408ac2f2b26c045e1fde181088a92b4352f710e2f70de5",
+      "schema_version": 1
+    }
+  },
+  "source_date_epoch": 946684800,
+  "source_metadata": {
+    "build": "20260731_1210(x64)",
+    "reference_export_mvd": "DesignTransferView_V1.0",
+    "reference_number_of_saves": 5,
+    "reference_producing_application": "Autodesk Revit 26.5.0.55",
+    "same_save_evidence": "publisher final-run pair, release and count of saves; exact VersionGUID not independently matched",
+    "saved_release": 2026,
+    "unique_document_increments": 5
+  }
+}

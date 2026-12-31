@@ -1,0 +1,183 @@
+{
+  "binary_sha256": {
+    "m20": "6a3412e52131a884aac06451ecce83e19e827edf3077b1a56aa428781c17fd59",
+    "m21": "27be43f52018eddaa05a9e4920a4f3f251f0734dd80621e30753315a16329881"
+  },
+  "geometry_validated_by_this_benchmark": false,
+  "mode": "probe",
+  "models": {
+    "housing": {
+      "all_repetitions_deterministic_within_variant": true,
+      "byte_reduction_percent": 31.215452232001716,
+      "m20_child_cpu_seconds_median": 3.943435,
+      "m20_peak_rss_kib_range": [
+        676644,
+        676720
+      ],
+      "m20_wall_median": 3.990537688,
+      "m20_wall_range": [
+        3.711449801,
+        4.269625575
+      ],
+      "m21_child_cpu_seconds_median": 2.9167324999999997,
+      "m21_peak_rss_kib_range": [
+        661220,
+        661320
+      ],
+      "m21_wall_median": 2.940832909,
+      "m21_wall_range": [
+        2.752470829,
+        3.129194989
+      ],
+      "median_paired_cpu_reduction_percent": 26.004488618396138,
+      "median_paired_wall_reduction_percent": 26.274355522083006,
+      "pairs": [
+        {
+          "m20": {
+            "bytes": 52622249,
+            "child_cpu_seconds": 3.6711359999999997,
+            "child_peak_rss_kib": 676644,
+            "child_system_seconds": 1.257302,
+            "child_user_seconds": 2.413834,
+            "sha256": "842330770f14c5d72eb9cec8bc44e4bf962e7898aecd3b08b267c84696b11f27",
+            "total_placed_triangles": 604263,
+            "wall_seconds": 3.711449801
+          },
+          "m21": {
+            "bytes": 36195976,
+            "child_cpu_seconds": 2.733091,
+            "child_peak_rss_kib": 661220,
+            "child_system_seconds": 0.696006,
+            "child_user_seconds": 2.037085,
+            "sha256": "e13b3e186a4c31538f2f986d89b59dd5bdd10f90571a380467196ce15d54e4af",
+            "total_placed_triangles": 424377,
+            "wall_seconds": 2.752470829
+          },
+          "order": [
+            "m20",
+            "m21"
+          ],
+          "pair": 1
+        },
+        {
+          "m20": {
+            "bytes": 52622249,
+            "child_cpu_seconds": 4.215734,
+            "child_peak_rss_kib": 676720,
+            "child_system_seconds": 0.987027,
+            "child_user_seconds": 3.228707,
+            "sha256": "842330770f14c5d72eb9cec8bc44e4bf962e7898aecd3b08b267c84696b11f27",
+            "total_placed_triangles": 604263,
+            "wall_seconds": 4.269625575
+          },
+          "m21": {
+            "bytes": 36195976,
+            "child_cpu_seconds": 3.1003739999999995,
+            "child_peak_rss_kib": 661320,
+            "child_system_seconds": 0.9424319999999999,
+            "child_user_seconds": 2.157942,
+            "sha256": "e13b3e186a4c31538f2f986d89b59dd5bdd10f90571a380467196ce15d54e4af",
+            "total_placed_triangles": 424377,
+            "wall_seconds": 3.129194989
+          },
+          "order": [
+            "m21",
+            "m20"
+          ],
+          "pair": 2
+        }
+      ],
+      "placed_triangle_reduction_percent": 29.769487789257333,
+      "selected_root_count": 7,
+      "source_sha256": "b0664857d29f1f1dd854b3170937f0f90b68d97c6c18b18d0ddcdc087d46421c"
+    },
+    "office": {
+      "all_repetitions_deterministic_within_variant": true,
+      "byte_reduction_percent": 30.427753628693456,
+      "m20_child_cpu_seconds_median": 4.364634000000001,
+      "m20_peak_rss_kib_range": [
+        589660,
+        589724
+      ],
+      "m20_wall_median": 4.4053740265000005,
+      "m20_wall_range": [
+        3.552239093,
+        5.25850896
+      ],
+      "m21_child_cpu_seconds_median": 3.7836819999999998,
+      "m21_peak_rss_kib_range": [
+        574812,
+        574980
+      ],
+      "m21_wall_median": 3.80958313,
+      "m21_wall_range": [
+        3.631745722,
+        3.987420538
+      ],
+      "median_paired_cpu_reduction_percent": 10.785864617241902,
+      "median_paired_wall_reduction_percent": 10.966909735567159,
+      "pairs": [
+        {
+          "m20": {
+            "bytes": 57220251,
+            "child_cpu_seconds": 5.204693000000001,
+            "child_peak_rss_kib": 589724,
+            "child_system_seconds": 2.362709,
+            "child_user_seconds": 2.841984,
+            "sha256": "174720b2bd89aaf4f56e6aaf52d6721e5ddac03daec5616e0ef44547bb1a5d34",
+            "total_placed_triangles": 657554,
+            "wall_seconds": 5.25850896
+          },
+          "m21": {
+            "bytes": 39809414,
+            "child_cpu_seconds": 3.960635,
+            "child_peak_rss_kib": 574980,
+            "child_system_seconds": 1.196389,
+            "child_user_seconds": 2.764246,
+            "sha256": "774b699fea41c89a7b418ca58620b77e2619e064fa25d99daab26e00e13fdfcc",
+            "total_placed_triangles": 466561,
+            "wall_seconds": 3.987420538
+          },
+          "order": [
+            "m20",
+            "m21"
+          ],
+          "pair": 1
+        },
+        {
+          "m20": {
+            "bytes": 57220251,
+            "child_cpu_seconds": 3.5245749999999996,
+            "child_peak_rss_kib": 589660,
+            "child_system_seconds": 0.7523139999999999,
+            "child_user_seconds": 2.772261,
+            "sha256": "174720b2bd89aaf4f56e6aaf52d6721e5ddac03daec5616e0ef44547bb1a5d34",
+            "total_placed_triangles": 657554,
+            "wall_seconds": 3.552239093
+          },
+          "m21": {
+            "bytes": 39809414,
+            "child_cpu_seconds": 3.6067289999999996,
+            "child_peak_rss_kib": 574812,
+            "child_system_seconds": 0.9716269999999999,
+            "child_user_seconds": 2.635102,
+            "sha256": "774b699fea41c89a7b418ca58620b77e2619e064fa25d99daab26e00e13fdfcc",
+            "total_placed_triangles": 466561,
+            "wall_seconds": 3.631745722
+          },
+          "order": [
+            "m21",
+            "m20"
+          ],
+          "pair": 2
+        }
+      ],
+      "placed_triangle_reduction_percent": 29.04597949369938,
+      "selected_root_count": 8,
+      "source_sha256": "747120005b4b35c7cb66ec61158aab50ded95e052e172cb387b86cd15b31d906"
+    }
+  },
+  "schema_version": 1,
+  "scope": "M20/M21 exact selected native review conversion, no reference input",
+  "timing_label": "quiet"
+}

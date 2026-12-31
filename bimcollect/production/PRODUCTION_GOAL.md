@@ -83,3 +83,18 @@ data should be logged in public telemetry.
 - Native release support is partial. The source and IFC test corpus has
   matched public pairs; representative paired private Revit reference exports
   and actual incumbent performance are still required for production claims.
+
+## M21 progress
+
+The exact selected public native surface review now passes all 15 external
+kernel and semantic gates, with 29.39% fewer source triangles and zero
+meaningful reversed exact position triples under the existing policy.
+29 validated missing standard opening perimeters, 12 default cross-version
+regressions and 15 non-feature release-parity cases passed. The optional
+guarded pilot has 37 local protocol/staging/quality tests and the exact-file
+preflight. The [M21 results](../benchmark-results/M21-RESULTS.md) distinguish
+these achievements from the still-unqualified general production goal.
+A new corpus exposed ramp classes and a swept-solid body failure, and
+includes independent native reference defects; no broad quantity rule is
+promoted. The next work follows the existing release gates; no live
+production provider has been changed.

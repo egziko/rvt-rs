@@ -1,0 +1,33 @@
+{
+  "candidate_sha256": "f8a8d522d7711c479ce5e1f7c4a09c6eaa7f110a84414b1d9157bcdbc3d1593c",
+  "counts": {
+    "candidate_opening_aabb_encompasses_wall_aabb": 1,
+    "candidate_zero_triangles_reference_nonzero": 1,
+    "exact_guid_wall_count": 40,
+    "gross_wall_bounds_equal_after_disable_openings": 1,
+    "one_unique_same_tag_opening_in_each_exact_host": 1,
+    "reference_opening_aabb_encompasses_wall_aabb": 0
+  },
+  "limits": "Kernel subtraction on/off proves zero vs positive mesh; AABB containment supports diagnosis, not exact Boolean/solid proof. No source-native cut derivation asserted. Exact GUID host and unique same-Tag opening under both hosts. No raw model coordinates or IDs.",
+  "observations": [
+    {
+      "candidate_opening_aabb_span_minus_host_extent_m": [
+        0.02699999999999747,
+        8.881784197001252e-16,
+        0.04673600000000011
+      ],
+      "gross_without_subtraction_candidate": 12,
+      "gross_without_subtraction_reference": 12,
+      "max_gross_wall_aabb_delta_m": 1.7763568394002505e-15,
+      "reference_opening_aabb_span_minus_host_extent_m": [
+        -0.07300000000000395,
+        8.881784197001252e-16,
+        -0.14999999999999858
+      ],
+      "wall_triangles_with_subtraction_candidate": 0,
+      "wall_triangles_with_subtraction_reference": 28
+    }
+  ],
+  "reference_sha256": "09be4b008b095ff862408ac2f2b26c045e1fde181088a92b4352f710e2f70de5",
+  "schema_version": 1
+}

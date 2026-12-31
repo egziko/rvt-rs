@@ -623,6 +623,104 @@ fn local_mesh<'a>(
     (vertices, triangles)
 }
 
+/// Preserve native carrier boundaries in the exact selected analytic review.
+///
+/// IfcOpenShell combines/re-heals faces within one Tessellation item. The same
+/// source winding can be altered by that kernel when disjoint carriers are
+/// flattened into one item. Keep each independently witnessed nonempty native
+/// carrier as its own open IfcTriangulatedFaceSet without welding, dropping,
+/// reordering or rounding any source facet differently. The ordinary and M12
+/// paths retain their original single item.
+fn m20_review_carrier_shape(
+    primitives: &[Primitive],
+    origin: [f64; 3],
+    rotation_radians: Option<f64>,
+    source_carrier_count: usize,
+) -> Option<(SolidShape, usize)> {
+    let mut seen = BTreeSet::new();
+    let mut items = Vec::new();
+    let mut total = 0usize;
+    let key = |primitive: &Primitive| (primitive.source_owner_id, primitive.object_index);
+    for carrier in primitives.chunk_by(|a, b| key(a) == key(b)) {
+        let k = key(carrier.first()?);
+        if k.0.is_none() || !seen.insert(k) {
+            return None;
+        }
+        let (vertices_feet, triangles) = local_mesh(carrier, origin, rotation_radians);
+        if vertices_feet.is_empty()
+            || triangles.is_empty()
+            || triangles.len() != carrier.iter().map(|p| p.triangles.len()).sum::<usize>()
+        {
+            return None;
+        }
+        total = total.checked_add(triangles.len())?;
+        items.push(SolidShape::TriangulatedFaceSet { vertices_feet, triangles });
+    }
+    // Each pinned M20 selected instance has exactly one native carrier whose
+    // saved facet vectors are independently proved empty. Do not invent it.
+    if source_carrier_count.checked_sub(1)? != items.len()
+        || !matches!(items.len(), 3 | 4)
+        || total != primitives.iter().map(|p| p.triangles.len()).sum::<usize>()
+    {
+        return None;
+    }
+    Some((SolidShape::Compound(items), total))
+}
+
+#[cfg(test)]
+mod m21_carrier_partition_tests {
+    use super::*;
+
+    fn primitive(carrier: usize, tag: i64) -> Primitive {
+        Primitive {
+            source_owner_id: Some(21),
+            object_index: carrier,
+            face_tag: tag,
+            render_style_id: 0,
+            material_id: None,
+            vertices: vec![[tag as f64,0.,0.],[tag as f64+1.,0.,0.],[tag as f64,1.,1.]],
+            normals: vec![[0.,0.,1.];3],
+            triangles: vec![[0,1,2]],
+            hidden: false,
+            filtered: false,
+            regions: vec![],
+        }
+    }
+
+    #[test]
+    fn m21_carrier_partition_preserves_exact_local_mesh_order() {
+        let p = vec![primitive(384,0),primitive(384,1),primitive(148,2),primitive(149,3)];
+        let (v,t) = local_mesh(&p,[1.,2.,3.],Some(0.4));
+        let (SolidShape::Compound(items),n) =
+            m20_review_carrier_shape(&p,[1.,2.,3.],Some(0.4),4).unwrap()
+        else { panic!("source carriers not represented independently") };
+        assert_eq!(n,t.len());
+        assert_eq!(items.len(),3);
+        let mut result_v = Vec::new();
+        let mut result_t = Vec::new();
+        for item in items {
+            let SolidShape::TriangulatedFaceSet { vertices_feet, triangles } = item
+            else { panic!("partition must contain only open tessellated leaves") };
+            let base = result_v.len() as u32;
+            result_v.extend(vertices_feet);
+            result_t.extend(triangles.into_iter().map(|BrepTriangle(a,b,c)| BrepTriangle(base+a,base+b,base+c)));
+        }
+        assert_eq!(v,result_v);
+        assert_eq!(t,result_t);
+    }
+
+    #[test]
+    fn m21_carrier_partition_refuses_discontinuous_or_incomplete_carriers() {
+        let p = vec![primitive(384,0),primitive(148,1),primitive(384,2),primitive(149,3)];
+        assert!(m20_review_carrier_shape(&p,[0.;3],None,4).is_none());
+        let p = vec![primitive(384,0),primitive(148,1),primitive(149,3)];
+        assert!(m20_review_carrier_shape(&p,[0.;3],None,5).is_none());
+        let mut p = p;
+        p[1].triangles[0][2] = 3;
+        assert!(m20_review_carrier_shape(&p,[0.;3],None,4).is_none());
+    }
+}
+
 /// Releases on which a saved part's render style is read as a material's
 /// ElementId (#2112): 2024, the release of the BIM4LCA files that measured it
 /// (42,020 of the office's 42,068 door, window and light parts), and 2019 and
@@ -1493,18 +1591,30 @@ fn attach_impl(
                 refusals.push((*index, "review faceted class or provenance refused".into()));
                 return Ok(());
             }
-            let (vertices, triangles) =
-                local_mesh(&element.meshes.primitives, *origin, *rotation_radians);
-            if triangles.is_empty() {
-                refusals.push((*index, SAVED_MESH_NO_TRIANGLES.into()));
-                return Ok(());
-            }
+            let (review_shape, review_triangles) = if m20 {
+                let Some(partition) = m20_review_carrier_shape(
+                    &element.meshes.primitives,
+                    *origin,
+                    *rotation_radians,
+                    element.meshes.m12_review_faceted_carriers,
+                ) else {
+                    refusals.push((*index, "M20 review carrier partition refused".into()));
+                    return Ok(());
+                };
+                partition
+            } else {
+                let (vertices_feet, triangles) =
+                    local_mesh(&element.meshes.primitives, *origin, *rotation_radians);
+                if triangles.is_empty() {
+                    refusals.push((*index, SAVED_MESH_NO_TRIANGLES.into()));
+                    return Ok(());
+                }
+                let count = triangles.len();
+                (SolidShape::TriangulatedFaceSet { vertices_feet, triangles }, count)
+            };
             report.replaced += 1;
-            report.triangles += triangles.len();
-            *solid_shape = Some(SolidShape::TriangulatedFaceSet {
-                vertices_feet: vertices,
-                triangles,
-            });
+            report.triangles += review_triangles;
+            *solid_shape = Some(review_shape);
             for p in &mut set.properties {
                 if p.name == "BodySource" {
                     p.value = PropertyValue::Text(

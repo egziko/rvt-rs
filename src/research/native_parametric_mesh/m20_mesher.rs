@@ -210,6 +210,137 @@ fn clip_grid(initial:&[[UV;3]],axes:[&[f64];2],expected_area:f64)->Result<Vec<[U
     ensure!(!out.is_empty()&&(a-expected_area).abs()<=1e-12_f64.max(expected_area*1e-9),"M20 clipped area mismatch");
     Ok(out)
 }
+// The compact path changes only cells proved to be entirely within the
+// original trim and untouched by every authored boundary segment. Partial
+// cells retain the original clipping triangles. Grid interfaces next to
+// partial cells preserve all exact clipped vertices on that side.
+fn clip_grid_compact(initial:&[[UV;3]],rings:&[Vec<UV>],axes:[&[f64];2],expected_area:f64)->Result<Option<Vec<[UV;3]>>>{
+    let [xs,ys]=axes;
+    let nx=xs.len()-1;let ny=ys.len()-1;
+    ensure!(nx.saturating_mul(ny)<=MAX_CELLS,"M21 grid budget");
+    let ci=|i:usize,j:usize|i*ny+j;
+    let mut full=vec![true;nx*ny];
+    let mut work=0usize;
+    let boundary_points=rings.iter().map(Vec::len).sum::<usize>();
+    let axis_cells=|ax:&[f64],lo:f64,hi:f64|{
+        // Inclusive intersection with each closed grid cell. A cell whose
+        // AABB merely touches the trim segment is conservatively excluded.
+        let left=ax.partition_point(|v|*v<lo).saturating_sub(1).min(ax.len()-2);
+        let right=ax.partition_point(|v|*v<=hi).min(ax.len()-1);
+        left..right
+    };
+    for r in rings {
+        for (&a,&b) in r.iter().zip(r.iter().cycle().skip(1)).take(r.len()){
+            for i in axis_cells(xs,a[0].min(b[0]),a[0].max(b[0])){
+                for j in axis_cells(ys,a[1].min(b[1]),a[1].max(b[1])){
+                    work=work.saturating_add(1);ensure!(work<=MAX_WORK,"M21 classification work budget");
+                    full[ci(i,j)]=false;
+                }
+            }
+        }
+    }
+    for i in 0..nx{for j in 0..ny{
+        if full[ci(i,j)]{
+            work=work.saturating_add(boundary_points);ensure!(work<=MAX_WORK,"M21 membership work budget");
+            let m=[xs[i].midpoint(xs[i+1]),ys[j].midpoint(ys[j+1])];
+            // No trim edge's closed bounding rectangle intersects the cell.
+            // Membership cannot change within that connected rectangle.
+            full[ci(i,j)]=inside(&rings[0],m)&&!rings[1..].iter().any(|r|inside(r,m));
+        }
+    }}
+    if !full.iter().any(|&x|x){return Ok(None)}
+    let mut partial=vec![Vec::<[UV;3]>::new();nx*ny];
+    let mut count=0usize;let mut old_full_count=0usize;let mut compact_full_count=0usize;
+    for t in initial{
+        let lo=[0,1].map(|j|t.iter().map(|p|p[j]).fold(f64::INFINITY,f64::min));
+        let hi=[0,1].map(|j|t.iter().map(|p|p[j]).fold(f64::NEG_INFINITY,f64::max));
+        let bounds=|ax:&[f64],i:usize|{
+            let left=ax.partition_point(|v|*v<=lo[i]).saturating_sub(1).min(ax.len()-2);
+            let right=ax.partition_point(|v|*v<hi[i]).min(ax.len()-1);
+            left..right
+        };
+        for i in bounds(xs,0){
+            let piece=clip(&clip(t,0,xs[i],true),0,xs[i+1],false);
+            if piece.len()<3{continue}
+            for j in bounds(ys,1){
+                work=work.saturating_add(1);ensure!(work<=MAX_WORK,"M21 clipping work budget");
+                let p=clip(&clip(&piece,1,ys[j],true),1,ys[j+1],false);
+                if p.len()<3{continue}
+                for k in 1..p.len()-1{
+                    let a=area2(p[0],p[k],p[k+1]);
+                    ensure!(a>=-1e-14,"M21 inverted clipped UV triangle");
+                    if a>0.{
+                        if full[ci(i,j)]{old_full_count+=1;}
+                        else{partial[ci(i,j)].push([p[0],p[k],p[k+1]]);count+=1;}
+                    }
+                }
+                ensure!(count.saturating_add(old_full_count)<=MAX_TRIANGLES,"M21 original triangle budget");
+            }
+        }
+    }
+    let mut out=Vec::new();
+    for i in 0..nx{for j in 0..ny{
+        if !full[ci(i,j)]{continue}
+        let mut r=Vec::new();
+        let corners=[[xs[i],ys[j]],[xs[i+1],ys[j]],[xs[i+1],ys[j+1]],[xs[i],ys[j+1]]];
+        let neighbors=[
+            j.checked_sub(1).map(|q|(i,q)),(i+1<nx).then_some((i+1,j)),
+            (j+1<ny).then_some((i,j+1)),i.checked_sub(1).map(|q|(q,j))];
+        for k in 0..4 {
+            let a=corners[k];let b=corners[(k+1)%4];r.push(a);
+            let axis=k%2;let fixed=1-axis;
+            if let Some((ni,nj))=neighbors[k]{
+                if full[ci(ni,nj)]{continue}
+                let lo=a[axis].min(b[axis]);let hi=a[axis].max(b[axis]);let at=a[fixed];
+                let side=&partial[ci(ni,nj)];
+                // A proved interior cell implies its entire neighboring
+                // side must be covered. Require exact corner witnesses and
+                // preserve every partial-cell vertex strictly within it.
+                work=work.saturating_add(side.len().saturating_mul(3));ensure!(work<=MAX_WORK,"M21 interface work budget");
+                let mut side_edges=BTreeSet::<(u64,u64)>::new();
+                let scalar_key=|x:f64|if x==0.{0}else{x.to_bits()};
+                for t in side {
+                    for e in 0..3 {
+                        let p=t[e];let q=t[(e+1)%3];
+                        if p[fixed]!=at||q[fixed]!=at||p[axis]==q[axis]{continue}
+                        ensure!(p[axis]>=lo&&p[axis]<=hi&&q[axis]>=lo&&q[axis]<=hi,"M21 partial side outside grid");
+                        // Partial triangles are CCW. Their side direction
+                        // must be opposite the new full-cell boundary.
+                        ensure!((p[axis]<q[axis])!=(a[axis]<b[axis]),"M21 reversed partial-cell side");
+                        let edge=(scalar_key(p[axis].min(q[axis])),scalar_key(p[axis].max(q[axis])));
+                        ensure!(side_edges.insert(edge),"M21 duplicate partial-cell side");
+                    }
+                }
+                let mut points:Vec<f64>=side.iter().flatten().filter(|p|p[fixed]==at&&p[axis]>=lo&&p[axis]<=hi)
+                    .map(|p|p[axis]).collect();
+                points.sort_by(f64::total_cmp);points.dedup();
+                ensure!(points.first()==Some(&lo)&&points.last()==Some(&hi),"M21 partial-cell corner witness");
+                ensure!(side_edges.len()==points.len()-1&&points.windows(2).all(|p|side_edges.contains(&(scalar_key(p[0]),scalar_key(p[1])))),"M21 partial-cell side partition");
+                if a[axis]>b[axis]{points.reverse();}
+                for v in points.into_iter().filter(|v|*v>lo&&*v<hi){
+                    let mut p=a;p[axis]=v;r.push(p);
+                }
+            }else{anyhow::bail!("M21 interior reaches outer grid edge")}
+        }
+        let t=if r.len()==4 {vec![[r[0],r[1],r[2]],[r[0],r[2],r[3]]]}else{
+            // Each rectangle side is exactly axis aligned. Fan from an
+            // interior center retains every interface station and gives
+            // one positive UV triangle per side segment.
+            let center=[xs[i].midpoint(xs[i+1]),ys[j].midpoint(ys[j+1])];
+            let t:Vec<_>=r.iter().zip(r.iter().cycle().skip(1)).take(r.len()).map(|(&a,&b)|[center,a,b]).collect();
+            ensure!(t.iter().all(|t|area2(t[0],t[1],t[2])>0.),"M21 invalid interior fan");
+            t
+        };
+        count+=t.len();compact_full_count+=t.len();ensure!(count<=MAX_TRIANGLES,"M21 triangle budget");
+        out.extend(t);
+    }}
+    if compact_full_count>=old_full_count{return Ok(None)}
+    for t in partial{out.extend(t)}
+    let a=out.iter().map(|t|area2(t[0],t[1],t[2])*0.5).sum::<f64>();
+    ensure!(!out.is_empty()&&(a-expected_area).abs()<=1e-12_f64.max(expected_area*1e-9),"M21 compact area mismatch");
+    Ok(Some(out))
+}
+
 // Exact expansion recomputation for tiny 3D cross products in the bounded
 // binary64 source coordinates. No length/area tolerance culling.
 fn two_sum(a:f64,b:f64)->(f64,f64){let x=a+b;let bv=x-a;let y=(a-(x-bv))+(b-bv);(x,y)}
@@ -254,7 +385,7 @@ fn triangulate(surface:&Surface,rings:&[Vec<UV>])->Result<ParametricMesh>{
             }
             a.extend(native);a.sort_by(f64::total_cmp);a.dedup();a
         });
-        let clipped=clip_grid(&tri,[&axes[0],&axes[1]],area)?;
+        let validate=|clipped:Vec<[UV;3]>|->Result<Option<ParametricMesh>>{
         let station:BTreeSet<_>=clipped.iter().flatten().map(|&p|key(p)).collect();
         // A station cannot vanish by clipping; numerical intersections can
         // produce the same point a few ULPs away but no coarse quantization.
@@ -264,16 +395,14 @@ fn triangulate(surface:&Surface,rings:&[Vec<UV>])->Result<ParametricMesh>{
         };
         let mut output=ParametricMesh{vertices:vec![],normals:vec![],triangles:vec![]};
         let mut vertices=BTreeMap::<[u64;2],u32>::new();
-        let mut failed=false;
         for t in clipped{
             let mut v=[eval(t[0])?,eval(t[1])?,eval(t[2])?];
             for weights in BARY{
                 let p:UV=std::array::from_fn(|j|(0..3).map(|i|weights[i]*t[i][j]).sum::<f64>().clamp(0.,1.));
                 let r=uv(p);let a=surface.evaluate(r[0],r[1])?;
                 let b:XYZ=std::array::from_fn(|j|(0..3).map(|i|weights[i]*v[i][j]).sum());
-                if distance(a,b)>SAG_FT{failed=true;break}
+                if distance(a,b)>SAG_FT{return Ok(None)}
             }
-            if failed{break}
             let mut cr=cross(sub(v[1],v[0]),sub(v[2],v[0]));
             if cr.iter().all(|x|x.abs()<=1e-12){cr=exact_cross(v[0],v[1],v[2]);}
             if cr==[0.;3]{continue}
@@ -292,9 +421,18 @@ fn triangulate(surface:&Surface,rings:&[Vec<UV>])->Result<ParametricMesh>{
             }
             output.triangles.push(idx);
         }
-        if !failed{
-            ensure!(!output.triangles.is_empty(),"M20 no physical triangles");return Ok(output)
+        ensure!(!output.triangles.is_empty(),"M20 no physical triangles");Ok(Some(output))
+
+        };
+        // M21 compact geometry is accepted only after passing all original
+        // station, exact nonzero facet, source normal and chord checks.
+        // Any refusal or failed bound retries the byte-compatible M20 path
+        // at the same grid resolution before increasing subdivision.
+        if let Ok(Some(candidate))=clip_grid_compact(&tri,&nr,[&axes[0],&axes[1]],area){
+            if let Ok(Some(m))=validate(candidate){return Ok(m)}
         }
+        let clipped=clip_grid(&tri,[&axes[0],&axes[1]],area)?;
+        if let Some(m)=validate(clipped)?{return Ok(m)}
     }
     anyhow::bail!("M20 sampled chord bound not met within grid budget")
 }
@@ -321,6 +459,22 @@ mod tests{
         let out=clip_grid(&t,[&[0.,0.25,0.5,0.75,1.],&[0.,0.25,0.5,0.75,1.]],a).unwrap();
         assert!(out.iter().flatten().any(|&p|p==[0.4,0.]));
         assert!(out.iter().all(|[a,b,c]|valid_region(&rings,[(a[0]+b[0]+c[0])/3.,(a[1]+b[1]+c[1])/3.])));
+    }
+    #[test]fn m21_interior_cells_compact_without_dropping_station_or_hole(){
+        let rings=vec![vec![[0.,0.],[0.4,0.],[1.,0.],[1.,1.],[0.,1.]],vec![[0.2,0.2],[0.2,0.8],[0.8,0.8],[0.8,0.2]]];
+        let (t,a)=initial_triangles(&rings).unwrap();
+        let ax:Vec<_>=(0..=64).map(|i|f64::from(i)/64.).collect();
+        let old=clip_grid(&t,[&ax,&ax],a).unwrap();
+        let out=clip_grid_compact(&t,&rings,[&ax,&ax],a).unwrap().unwrap();
+        assert!(out.len()<old.len());
+        assert!(out.iter().flatten().any(|&p|p==[0.4,0.]));
+        assert!(out.iter().all(|[a,b,c]|valid_region(&rings,[(a[0]+b[0]+c[0])/3.,(a[1]+b[1]+c[1])/3.])));
+        assert!((out.iter().map(|t|area2(t[0],t[1],t[2])*0.5).sum::<f64>()-a).abs()<1e-12);
+    }
+    #[test]fn m21_no_native_boundary_cell_optimization(){
+        let rings=vec![vec![[0.,0.],[0.4,0.],[1.,0.],[1.,1.],[0.,1.]]];
+        let (t,a)=initial_triangles(&rings).unwrap();
+        assert!(clip_grid_compact(&t,&rings,[&[0.,1.],&[0.,1.]],a).unwrap().is_none());
     }
     #[test]fn tiny_nonzero_cross(){
         let a=[0.,0.,0.];let b=[1.,1.,0.];let c=[1.,f64::from_bits(1f64.to_bits()+1),0.];

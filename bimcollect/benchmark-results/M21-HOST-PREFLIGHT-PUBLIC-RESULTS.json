@@ -1,0 +1,24 @@
+{
+  "admit_unqualified": {
+    "converter_invoked": false,
+    "elapsed_ms_shared_smoke": 76,
+    "gate_invoked": false,
+    "output_published": false,
+    "worker_exit": 2
+  },
+  "binary_sha256": "1f24bfb9a014a676786bac189deb8a38cf01c20d58498a2d99f8a2688bca970a",
+  "gate_test_count": 20,
+  "host_test_count": 12,
+  "performance_caveat": "Single public fixture smoke; concurrent development environment; no general latency claim.",
+  "schema_version": 1,
+  "shadow_unqualified": {
+    "converter_exit": 0,
+    "elapsed_ms_shared_smoke": 1847,
+    "gate_exit": 2,
+    "output_published": false,
+    "worker_exit": 2
+  },
+  "source": "public RE1 Mechanical, M21 intermediate feature binary with ordinary flags",
+  "stage_test_count": 5,
+  "staging_leftovers": 0
+}

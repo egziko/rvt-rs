@@ -1,0 +1,27 @@
+{
+  "commit": "19adc62833a8a27da763004dbc3db0db5bb3c624",
+  "license": "CC-BY-4.0",
+  "files": [
+    {
+      "file": "VillaSavoye.rvt",
+      "url": "https://raw.githubusercontent.com/Strategie-Digitali/villa-savoye-bimcraft-vs-revit/19adc62833a8a27da763004dbc3db0db5bb3c624/revit/VillaSavoye.rvt",
+      "bytes": 7479296,
+      "git_blob_sha1": "4c9ed1eb057ae81113e797435deb6db503c21205",
+      "sha256": "a7c15b99cf075087f0a3540d0603473b85c2f0a05a285765166d5489fea3e078"
+    },
+    {
+      "file": "VillaSavoye_Revit.ifc",
+      "url": "https://raw.githubusercontent.com/Strategie-Digitali/villa-savoye-bimcraft-vs-revit/19adc62833a8a27da763004dbc3db0db5bb3c624/revit/VillaSavoye_Revit.ifc",
+      "bytes": 1796858,
+      "git_blob_sha1": "299766598d0722f7c437e665564bc2919819b87f",
+      "sha256": "09be4b008b095ff862408ac2f2b26c045e1fde181088a92b4352f710e2f70de5"
+    },
+    {
+      "file": "final_report.md",
+      "url": "https://raw.githubusercontent.com/Strategie-Digitali/villa-savoye-bimcraft-vs-revit/19adc62833a8a27da763004dbc3db0db5bb3c624/revit/final_report.md",
+      "bytes": 6819,
+      "git_blob_sha1": "4e126a722f2f37118457b17f31529c3175cc28d8",
+      "sha256": "b9214b09f9ca458042bc343eb871f5ab53e265bd673c7821e56bc81cfe5574f5"
+    }
+  ]
+}

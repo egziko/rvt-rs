@@ -324,6 +324,18 @@ def convert(args):
         if policy_sha != args.policy_sha256:
             raise Refusal("policy_pin_mismatch", EXIT_ERROR)
         event("started", input_bytes=source_size, shadow=not args.admit_qualified)
+        if args.admit_qualified:
+            # Exact-file canary: avoid spending a conversion and validation
+            # budget on a source the pinned policy cannot admit. Shadow stays
+            # deliberately capable of measuring unqualified inputs. The full
+            # acceptance gate remains mandatory for every publication.
+            preflight = read_json_stable(staged_policy, MAX_POLICY, deadline, "policy_preflight_invalid")
+            if (type(preflight.get("schema_version")) is not int or preflight["schema_version"] != 1
+                    or preflight.get("converter_sha256") != args.converter_sha256
+                    or not isinstance(preflight.get("qualified_sources"), dict)):
+                raise Refusal("policy_preflight_invalid", EXIT_ERROR)
+            if source_sha not in preflight["qualified_sources"]:
+                raise Refusal("source_not_qualified")
         convert_argv = [binary, "input.rvt", "-o", ARTIFACTS[0],
                         "--mode", "geometry", "--revit-property-sets",
                         "--diagnostics", ARTIFACTS[1], "--takeoff-report", ARTIFACTS[2],
