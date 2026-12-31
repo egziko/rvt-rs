@@ -1,0 +1,123 @@
+{
+  "dependencies": {
+    "ifcopenshell": "0.9.0.post1",
+    "olefile": "0.47"
+  },
+  "pairs": [
+    {
+      "basicfileinfo_sha256": "8335f0549f412ebf2212a183d5b3602e0787534d1d0ddac72eb88ee23eea9888",
+      "files": {
+        ".ifc": {
+          "bytes": 405097,
+          "git_blob_sha1": "e8d38c02b8b4c2da050cde9e3a7414e509632a75",
+          "sha256": "6da32b21e7d70c7d0cb742aba2cb2e45c9b487502b0b57ceccfb1cecc70c7b36"
+        },
+        ".rvt": {
+          "bytes": 19509248,
+          "git_blob_sha1": "3c98f15940eda02398071cf0aa87e0b17264988b",
+          "sha256": "5aaa07ae145a2edb6be275b10e1512f04088e144828925b34c21902d74d0d25c"
+        }
+      },
+      "history_first_gzip_member_sha256": "a5cbebe829a5fefd7a4252d655b31ca3d8bf083af4786f600ecd86556bc68236",
+      "ifc": {
+        "distinct_nonempty_tags": 65,
+        "distribution_ports": 130,
+        "duplicate_tag_values": 0,
+        "element_count": 65,
+        "element_globalids_unique": true,
+        "exporter": "Autodesk - Revit 27.3.0.28 (ENU) - 27.3.0.28",
+        "header_view_definition": "ViewDefinition [ReferenceView_V1.2]",
+        "length_unit_scale_to_meters": 0.001,
+        "nests": 65,
+        "nonempty_tag_elements": 65,
+        "port_connections": 0,
+        "product_class_counts": {
+          "IfcBuilding": 1,
+          "IfcBuildingStorey": 11,
+          "IfcCableCarrierSegment": 21,
+          "IfcDistributionPort": 130,
+          "IfcDuctSegment": 11,
+          "IfcPipeSegment": 33,
+          "IfcSite": 1
+        },
+        "property_sets": 749,
+        "quantity_sets": 0,
+        "schema": "IFC4",
+        "timestamp": "2026-11-20T02:01:10+06:00",
+        "void_relations": 0
+      },
+      "native_basicfileinfo_guid_found_in_history_member": true,
+      "native_central_version_count": 1,
+      "native_document_increments": 1,
+      "quantity_oracle": false,
+      "reference_content_guid_matches_native_history_offset22": true,
+      "reference_header_saves": 1,
+      "reference_version_guid_found_in_native_history_member": true,
+      "reference_version_guid_matches_native_basicfileinfo": true,
+      "report_scope": "same-document version/save-count corroborated",
+      "revit_build": "20260907_1515(x64)",
+      "revit_release": 2027,
+      "save_count_match": true,
+      "scope": "mep"
+    },
+    {
+      "basicfileinfo_sha256": "75ed40136968442f11351dbf1f03e997ba118810129bfffb29afbf3551de7a64",
+      "files": {
+        ".ifc": {
+          "bytes": 3076330,
+          "git_blob_sha1": "2e1db7a84904806e97adc050822bdf7d924d3918",
+          "sha256": "7356bad46853edaeb34f165d17b5cced5e6dfbec009bf56c6f84f9f36c90f62f"
+        },
+        ".rvt": {
+          "bytes": 11177984,
+          "git_blob_sha1": "9272c7b49388d94ca7d15b7d330b6ff131d25f84",
+          "sha256": "dbffd4f58536a3fa1617529e195a162979ed7bd6ba78ec2426195933a63c6d4f"
+        }
+      },
+      "history_first_gzip_member_sha256": "b46669bcdf0552fd88de9cf632ae852a03a6df054807baaa743727b666280543",
+      "ifc": {
+        "distinct_nonempty_tags": 682,
+        "distribution_ports": 0,
+        "duplicate_tag_values": 1,
+        "element_count": 691,
+        "element_globalids_unique": true,
+        "exporter": "Autodesk - Revit 27.3.0.28 (ENU) - 27.3.0.28",
+        "header_view_definition": "ViewDefinition [ReferenceView_V1.2]",
+        "length_unit_scale_to_meters": 0.001,
+        "nests": 0,
+        "nonempty_tag_elements": 691,
+        "port_connections": 0,
+        "product_class_counts": {
+          "IfcBeam": 341,
+          "IfcBuilding": 1,
+          "IfcBuildingStorey": 11,
+          "IfcColumn": 200,
+          "IfcGrid": 2,
+          "IfcOpeningElement": 10,
+          "IfcSite": 1,
+          "IfcSlab": 100,
+          "IfcWall": 40
+        },
+        "property_sets": 9223,
+        "quantity_sets": 0,
+        "schema": "IFC4",
+        "timestamp": "2026-11-20T07:35:09+06:00",
+        "void_relations": 10
+      },
+      "native_basicfileinfo_guid_found_in_history_member": true,
+      "native_central_version_count": 3,
+      "native_document_increments": 3,
+      "quantity_oracle": false,
+      "reference_content_guid_matches_native_history_offset22": true,
+      "reference_header_saves": 3,
+      "reference_version_guid_found_in_native_history_member": false,
+      "reference_version_guid_matches_native_basicfileinfo": false,
+      "report_scope": "same-content-document; version GUID differs; do not call same-save",
+      "revit_build": "20260907_1515(x64)",
+      "revit_release": 2027,
+      "save_count_match": true,
+      "scope": "structure"
+    }
+  ],
+  "repository_commit": "589dbc293bb3eb2603dafc6487eebb8050daebe8"
+}

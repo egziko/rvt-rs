@@ -1,0 +1,172 @@
+{
+  "all_properties_absent_from_baseline": true,
+  "baseline_qto_count": 44,
+  "baseline_sha256": "8d1baccfe075e5f945076e73c79d3ef3f8d6d42d1814abc84bd25d98d2b60895",
+  "complete_graphs": 65,
+  "dimension_census_mm": {
+    "IfcCableCarrierSegment/Height": {
+      "100.0": 1,
+      "50.0": 20
+    },
+    "IfcCableCarrierSegment/Width": {
+      "200.0": 20,
+      "300.0": 1
+    },
+    "IfcDuctSegment/Height": {
+      "150.0": 10,
+      "250.0": 1
+    },
+    "IfcDuctSegment/Width": {
+      "200.0": 10,
+      "400.0": 1
+    },
+    "IfcPipeSegment/Diameter": {
+      "100.0": 12,
+      "25.0": 20,
+      "50.0": 1
+    },
+    "IfcPipeSegment/Inside Diameter": {
+      "22.56": 20,
+      "47.54": 1,
+      "97.54": 12
+    },
+    "IfcPipeSegment/Outside Diameter": {
+      "101.6": 12,
+      "25.4": 20,
+      "50.8": 1
+    }
+  },
+  "length_measure_exact_matches_within_10nm": 228,
+  "metadata_projected": 65,
+  "native_reference_document_identity_matches": 65,
+  "positive_property_count": 358,
+  "property_count_by_class": [
+    {
+      "count": 21,
+      "ifc_class": "IfcCableCarrierSegment",
+      "kind": "LengthFeet",
+      "name": "Height",
+      "set": "Dimensions"
+    },
+    {
+      "count": 21,
+      "ifc_class": "IfcCableCarrierSegment",
+      "kind": "LengthFeet",
+      "name": "Length",
+      "set": "Dimensions"
+    },
+    {
+      "count": 21,
+      "ifc_class": "IfcCableCarrierSegment",
+      "kind": "LengthFeet",
+      "name": "Width",
+      "set": "Dimensions"
+    },
+    {
+      "count": 21,
+      "ifc_class": "IfcCableCarrierSegment",
+      "kind": "Text",
+      "name": "Comments",
+      "set": "Identity Data"
+    },
+    {
+      "count": 21,
+      "ifc_class": "IfcCableCarrierSegment",
+      "kind": "Text",
+      "name": "Mark",
+      "set": "Identity Data"
+    },
+    {
+      "count": 11,
+      "ifc_class": "IfcDuctSegment",
+      "kind": "LengthFeet",
+      "name": "Height",
+      "set": "Dimensions"
+    },
+    {
+      "count": 11,
+      "ifc_class": "IfcDuctSegment",
+      "kind": "LengthFeet",
+      "name": "Length",
+      "set": "Dimensions"
+    },
+    {
+      "count": 11,
+      "ifc_class": "IfcDuctSegment",
+      "kind": "LengthFeet",
+      "name": "Width",
+      "set": "Dimensions"
+    },
+    {
+      "count": 11,
+      "ifc_class": "IfcDuctSegment",
+      "kind": "Text",
+      "name": "Comments",
+      "set": "Identity Data"
+    },
+    {
+      "count": 11,
+      "ifc_class": "IfcDuctSegment",
+      "kind": "Text",
+      "name": "Mark",
+      "set": "Identity Data"
+    },
+    {
+      "count": 33,
+      "ifc_class": "IfcPipeSegment",
+      "kind": "LengthFeet",
+      "name": "Diameter",
+      "set": "Dimensions"
+    },
+    {
+      "count": 33,
+      "ifc_class": "IfcPipeSegment",
+      "kind": "LengthFeet",
+      "name": "Inside Diameter",
+      "set": "Dimensions"
+    },
+    {
+      "count": 33,
+      "ifc_class": "IfcPipeSegment",
+      "kind": "LengthFeet",
+      "name": "Length",
+      "set": "Dimensions"
+    },
+    {
+      "count": 33,
+      "ifc_class": "IfcPipeSegment",
+      "kind": "LengthFeet",
+      "name": "Outside Diameter",
+      "set": "Dimensions"
+    },
+    {
+      "count": 33,
+      "ifc_class": "IfcPipeSegment",
+      "kind": "Text",
+      "name": "Comments",
+      "set": "Identity Data"
+    },
+    {
+      "count": 33,
+      "ifc_class": "IfcPipeSegment",
+      "kind": "Text",
+      "name": "Mark",
+      "set": "Identity Data"
+    }
+  ],
+  "raw_parameter_entries": 790,
+  "reference_length_unit_scale_m": 0.001,
+  "reference_qto_count": 0,
+  "reference_sha256": "6da32b21e7d70c7d0cb742aba2cb2e45c9b487502b0b57ceccfb1cecc70c7b36",
+  "root_counts": {
+    "IfcCableCarrierSegment": 21,
+    "IfcDuctSegment": 11,
+    "IfcPipeSegment": 33
+  },
+  "scope": "Pinned Revit 2027 public same-save owner-native metadata; independent reference property values; no typed Qto or geometry qualification",
+  "six_decimal_SI_writer_expected_max_error_m": 1.7763568394002505e-15,
+  "source_probe_sha256": "a1f4c025653526276aca529afc4f0ebe00cb227e53c0974ab3b68bff79c264d1",
+  "source_sha256": "5aaa07ae145a2edb6be275b10e1512f04088e144828925b34c21902d74d0d25c",
+  "source_to_reference_max_length_difference_m": 4.440892098500626e-16,
+  "text_exact_matches": 130
+}

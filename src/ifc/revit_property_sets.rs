@@ -39,6 +39,9 @@
 //! The group labels are Revit's English labels for the group type ids the
 //! measured models use; a group not in [`GROUP_LABELS`] is left out.
 
+#[path = "revit_mep_properties.rs"]
+mod mep;
+
 use super::IfcModel;
 use super::entities::{IfcEntity, Property, PropertySet, PropertyValue};
 use crate::RevitFile;
@@ -356,6 +359,21 @@ pub(crate) fn attach_counting_local_only(
     if let Some(out) = native_dimensions {
         *out = super::bimcollect_takeoff::collect_native_dimensions(model, &saved);
     }
+    // Exact current-source 2027 MEP native instance properties. This
+    // supplemental reader is called only for explicitly requested Revit
+    // property sets, never the ordinary conversion or Qto paths.
+    let mep_selected: BTreeMap<u64, mep::Class> = if model.global_ids.revit_version == Some(2027) {
+        by_id.iter().filter_map(|(&id, indices)| {
+            if indices.len() != 1 { return None; }
+            match &model.entities[indices[0]] {
+                IfcEntity::BuildingElement { ifc_type, .. } => mep::Class::ifc(ifc_type).map(|class|(id,class)),
+                _ => None,
+            }
+        }).collect()
+    } else { BTreeMap::new() };
+    // Optional additional evidence should not drop already decoded sets
+    // when a native graph read refuses; no supplemental values is safe.
+    let mep = mep::read(file, &mep_selected).unwrap_or_default();
     // Where each element's sets already are, by (element, set name).
     let mut held: BTreeMap<(usize, String), usize> = BTreeMap::new();
     for (position, entity) in model.entities.iter().enumerate() {
@@ -403,12 +421,22 @@ pub(crate) fn attach_counting_local_only(
             })
         };
         let named = parameters.iter().filter(|p| p.name.is_some()).filter(shown);
-        let ((instance, instance_local), left_out) = grouped(
+        let ((mut instance, instance_local), left_out) = grouped(
             named
                 .clone()
                 .filter(|p| p.level == ParameterLevel::Instance),
         );
         report.left_out += left_out;
+        if let Some(groups) = mep.get(id) {
+            for (&label, properties) in groups {
+                let held = instance.entry(label).or_default();
+                for property in properties {
+                    if !held.iter().any(|p|p.name == property.name) {
+                        held.push(property.clone());
+                    }
+                }
+            }
+        }
         if !instance.is_empty() {
             report.elements += 1;
         }

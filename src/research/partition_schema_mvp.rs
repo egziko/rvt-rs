@@ -49,6 +49,7 @@ mod layers;
 mod levels;
 mod materials;
 mod mep;
+mod m24_cable_tray_ports;
 mod mullion_ends;
 mod openings;
 mod parameters;
@@ -76,6 +77,8 @@ pub use layers::*;
 pub use levels::*;
 pub use materials::*;
 pub use mep::*;
+pub use m24_cable_tray_ports::*;
+use m24_cable_tray_ports::attach_cable_tray_port_ends;
 pub use mullion_ends::*;
 pub use openings::*;
 use parameters::*;
@@ -799,6 +802,7 @@ pub fn recover_partition_schema_mvp(
     // --- Ducts' types, lines and sections, from their own native record,
     // before RE-134's scan (RE-371) ---
     attach_native_ducts(rf, revit_version, &mut out.products);
+    attach_cable_tray_port_ends(rf, revit_version, &mut out.products);
     rf.report_recovery_section(32, RECOVERY_SECTIONS);
     // --- Ducts' and pipes' sizes, and ducts' types (RE-134) ---
     attach_curve_fields(rf, revit_version, &mut out.products);

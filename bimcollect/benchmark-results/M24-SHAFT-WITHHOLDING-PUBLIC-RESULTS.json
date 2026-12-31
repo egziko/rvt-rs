@@ -1,0 +1,103 @@
+{
+  "all_passed": true,
+  "baseline_binary_sha256": "5ffd2176e1497ab125cb0e44edf52235ef3ca65fa1267b4dce086a2b329441d8",
+  "candidate_binary_sha256": "8e75d77d49ed0734b1266f8931607fa9459d9437194b40d5f1837ed01b2cefaa",
+  "cases": [
+    {
+      "artifacts_after": {
+        "colors.json": "cfa7257a5bef2f14bc619251a9632b1b7174f24e10c013be62b7644300644427",
+        "diagnostics.json": "fda5fbba3a76f7cbf9c444de3c772fe094c7d194d299237255ff0630e834cdd3",
+        "model.ifc": "38b21c33a0741881b506c95e9c1aa9526eb84d0440bb6553d9029415fd5ac9dd",
+        "takeoff.json": "773030bde9e4f6e22dc9f722f4beff321e43b6911f36c22662e3a6825b25e16f"
+      },
+      "artifacts_before": {
+        "colors.json": "cfa7257a5bef2f14bc619251a9632b1b7174f24e10c013be62b7644300644427",
+        "diagnostics.json": "fda5fbba3a76f7cbf9c444de3c772fe094c7d194d299237255ff0630e834cdd3",
+        "model.ifc": "3c1aa9b01698e5406e85fc361e5356c0cd81e0f443870e0789f19e06917e6e1d",
+        "takeoff.json": "a5aa25732636dc7281071b52ddd07dfd78c4e51d6859ce72ba57e49e8100e6ad"
+      },
+      "baseline_false_net_volume_m3": 45.0,
+      "candidate_void_relations": 0,
+      "diagnostics_and_colors_byte_exact": true,
+      "empty_shaft_rays_both": 90,
+      "exact_forward_fingerprints": 40632,
+      "exact_oriented_triangles": 1440,
+      "material_positive_rays_both": 40,
+      "new_review_only_mesh_alternatives": 10,
+      "new_review_only_mesh_alternatives_max_abs_delta_kernel_m3": 3.979039320256561e-13,
+      "preserved_all_other_typed_quantities": true,
+      "product_guids_tags_exact": 681,
+      "recover_quantities": false,
+      "root_guids_classes_exact": 12205,
+      "saved_cut_kernel_volume_m3_max": 44.55000000000054,
+      "saved_cut_kernel_volume_m3_min": 44.549999999999784,
+      "takeoff_ifcslab_coverage_after": {
+        "elements": 30,
+        "expected_fields": 120,
+        "missing_fields": 100,
+        "missing_fields_with_review_alternative": 30,
+        "reported_fields": 20
+      },
+      "takeoff_ifcslab_coverage_before": {
+        "elements": 30,
+        "expected_fields": 120,
+        "missing_fields": 90,
+        "missing_fields_with_review_alternative": 20,
+        "reported_fields": 30
+      },
+      "takeoff_only_targets_changed": 10,
+      "withheld_net_volume_count": 10
+    },
+    {
+      "artifacts_after": {
+        "colors.json": "cfa7257a5bef2f14bc619251a9632b1b7174f24e10c013be62b7644300644427",
+        "diagnostics.json": "fda5fbba3a76f7cbf9c444de3c772fe094c7d194d299237255ff0630e834cdd3",
+        "model.ifc": "38ba27996574e140af8a0cd1e9b519298d24868c63156355ba3b66c6e750a65f",
+        "takeoff.json": "1a85d4f2e6384e7589a73c269b355ad3b14a15429e345ad3cbf7091d226bb93f"
+      },
+      "artifacts_before": {
+        "colors.json": "cfa7257a5bef2f14bc619251a9632b1b7174f24e10c013be62b7644300644427",
+        "diagnostics.json": "fda5fbba3a76f7cbf9c444de3c772fe094c7d194d299237255ff0630e834cdd3",
+        "model.ifc": "bf85de4aade6aa3521a71ef40cd01c16f124645164e9a24083a92f712b7af261",
+        "takeoff.json": "df630c734dc4b532e4399e1a232af4df2d9c4923af9d11a400ca81932a25b1e1"
+      },
+      "baseline_false_net_volume_m3": 45.0,
+      "candidate_void_relations": 0,
+      "diagnostics_and_colors_byte_exact": true,
+      "empty_shaft_rays_both": 90,
+      "exact_forward_fingerprints": 40672,
+      "exact_oriented_triangles": 1440,
+      "material_positive_rays_both": 40,
+      "new_review_only_mesh_alternatives": 10,
+      "new_review_only_mesh_alternatives_max_abs_delta_kernel_m3": 3.979039320256561e-13,
+      "preserved_all_other_typed_quantities": true,
+      "product_guids_tags_exact": 681,
+      "recover_quantities": true,
+      "root_guids_classes_exact": 12205,
+      "saved_cut_kernel_volume_m3_max": 44.55000000000054,
+      "saved_cut_kernel_volume_m3_min": 44.549999999999784,
+      "takeoff_ifcslab_coverage_after": {
+        "elements": 30,
+        "expected_fields": 120,
+        "missing_fields": 100,
+        "missing_fields_with_review_alternative": 30,
+        "reported_fields": 20
+      },
+      "takeoff_ifcslab_coverage_before": {
+        "elements": 30,
+        "expected_fields": 120,
+        "missing_fields": 90,
+        "missing_fields_with_review_alternative": 20,
+        "reported_fields": 30
+      },
+      "takeoff_only_targets_changed": 10,
+      "withheld_net_volume_count": 10
+    }
+  ],
+  "comparison_reference_has_no_standard_qto": true,
+  "native_owner_witness_sha256": "65b40f0a3d15e2c3c5a9980c35f6191bb6f8c5bbbd6bd4a1a2d50e3c0cc0b663",
+  "reference_sha256": "7356bad46853edaeb34f165d17b5cced5e6dfbec009bf56c6f84f9f36c90f62f",
+  "scope": "M24 structure exact A/B; reference same-content different-version diagnostic only, no matching same-save claim",
+  "source_native_current_floor_owner_matches": 10,
+  "source_sha256": "dbffd4f58536a3fa1617529e195a162979ed7bd6ba78ec2426195933a63c6d4f"
+}

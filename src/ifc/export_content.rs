@@ -1551,7 +1551,22 @@ pub fn append_typed_production_elements(
                 }
                 // A flexible duct has the same two; where they are is not read.
                 "FlexDuct" => curve_ends.push((entity_index, id, "DUCT")),
-                "Conduit" | "CableTray" => curve_ends.push((entity_index, id, CABLE_CARRIER_PORT)),
+                "Conduit" => curve_ends.push((entity_index, id, CABLE_CARRIER_PORT)),
+                "CableTray" => {
+                    curve_ends.push((entity_index, id, CABLE_CARRIER_PORT));
+                    // Exact current native connector-index positions, no
+                    // inferred connectivity or body/quantity reconstruction.
+                    if policy.include_geometry
+                        && let Some(ends) = crate::partition_schema_mvp::cable_tray_port_ends_from_fields(
+                            &decoded.fields,
+                        )
+                    {
+                        pipe_ends.insert(
+                            entity_index,
+                            (ends, [vec![(u64::from(id), 0)], vec![(u64::from(id), 1)]]),
+                        );
+                    }
+                }
                 "Pipe" => {
                     curve_ends.push((entity_index, id, "PIPE"));
                     let flows = crate::partition_schema_mvp::pipe_flow_directions_from_fields(

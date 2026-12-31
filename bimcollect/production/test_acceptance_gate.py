@@ -8,7 +8,7 @@ import sys
 import tempfile
 import unittest
 
-from acceptance_gate import ARTIFACTS, check_coverage, check_diagnostics, evaluate, read_policy, sha256
+from acceptance_gate import ARTIFACTS, check_coverage, check_diagnostics, check_profile_scope, evaluate, read_policy, sha256
 from test_rvt_ifc_quality import make_model, takeoff, write_mesh, POINTS, TETRA, GUID
 from test_verify_colors import fixture as color_fixture
 
@@ -97,6 +97,61 @@ class GateTest(unittest.TestCase):
         self.assertEqual(r["bindings"]["input_sha256"], sha256(self.input))
         self.assertEqual(r["bindings"]["artifact_sha256"], {k:sha256(v) for k,v in self.paths.items()})
         self.assertEqual(r["quantity_coverage"]["positive"], 1)
+        self.assertEqual(r["quantity_coverage"]["physical_scope"]["unprofiled_nonopening_occurrences"], 0)
+
+    def test_unprofiled_physical_element_refused_even_with_exact_qualification(self):
+        import ifcopenshell
+        import ifcopenshell.guid
+        f = ifcopenshell.open(str(self.paths["ifc"]))
+        wall = f.by_type("IfcWall")[0]
+        context = f.by_type("IfcGeometricRepresentationContext")[0]
+        guid = ifcopenshell.guid.new()
+        footing = f.create_entity("IfcFooting", GlobalId=guid, Tag="18")
+        mesh = write_mesh(f, POINTS, TETRA, closed=True)
+        rep = f.create_entity("IfcShapeRepresentation", ContextOfItems=context,
+                              RepresentationIdentifier="Body", RepresentationType="Tessellation",
+                              Items=[mesh])
+        footing.Representation = f.create_entity("IfcProductDefinitionShape", Representations=[rep])
+        body_pset = next(p for p in f.by_type("IfcPropertySet") if p.Name == "RvtBodyEvidence")
+        f.create_entity("IfcRelDefinesByProperties", GlobalId=ifcopenshell.guid.new(),
+                        RelatedObjects=[footing], RelatingPropertyDefinition=body_pset)
+        f.write(str(self.paths["ifc"]))
+        d = diagnostics()
+        d["exported"].update(building_elements=2, building_elements_with_geometry=2,
+                             body_sources={"saved_graphics_mesh": 2})
+        self.write("diagnostics", d)
+        color = json.loads(self.paths["colors"].read_text())
+        extra = copy.deepcopy(color["elements"][0])
+        extra.update(entity_index=4, element_id="18", ifc_global_id=guid, ifc_class="IFCFOOTING")
+        color["elements"].append(extra)
+        for k in ("elements", "elements_with_color", "elements_with_native_match",
+                  "elements_with_saved_mesh_parts", "saved_mesh_parts", "saved_mesh_parts_with_color"):
+            color["coverage"][k] = 2
+        self.write("colors", color)
+        self.qualify()
+        r = self.gate()
+        self.assertFalse(r["admitted"], r)
+        self.assertEqual(r["reasons"], ["unprofiled_ifc_element_class:IFCFOOTING"], r)
+        scope = r["quantity_coverage"]["physical_scope"]
+        self.assertEqual(scope["nonopening_ifc_element_occurrences"], 2)
+        self.assertEqual(scope["profile_supported_nonopening_occurrences"], 1)
+        self.assertEqual(scope["unprofiled_nonopening_occurrences"], 1)
+        self.assertEqual(scope["profile_supported_nonopening_occurrence_fraction"], 0.5)
+        self.assertEqual(scope["unprofiled_nonopening_occurrences_by_class"], {"IFCFOOTING": 1})
+        self.assertEqual(r["quantity_coverage"]["expected"], 8)
+        self.assertEqual(r["quantity_coverage"]["positive"], 1)
+
+    def test_profile_scope_excludes_openings_ports_and_spaces(self):
+        import ifcopenshell
+        import ifcopenshell.guid
+        f = ifcopenshell.file(schema="IFC4")
+        for klass in ("IfcPipeSegment", "IfcDuctSegment", "IfcCableCarrierSegment",
+                      "IfcCableCarrierSegment", "IfcOpeningElement", "IfcDistributionPort", "IfcSpace"):
+            f.create_entity(klass, GlobalId=ifcopenshell.guid.new())
+        scope, reasons = check_profile_scope(f)
+        self.assertEqual(scope["nonopening_ifc_element_occurrences"], 4)
+        self.assertEqual(scope["unprofiled_nonopening_occurrences_by_class"], {"IFCCABLECARRIERSEGMENT": 2})
+        self.assertEqual(reasons, ["unprofiled_ifc_element_class:IFCCABLECARRIERSEGMENT"])
 
     def test_qualified_body_absent_or_diagnostic_count_conflict(self):
         import ifcopenshell

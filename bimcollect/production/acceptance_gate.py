@@ -49,6 +49,7 @@ PROFILE_DIMENSIONS = {
 LIMITS_TEXT = [
     "Exact-file canary only; unknown RVT files must use the incumbent converter.",
     "Self-consistency, not independently established native geometry or Qto accuracy.",
+    "Quantity-field fractions cover only the explicitly defined estimating profile; any unprofiled non-opening IFC element class forces fallback.",
     "Qualification records must be written by an authorized release operator after paired reference and viewer acceptance.",
     "The gate checks policy bindings, not the truth of the operator's external reference evidence.",
 ]
@@ -216,6 +217,31 @@ def check_coverage(t, global_min, class_min):
     return {"expected": total, "reported": present, "positive": positive, "fraction": positive / total if total else None,
             "by_class": by_class}, reasons
 
+def check_profile_scope(model):
+    """Count actual non-opening IfcElement occurrences, not only takeoff rows.
+
+    Do not invent expected quantities for elements without a proven estimating
+    profile. Opening features are not independently estimated physical
+    elements in this writer contract; spaces remain in the existing quantity
+    profile but are not included in the physical-element census. A class
+    outside PROFILES remains unqualified even if source hashes match.
+    """
+    counts = Counter(e.is_a().upper() for e in model.by_type("IfcElement")
+                     if not e.is_a("IfcOpeningElement"))
+    omitted = {k: v for k, v in sorted(counts.items()) if k not in quality.PROFILES}
+    total = sum(counts.values())
+    supported = total - sum(omitted.values())
+    scope = {
+        "nonopening_ifc_element_occurrences": total,
+        "profile_supported_nonopening_occurrences": supported,
+        "unprofiled_nonopening_occurrences": total - supported,
+        "profile_supported_nonopening_occurrence_fraction": supported / total if total else None,
+        "nonopening_occurrences_by_class": dict(sorted(counts.items())),
+        "unprofiled_nonopening_occurrences_by_class": omitted,
+    }
+    return scope, ["unprofiled_ifc_element_class:" + k for k in omitted]
+
+
 def check_ifc_occurrence_evidence(model, diag, takeoff, color_elements, limits):
     """Cross-check writer counters against actual exported occurrence identities.
 
@@ -319,6 +345,8 @@ def evaluate(policy_path, input_path, converter_sha, paths):
     reasons.extend(rs)
     import ifcopenshell
     model = ifcopenshell.open(str(paths["ifc"]))
+    coverage["physical_scope"], rs = check_profile_scope(model)
+    reasons.extend(rs)
     a = quality.audit(paths["ifc"], paths["takeoff"], paths["diagnostics"],
                       max_step_bytes=limits["max_step_bytes"], max_triangles=limits["max_triangles"],
                       validate_schema=True, sample_limit=0, _loaded_model=model,

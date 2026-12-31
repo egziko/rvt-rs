@@ -1,0 +1,60 @@
+{
+  "scope": "M24 pinned MEP actual writer v2 vs v1 exact artifact equivalence",
+  "source_sha256": "5aaa07ae145a2edb6be275b10e1512f04088e144828925b34c21902d74d0d25c",
+  "v1_binary_sha256": "599f6d2e634657267bea53e19da61239e936bb9ad5f80428feba343efaec3b12",
+  "v2_binary_sha256": "8e75d77d49ed0734b1266f8931607fa9459d9437194b40d5f1837ed01b2cefaa",
+  "source_date_epoch": 946684800,
+  "runner_sha256": "7ffa030eb4700da9168c7e2d506930366c027db4e8baec0b5abd6d4926c71679",
+  "runs": [
+    {
+      "properties_enabled": true,
+      "exit_code": 0,
+      "v1_artifact_sha256": {
+        "model.ifc": "de68a30c60448130601abe8dc94bcf7805b0f55775c88ee11f25756a7703ac7e",
+        "diagnostics.json": "23dd04c214c6cea9f2da94aab3df478afe0dd3d308c7ed87eef9c883d9207b12",
+        "takeoff.json": "dae3f2561cc458526a9776e836cda71e7d1daf6a79194b3cdd4695efd6e5e64d",
+        "colors.json": "ec1f2be99b7c3ae462af9055bafc82a0ff9f21f9dd0ee4be78ba191e39851b60"
+      },
+      "v2_artifact_sha256": {
+        "model.ifc": "de68a30c60448130601abe8dc94bcf7805b0f55775c88ee11f25756a7703ac7e",
+        "diagnostics.json": "23dd04c214c6cea9f2da94aab3df478afe0dd3d308c7ed87eef9c883d9207b12",
+        "takeoff.json": "dae3f2561cc458526a9776e836cda71e7d1daf6a79194b3cdd4695efd6e5e64d",
+        "colors.json": "ec1f2be99b7c3ae462af9055bafc82a0ff9f21f9dd0ee4be78ba191e39851b60"
+      },
+      "artifact_matches": {
+        "model.ifc": true,
+        "diagnostics.json": true,
+        "takeoff.json": true,
+        "colors.json": true
+      },
+      "all_exact": true
+    },
+    {
+      "properties_enabled": false,
+      "exit_code": 0,
+      "v1_artifact_sha256": {
+        "model.ifc": "2596a285fed23939277f4bd4a7a32ea29b12bd88af32560607e8104d7cb6c40e",
+        "diagnostics.json": "b7daca281d17faa5424d4e2f2e82388fbb680e0bd9c88e95f8dbba6be2a85027",
+        "takeoff.json": "dae3f2561cc458526a9776e836cda71e7d1daf6a79194b3cdd4695efd6e5e64d",
+        "colors.json": "ec1f2be99b7c3ae462af9055bafc82a0ff9f21f9dd0ee4be78ba191e39851b60"
+      },
+      "v2_artifact_sha256": {
+        "model.ifc": "2596a285fed23939277f4bd4a7a32ea29b12bd88af32560607e8104d7cb6c40e",
+        "diagnostics.json": "b7daca281d17faa5424d4e2f2e82388fbb680e0bd9c88e95f8dbba6be2a85027",
+        "takeoff.json": "dae3f2561cc458526a9776e836cda71e7d1daf6a79194b3cdd4695efd6e5e64d",
+        "colors.json": "ec1f2be99b7c3ae462af9055bafc82a0ff9f21f9dd0ee4be78ba191e39851b60"
+      },
+      "artifact_matches": {
+        "model.ifc": true,
+        "diagnostics.json": true,
+        "takeoff.json": true,
+        "colors.json": true
+      },
+      "all_exact": true
+    }
+  ],
+  "exact_artifacts": 8,
+  "expected_artifacts": 8,
+  "passed": true,
+  "interpretation": "Exact output equality transfers the v1 actual-writer MEP endpoint and metadata validation to this v2 build; no new quantity, geometry, or general production qualification."
+}

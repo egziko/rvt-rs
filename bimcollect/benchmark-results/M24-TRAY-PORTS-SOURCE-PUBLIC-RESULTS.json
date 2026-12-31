@@ -1,0 +1,20 @@
+{
+  "baseline_artifacts": {
+    "colors.json": "ec1f2be99b7c3ae462af9055bafc82a0ff9f21f9dd0ee4be78ba191e39851b60",
+    "diagnostics.json": "517c0a42690caa2cd54c12dcc0ce5b8bad2d1adc2e2a74bea4f0b4bbd9168582",
+    "model.ifc": "8d1baccfe075e5f945076e73c79d3ef3f8d6d42d1814abc84bd25d98d2b60895",
+    "takeoff.json": "dae3f2561cc458526a9776e836cda71e7d1daf6a79194b3cdd4695efd6e5e64d"
+  },
+  "candidate_actual_writer_checked": false,
+  "native_current_tray_owners": 21,
+  "native_full_vs_projected_exact": true,
+  "original_missing_object_placements": 42,
+  "quantity_or_body_change_authorized": false,
+  "reference_sha256": "6da32b21e7d70c7d0cb742aba2cb2e45c9b487502b0b57ceccfb1cecc70c7b36",
+  "scope": "Revit 2027 pinned public same-save MEP; connector point + outward Z only",
+  "source_reference_max_position_error_mm": 4.455595886216866e-12,
+  "source_reference_max_z_axis_delta": 0.0,
+  "source_sha256": "5aaa07ae145a2edb6be275b10e1512f04088e144828925b34c21902d74d0d25c",
+  "tray_source_connector_refs_only_partner_end_of_same_owner": true,
+  "unique_indexed_end_connectors": 42
+}

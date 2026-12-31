@@ -1,0 +1,26 @@
+{
+  "current_declared_records": 9069,
+  "native_boundary_curves": 4,
+  "native_current_owner_graph_classes": {
+    "CurveElem": 4,
+    "Floor": 10,
+    "LinearDimString": 10,
+    "ShaftOpening": 1,
+    "SketchPlane": 1,
+    "VarSketch": 1
+  },
+  "native_current_owner_graph_count": 27,
+  "native_current_owner_route_exact": true,
+  "native_noncurve_child_classes": {
+    "LinearDimString": 10,
+    "SketchPlane": 1
+  },
+  "native_shaft_count": 1,
+  "native_varsketch_count": 1,
+  "scope": "current exact public 2027 source only; no new geometry/quantity/void relationship claim",
+  "source_probe_sha256": "b22ca5c04fccf59403d3db178c31fb1f1b2032205544cc7d60a41c3135fbed25",
+  "source_sha256": "dbffd4f58536a3fa1617529e195a162979ed7bd6ba78ec2426195933a63c6d4f",
+  "strict_native_floor_host_refs_and_containment_count": 10,
+  "strict_source_rectangular_boundary": true,
+  "unread_source_streams": 0
+}

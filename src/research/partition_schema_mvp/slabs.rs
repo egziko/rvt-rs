@@ -814,9 +814,14 @@ pub(super) fn attach_shaft_voids(
 ) {
     use crate::element_record_plan_profiles as erpp;
     use crate::partition_element_records as per;
-    // RE-345: a shaft is cut on Revit 2024 only; a later release's floors,
-    // ceilings and roofs stay whole and the export counts the shafts
-    // (`shaft_opening_not_cut`).
+    // RE-345: explicit profile shaft voids are supported on Revit 2024 only.
+    // A later release may already have a cut in saved graphics; the
+    // `shaft_opening_not_cut` reason indicates the explicit profile operation
+    // was withheld, not that every final body is geometrically whole.
+    if revit_version == 2027 {
+        withhold_2027_shaft_net_volume(rf, groups);
+        return;
+    }
     if !per::supports_revit_version(revit_version)
         || !crate::partition_beam_axes::supports_shaft_outlines(revit_version)
     {
@@ -906,6 +911,139 @@ pub(super) fn attach_shaft_voids(
         if !voids.is_empty() {
             erpp::add_voids_to_fields(&mut element.fields, &voids);
         }
+    }
+}
+
+/// A 2027 native current shaft and its exact sketch references invalidate the
+/// uncut slab fallback marker; they do not establish a new net quantity, add
+/// an explicit profile void, or replace saved graphics. No other release is
+/// admitted by this lane.
+fn withhold_2027_shaft_net_volume(rf: &mut RevitFile, groups: [&mut Vec<DecodedElement>; 2]) {
+    let targets: BTreeSet<u32> = groups.iter().flat_map(|g| g.iter()).filter(|e| e.class == "Floor" && e.fields.iter().any(|(n,v)| n == SLAB_UNCUT_FIELD && matches!(v, InstanceField::Bool(true)))).filter_map(|e| e.id).collect();
+    let proven = proven_2027_shaft_hosts(rf, &targets).unwrap_or_default();
+    for e in groups.into_iter().flat_map(|g| g.iter_mut()) {
+        if e.class == "Floor" && e.id.is_some_and(|id| proven.contains(&id)) {
+            e.fields.retain(|(n,_)| n != SLAB_UNCUT_FIELD);
+        }
+    }
+}
+
+fn exact_current_frame<'a>(rows: &'a [crate::partition_element_records::PartitionElementRecord], id:u32, cat:i64, route:u32) -> Option<&'a crate::partition_element_records::PartitionElementRecord> {
+    let stream = format!("Partitions/{route}");
+    let mut iter = rows.iter().filter(|r| r.element_id == id && r.builtin_category == cat && r.stream == stream);
+    let row = iter.next()?;
+    (iter.next().is_none() && row.is_exported_instance() && row.design_option.is_none()).then_some(row)
+}
+
+fn rectangular_shaft_edges(bounds: [f64;6], lines: &[[[f64;3];2]]) -> bool {
+    const EPS:f64=1e-6;
+    if lines.len()!=4 || !bounds.iter().all(|v|v.is_finite()) || (0..3).any(|i|bounds[i+3]-bounds[i]<=2.0*EPS) {return false;}
+    let corner=|p:[f64;3]|->Option<usize>{
+        if !p.iter().all(|v|v.is_finite()) || (p[2]-bounds[2]).abs()>EPS {return None;}
+        let bit=|axis:usize|match ((p[axis]-bounds[axis]).abs()<=EPS,(p[axis]-bounds[axis+3]).abs()<=EPS){(true,false)=>Some(0),(false,true)=>Some(1),_=>None};
+        Some(bit(0)?+2*bit(1)?)
+    };
+    let mut edges=BTreeSet::new();
+    for &[a,b] in lines { let (Some(a),Some(b))=(corner(a),corner(b)) else{return false;}; if !edges.insert((a.min(b),a.max(b))){return false;} }
+    edges==BTreeSet::from([(0,1),(0,2),(1,3),(2,3)])
+}
+
+fn shaft_frame_covers_floor(shaft:[f64;6], floor:[f64;6])->bool {
+    const EPS:f64=1e-6;
+    shaft.iter().chain(&floor).all(|v|v.is_finite()) && (0..3).all(|i|shaft[i+3]>shaft[i]&&floor[i+3]>floor[i]) &&
+    (0..2).all(|i| floor[i]+EPS<shaft[i]&&shaft[i+3]+EPS<floor[i+3]) &&
+    floor[2]>=shaft[2]-EPS && floor[5]<=shaft[5]+EPS
+}
+
+fn proven_2027_shaft_hosts(rf:&mut RevitFile,targets:&BTreeSet<u32>)->Option<BTreeSet<u32>> {
+    use crate::{partition_element_records as per, native_document as nd, element_record_plan_profiles as erpp, partition_beam_axes as axes};
+    if targets.is_empty() || rf.basic_file_info().ok()?.version != 2027 || rf.layout_release().ok()? != 2027 {return Some(BTreeSet::new());}
+    let table=crate::elem_table::parse_records(rf).ok()?;
+    if table.iter().any(|r|r.raw.len()!=40) {return None;}
+    let declared=crate::elem_table::declared_ids(&table);
+    if declared.len()!=table.len(){return None;}
+    let shafts=per::scan_category_records(rf,2027,per::OST_SHAFT_OPENING,&declared).ok()?;
+    if shafts.is_empty(){return Some(BTreeSet::new());}
+    let shaft_ids:BTreeSet<u32>=shafts.iter().map(|r|r.element_id).collect();
+    // This lane was measured on one shaft; avoid repeated scans or
+    // accepting untested interactions among multiple shafts.
+    if shaft_ids.len()!=1{return None;}
+    let rows=per::scan_category_records_multi(rf,2027,&[per::OST_FLOORS,per::OST_SKETCH_LINES],&declared).ok()?;
+    let mut proven=BTreeSet::new();
+    for shaft in shaft_ids {
+        let mut sketches=table.iter().filter(|r|r.owner_id==Some(shaft));
+        let Some(sketch)=sketches.next().map(|r|r.current_id()) else{continue;};
+        if sketches.next().is_some(){continue;}
+        // The current sketch also owns non-curve annotation and plane
+        // records. Require exactly four actual sketch-line owners, and
+        // independently validate every other child's type and owner below.
+        let children:BTreeSet<u32>=table.iter().filter(|r|r.owner_id==Some(sketch)).map(|r|r.current_id()).collect();
+        if children.len()<4 || children.len()>64 {continue;}
+        let curves:BTreeSet<u32>=rows.iter().filter(|r|r.builtin_category==per::OST_SKETCH_LINES&&children.contains(&r.element_id)).map(|r|r.element_id).collect();
+        if curves.len()!=4 {continue;}
+        let hosts:BTreeSet<u32>=rows.iter().filter(|r|r.builtin_category==per::OST_FLOORS&&targets.contains(&r.element_id)&&r.references.contains(&u64::from(shaft))&&r.references.contains(&u64::from(sketch))).map(|r|r.element_id).collect();
+        if hosts.is_empty()||hosts.len()>4096{continue;}
+        let ids:BTreeSet<u64>=hosts.iter().chain(&children).copied().chain([shaft,sketch]).map(u64::from).collect();
+        let Some(routes)=nd::routed_partitions(rf,&ids).ok() else{continue;};
+        if routes.len()!=ids.len(){continue;}
+        let route=|id:u32|routes[&u64::from(id)];
+        let Some(sh)=exact_current_frame(&shafts,shaft,per::OST_SHAFT_OPENING,route(shaft)) else{continue;};
+        if !sh.has_volume()||!sh.references.contains(&u64::from(sketch)) {continue;}
+        let copies=erpp::sketch_curve_list_copies(rf,2027,&curves);
+        let Some(copies)=copies.get(&shaft) else{continue;};
+        let mut current=copies.iter().filter(|(id,p,_)|*id==sketch&&*p==route(sketch));
+        let Some((_,_,listed))=current.next() else{continue;};
+        if current.next().is_some()||listed.len()!=4||listed.iter().copied().collect::<BTreeSet<_>>()!=curves{continue;}
+        let Some(lines)=axes::scan_first_bounded_lines(rf,2027,&curves).ok() else{continue;};
+        let mut edges=Vec::new(); let mut line_frames_ok=true;
+        for id in &curves {
+            let (Some(frame),Some(line))=(exact_current_frame(&rows,*id,per::OST_SKETCH_LINES,route(*id)),lines.get(id)) else{line_frames_ok=false;break;};
+            if frame.owner_reference!=Some(shaft)||!frame.references.contains(&u64::from(sketch)){line_frames_ok=false;break;}
+            let (a,b)=(line.start(),line.end());
+            if !(0..3).all(|i|(frame.bbox_feet[i]-a[i].min(b[i])).abs()<=1e-6&&(frame.bbox_feet[i+3]-a[i].max(b[i])).abs()<=1e-6){line_frames_ok=false;break;}
+            edges.push([a,b]);
+        }
+        if !line_frames_ok||!rectangular_shaft_edges(sh.bbox_feet,&edges){continue;}
+        // Verify independently decoded current channel 102 graph and table owner.
+        let mut seen=BTreeSet::new(); let mut valid=true;
+        let opts=nd::Options{selected_ids:ids.clone(),releases:2027..=2027,..Default::default()};
+        let read=nd::extract_graphs(rf,&opts,|r|{
+            let id=r.identity.element_id;
+            let native_id=u32::try_from(id).ok();
+            let (class_ok,owner)=if id==u64::from(shaft){(r.class_name.as_deref()==Some("ShaftOpening"),-1)}
+                else if id==u64::from(sketch){(r.class_name.as_deref()==Some("VarSketch"),i64::from(shaft))}
+                else if native_id.is_some_and(|id|curves.contains(&id)){(r.class_name.as_deref()==Some("CurveElem"),i64::from(sketch))}
+                else if native_id.is_some_and(|id|children.contains(&id)){(matches!(r.class_name.as_deref(),Some("SketchPlane"|"LinearDimString")),i64::from(sketch))}
+                else {(native_id.is_some_and(|id|hosts.contains(&id))&&r.class_name.as_deref()==Some("Floor"),-1)};
+            valid &= ids.contains(&id)&&seen.insert(id)&&r.channel==102&&r.status=="complete_bounded_graph"&&class_ok&&r.identity.owning_element_id==owner&&routes.get(&id).is_some_and(|p|r.source.stream==format!("Partitions/{p}"));
+            Ok(())
+        });
+        let Ok(summary)=read else{continue;};
+        if !valid||seen!=ids||summary.current_records_outside_route!=0||!summary.unread_partitions.is_empty()||!summary.routed_to_unread_partitions.is_empty(){continue;}
+        for id in hosts {
+            let Some(floor)=exact_current_frame(&rows,id,per::OST_FLOORS,route(id)) else{continue;};
+            if floor.references.contains(&u64::from(shaft))&&floor.references.contains(&u64::from(sketch))&&shaft_frame_covers_floor(sh.bbox_feet,floor.bbox_feet){proven.insert(id);}
+        }
+    }
+    rf.unread_streams().is_empty().then_some(proven)
+}
+
+#[cfg(test)]
+mod m24_shaft_guard_tests {
+    use super::*;
+    #[test]
+    fn rectangle_and_height_are_strict() {
+        let b=[1.,2.,0.,3.,4.,10.];
+        let good=[[[1.,2.,0.],[3.,2.,0.]],[[3.,2.,0.],[3.,4.,0.]],[[3.,4.,0.],[1.,4.,0.]],[[1.,4.,0.],[1.,2.,0.]]];
+        assert!(rectangular_shaft_edges(b,&good));
+        assert!(!rectangular_shaft_edges(b,&good[..3]));
+        let mut bad=good;bad[3]=bad[0];assert!(!rectangular_shaft_edges(b,&bad));
+        bad=good;bad[0][1]=[3.,4.,0.];assert!(!rectangular_shaft_edges(b,&bad));
+        bad=good;bad[0][0][2]=0.1;assert!(!rectangular_shaft_edges(b,&bad));
+        bad=good;bad[0][0][0]=f64::NAN;assert!(!rectangular_shaft_edges(b,&bad));
+        assert!(shaft_frame_covers_floor(b,[0.,0.,1.,5.,5.,2.]));
+        assert!(!shaft_frame_covers_floor(b,[1.,0.,1.,5.,5.,2.]));
+        assert!(!shaft_frame_covers_floor(b,[0.,0.,9.,5.,5.,11.]));
     }
 }
 

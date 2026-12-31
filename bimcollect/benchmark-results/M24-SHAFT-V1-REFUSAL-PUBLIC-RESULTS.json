@@ -1,0 +1,44 @@
+{
+  "all_sketch_owned_children": 15,
+  "both_mode_artifacts_byte_identical_to_M23": true,
+  "boundary_curve_category_count": 4,
+  "boundary_curve_owner_count": 4,
+  "candidate_v1_binary_sha256": "599f6d2e634657267bea53e19da61239e936bb9ad5f80428feba343efaec3b12",
+  "candidate_v1_off_artifacts": {
+    "colors.json": "cfa7257a5bef2f14bc619251a9632b1b7174f24e10c013be62b7644300644427",
+    "diagnostics.json": "fda5fbba3a76f7cbf9c444de3c772fe094c7d194d299237255ff0630e834cdd3",
+    "model.ifc": "3c1aa9b01698e5406e85fc361e5356c0cd81e0f443870e0789f19e06917e6e1d",
+    "takeoff.json": "a5aa25732636dc7281071b52ddd07dfd78c4e51d6859ce72ba57e49e8100e6ad"
+  },
+  "candidate_v1_on_artifacts": {
+    "colors.json": "cfa7257a5bef2f14bc619251a9632b1b7174f24e10c013be62b7644300644427",
+    "diagnostics.json": "fda5fbba3a76f7cbf9c444de3c772fe094c7d194d299237255ff0630e834cdd3",
+    "model.ifc": "bf85de4aade6aa3521a71ef40cd01c16f124645164e9a24083a92f712b7af261",
+    "takeoff.json": "df630c734dc4b532e4399e1a232af4df2d9c4923af9d11a400ca81932a25b1e1"
+  },
+  "complete_current_bounded_graph_class_census": {
+    "CurveElem": 4,
+    "Floor": 10,
+    "LinearDimString": 10,
+    "ShaftOpening": 1,
+    "SketchPlane": 1,
+    "VarSketch": 1
+  },
+  "current_route_exact_owner_count": 27,
+  "current_route_outside_count": 0,
+  "declared_table_record_widths": [
+    40
+  ],
+  "declared_table_unique_ids": 9069,
+  "guard_refusal_reason": "all sketch-owned children counted as curves; annotation and plane children not boundary curves",
+  "proposed_correction": "Require exactly four declared sketch-owned OST_SketchLines plus complete current graph type/owner/route validation for every bounded child; allow only SketchPlane and LinearDimString as exact noncurve children. No geometry or quantity promotion.",
+  "scope": "public exact RVT; feature-v1 conservative refusal, source guard diagnosis only",
+  "shaft_count": 1,
+  "shaft_varsketch_count": 1,
+  "source_host_count": 10,
+  "source_sha256": "dbffd4f58536a3fa1617529e195a162979ed7bd6ba78ec2426195933a63c6d4f",
+  "strict_native_curve_list_copy_count": 1,
+  "strict_native_curve_list_member_count": 4,
+  "unread_count": 0,
+  "withheld_net_volume_count": 0
+}

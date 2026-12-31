@@ -1,0 +1,132 @@
+{
+  "holdouts": {
+    "mep": {
+      "additional_reasons": [
+        "unprofiled_ifc_element_class:IFCCABLECARRIERSEGMENT"
+      ],
+      "baseline_status": "fallback",
+      "converter_sha256": "5ffd2176e1497ab125cb0e44edf52235ef3ca65fa1267b4dce086a2b329441d8",
+      "exact_old_reasons_preserved": true,
+      "known_profile_coverage_unchanged": true,
+      "ordinary_public_model_unchanged_artifact_digests": {
+        "colors": "ec1f2be99b7c3ae462af9055bafc82a0ff9f21f9dd0ee4be78ba191e39851b60",
+        "diagnostics": "517c0a42690caa2cd54c12dcc0ce5b8bad2d1adc2e2a74bea4f0b4bbd9168582",
+        "ifc": "8d1baccfe075e5f945076e73c79d3ef3f8d6d42d1814abc84bd25d98d2b60895",
+        "takeoff": "dae3f2561cc458526a9776e836cda71e7d1daf6a79194b3cdd4695efd6e5e64d"
+      },
+      "other_audit_and_identity_metrics_unchanged": true,
+      "patched_status": "fallback",
+      "quantity_coverage": {
+        "by_class": {
+          "IFCDUCTSEGMENT": {
+            "expected": 11,
+            "fraction": 1.0,
+            "positive": 11,
+            "reported": 11
+          },
+          "IFCPIPESEGMENT": {
+            "expected": 99,
+            "fraction": 1.0,
+            "positive": 99,
+            "reported": 99
+          }
+        },
+        "expected": 110,
+        "fraction": 1.0,
+        "physical_scope": {
+          "nonopening_ifc_element_occurrences": 65,
+          "nonopening_occurrences_by_class": {
+            "IFCCABLECARRIERSEGMENT": 21,
+            "IFCDUCTSEGMENT": 11,
+            "IFCPIPESEGMENT": 33
+          },
+          "profile_supported_nonopening_occurrence_fraction": 0.676923076923077,
+          "profile_supported_nonopening_occurrences": 44,
+          "unprofiled_nonopening_occurrences": 21,
+          "unprofiled_nonopening_occurrences_by_class": {
+            "IFCCABLECARRIERSEGMENT": 21
+          }
+        },
+        "positive": 110,
+        "reported": 110
+      },
+      "source_sha256": "5aaa07ae145a2edb6be275b10e1512f04088e144828925b34c21902d74d0d25c"
+    },
+    "structure": {
+      "additional_reasons": [
+        "unprofiled_ifc_element_class:IFCFOOTING"
+      ],
+      "baseline_status": "fallback",
+      "converter_sha256": "5ffd2176e1497ab125cb0e44edf52235ef3ca65fa1267b4dce086a2b329441d8",
+      "exact_old_reasons_preserved": true,
+      "known_profile_coverage_unchanged": true,
+      "ordinary_public_model_unchanged_artifact_digests": {
+        "colors": "cfa7257a5bef2f14bc619251a9632b1b7174f24e10c013be62b7644300644427",
+        "diagnostics": "fda5fbba3a76f7cbf9c444de3c772fe094c7d194d299237255ff0630e834cdd3",
+        "ifc": "3c1aa9b01698e5406e85fc361e5356c0cd81e0f443870e0789f19e06917e6e1d",
+        "takeoff": "a5aa25732636dc7281071b52ddd07dfd78c4e51d6859ce72ba57e49e8100e6ad"
+      },
+      "other_audit_and_identity_metrics_unchanged": true,
+      "patched_status": "fallback",
+      "quantity_coverage": {
+        "by_class": {
+          "IFCBEAM": {
+            "expected": 1364,
+            "fraction": 0.9120234604105572,
+            "positive": 1244,
+            "reported": 1244
+          },
+          "IFCCOLUMN": {
+            "expected": 800,
+            "fraction": 0.475,
+            "positive": 380,
+            "reported": 380
+          },
+          "IFCSLAB": {
+            "expected": 120,
+            "fraction": 0.25,
+            "positive": 30,
+            "reported": 30
+          },
+          "IFCWALL": {
+            "expected": 320,
+            "fraction": 0.875,
+            "positive": 280,
+            "reported": 280
+          }
+        },
+        "expected": 2604,
+        "fraction": 0.7427035330261137,
+        "physical_scope": {
+          "nonopening_ifc_element_occurrences": 681,
+          "nonopening_occurrences_by_class": {
+            "IFCBEAM": 341,
+            "IFCCOLUMN": 200,
+            "IFCFOOTING": 70,
+            "IFCSLAB": 30,
+            "IFCWALL": 40
+          },
+          "profile_supported_nonopening_occurrence_fraction": 0.8972099853157122,
+          "profile_supported_nonopening_occurrences": 611,
+          "unprofiled_nonopening_occurrences": 70,
+          "unprofiled_nonopening_occurrences_by_class": {
+            "IFCFOOTING": 70
+          }
+        },
+        "positive": 1934,
+        "reported": 1934
+      },
+      "source_sha256": "dbffd4f58536a3fa1617529e195a162979ed7bd6ba78ec2426195933a63c6d4f"
+    }
+  },
+  "policy": "committed fail-closed shadow example (empty qualified sources)",
+  "scope": "public M24 model sidecar gate checks, no new production qualification and no Qto or converter changes",
+  "tests": {
+    "baseline_and_patched_actual_cli_exit_2_cases": 4,
+    "known supported synthetic fixture unchanged admission": true,
+    "otherwise-qualified synthetic footing rejected solely for unprofiled class": true,
+    "scope_excludes_opening_port_space": true,
+    "synthetic_gate_passed": 22,
+    "synthetic_gate_tests": 22
+  }
+}

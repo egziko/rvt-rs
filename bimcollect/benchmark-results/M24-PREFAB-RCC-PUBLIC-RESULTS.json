@@ -1,0 +1,353 @@
+{
+  "pairs": {
+    "mep": {
+      "artifact_pins": {
+        "artifacts": {
+          "colors.json": "ec1f2be99b7c3ae462af9055bafc82a0ff9f21f9dd0ee4be78ba191e39851b60",
+          "diagnostics.json": "517c0a42690caa2cd54c12dcc0ce5b8bad2d1adc2e2a74bea4f0b4bbd9168582",
+          "model.ifc": "8d1baccfe075e5f945076e73c79d3ef3f8d6d42d1814abc84bd25d98d2b60895",
+          "takeoff.json": "dae3f2561cc458526a9776e836cda71e7d1daf6a79194b3cdd4695efd6e5e64d"
+        },
+        "binary_sha256": "5ffd2176e1497ab125cb0e44edf52235ef3ca65fa1267b4dce086a2b329441d8",
+        "cumulative_max_rss_kib": 228748,
+        "exit_code": 0,
+        "scope": "mep",
+        "source_sha256": "5aaa07ae145a2edb6be275b10e1512f04088e144828925b34c21902d74d0d25c",
+        "system_seconds": 0.6685829999999999,
+        "user_seconds": 4.228583,
+        "wall_seconds_shared_environment_not_benchmark": 4.9392801739959395
+      },
+      "candidate_diagnostics": {
+        "body_sources": {
+          "native_duct_line": 11,
+          "partition_pipe_axis": 33,
+          "saved_graphics_mesh": 21
+        },
+        "bounding_box_bodies": 0,
+        "building_elements": 65,
+        "elements_with_geometry": 65,
+        "skipped_by_reason": {
+          "low_confidence_schema_scan_candidate": 14
+        },
+        "warning_count": 4
+      },
+      "geometry": {
+        "candidate_distribution_ports": 130,
+        "candidate_port_connections": 0,
+        "candidate_quantity_sets": 44,
+        "class_checks": {
+          "IfcCableCarrierSegment": {
+            "body_cross_section_vs_named_ref_pass_0_01mm": 21,
+            "body_endpoints_pass_0_01mm": 21,
+            "body_length_vs_named_ref_pass_0_01mm": 21,
+            "candidate_ports_both_world_origin": 21,
+            "count": 21,
+            "max_body_cross_section_size_vs_named_ref_mm": 7.216449660063518e-13,
+            "max_body_endpoint_error_mm": 4.070144838902081e-12,
+            "max_body_length_vs_named_ref_mm": 1.7763568394002505e-12,
+            "max_kernel_volume_delta_relative": 9.822261316973313e-12,
+            "max_port_endpoint_error_mm": 35196.164563770304,
+            "max_port_length_error_mm": 31000.0,
+            "max_world_aabb_delta_mm": 3.552713678800501e-12,
+            "mesh_aabb_pass_0_5mm": 21,
+            "port_endpoints_pass_0_01mm": 0
+          },
+          "IfcDuctSegment": {
+            "body_cross_section_vs_named_ref_pass_0_01mm": 11,
+            "body_endpoints_pass_0_01mm": 11,
+            "body_length_vs_named_ref_pass_0_01mm": 11,
+            "candidate_ports_both_world_origin": 0,
+            "count": 11,
+            "max_body_cross_section_size_vs_named_ref_mm": 5.551115123125783e-14,
+            "max_body_endpoint_error_mm": 4.070144838902081e-12,
+            "max_body_length_vs_named_ref_mm": 0.0,
+            "max_kernel_volume_delta_relative": 1.6856555833686436e-12,
+            "max_port_endpoint_error_mm": 4.070144838902081e-12,
+            "max_port_length_error_mm": 8.881784197001252e-13,
+            "max_world_aabb_delta_mm": 3.552713678800501e-12,
+            "mesh_aabb_pass_0_5mm": 11,
+            "port_endpoints_pass_0_01mm": 11
+          },
+          "IfcPipeSegment": {
+            "body_cross_section_vs_named_ref_pass_0_01mm": 33,
+            "body_endpoints_pass_0_01mm": 33,
+            "body_length_vs_named_ref_pass_0_01mm": 33,
+            "candidate_ports_both_world_origin": 0,
+            "count": 33,
+            "max_body_cross_section_size_vs_named_ref_mm": 0.0,
+            "max_body_endpoint_error_mm": 3.66205343881779e-12,
+            "max_body_length_vs_named_ref_mm": 1.7763568394002505e-12,
+            "max_kernel_volume_delta_relative": 0.001344798077827567,
+            "max_port_endpoint_error_mm": 3.552713678800501e-12,
+            "max_port_length_error_mm": 0.0,
+            "max_world_aabb_delta_mm": 0.3703891958197758,
+            "mesh_aabb_pass_0_5mm": 33,
+            "port_endpoints_pass_0_01mm": 33
+          }
+        },
+        "quantity_oracle": false,
+        "reference_distribution_ports": 130,
+        "reference_port_connections": 0,
+        "reference_quantity_sets": 0
+      },
+      "identity": {
+        "candidate_exact_guid_and_tag_matches": 65,
+        "candidate_product_count": 65,
+        "class_pairs": [
+          {
+            "candidate": "IfcCableCarrierSegment",
+            "count": 21,
+            "native_class": "CableTray",
+            "reference": "IfcCableCarrierSegment"
+          },
+          {
+            "candidate": "IfcDuctSegment",
+            "count": 11,
+            "native_class": "RbsDuctCurve",
+            "reference": "IfcDuctSegment"
+          },
+          {
+            "candidate": "IfcPipeSegment",
+            "count": 33,
+            "native_class": "RbsPipeCurve",
+            "reference": "IfcPipeSegment"
+          }
+        ],
+        "native_current_owner_guid_matches": 65,
+        "native_witness_sha256": "7dee6c89187ef5df4933adeaa76982f1f1e78947678258a11e38cd9728858926",
+        "raw_owner_complete_graphs": 65,
+        "raw_unread_partitions": 0,
+        "raw_unsupported_graphs": 0,
+        "reference_product_count": 65
+      },
+      "reference_provenance": "same-document version/save-count corroborated",
+      "takeoff_reported_profile_fields_not_verified": {
+        "IFCDUCTSEGMENT": {
+          "elements": 11,
+          "expected_fields": 11,
+          "missing_fields": 0,
+          "missing_fields_with_review_alternative": 0,
+          "reported_fields": 11
+        },
+        "IFCPIPESEGMENT": {
+          "elements": 33,
+          "expected_fields": 99,
+          "missing_fields": 0,
+          "missing_fields_with_review_alternative": 0,
+          "reported_fields": 99
+        }
+      }
+    },
+    "structure": {
+      "artifact_pins": {
+        "artifacts": {
+          "colors.json": "cfa7257a5bef2f14bc619251a9632b1b7174f24e10c013be62b7644300644427",
+          "diagnostics.json": "fda5fbba3a76f7cbf9c444de3c772fe094c7d194d299237255ff0630e834cdd3",
+          "model.ifc": "3c1aa9b01698e5406e85fc361e5356c0cd81e0f443870e0789f19e06917e6e1d",
+          "takeoff.json": "a5aa25732636dc7281071b52ddd07dfd78c4e51d6859ce72ba57e49e8100e6ad"
+        },
+        "binary_sha256": "5ffd2176e1497ab125cb0e44edf52235ef3ca65fa1267b4dce086a2b329441d8",
+        "cumulative_max_rss_kib": 380976,
+        "exit_code": 0,
+        "scope": "structure",
+        "source_sha256": "dbffd4f58536a3fa1617529e195a162979ed7bd6ba78ec2426195933a63c6d4f",
+        "system_seconds": 0.7139089999999999,
+        "user_seconds": 3.3425759999999993,
+        "wall_seconds_shared_environment_not_benchmark": 3.4341268879943527
+      },
+      "candidate_diagnostics": {
+        "body_sources": {
+          "partition_beam_axis": 31,
+          "partition_element_record_join_trimmed": 40,
+          "saved_graphics_mesh": 610
+        },
+        "bounding_box_bodies": 0,
+        "building_elements": 681,
+        "elements_with_geometry": 681,
+        "skipped_by_reason": {
+          "low_confidence_schema_scan_candidate": 6,
+          "shaft_opening_not_cut": 1
+        },
+        "warning_count": 4
+      },
+      "geometry": {
+        "candidate_quantity_sets": 591,
+        "candidate_void_relations": 0,
+        "host_material_positive_ray_tests_both": 40,
+        "opening_interior_empty_projected_ray_tests_both": 90,
+        "quantity_oracle": false,
+        "reference_quantity_sets": 0,
+        "reference_void_relations": 10,
+        "sampled_class_aabb_volume_diagnostic": {
+          "IfcBeam": {
+            "candidate_triangle_counts": [
+              12,
+              20
+            ],
+            "kernel_volume_max_relative_delta_diagnostic": 3.962746374076134e-12,
+            "population": 341,
+            "reference_classes": [
+              "IfcBeam"
+            ],
+            "reference_triangle_counts": [
+              12,
+              20
+            ],
+            "sample_count": 3,
+            "world_aabb_max_delta_mm": 3.552713678800501e-12
+          },
+          "IfcColumn": {
+            "candidate_triangle_counts": [
+              32
+            ],
+            "kernel_volume_max_relative_delta_diagnostic": 1.2275600133184507e-12,
+            "population": 200,
+            "reference_classes": [
+              "IfcColumn"
+            ],
+            "reference_triangle_counts": [
+              32
+            ],
+            "sample_count": 3,
+            "world_aabb_max_delta_mm": 3.552713678800501e-12
+          },
+          "IfcFooting": {
+            "candidate_triangle_counts": [
+              15996
+            ],
+            "kernel_volume_max_relative_delta_diagnostic": 0.001062512755400914,
+            "population": 70,
+            "reference_classes": [
+              "IfcSlab"
+            ],
+            "reference_triangle_counts": [
+              220
+            ],
+            "sample_count": 3,
+            "world_aabb_max_delta_mm": 3.552713678800501e-12
+          },
+          "IfcSlab": {
+            "candidate_triangle_counts": [
+              20,
+              28,
+              144
+            ],
+            "kernel_volume_max_relative_delta_diagnostic": 1.4354398702224236e-15,
+            "population": 30,
+            "reference_classes": [
+              "IfcSlab"
+            ],
+            "reference_triangle_counts": [
+              12,
+              32
+            ],
+            "sample_count": 3,
+            "world_aabb_max_delta_mm": 3.552713678800501e-12
+          },
+          "IfcWall": {
+            "candidate_triangle_counts": [
+              12
+            ],
+            "kernel_volume_max_relative_delta_diagnostic": 2.9605947323337516e-16,
+            "population": 40,
+            "reference_classes": [
+              "IfcWall"
+            ],
+            "reference_triangle_counts": [
+              12
+            ],
+            "sample_count": 3,
+            "world_aabb_max_delta_mm": 7.105427357601002e-12
+          }
+        },
+        "scope": "same content, different version GUID; diagnostic shaft geometry and 3 per-class samples only",
+        "shaft_host_kernel_volume_candidate_min_m3": 44.549999999999784,
+        "shaft_host_kernel_volume_max_abs_delta_m3": 1.2292389328649733e-12,
+        "shaft_host_kernel_volume_reference_min_m3": 44.54999999999901,
+        "shaft_host_mesh_samples": 10,
+        "shaft_host_world_aabb_max_delta_mm": 3.552713678800501e-12
+      },
+      "identity": {
+        "candidate_exact_guid_and_tag_matches": 681,
+        "candidate_product_count": 681,
+        "class_pairs": [
+          {
+            "candidate": "IfcFooting",
+            "count": 70,
+            "native_class": "DirectShape",
+            "reference": "IfcSlab"
+          },
+          {
+            "candidate": "IfcBeam",
+            "count": 341,
+            "native_class": "FamilyInstance",
+            "reference": "IfcBeam"
+          },
+          {
+            "candidate": "IfcColumn",
+            "count": 200,
+            "native_class": "FamilyInstance",
+            "reference": "IfcColumn"
+          },
+          {
+            "candidate": "IfcSlab",
+            "count": 20,
+            "native_class": "FamilyInstance",
+            "reference": "IfcSlab"
+          },
+          {
+            "candidate": "IfcSlab",
+            "count": 10,
+            "native_class": "Floor",
+            "reference": "IfcSlab"
+          },
+          {
+            "candidate": "IfcWall",
+            "count": 40,
+            "native_class": "SWall",
+            "reference": "IfcWall"
+          }
+        ],
+        "native_current_owner_guid_matches": 681,
+        "native_witness_sha256": "65b40f0a3d15e2c3c5a9980c35f6191bb6f8c5bbbd6bd4a1a2d50e3c0cc0b663",
+        "raw_owner_complete_graphs": 681,
+        "raw_unread_partitions": 0,
+        "raw_unsupported_graphs": 0,
+        "reference_product_count": 681
+      },
+      "reference_provenance": "same-content-document; version GUID differs; do not call same-save",
+      "takeoff_reported_profile_fields_not_verified": {
+        "IFCBEAM": {
+          "elements": 341,
+          "expected_fields": 1364,
+          "missing_fields": 120,
+          "missing_fields_with_review_alternative": 0,
+          "reported_fields": 1244
+        },
+        "IFCCOLUMN": {
+          "elements": 200,
+          "expected_fields": 800,
+          "missing_fields": 420,
+          "missing_fields_with_review_alternative": 140,
+          "reported_fields": 380
+        },
+        "IFCSLAB": {
+          "elements": 30,
+          "expected_fields": 120,
+          "missing_fields": 90,
+          "missing_fields_with_review_alternative": 20,
+          "reported_fields": 30
+        },
+        "IFCWALL": {
+          "elements": 40,
+          "expected_fields": 320,
+          "missing_fields": 40,
+          "missing_fields_with_review_alternative": 40,
+          "reported_fields": 280
+        }
+      }
+    }
+  },
+  "probe_binary_sha256": "42a795b2668abdd15c6606cc908cb7afab7010cb0979d2f54fb9b0ee69935141",
+  "scope": "public M24 holdouts exact M23 feature; no production qualification or Qto promotion"
+}

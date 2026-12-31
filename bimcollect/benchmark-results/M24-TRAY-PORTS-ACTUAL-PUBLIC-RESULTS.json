@@ -1,0 +1,105 @@
+{
+  "actual_writer_off": {
+    "actual_nontray_ports_exact": 88,
+    "actual_ports_repaired": 42,
+    "actual_reference_max_position_error_mm": 4.167828315035731e-12,
+    "actual_reference_max_z_axis_delta": 0.0,
+    "all_products_forward_graph_exact_except_target_port_placement": true,
+    "all_type_assignments_and_nested_port_relations_exact": true,
+    "all_typed_quantities_and_quantity_associations_exact": true,
+    "baseline_artifacts": {
+      "colors.json": "ec1f2be99b7c3ae462af9055bafc82a0ff9f21f9dd0ee4be78ba191e39851b60",
+      "diagnostics.json": "b7daca281d17faa5424d4e2f2e82388fbb680e0bd9c88e95f8dbba6be2a85027",
+      "model.ifc": "8d1baccfe075e5f945076e73c79d3ef3f8d6d42d1814abc84bd25d98d2b60895",
+      "takeoff.json": "dae3f2561cc458526a9776e836cda71e7d1daf6a79194b3cdd4695efd6e5e64d"
+    },
+    "baseline_binary_sha256": "5ffd2176e1497ab125cb0e44edf52235ef3ca65fa1267b4dce086a2b329441d8",
+    "candidate_artifacts": {
+      "colors.json": "ec1f2be99b7c3ae462af9055bafc82a0ff9f21f9dd0ee4be78ba191e39851b60",
+      "diagnostics.json": "b7daca281d17faa5424d4e2f2e82388fbb680e0bd9c88e95f8dbba6be2a85027",
+      "model.ifc": "2596a285fed23939277f4bd4a7a32ea29b12bd88af32560607e8104d7cb6c40e",
+      "takeoff.json": "dae3f2561cc458526a9776e836cda71e7d1daf6a79194b3cdd4695efd6e5e64d"
+    },
+    "candidate_binary_sha256": "599f6d2e634657267bea53e19da61239e936bb9ad5f80428feba343efaec3b12",
+    "entity_count_delta": {
+      "IfcAxis2Placement3D": 42,
+      "IfcCartesianPoint": 42,
+      "IfcDirection": 84,
+      "IfcLocalPlacement": 42
+    },
+    "interelement_port_connections": 0,
+    "normalized_all_other_root_graph_exact": true,
+    "other_intentional_native_property_set_delta_verified_separately": false,
+    "scoped_root_graph_exact_count": 364,
+    "sidecar_byte_exact": {
+      "colors.json": true,
+      "diagnostics.json": true,
+      "takeoff.json": true
+    },
+    "stable_nested_relations": 65,
+    "stable_port_guids": 130,
+    "unique_added_port_placement_entities": 210
+  },
+  "actual_writer_on": {
+    "actual_nontray_ports_exact": 88,
+    "actual_ports_repaired": 42,
+    "actual_reference_max_position_error_mm": 4.167828315035731e-12,
+    "actual_reference_max_z_axis_delta": 0.0,
+    "all_products_forward_graph_exact_except_target_port_placement": true,
+    "all_type_assignments_and_nested_port_relations_exact": true,
+    "all_typed_quantities_and_quantity_associations_exact": true,
+    "baseline_artifacts": {
+      "colors.json": "ec1f2be99b7c3ae462af9055bafc82a0ff9f21f9dd0ee4be78ba191e39851b60",
+      "diagnostics.json": "517c0a42690caa2cd54c12dcc0ce5b8bad2d1adc2e2a74bea4f0b4bbd9168582",
+      "model.ifc": "8d1baccfe075e5f945076e73c79d3ef3f8d6d42d1814abc84bd25d98d2b60895",
+      "takeoff.json": "dae3f2561cc458526a9776e836cda71e7d1daf6a79194b3cdd4695efd6e5e64d"
+    },
+    "baseline_binary_sha256": "5ffd2176e1497ab125cb0e44edf52235ef3ca65fa1267b4dce086a2b329441d8",
+    "candidate_artifacts": {
+      "colors.json": "ec1f2be99b7c3ae462af9055bafc82a0ff9f21f9dd0ee4be78ba191e39851b60",
+      "diagnostics.json": "23dd04c214c6cea9f2da94aab3df478afe0dd3d308c7ed87eef9c883d9207b12",
+      "model.ifc": "de68a30c60448130601abe8dc94bcf7805b0f55775c88ee11f25756a7703ac7e",
+      "takeoff.json": "dae3f2561cc458526a9776e836cda71e7d1daf6a79194b3cdd4695efd6e5e64d"
+    },
+    "candidate_binary_sha256": "599f6d2e634657267bea53e19da61239e936bb9ad5f80428feba343efaec3b12",
+    "entity_count_delta": {
+      "IfcAxis2Placement3D": 42,
+      "IfcCartesianPoint": 42,
+      "IfcDirection": 84,
+      "IfcLocalPlacement": 42,
+      "IfcPropertySet": 130,
+      "IfcPropertySingleValue": 358,
+      "IfcRelDefinesByProperties": 130
+    },
+    "interelement_port_connections": 0,
+    "normalized_all_other_root_graph_exact": false,
+    "other_intentional_native_property_set_delta_verified_separately": true,
+    "scoped_root_graph_exact_count": 364,
+    "sidecar_byte_exact": {
+      "colors.json": true,
+      "diagnostics.json": false,
+      "takeoff.json": true
+    },
+    "stable_nested_relations": 65,
+    "stable_port_guids": 130,
+    "unique_added_port_placement_entities": 210
+  },
+  "baseline_artifacts": {
+    "colors.json": "ec1f2be99b7c3ae462af9055bafc82a0ff9f21f9dd0ee4be78ba191e39851b60",
+    "diagnostics.json": "517c0a42690caa2cd54c12dcc0ce5b8bad2d1adc2e2a74bea4f0b4bbd9168582",
+    "model.ifc": "8d1baccfe075e5f945076e73c79d3ef3f8d6d42d1814abc84bd25d98d2b60895",
+    "takeoff.json": "dae3f2561cc458526a9776e836cda71e7d1daf6a79194b3cdd4695efd6e5e64d"
+  },
+  "candidate_actual_writer_checked": true,
+  "native_current_tray_owners": 21,
+  "native_full_vs_projected_exact": true,
+  "original_missing_object_placements": 42,
+  "quantity_or_body_change_authorized": false,
+  "reference_sha256": "6da32b21e7d70c7d0cb742aba2cb2e45c9b487502b0b57ceccfb1cecc70c7b36",
+  "scope": "Revit 2027 pinned public same-save MEP; connector point + outward Z only",
+  "source_reference_max_position_error_mm": 4.455595886216866e-12,
+  "source_reference_max_z_axis_delta": 0.0,
+  "source_sha256": "5aaa07ae145a2edb6be275b10e1512f04088e144828925b34c21902d74d0d25c",
+  "tray_source_connector_refs_only_partner_end_of_same_owner": true,
+  "unique_indexed_end_connectors": 42
+}
