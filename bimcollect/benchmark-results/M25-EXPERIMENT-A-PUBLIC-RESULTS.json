@@ -1,0 +1,269 @@
+{
+  "actual_candidate_built": true,
+  "baseline_feature_sha256": "8e75d77d49ed0734b1266f8931607fa9459d9437194b40d5f1837ed01b2cefaa",
+  "benchmark_run": false,
+  "candidate_feature_sha256": "fba5bb086fbf7dbaf667a1f8e33dc818b4378c0ed90be0361b8cb59ca2a50a8b",
+  "disposition": "reject candidate A under existing budget; no cap increase and no commit",
+  "limits": [
+    "Each lower-bound is the summed JSON byte lengths of actual independently extracted registry components, charged 64x, plus 2048 per distinct sealed binding category/kind. It excludes field names/wrapper punctuation, tuple and unit outcomes, sealed entry payload, so cannot overstate actual candidate proxy. The bound is not real heap/RSS.",
+    "No ABBA timings collected; definition ledger source-stage timings omitted. No general performance or production qualification.",
+    "M24 baseline source probe linked the exact M24 unit-test build library, not the original CLI binary; actual CLI equality uses pinned M24 feature binary."
+  ],
+  "mep_baseline_cancel": {
+    "definitions dropped": 1,
+    "definitions made": 1,
+    "extract": 1,
+    "extract_graphs": 20
+  },
+  "mep_baseline_combined_events": {
+    "definitions dropped": 1,
+    "definitions held": 1,
+    "definitions made": 2,
+    "extract": 3,
+    "extract_graphs": 22
+  },
+  "mep_candidate_cancel": {
+    "definitions dropped": 1,
+    "definitions made": 1,
+    "extract": 1,
+    "extract_graphs": 20
+  },
+  "mep_cli_all_four_artifacts_exact": true,
+  "mep_cli_same_option_hashes": {
+    "colors.json": "ec1f2be99b7c3ae462af9055bafc82a0ff9f21f9dd0ee4be78ba191e39851b60",
+    "diagnostics.json": "23dd04c214c6cea9f2da94aab3df478afe0dd3d308c7ed87eef9c883d9207b12",
+    "model.ifc": "de68a30c60448130601abe8dc94bcf7805b0f55775c88ee11f25756a7703ac7e",
+    "takeoff.json": "dae3f2561cc458526a9776e836cda71e7d1daf6a79194b3cdd4695efd6e5e64d"
+  },
+  "mep_same_handle_comparison": {
+    "after_cancel": {
+      "counts": {
+        "definitions dropped": 1,
+        "definitions held": 1,
+        "definitions made": 2,
+        "extract": 3,
+        "extract_graphs": 6
+      },
+      "definition_events": [
+        "definitions made",
+        "definitions dropped",
+        "definitions made",
+        "definitions held"
+      ],
+      "dropped": false,
+      "retained": false
+    },
+    "after_cancel_vs_fresh": {
+      "diagnostics": true,
+      "model": true,
+      "takeoff": true
+    },
+    "after_success": {
+      "counts": {
+        "definitions dropped": 1,
+        "definitions held": 2,
+        "definitions made": 1,
+        "extract": 3,
+        "extract_graphs": 6
+      },
+      "definition_events": [
+        "definitions held",
+        "definitions dropped",
+        "definitions made",
+        "definitions held"
+      ],
+      "dropped": false,
+      "retained": false
+    },
+    "after_success_vs_fresh": {
+      "diagnostics": true,
+      "model": true,
+      "takeoff": true
+    },
+    "all_passed": false,
+    "cancel_result": {
+      "counts": {
+        "definitions dropped": 1,
+        "definitions made": 1,
+        "extract": 1,
+        "extract_graphs": 20
+      },
+      "definition_events": [
+        "definitions made",
+        "definitions dropped"
+      ],
+      "dropped": false,
+      "retained": false
+    },
+    "fresh": {
+      "counts": {
+        "definitions dropped": 1,
+        "definitions held": 1,
+        "definitions made": 2,
+        "extract": 3,
+        "extract_graphs": 22
+      },
+      "definition_events": [
+        "definitions made",
+        "definitions dropped",
+        "definitions made",
+        "definitions held"
+      ],
+      "dropped": false,
+      "retained": false
+    }
+  },
+  "mep_same_handle_result_exact": true,
+  "patch_sha256": "5f204e885b6f4b69d980fdd78d70ce156ec189eb375e7e9faf1c7a591cb24a5f",
+  "retention_qualified": false,
+  "scope": "isolated feature experiment A, measured retention-refusal mechanism only; not a performance benchmark or release promotion",
+  "source_extracted_tests": {
+    "failed": 0,
+    "passed": 2,
+    "scope": "exact source cap and key tests copied into standalone test harness, not full crate suite"
+  },
+  "source_pins": {
+    "changed": [
+      {
+        "base": "5b0288a12e16d491eadd260d45ab6d0ba6983338a7a7c3e0e5abdacb1b24c5f8",
+        "candidate": "04e5e30157428e2aa01960ead78dae64c659e1f2456b33650bf21d3064d12d41",
+        "path": "src/ifc/export_pipeline.rs"
+      },
+      {
+        "base": "747bcfe4d65d070bbc69e9cb03b8e8eee687cac0d12895070986b6b767619ec6",
+        "candidate": "35489c454edf94b1ed392858599fe4448f8113d5cbdd949feb6fe7fa1857c823",
+        "path": "src/ifc/mod.rs"
+      },
+      {
+        "base": "bb5851c5e5daed80aff285b8ed02379f110fbcc2320cd42b89e012246cb42097",
+        "candidate": "e3bc6eaa819c19c49e385eab1c8af3987180eb9dd448cc9c98d88b04b7270050",
+        "path": "src/reader.rs"
+      },
+      {
+        "base": "b377684cd8b63dafb74fe3326f3f390da1a2fd904fe9999ca113ee0233603694",
+        "candidate": "76c76046b6e5198e7ba9fc12ef465e570c4f7812c6c1398dd33769821e2f97c9",
+        "path": "src/research/native_document.rs"
+      },
+      {
+        "base": "68832e07dbb3929405968e99800b3f82a22a6e22ff58527c26202ef57275d31a",
+        "candidate": "83a252a7215520129f629e7b2e433947c036d5a45927bad2426d7ea1255d030e",
+        "path": "src/research/native_parameter_definitions.rs"
+      }
+    ],
+    "source_files": 286,
+    "unchanged_source_count": 281
+  },
+  "source_pins_sha256": "7db439a05c3ffbdc130005cc6cc9551a8b4d2ba3ffbf202ecc32c5adf28ce1af",
+  "targets": {
+    "housing": {
+      "actual_events": {
+        "definitions dropped": 1,
+        "definitions held": 3,
+        "definitions made": 3,
+        "definitions replaced": 1,
+        "extract": 5,
+        "extract_graphs": 136
+      },
+      "actual_retained": false,
+      "actual_status": "passed",
+      "budget_report_sha256": "9cfb80ad836bdde0159686fb65bcb1d90fc44337c8ef5e844f86fe78188fd954",
+      "lower_bound": {
+        "budget_exceeded_proven": true,
+        "components": {
+          "bindings": 192320,
+          "definition_diagnostics": 2,
+          "definitions": 1447053,
+          "family_categories": 3088,
+          "symbol_families": 5682,
+          "unit_formats": 52477
+        },
+        "definition_count": 1118,
+        "release": 2024,
+        "retention_proxy_budget_bytes": 67108864,
+        "retention_proxy_lower_bound_bytes": 109206400,
+        "sealed_group_count": 179,
+        "sealed_proxy_lower_bound_bytes": 366592,
+        "selected_emitted": 0,
+        "serialized_lower_bound_bytes": 1700622,
+        "unread_partitions": 0
+      },
+      "placement": true,
+      "properties": true,
+      "recovery": true,
+      "source_sha256": "b0664857d29f1f1dd854b3170937f0f90b68d97c6c18b18d0ddcdc087d46421c"
+    },
+    "mep": {
+      "actual_events": {
+        "definitions dropped": 1,
+        "definitions held": 1,
+        "definitions made": 2,
+        "extract": 3,
+        "extract_graphs": 22
+      },
+      "actual_retained": false,
+      "actual_status": "passed",
+      "budget_report_sha256": "a98a700152ceea6c1e54ed44e48f788b6f113a0549f85f4c1dd46a2483e88096",
+      "lower_bound": {
+        "budget_exceeded_proven": true,
+        "components": {
+          "bindings": 96,
+          "definition_diagnostics": 2,
+          "definitions": 2006440,
+          "family_categories": 3314,
+          "symbol_families": 5142,
+          "unit_formats": 55039
+        },
+        "definition_count": 1393,
+        "release": 2027,
+        "retention_proxy_budget_bytes": 67108864,
+        "retention_proxy_lower_bound_bytes": 132484160,
+        "sealed_group_count": 1,
+        "sealed_proxy_lower_bound_bytes": 2048,
+        "selected_emitted": 0,
+        "serialized_lower_bound_bytes": 2070033,
+        "unread_partitions": 0
+      },
+      "placement": true,
+      "properties": true,
+      "recovery": false,
+      "source_sha256": "5aaa07ae145a2edb6be275b10e1512f04088e144828925b34c21902d74d0d25c"
+    },
+    "office": {
+      "actual_events": {
+        "definitions dropped": 1,
+        "definitions held": 3,
+        "definitions made": 3,
+        "definitions replaced": 1,
+        "extract": 5,
+        "extract_graphs": 120
+      },
+      "actual_retained": false,
+      "actual_status": "passed",
+      "budget_report_sha256": "b6c72724da1c31e684ce4cc27f59fe2d1627dc6f744b8bf70410773ae4ecf9b0",
+      "lower_bound": {
+        "budget_exceeded_proven": true,
+        "components": {
+          "bindings": 193006,
+          "definition_diagnostics": 2,
+          "definitions": 1917847,
+          "family_categories": 2329,
+          "symbol_families": 9596,
+          "unit_formats": 52477
+        },
+        "definition_count": 1431,
+        "release": 2024,
+        "retention_proxy_budget_bytes": 67108864,
+        "retention_proxy_lower_bound_bytes": 139583040,
+        "sealed_group_count": 179,
+        "sealed_proxy_lower_bound_bytes": 366592,
+        "selected_emitted": 0,
+        "serialized_lower_bound_bytes": 2175257,
+        "unread_partitions": 0
+      },
+      "placement": true,
+      "properties": true,
+      "recovery": true,
+      "source_sha256": "747120005b4b35c7cb66ec61158aab50ded95e052e172cb387b86cd15b31d906"
+    }
+  }
+}

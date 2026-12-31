@@ -1,0 +1,229 @@
+{
+  "footing_witness": {
+    "candidate_and_reference_occurrence_qto_counts": {
+      "candidate": 0,
+      "reference": 0
+    },
+    "candidate_footing_count": 70,
+    "candidate_sha256": "38b21c33a0741881b506c95e9c1aa9526eb84d0440bb6553d9029415fd5ac9dd",
+    "classification_qualified": false,
+    "matched_reference_classes": {
+      "IfcSlab": 70
+    },
+    "native_current_owner_classes": {
+      "DirectShape": 70
+    },
+    "native_owner_probe_sha256": "65b40f0a3d15e2c3c5a9980c35f6191bb6f8c5bbbd6bd4a1a2d50e3c0cc0b663",
+    "reference_sha256": "7356bad46853edaeb34f165d17b5cced5e6dfbec009bf56c6f84f9f36c90f62f",
+    "same_save_version_qualified": false,
+    "standard_quantity_promoted": false
+  },
+  "reference_census": {
+    "AA-SingleDwellingHouse-RVT-CIADD.ifc": {
+      "bytes": 77456430,
+      "exact_typed_occurrence_qto_counts": {},
+      "sha256": "c9e2986c0f349b3aee0973a15d598c9fc82955e0b4d75b4e8ff99808be767342",
+      "step_entities": {
+        "IFCCABLECARRIERSEGMENT": 0,
+        "IFCELEMENTQUANTITY": 261,
+        "IFCFOOTING": 0
+      }
+    },
+    "ARK_NordicLCA_Housing_Concrete_As-Built_Revit.ifc": {
+      "bytes": 80459189,
+      "exact_typed_occurrence_qto_counts": {},
+      "sha256": "0b501ab5222724ebab7cad7b94ea132c07dc517588f946f77e51b6f43ec6a883",
+      "step_entities": {
+        "IFCCABLECARRIERSEGMENT": 0,
+        "IFCELEMENTQUANTITY": 1435,
+        "IFCFOOTING": 0
+      }
+    },
+    "ARK_NordicLCA_Office_Concrete_As-Built_Revit.ifc": {
+      "bytes": 83761311,
+      "exact_typed_occurrence_qto_counts": {},
+      "sha256": "b2f530eba8b4424c4542b98e9a2c7bbcc726367f21b2740f3074e4a6ce917382",
+      "step_entities": {
+        "IFCCABLECARRIERSEGMENT": 0,
+        "IFCELEMENTQUANTITY": 12910,
+        "IFCFOOTING": 0
+      }
+    },
+    "HVAC_NordicLCA_Housing_Concrete_BuildingPermit.ifc": {
+      "bytes": 95939873,
+      "exact_typed_occurrence_qto_counts": {},
+      "sha256": "25f3f21240fbe3c4ed7b2cc90d5072fd81d0535f1bbed911ca653d7d92d88c46",
+      "step_entities": {
+        "IFCCABLECARRIERSEGMENT": 0,
+        "IFCELEMENTQUANTITY": 0,
+        "IFCFOOTING": 0
+      }
+    },
+    "Prefab_RCC_10storey.ifc": {
+      "bytes": 3076330,
+      "exact_typed_occurrence_qto_counts": {},
+      "sha256": "7356bad46853edaeb34f165d17b5cced5e6dfbec009bf56c6f84f9f36c90f62f",
+      "step_entities": {
+        "IFCCABLECARRIERSEGMENT": 0,
+        "IFCELEMENTQUANTITY": 0,
+        "IFCFOOTING": 0
+      }
+    },
+    "Prefab_RCC_10storey_MEP.ifc": {
+      "bytes": 405097,
+      "exact_typed_occurrence_qto_counts": {
+        "IfcCableCarrierSegment": {},
+        "IfcFooting": {}
+      },
+      "sha256": "6da32b21e7d70c7d0cb742aba2cb2e45c9b487502b0b57ceccfb1cecc70c7b36",
+      "step_entities": {
+        "IFCCABLECARRIERSEGMENT": 21,
+        "IFCELEMENTQUANTITY": 0,
+        "IFCFOOTING": 0
+      }
+    },
+    "RE1-Architecture.ifc": {
+      "bytes": 1677715,
+      "exact_typed_occurrence_qto_counts": {},
+      "sha256": "a9b5d36677aa6a8bb91b77d8bc354ed9028a7ca3e9e2491a47ba14cfd8e26200",
+      "step_entities": {
+        "IFCCABLECARRIERSEGMENT": 0,
+        "IFCELEMENTQUANTITY": 0,
+        "IFCFOOTING": 0
+      }
+    },
+    "RE1-Electrical.ifc": {
+      "bytes": 8441543,
+      "exact_typed_occurrence_qto_counts": {},
+      "sha256": "c7002a10c8e10ab2fca64ff61dcf38db04da652924f65ce53c2064827dfa9e16",
+      "step_entities": {
+        "IFCCABLECARRIERSEGMENT": 0,
+        "IFCELEMENTQUANTITY": 0,
+        "IFCFOOTING": 0
+      }
+    },
+    "RE1-Mechanical.ifc": {
+      "bytes": 220068,
+      "exact_typed_occurrence_qto_counts": {},
+      "sha256": "9e56cf7246ce86ef73646dd588a1efb8a4756e5e102b30e28b3b58577a454db0",
+      "step_entities": {
+        "IFCCABLECARRIERSEGMENT": 0,
+        "IFCELEMENTQUANTITY": 0,
+        "IFCFOOTING": 0
+      }
+    },
+    "RE1-Plumbing.ifc": {
+      "bytes": 500852,
+      "exact_typed_occurrence_qto_counts": {},
+      "sha256": "294490b222632509779910345f27a4eeda3645956138a593298c241495f7b8b6",
+      "step_entities": {
+        "IFCCABLECARRIERSEGMENT": 0,
+        "IFCELEMENTQUANTITY": 0,
+        "IFCFOOTING": 0
+      }
+    },
+    "VillaSavoye_Revit.ifc": {
+      "bytes": 1796858,
+      "exact_typed_occurrence_qto_counts": {},
+      "sha256": "09be4b008b095ff862408ac2f2b26c045e1fde181088a92b4352f710e2f70de5",
+      "step_entities": {
+        "IFCCABLECARRIERSEGMENT": 0,
+        "IFCELEMENTQUANTITY": 304,
+        "IFCFOOTING": 0
+      }
+    },
+    "rac_advanced_sample_project.ifc": {
+      "bytes": 42831859,
+      "exact_typed_occurrence_qto_counts": {},
+      "sha256": "9440a72eb2d27e3ba9edeafdcdfb71945e6baec56d5b09211bcde743de7fe0a5",
+      "step_entities": {
+        "IFCCABLECARRIERSEGMENT": 0,
+        "IFCELEMENTQUANTITY": 0,
+        "IFCFOOTING": 0
+      }
+    },
+    "rooms-lshape-2020.ifc": {
+      "bytes": 54059,
+      "exact_typed_occurrence_qto_counts": {},
+      "sha256": "47cc9ac69f265ef7a4f169950c0f103197fc8df79eadadddb8510f5f939148d9",
+      "step_entities": {
+        "IFCCABLECARRIERSEGMENT": 0,
+        "IFCELEMENTQUANTITY": 8,
+        "IFCFOOTING": 0
+      }
+    },
+    "rvt-holdout-2022.ifc": {
+      "bytes": 435863,
+      "exact_typed_occurrence_qto_counts": {},
+      "sha256": "7d0a01d7258256977aa95726a07b48c971ff4d0fc01d2049e6e9129e5ba33be5",
+      "step_entities": {
+        "IFCCABLECARRIERSEGMENT": 0,
+        "IFCELEMENTQUANTITY": 53,
+        "IFCFOOTING": 0
+      }
+    },
+    "rvt-holdout-2027.ifc": {
+      "bytes": 1083555,
+      "exact_typed_occurrence_qto_counts": {},
+      "sha256": "63d65f7382e223a0c3f327461668a906be3b8fb772ab5e516521b479ba76f9c9",
+      "step_entities": {
+        "IFCCABLECARRIERSEGMENT": 0,
+        "IFCELEMENTQUANTITY": 113,
+        "IFCFOOTING": 0
+      }
+    },
+    "rvt-holdout-office-2022.ifc": {
+      "bytes": 343992,
+      "exact_typed_occurrence_qto_counts": {},
+      "sha256": "3a2057868fbdc10463ce4661ed78ce03b925e6b80cc614538feba48c89f9bb64",
+      "step_entities": {
+        "IFCCABLECARRIERSEGMENT": 0,
+        "IFCELEMENTQUANTITY": 44,
+        "IFCFOOTING": 0
+      }
+    },
+    "rvt-holdout-office-2027.ifc": {
+      "bytes": 442910,
+      "exact_typed_occurrence_qto_counts": {},
+      "sha256": "79a8128eff2915d6c72faba02a2ec43f3e8f242e7ec9cda74bf67960ae464897",
+      "step_entities": {
+        "IFCCABLECARRIERSEGMENT": 0,
+        "IFCELEMENTQUANTITY": 93,
+        "IFCFOOTING": 0
+      }
+    },
+    "walls-2019-function.ifc": {
+      "bytes": 49758,
+      "exact_typed_occurrence_qto_counts": {},
+      "sha256": "fd40123991a8620c571667f886a412387632fe223147aadbc66b737130fe5124",
+      "step_entities": {
+        "IFCCABLECARRIERSEGMENT": 0,
+        "IFCELEMENTQUANTITY": 8,
+        "IFCFOOTING": 0
+      }
+    }
+  },
+  "tray_length_witness": {
+    "candidate_length_unit_scale": 1.0,
+    "candidate_sha256": "de68a30c60448130601abe8dc94bcf7805b0f55775c88ee11f25756a7703ac7e",
+    "candidate_tray_standard_qto_count": 0,
+    "max_absolute_deltas_m": {
+      "candidate_port_span_delta_m": 1.7763568394002505e-15,
+      "matched_port_span_delta_m": 1.7763568394002505e-15,
+      "native_height_delta_m": 0,
+      "native_length_delta_m": 1.7763568394002505e-15,
+      "native_width_delta_m": 0,
+      "ordered_port_position_delta_m": 4.070144838902081e-15,
+      "reference_port_span_delta_m": 1.7763568394002505e-15
+    },
+    "positive_length_witnesses": {
+      "native_length_and_both_port_spans_agree_within_1e-8m": 21
+    },
+    "reference_length_unit_scale": 0.001,
+    "reference_sha256": "6da32b21e7d70c7d0cb742aba2cb2e45c9b487502b0b57ceccfb1cecc70c7b36",
+    "reference_typed_element_quantities": 0,
+    "same_guid_tag_class_occurrences": 21,
+    "standard_quantity_promoted": false,
+    "total_native_reference_length_m": 191.0
+  }
+}
