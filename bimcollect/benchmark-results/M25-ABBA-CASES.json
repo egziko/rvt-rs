@@ -1,0 +1,160 @@
+{
+  "schema": 1,
+  "baseline_feature_binary_sha256": "8e75d77d49ed0734b1266f8931607fa9459d9437194b40d5f1837ed01b2cefaa",
+  "epoch": 946684800,
+  "cases": [
+    {
+      "case": "office",
+      "source": "m20-fixtures/nordic/ARK_NordicLCA_Office_Concrete_As-Built.rvt",
+      "source_sha256": "747120005b4b35c7cb66ec61158aab50ded95e052e172cb387b86cd15b31d906",
+      "properties": true,
+      "recovery": true,
+      "placement": false,
+      "expected_hashes": {
+        "colors.json": "271546429cabc916973070c0a6760fb98320dd64417223d688803f0832f88f61",
+        "diagnostics.json": "8f81c8ec94d7b5792817d06db05d9113b097ca3cd45f2b216e542bf0d38b24fc",
+        "model.ifc": "f9fcd8e7163ab2932af06fb9aa1626550ed6a0dd49a0829fc0e92ac144e73499",
+        "takeoff.json": "56ae6c03f1e1a17caec71244d0bc1717e4b7b7348b6102fe8500e3639a6a2e18"
+      }
+    },
+    {
+      "case": "housing",
+      "source": "m20-fixtures/nordic/ARK_NordicLCA_Housing_Concrete_As-Built.rvt",
+      "source_sha256": "b0664857d29f1f1dd854b3170937f0f90b68d97c6c18b18d0ddcdc087d46421c",
+      "properties": true,
+      "recovery": true,
+      "placement": false,
+      "expected_hashes": {
+        "colors.json": "a64c02a67698c5a8d044c4b2b0d6164f58eae6c4a8590831c21e2c1950850211",
+        "diagnostics.json": "9cc3b90f4b4e1daa7e7ef880e7ad249b5be1bd1800dbecfb2f3894c85a8f4f63",
+        "model.ifc": "886c5ba5dcf4c9c3452e5d23e1e096fbf9fe8518e0596c373f9eee8fb1f262d7",
+        "takeoff.json": "76596f8ed56e7fe659a9a12378500f99107a1d2cc6713f470ac44f4b528f315b"
+      }
+    },
+    {
+      "case": "hvac-ordinary",
+      "source": "m22-corpus/HVAC_NordicLCA_Housing_Concrete_BuildingPermit.rvt",
+      "source_sha256": "7b8fec73381b87f4d44d6265ec0ac568deefd641ad93df796ca0f4eac47e24ba",
+      "properties": true,
+      "recovery": false,
+      "placement": false,
+      "expected_hashes": {
+        "colors.json": "a5eb1d206b5e642996aba3595c6c18909e6358b9453794f83f4fcc30307cc5e9",
+        "diagnostics.json": "a7615df6fdeed41915682859398192c8fde136d1c29c33cea2b2b40feb392a41",
+        "model.ifc": "78b7762264a9c8b54f896709491e6248684b9fba8470d20e46b1e4bd32115d57",
+        "takeoff.json": "3e1af74da81d83eca1dc64c2e232698ea295ed6adc551ecc31698e8145e11c82"
+      }
+    },
+    {
+      "case": "office27",
+      "source": "m21-quantities/fixtures/holdout/rvt-holdout-office-2027.rvt",
+      "source_sha256": "c1266621e6044daf1d1d6ff49b395c398287f26fca4374350db13bf74eaa3b4a",
+      "properties": true,
+      "recovery": true,
+      "placement": false,
+      "expected_hashes": {
+        "colors.json": "276bdd28511aa8206cb28d7443139f2899f67c2e112471d36461a39dd1e1d7f0",
+        "diagnostics.json": "86b3a2a6191e13473fa7b69567cbcc7d538045bb69000b5f3086a6524adc8ab4",
+        "model.ifc": "afc371413b6253686fc0c95edc4d3b39700e6fc568a11a5fa95262d80ad77c94",
+        "takeoff.json": "9792d97f4e18843e180c186ab563c1eeac0e82862ed9d55a7dd878aac440ed63"
+      }
+    },
+    {
+      "case": "rvt-holdout-2022",
+      "source": "m20-fixtures/versions/holdout/rvt-holdout-2022.rvt",
+      "source_sha256": "59216547964bf69855fb14260cd52fa41c2d0e2ffba63c96ec4ca33d2307788f",
+      "properties": true,
+      "recovery": true,
+      "placement": false,
+      "expected_hashes": {
+        "colors.json": "24d4732f8292a811e57397d18d866d5716b7acfebc19b19385a44950dcbdc0c5",
+        "diagnostics.json": "9743a708a040daedce35fd6cd58b2da1d4c28b5597418f510de8775be400cf5b",
+        "model.ifc": "83dfa4cbd1917307347fbcf2056afc9358d1e5af89e4d8fd70be8c76c0d3aa13",
+        "takeoff.json": "e6c95bacaa83dfef6cd7e10059ee0e45f0a90c55ad8e84f19caabea38c7837a2"
+      }
+    },
+    {
+      "case": "mep27-on",
+      "source": "m24-mep-corpus/pinned/Prefab_RCC_10storey_MEP.rvt",
+      "source_sha256": "5aaa07ae145a2edb6be275b10e1512f04088e144828925b34c21902d74d0d25c",
+      "properties": true,
+      "recovery": false,
+      "placement": false,
+      "expected_hashes": {
+        "model.ifc": "de68a30c60448130601abe8dc94bcf7805b0f55775c88ee11f25756a7703ac7e",
+        "diagnostics.json": "23dd04c214c6cea9f2da94aab3df478afe0dd3d308c7ed87eef9c883d9207b12",
+        "takeoff.json": "dae3f2561cc458526a9776e836cda71e7d1daf6a79194b3cdd4695efd6e5e64d",
+        "colors.json": "ec1f2be99b7c3ae462af9055bafc82a0ff9f21f9dd0ee4be78ba191e39851b60"
+      }
+    },
+    {
+      "case": "mep27-off",
+      "source": "m24-mep-corpus/pinned/Prefab_RCC_10storey_MEP.rvt",
+      "source_sha256": "5aaa07ae145a2edb6be275b10e1512f04088e144828925b34c21902d74d0d25c",
+      "properties": false,
+      "recovery": false,
+      "placement": false,
+      "expected_hashes": {
+        "model.ifc": "2596a285fed23939277f4bd4a7a32ea29b12bd88af32560607e8104d7cb6c40e",
+        "diagnostics.json": "b7daca281d17faa5424d4e2f2e82388fbb680e0bd9c88e95f8dbba6be2a85027",
+        "takeoff.json": "dae3f2561cc458526a9776e836cda71e7d1daf6a79194b3cdd4695efd6e5e64d",
+        "colors.json": "ec1f2be99b7c3ae462af9055bafc82a0ff9f21f9dd0ee4be78ba191e39851b60"
+      }
+    },
+    {
+      "case": "struct27-on",
+      "source": "m24-mep-corpus/pinned/Prefab_RCC_10storey.rvt",
+      "source_sha256": "dbffd4f58536a3fa1617529e195a162979ed7bd6ba78ec2426195933a63c6d4f",
+      "properties": true,
+      "recovery": true,
+      "placement": false,
+      "expected_hashes": {
+        "diagnostics.json": "fda5fbba3a76f7cbf9c444de3c772fe094c7d194d299237255ff0630e834cdd3",
+        "takeoff.json": "1a85d4f2e6384e7589a73c269b355ad3b14a15429e345ad3cbf7091d226bb93f",
+        "model.ifc": "38ba27996574e140af8a0cd1e9b519298d24868c63156355ba3b66c6e750a65f",
+        "colors.json": "cfa7257a5bef2f14bc619251a9632b1b7174f24e10c013be62b7644300644427"
+      }
+    },
+    {
+      "case": "struct27-off",
+      "source": "m24-mep-corpus/pinned/Prefab_RCC_10storey.rvt",
+      "source_sha256": "dbffd4f58536a3fa1617529e195a162979ed7bd6ba78ec2426195933a63c6d4f",
+      "properties": true,
+      "recovery": false,
+      "placement": false,
+      "expected_hashes": {
+        "diagnostics.json": "fda5fbba3a76f7cbf9c444de3c772fe094c7d194d299237255ff0630e834cdd3",
+        "takeoff.json": "773030bde9e4f6e22dc9f722f4beff321e43b6911f36c22662e3a6825b25e16f",
+        "model.ifc": "38b21c33a0741881b506c95e9c1aa9526eb84d0440bb6553d9029415fd5ac9dd",
+        "colors.json": "cfa7257a5bef2f14bc619251a9632b1b7174f24e10c013be62b7644300644427"
+      }
+    },
+    {
+      "case": "office-combined-placement",
+      "source": "m20-fixtures/nordic/ARK_NordicLCA_Office_Concrete_As-Built.rvt",
+      "source_sha256": "747120005b4b35c7cb66ec61158aab50ded95e052e172cb387b86cd15b31d906",
+      "properties": true,
+      "recovery": true,
+      "placement": true,
+      "expected_hashes": null
+    },
+    {
+      "case": "hvac-ordinary-combined-placement",
+      "source": "m22-corpus/HVAC_NordicLCA_Housing_Concrete_BuildingPermit.rvt",
+      "source_sha256": "7b8fec73381b87f4d44d6265ec0ac568deefd641ad93df796ca0f4eac47e24ba",
+      "properties": true,
+      "recovery": false,
+      "placement": true,
+      "expected_hashes": null
+    },
+    {
+      "case": "mep27-on-combined-placement",
+      "source": "m24-mep-corpus/pinned/Prefab_RCC_10storey_MEP.rvt",
+      "source_sha256": "5aaa07ae145a2edb6be275b10e1512f04088e144828925b34c21902d74d0d25c",
+      "properties": true,
+      "recovery": false,
+      "placement": true,
+      "expected_hashes": null
+    }
+  ]
+}
