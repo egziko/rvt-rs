@@ -1,0 +1,29 @@
+# M23 — Nordic MEP class differences: explicit saved values, not automatic reclassification
+
+## Decision
+**Do not change the ordinary IFC class mapping.** The native source contains explicit *legacy shared* export fields on some master symbols, but the modern built-in export override carrier has no decoded values in this source. The Autodesk IFC exporter contributor [described the 2023 migration and the modern exporter's deliberate disregard of obsolete shared parameters](https://github.com/Autodesk/revit-ifc/issues/599) (Mar 7 2023, contributor AngelVelezSosa); the source is Revit 2024. MagiCAD's configurable [IFC export](https://www.magicad.com/tools/ifc-export/?platform=revit) is a different export route. The [MagiCAD release notes](https://portal.magicad.com/Downloader.ashx?id=9509&type=product#page=6) acknowledge native part type as a separate exportable field. None of these establishes Autodesk IFC occurrence-class truth from legacy MagiCAD parameters.
+
+## Evidence and scope
+- Pinned public Nordic HVAC RVT, vendor IFC, and pre-M23 candidate IFC hashes are embedded in the JSON report. The native default GUID bridge matches all 7,211 vendor and candidate occurrences; both product tags independently agree with the native element id. Same-save Autodesk IFC is not available.
+- Channel 102 records: 3,015 complete FamilyInstance graphs; all selected master/drawn FamilySymbol roots exact, all master/drawn family IDs agree, and distinct drawn types name the linked master. 828 FamilySymbol and 400 Family records read; 398 Family graphs complete, one of the two unsupported graphs is used by a selected instance. Its master explicitly has blank legacy fields. No duplicates or unread partitions.
+- Whole declared-table built-in override scanner: 48,279 declared IDs, zero decoded override records. No projected slots for the four override built-in IDs; raw byte hits in 130 Family records only, not proof of instance/type overrides.
+- Independently resolve exact legacy shared definitions by current ParamElemExternal graph and owner-to-definition pointer (ParamDefString, correct owner ID and IFC group). Actual GUIDs: IfcExportAs f53d1285-ae3d-4992-a3f1-2e7978be529a; IfcExportType 765c61bc-7588-4846-bfef-befb28681767. These are *the document's definitions*, not asserted canonical Autodesk GUIDs. Own values require the matching source_element_id, source_class and type level; returned inherited copies are not classified as own. No own nonempty value on 3,014 category-resolved instances or on their families. Only master symbols have nonempty legacy values.
+- Master values: 150 occurrences explicitly request type targets, 2,864 category-resolved master negatives (2,863 blank, one missing), one unresolved-category master blank. Of 150 positives, drawn partner does not provide the same override in 30. All 150 vendor occurrence classes align with their requested target stem, but only 32/150 vendor occurrence PredefinedType values equal the saved legacy enumeration. The legacy master value must not be blindly applied to occurrence semantics.
+
+| Native category | Saved legacy type | Requested predefined type | Vendor occurrence | Candidate occurrence | Occurrences |
+|---|---|---|---|---|---:|
+| -2001140 | IfcPipeFittingType | CONNECTOR | IfcPipeFitting | IfcBuildingElementProxy | 12 |
+| -2001140 | IfcPipeFittingType | EXIT | IfcPipeFitting | IfcBuildingElementProxy | 18 |
+| -2008016 | IfcFilterType | AIRPARTICLEFILTER | IfcFilter | IfcBuildingElementProxy | 2 |
+| -2008055 | IfcPipeFittingType | CONNECTOR | IfcPipeFitting | IfcValve | 86 |
+| -2008055 | IfcPipeFittingType | NOTDEFINED | IfcPipeFitting | IfcValve | 32 |
+
+All other disagreement classes lack a nonempty legacy master override (including the sanitary/waste, damper, silencer and heater examples). 3,013 category-resolved instances have saved master magiPartTypeId. The cross-export grouping has 39 distinct (category, part type) combinations, proven nonunique: native category -2008055 / part type 307 has 80 vendor IfcPipeFitting and 15 vendor IfcFlowMeter, a decisive counterexample against a universal numeric mapping. Neither family names, vendor classification, part IDs, nor label text authorize an ordinary converter reclassification.
+
+## Production path
+- Keep source provenance/legacy IFC fields as exported native metadata where present; optionally expose explicit source claims in a separate **review-only** MagiCAD compatibility report.
+- A selectable MagiCAD export profile needs an explicit signed-off rule set, schema-correct occurrence/type and predefined enum handling, clean regression checks, and same-save Autodesk reference exports. Do not apply stale shared values if newer built-in overrides exist, if instance/type precedence is unknown, if owner definitions are ambiguous or only names match, or if there is no independent source witness. No default converter patch is staged.
+- No source code or shared checkout was modified; no model was uploaded or committed. Aggregate only, no raw instance/type/family identifiers or model geometry published.
+
+## Reproduction
+Raw probe builds use the existing M22 feature library; the exact compiled library hash for the census and parameter reader is a34f0469b4fe522d41b49b52354d547872dcc906d5edc8fc6e6f8778c997055f. The exact M23 library used for the narrowly scoped definition graph verification is c1d8e78115972f2f64a00dc5ff564a210917345957a1a2d699992a6295d299e2 (writer changes only). The raw census/parameter/definition hashes let investigators rerun against pinned artifacts. Rebuild when the original feature library has been retired. No full Cargo build was started for this investigation. The generated JSON contains the cross-export matrix, native census, explicit override coverage and all observed category/part-type cross-export groupings.

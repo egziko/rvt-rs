@@ -1,0 +1,749 @@
+{
+  "class_pairs": [
+    {
+      "candidate": "IfcAirTerminal",
+      "n": 110,
+      "vendor": "IfcAirTerminal"
+    },
+    {
+      "candidate": "IfcBuildingElementProxy",
+      "n": 1,
+      "vendor": "IfcBuildingElementProxy"
+    },
+    {
+      "candidate": "IfcBuildingElementProxy",
+      "n": 1,
+      "vendor": "IfcCoil"
+    },
+    {
+      "candidate": "IfcCovering",
+      "n": 1363,
+      "vendor": "IfcCovering"
+    },
+    {
+      "candidate": "IfcBuildingElementProxy",
+      "n": 33,
+      "vendor": "IfcDamper"
+    },
+    {
+      "candidate": "IfcBuildingElementProxy",
+      "n": 94,
+      "vendor": "IfcDuctFitting"
+    },
+    {
+      "candidate": "IfcDuctFitting",
+      "n": 447,
+      "vendor": "IfcDuctFitting"
+    },
+    {
+      "candidate": "IfcDuctSegment",
+      "n": 701,
+      "vendor": "IfcDuctSegment"
+    },
+    {
+      "candidate": "IfcBuildingElementProxy",
+      "n": 33,
+      "vendor": "IfcDuctSilencer"
+    },
+    {
+      "candidate": "IfcBuildingElementProxy",
+      "n": 8,
+      "vendor": "IfcFan"
+    },
+    {
+      "candidate": "IfcBuildingElementProxy",
+      "n": 2,
+      "vendor": "IfcFilter"
+    },
+    {
+      "candidate": "IfcValve",
+      "n": 15,
+      "vendor": "IfcFlowMeter"
+    },
+    {
+      "candidate": "IfcBuildingElementProxy",
+      "n": 30,
+      "vendor": "IfcPipeFitting"
+    },
+    {
+      "candidate": "IfcPipeFitting",
+      "n": 1728,
+      "vendor": "IfcPipeFitting"
+    },
+    {
+      "candidate": "IfcValve",
+      "n": 136,
+      "vendor": "IfcPipeFitting"
+    },
+    {
+      "candidate": "IfcPipeSegment",
+      "n": 2132,
+      "vendor": "IfcPipeSegment"
+    },
+    {
+      "candidate": "IfcFlowTerminal",
+      "n": 50,
+      "vendor": "IfcSanitaryTerminal"
+    },
+    {
+      "candidate": "IfcBuildingElementProxy",
+      "n": 71,
+      "vendor": "IfcSpaceHeater"
+    },
+    {
+      "candidate": "IfcValve",
+      "n": 219,
+      "vendor": "IfcValve"
+    },
+    {
+      "candidate": "IfcFlowTerminal",
+      "n": 37,
+      "vendor": "IfcWasteTerminal"
+    }
+  ],
+  "counts": {
+    "bound": 7211,
+    "drawn_override_disagrees": 30,
+    "family_instances": 3015,
+    "master_no_nonempty_override": 2864,
+    "master_nonempty_override": 150,
+    "master_part_type_present": 3013,
+    "unresolved_category_master_no_nonempty_override": 1
+  },
+  "explicit_type_override_comparison": {
+    "candidate_matches_explicit_class": 0,
+    "candidate_occurrence_enum_matches": 0,
+    "vendor_matches_explicit_class": 150,
+    "vendor_occurrence_enum_matches": 32
+  },
+  "explicit_type_override_pairs": [
+    {
+      "candidate": "IfcBuildingElementProxy",
+      "export_as": "IfcPipeFittingType",
+      "families": 2,
+      "master_types": 2,
+      "n": 12,
+      "native_category": -2001140,
+      "predefined": "CONNECTOR",
+      "vendor": "IfcPipeFitting"
+    },
+    {
+      "candidate": "IfcBuildingElementProxy",
+      "export_as": "IfcPipeFittingType",
+      "families": 1,
+      "master_types": 1,
+      "n": 18,
+      "native_category": -2001140,
+      "predefined": "EXIT",
+      "vendor": "IfcPipeFitting"
+    },
+    {
+      "candidate": "IfcBuildingElementProxy",
+      "export_as": "IfcFilterType",
+      "families": 1,
+      "master_types": 1,
+      "n": 2,
+      "native_category": -2008016,
+      "predefined": "AIRPARTICLEFILTER",
+      "vendor": "IfcFilter"
+    },
+    {
+      "candidate": "IfcValve",
+      "export_as": "IfcPipeFittingType",
+      "families": 2,
+      "master_types": 2,
+      "n": 86,
+      "native_category": -2008055,
+      "predefined": "CONNECTOR",
+      "vendor": "IfcPipeFitting"
+    },
+    {
+      "candidate": "IfcValve",
+      "export_as": "IfcPipeFittingType",
+      "families": 4,
+      "master_types": 4,
+      "n": 32,
+      "native_category": -2008055,
+      "predefined": "NOTDEFINED",
+      "vendor": "IfcPipeFitting"
+    }
+  ],
+  "hashes": {
+    "candidate_ifc": "8e16327d6867f923f0495a654495b5d6be8aa69762d620d0d0f31a446daa208d",
+    "census": "b7954ecc55669886a4b8df3e2bdd71d09aaac14205af7a7def3b40cfc1e117ec",
+    "definitions": "10fb29592f0ee541f100eb090336e290833d6536eccfad83f67758751bf2476e",
+    "parameters": "33704750460fe320caa4bb584e18be9b4d576638f40c4a5a345335b8c11149f9",
+    "rvt": "7b8fec73381b87f4d44d6265ec0ac568deefd641ad93df796ca0f4eac47e24ba",
+    "vendor_ifc": "25f3f21240fbe3c4ed7b2cc90d5072fd81d0535f1bbed911ca653d7d92d88c46"
+  },
+  "native": {
+    "all_selected_source_types_exact": true,
+    "builtin_scan_count": 0,
+    "classes": {
+      "FamilyInstance": 3015,
+      "RbsDuctCurve": 701,
+      "RbsDuctInsulation": 173,
+      "RbsPipeCurve": 2132,
+      "RbsPipeInsulation": 1190
+    },
+    "exact_shared_definition_proofs": [
+      {
+        "caption": "IfcExportAs",
+        "definition_class": "ParamDefString",
+        "group_type_id": "autodesk.parameter.group:ifc-1.0.0",
+        "owner_class": "ParamElemExternal",
+        "parameter_id": 1868749,
+        "shared_guid": "f53d1285-ae3d-4992-a3f1-2e7978be529a",
+        "storage_type": "String"
+      },
+      {
+        "caption": "IfcExportType",
+        "definition_class": "ParamDefString",
+        "group_type_id": "autodesk.parameter.group:ifc-1.0.0",
+        "owner_class": "ParamElemExternal",
+        "parameter_id": 1868751,
+        "shared_guid": "765c61bc-7588-4846-bfef-befb28681767",
+        "storage_type": "String"
+      }
+    ],
+    "family_unresolved_occurrences": 1,
+    "graph_slots": 0,
+    "parameter_definitions": [
+      {
+        "caption": "IfcExportAs",
+        "document_definition_id": 1868749,
+        "group": "autodesk.parameter.group:ifc-1.0.0",
+        "kind": "shared",
+        "n": 402,
+        "storage": "String"
+      },
+      {
+        "caption": "IfcExportType",
+        "document_definition_id": 1868751,
+        "group": "autodesk.parameter.group:ifc-1.0.0",
+        "kind": "shared",
+        "n": 402,
+        "storage": "String"
+      }
+    ],
+    "raw_hit_records_by_class": {
+      "Family": 130
+    },
+    "selected": 7211
+  },
+  "override_owner_coverage": [
+    {
+      "caption": "IfcExportAs",
+      "n": 703,
+      "role": "drawn",
+      "status": "blank"
+    },
+    {
+      "caption": "IfcExportAs",
+      "n": 2191,
+      "role": "drawn",
+      "status": "missing"
+    },
+    {
+      "caption": "IfcExportAs",
+      "n": 120,
+      "role": "drawn",
+      "status": "nonempty"
+    },
+    {
+      "caption": "IfcExportType",
+      "n": 703,
+      "role": "drawn",
+      "status": "blank"
+    },
+    {
+      "caption": "IfcExportType",
+      "n": 2191,
+      "role": "drawn",
+      "status": "missing"
+    },
+    {
+      "caption": "IfcExportType",
+      "n": 120,
+      "role": "drawn",
+      "status": "nonempty"
+    },
+    {
+      "caption": "IfcExportAs",
+      "n": 801,
+      "role": "family",
+      "status": "blank"
+    },
+    {
+      "caption": "IfcExportAs",
+      "n": 2213,
+      "role": "family",
+      "status": "missing"
+    },
+    {
+      "caption": "IfcExportType",
+      "n": 801,
+      "role": "family",
+      "status": "blank"
+    },
+    {
+      "caption": "IfcExportType",
+      "n": 2213,
+      "role": "family",
+      "status": "missing"
+    },
+    {
+      "caption": "IfcExportAs",
+      "n": 3014,
+      "role": "instance",
+      "status": "missing"
+    },
+    {
+      "caption": "IfcExportType",
+      "n": 3014,
+      "role": "instance",
+      "status": "missing"
+    },
+    {
+      "caption": "IfcExportAs",
+      "n": 2863,
+      "role": "master",
+      "status": "blank"
+    },
+    {
+      "caption": "IfcExportAs",
+      "n": 1,
+      "role": "master",
+      "status": "missing"
+    },
+    {
+      "caption": "IfcExportAs",
+      "n": 150,
+      "role": "master",
+      "status": "nonempty"
+    },
+    {
+      "caption": "IfcExportType",
+      "n": 2863,
+      "role": "master",
+      "status": "blank"
+    },
+    {
+      "caption": "IfcExportType",
+      "n": 1,
+      "role": "master",
+      "status": "missing"
+    },
+    {
+      "caption": "IfcExportType",
+      "n": 150,
+      "role": "master",
+      "status": "nonempty"
+    }
+  ],
+  "scope": "public pinned native source owners; vendor cross-export only; not Autodesk same-save truth",
+  "source_part_type_cross_export": [
+    {
+      "candidate": "IfcBuildingElementProxy",
+      "n": 24,
+      "native_category": -2001140,
+      "part_type": 11,
+      "vendor": "IfcPipeFitting",
+      "vendor_classes_for_category_and_part_type": [
+        "IfcPipeFitting"
+      ]
+    },
+    {
+      "candidate": "IfcBuildingElementProxy",
+      "n": 8,
+      "native_category": -2001140,
+      "part_type": 210,
+      "vendor": "IfcFan",
+      "vendor_classes_for_category_and_part_type": [
+        "IfcFan"
+      ]
+    },
+    {
+      "candidate": "IfcBuildingElementProxy",
+      "n": 71,
+      "native_category": -2001140,
+      "part_type": 301,
+      "vendor": "IfcSpaceHeater",
+      "vendor_classes_for_category_and_part_type": [
+        "IfcSpaceHeater"
+      ]
+    },
+    {
+      "candidate": "IfcBuildingElementProxy",
+      "n": 1,
+      "native_category": -2001140,
+      "part_type": 308,
+      "vendor": "IfcCoil",
+      "vendor_classes_for_category_and_part_type": [
+        "IfcCoil"
+      ]
+    },
+    {
+      "candidate": "IfcBuildingElementProxy",
+      "n": 6,
+      "native_category": -2001140,
+      "part_type": 314,
+      "vendor": "IfcPipeFitting",
+      "vendor_classes_for_category_and_part_type": [
+        "IfcPipeFitting"
+      ]
+    },
+    {
+      "candidate": "IfcFlowTerminal",
+      "n": 50,
+      "native_category": -2001160,
+      "part_type": 309,
+      "vendor": "IfcSanitaryTerminal",
+      "vendor_classes_for_category_and_part_type": [
+        "IfcSanitaryTerminal"
+      ]
+    },
+    {
+      "candidate": "IfcFlowTerminal",
+      "n": 37,
+      "native_category": -2001160,
+      "part_type": 351,
+      "vendor": "IfcWasteTerminal",
+      "vendor_classes_for_category_and_part_type": [
+        "IfcWasteTerminal"
+      ]
+    },
+    {
+      "candidate": "IfcDuctFitting",
+      "n": 283,
+      "native_category": -2008010,
+      "part_type": 102,
+      "vendor": "IfcDuctFitting",
+      "vendor_classes_for_category_and_part_type": [
+        "IfcDuctFitting"
+      ]
+    },
+    {
+      "candidate": "IfcDuctFitting",
+      "n": 11,
+      "native_category": -2008010,
+      "part_type": 103,
+      "vendor": "IfcDuctFitting",
+      "vendor_classes_for_category_and_part_type": [
+        "IfcDuctFitting"
+      ]
+    },
+    {
+      "candidate": "IfcDuctFitting",
+      "n": 27,
+      "native_category": -2008010,
+      "part_type": 104,
+      "vendor": "IfcDuctFitting",
+      "vendor_classes_for_category_and_part_type": [
+        "IfcDuctFitting"
+      ]
+    },
+    {
+      "candidate": "IfcDuctFitting",
+      "n": 26,
+      "native_category": -2008010,
+      "part_type": 105,
+      "vendor": "IfcDuctFitting",
+      "vendor_classes_for_category_and_part_type": [
+        "IfcDuctFitting"
+      ]
+    },
+    {
+      "candidate": "IfcDuctFitting",
+      "n": 96,
+      "native_category": -2008010,
+      "part_type": 106,
+      "vendor": "IfcDuctFitting",
+      "vendor_classes_for_category_and_part_type": [
+        "IfcDuctFitting"
+      ]
+    },
+    {
+      "candidate": "IfcDuctFitting",
+      "n": 1,
+      "native_category": -2008010,
+      "part_type": 107,
+      "vendor": "IfcDuctFitting",
+      "vendor_classes_for_category_and_part_type": [
+        "IfcDuctFitting"
+      ]
+    },
+    {
+      "candidate": "IfcDuctFitting",
+      "n": 3,
+      "native_category": -2008010,
+      "part_type": 108,
+      "vendor": "IfcDuctFitting",
+      "vendor_classes_for_category_and_part_type": [
+        "IfcDuctFitting"
+      ]
+    },
+    {
+      "candidate": "IfcAirTerminal",
+      "n": 55,
+      "native_category": -2008013,
+      "part_type": 201,
+      "vendor": "IfcAirTerminal",
+      "vendor_classes_for_category_and_part_type": [
+        "IfcAirTerminal"
+      ]
+    },
+    {
+      "candidate": "IfcAirTerminal",
+      "n": 43,
+      "native_category": -2008013,
+      "part_type": 202,
+      "vendor": "IfcAirTerminal",
+      "vendor_classes_for_category_and_part_type": [
+        "IfcAirTerminal"
+      ]
+    },
+    {
+      "candidate": "IfcAirTerminal",
+      "n": 2,
+      "native_category": -2008013,
+      "part_type": 207,
+      "vendor": "IfcAirTerminal",
+      "vendor_classes_for_category_and_part_type": [
+        "IfcAirTerminal"
+      ]
+    },
+    {
+      "candidate": "IfcAirTerminal",
+      "n": 9,
+      "native_category": -2008013,
+      "part_type": 208,
+      "vendor": "IfcAirTerminal",
+      "vendor_classes_for_category_and_part_type": [
+        "IfcAirTerminal"
+      ]
+    },
+    {
+      "candidate": "IfcBuildingElementProxy",
+      "n": 17,
+      "native_category": -2008016,
+      "part_type": 203,
+      "vendor": "IfcDamper",
+      "vendor_classes_for_category_and_part_type": [
+        "IfcDamper"
+      ]
+    },
+    {
+      "candidate": "IfcBuildingElementProxy",
+      "n": 16,
+      "native_category": -2008016,
+      "part_type": 204,
+      "vendor": "IfcDamper",
+      "vendor_classes_for_category_and_part_type": [
+        "IfcDamper"
+      ]
+    },
+    {
+      "candidate": "IfcBuildingElementProxy",
+      "n": 33,
+      "native_category": -2008016,
+      "part_type": 205,
+      "vendor": "IfcDuctSilencer",
+      "vendor_classes_for_category_and_part_type": [
+        "IfcDuctSilencer"
+      ]
+    },
+    {
+      "candidate": "IfcBuildingElementProxy",
+      "n": 2,
+      "native_category": -2008016,
+      "part_type": 206,
+      "vendor": "IfcFilter",
+      "vendor_classes_for_category_and_part_type": [
+        "IfcFilter"
+      ]
+    },
+    {
+      "candidate": "IfcBuildingElementProxy",
+      "n": 94,
+      "native_category": -2008016,
+      "part_type": 211,
+      "vendor": "IfcDuctFitting",
+      "vendor_classes_for_category_and_part_type": [
+        "IfcDuctFitting"
+      ]
+    },
+    {
+      "candidate": "IfcPipeFitting",
+      "n": 894,
+      "native_category": -2008049,
+      "part_type": 322,
+      "vendor": "IfcPipeFitting",
+      "vendor_classes_for_category_and_part_type": [
+        "IfcPipeFitting"
+      ]
+    },
+    {
+      "candidate": "IfcPipeFitting",
+      "n": 134,
+      "native_category": -2008049,
+      "part_type": 323,
+      "vendor": "IfcPipeFitting",
+      "vendor_classes_for_category_and_part_type": [
+        "IfcPipeFitting"
+      ]
+    },
+    {
+      "candidate": "IfcPipeFitting",
+      "n": 109,
+      "native_category": -2008049,
+      "part_type": 324,
+      "vendor": "IfcPipeFitting",
+      "vendor_classes_for_category_and_part_type": [
+        "IfcPipeFitting"
+      ]
+    },
+    {
+      "candidate": "IfcPipeFitting",
+      "n": 144,
+      "native_category": -2008049,
+      "part_type": 326,
+      "vendor": "IfcPipeFitting",
+      "vendor_classes_for_category_and_part_type": [
+        "IfcPipeFitting"
+      ]
+    },
+    {
+      "candidate": "IfcPipeFitting",
+      "n": 16,
+      "native_category": -2008049,
+      "part_type": 327,
+      "vendor": "IfcPipeFitting",
+      "vendor_classes_for_category_and_part_type": [
+        "IfcPipeFitting"
+      ]
+    },
+    {
+      "candidate": "IfcPipeFitting",
+      "n": 283,
+      "native_category": -2008049,
+      "part_type": 362,
+      "vendor": "IfcPipeFitting",
+      "vendor_classes_for_category_and_part_type": [
+        "IfcPipeFitting"
+      ]
+    },
+    {
+      "candidate": "IfcPipeFitting",
+      "n": 34,
+      "native_category": -2008049,
+      "part_type": 363,
+      "vendor": "IfcPipeFitting",
+      "vendor_classes_for_category_and_part_type": [
+        "IfcPipeFitting"
+      ]
+    },
+    {
+      "candidate": "IfcPipeFitting",
+      "n": 13,
+      "native_category": -2008049,
+      "part_type": 364,
+      "vendor": "IfcPipeFitting",
+      "vendor_classes_for_category_and_part_type": [
+        "IfcPipeFitting"
+      ]
+    },
+    {
+      "candidate": "IfcPipeFitting",
+      "n": 41,
+      "native_category": -2008049,
+      "part_type": 365,
+      "vendor": "IfcPipeFitting",
+      "vendor_classes_for_category_and_part_type": [
+        "IfcPipeFitting"
+      ]
+    },
+    {
+      "candidate": "IfcPipeFitting",
+      "n": 60,
+      "native_category": -2008049,
+      "part_type": 366,
+      "vendor": "IfcPipeFitting",
+      "vendor_classes_for_category_and_part_type": [
+        "IfcPipeFitting"
+      ]
+    },
+    {
+      "candidate": "IfcValve",
+      "n": 71,
+      "native_category": -2008055,
+      "part_type": 303,
+      "vendor": "IfcValve",
+      "vendor_classes_for_category_and_part_type": [
+        "IfcValve"
+      ]
+    },
+    {
+      "candidate": "IfcValve",
+      "n": 24,
+      "native_category": -2008055,
+      "part_type": 304,
+      "vendor": "IfcValve",
+      "vendor_classes_for_category_and_part_type": [
+        "IfcValve"
+      ]
+    },
+    {
+      "candidate": "IfcValve",
+      "n": 124,
+      "native_category": -2008055,
+      "part_type": 305,
+      "vendor": "IfcValve",
+      "vendor_classes_for_category_and_part_type": [
+        "IfcValve"
+      ]
+    },
+    {
+      "candidate": "IfcValve",
+      "n": 15,
+      "native_category": -2008055,
+      "part_type": 307,
+      "vendor": "IfcFlowMeter",
+      "vendor_classes_for_category_and_part_type": [
+        "IfcFlowMeter",
+        "IfcPipeFitting"
+      ]
+    },
+    {
+      "candidate": "IfcValve",
+      "n": 80,
+      "native_category": -2008055,
+      "part_type": 307,
+      "vendor": "IfcPipeFitting",
+      "vendor_classes_for_category_and_part_type": [
+        "IfcFlowMeter",
+        "IfcPipeFitting"
+      ]
+    },
+    {
+      "candidate": "IfcValve",
+      "n": 18,
+      "native_category": -2008055,
+      "part_type": 318,
+      "vendor": "IfcPipeFitting",
+      "vendor_classes_for_category_and_part_type": [
+        "IfcPipeFitting"
+      ]
+    },
+    {
+      "candidate": "IfcValve",
+      "n": 38,
+      "native_category": -2008055,
+      "part_type": 352,
+      "vendor": "IfcPipeFitting",
+      "vendor_classes_for_category_and_part_type": [
+        "IfcPipeFitting"
+      ]
+    }
+  ]
+}

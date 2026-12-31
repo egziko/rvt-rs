@@ -1,0 +1,319 @@
+{
+  "aabb_sample_same_ifc_class_by_sha256_guid_first_8": {
+    "IfcAirTerminal": {
+      "selected": 8,
+      "shape_failures": 0,
+      "site_local_aabb_max_axis_difference": {
+        "max_m": 0.00017273999999645184,
+        "median_m": 3.8999999851796474e-07,
+        "n": 8,
+        "within_1mm": 8
+      }
+    },
+    "IfcBuildingElementProxy": {
+      "selected": 1,
+      "shape_failures": 0,
+      "site_local_aabb_max_axis_difference": {
+        "max_m": 3.278446203403007e-07,
+        "median_m": 3.278446203403007e-07,
+        "n": 1,
+        "within_1mm": 1
+      }
+    },
+    "IfcCovering": {
+      "selected": 8,
+      "shape_failures": 0,
+      "site_local_aabb_max_axis_difference": {
+        "max_m": 0.00046772572661524237,
+        "median_m": 4.7000000691355126e-07,
+        "n": 8,
+        "within_1mm": 8
+      }
+    },
+    "IfcDuctFitting": {
+      "selected": 8,
+      "shape_failures": 0,
+      "site_local_aabb_max_axis_difference": {
+        "max_m": 7.595016242589736e-07,
+        "median_m": 3.350000010726717e-07,
+        "n": 8,
+        "within_1mm": 8
+      }
+    },
+    "IfcDuctSegment": {
+      "selected": 8,
+      "shape_failures": 0,
+      "site_local_aabb_max_axis_difference": {
+        "max_m": 0.0004688334276572448,
+        "median_m": 0.00043797837053460853,
+        "n": 8,
+        "within_1mm": 8
+      }
+    },
+    "IfcPipeFitting": {
+      "selected": 8,
+      "shape_failures": 0,
+      "site_local_aabb_max_axis_difference": {
+        "max_m": 4.900000014629313e-07,
+        "median_m": 3.699999968631573e-07,
+        "n": 8,
+        "within_1mm": 8
+      }
+    },
+    "IfcPipeSegment": {
+      "selected": 8,
+      "shape_failures": 0,
+      "site_local_aabb_max_axis_difference": {
+        "max_m": 0.00011695801443067921,
+        "median_m": 3.538213562670478e-05,
+        "n": 8,
+        "within_1mm": 8
+      }
+    },
+    "IfcValve": {
+      "selected": 8,
+      "shape_failures": 0,
+      "site_local_aabb_max_axis_difference": {
+        "max_m": 6.700000021453434e-07,
+        "median_m": 4.950000001002763e-07,
+        "n": 8,
+        "within_1mm": 8
+      }
+    }
+  },
+  "class_pairs": [
+    {
+      "candidate": "IfcAirTerminal",
+      "n": 110,
+      "vendor": "IfcAirTerminal"
+    },
+    {
+      "candidate": "IfcBuildingElementProxy",
+      "n": 1,
+      "vendor": "IfcBuildingElementProxy"
+    },
+    {
+      "candidate": "IfcBuildingElementProxy",
+      "n": 1,
+      "vendor": "IfcCoil"
+    },
+    {
+      "candidate": "IfcCovering",
+      "n": 1363,
+      "vendor": "IfcCovering"
+    },
+    {
+      "candidate": "IfcBuildingElementProxy",
+      "n": 33,
+      "vendor": "IfcDamper"
+    },
+    {
+      "candidate": "IfcBuildingElementProxy",
+      "n": 94,
+      "vendor": "IfcDuctFitting"
+    },
+    {
+      "candidate": "IfcDuctFitting",
+      "n": 447,
+      "vendor": "IfcDuctFitting"
+    },
+    {
+      "candidate": "IfcDuctSegment",
+      "n": 701,
+      "vendor": "IfcDuctSegment"
+    },
+    {
+      "candidate": "IfcBuildingElementProxy",
+      "n": 33,
+      "vendor": "IfcDuctSilencer"
+    },
+    {
+      "candidate": "IfcBuildingElementProxy",
+      "n": 8,
+      "vendor": "IfcFan"
+    },
+    {
+      "candidate": "IfcBuildingElementProxy",
+      "n": 2,
+      "vendor": "IfcFilter"
+    },
+    {
+      "candidate": "IfcValve",
+      "n": 15,
+      "vendor": "IfcFlowMeter"
+    },
+    {
+      "candidate": "IfcBuildingElementProxy",
+      "n": 30,
+      "vendor": "IfcPipeFitting"
+    },
+    {
+      "candidate": "IfcPipeFitting",
+      "n": 1728,
+      "vendor": "IfcPipeFitting"
+    },
+    {
+      "candidate": "IfcValve",
+      "n": 136,
+      "vendor": "IfcPipeFitting"
+    },
+    {
+      "candidate": "IfcPipeSegment",
+      "n": 2132,
+      "vendor": "IfcPipeSegment"
+    },
+    {
+      "candidate": "IfcFlowTerminal",
+      "n": 50,
+      "vendor": "IfcSanitaryTerminal"
+    },
+    {
+      "candidate": "IfcBuildingElementProxy",
+      "n": 71,
+      "vendor": "IfcSpaceHeater"
+    },
+    {
+      "candidate": "IfcValve",
+      "n": 219,
+      "vendor": "IfcValve"
+    },
+    {
+      "candidate": "IfcFlowTerminal",
+      "n": 37,
+      "vendor": "IfcWasteTerminal"
+    }
+  ],
+  "explicit_site_frames": {
+    "candidate_rotation": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "candidate_units_m": 1.0,
+    "vendor_rotation": [
+      [
+        0.490420851540558,
+        0.8714857361851852,
+        0.0
+      ],
+      [
+        -0.8714857361851852,
+        0.490420851540558,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "vendor_units_m": 0.001
+  },
+  "hashes": {
+    "candidate_ifc": "8e16327d6867f923f0495a654495b5d6be8aa69762d620d0d0f31a446daa208d",
+    "rvt": "7b8fec73381b87f4d44d6265ec0ac568deefd641ad93df796ca0f4eac47e24ba",
+    "vendor_ifc": "25f3f21240fbe3c4ed7b2cc90d5072fd81d0535f1bbed911ca653d7d92d88c46"
+  },
+  "limitations": [
+    "No typed vendor Qto or connectivity truth; FI_Geometria fields are vendor properties, not standard Qto.",
+    "No nearest matching or fitted registration; exact source-derived GUID bridge and each IFC explicit site-local transform.",
+    "No assertion of identical save or full geometric shape equality; AABB is a bounded diagnostic, not shape accuracy."
+  ],
+  "linear_source_witness": {
+    "IfcDuctSegment": {
+      "diameter": {
+        "max_m": null,
+        "median_m": null,
+        "n": 0,
+        "within_1mm": 0
+      },
+      "duct_circle": {
+        "max_m": null,
+        "median_m": null,
+        "n": 0,
+        "within_1mm": 0
+      },
+      "endpoint": {
+        "max_m": 3.06126763491219e-06,
+        "median_m": 2.476624254081062e-07,
+        "n": 701,
+        "within_1mm": 701
+      },
+      "exact_source_type_name": 701,
+      "length": {
+        "max_m": 4.997541359907931e-07,
+        "median_m": 2.4438715558183777e-07,
+        "n": 701,
+        "within_1mm": 701
+      },
+      "n": 701,
+      "origin": {
+        "max_m": 7.633396950057623e-09,
+        "median_m": 4.931991721746374e-09,
+        "n": 701,
+        "within_1mm": 701
+      },
+      "rect_max": {
+        "max_m": null,
+        "median_m": null,
+        "n": 0,
+        "within_1mm": 0
+      }
+    },
+    "IfcPipeSegment": {
+      "diameter": {
+        "max_m": 7.6293945466821e-10,
+        "median_m": 0.0,
+        "n": 2132,
+        "within_1mm": 2132
+      },
+      "duct_circle": {
+        "max_m": null,
+        "median_m": null,
+        "n": 0,
+        "within_1mm": 0
+      },
+      "endpoint": {
+        "max_m": 3.185448818076009e-06,
+        "median_m": 9.006953875304038e-08,
+        "n": 2132,
+        "within_1mm": 2132
+      },
+      "exact_source_type_name": 2132,
+      "length": {
+        "max_m": 4.990190586307008e-07,
+        "median_m": 8.430440534036576e-08,
+        "n": 2132,
+        "within_1mm": 2132
+      },
+      "n": 2132,
+      "origin": {
+        "max_m": 8.061717868795444e-09,
+        "median_m": 3.8571416277303225e-09,
+        "n": 2132,
+        "within_1mm": 2132
+      },
+      "rect_max": {
+        "max_m": null,
+        "median_m": null,
+        "n": 0,
+        "within_1mm": 0
+      }
+    }
+  },
+  "matched_unique_source_witness_bound_products": 7211,
+  "same_ifc_class": 6701,
+  "scope": "pinned public cross-export identity and independent source line positions, no fitted alignment or production validation"
+}

@@ -1,0 +1,43 @@
+# M23 pinned 2024 native valve review writer (isolated, not production-ready)
+
+An explicit **unstable-research** lane for the exact 71 admitted roots of the official Nordic HVAC Housing Concrete 2024 RVT, SHA-256 `7b8fec73381b87f4d44d6265ec0ac568deefd641ad93df796ca0f4eac47e24ba`. No global tolerance changes, native IDs or GUID migration, quantity promotion, solid closure or full Revit model accuracy claims. The ordinary path stays unchanged. Existing M12 and M20 retain their former exact selection gates.
+
+## Verified actual feature build and export
+
+Feature binary SHA-256: `5ffd2176e1497ab125cb0e44edf52235ef3ca65fa1267b4dce086a2b329441d8` (Rust 1.101.0, locked CI profile, unstable-research). Actual IFC baseline SHA-256 `78b7762264a9c8b54f896709491e6248684b9fba8470d20e46b1e4bd32115d57`; explicit review candidate SHA-256 `99d225f1998ee31dba88f5ae1ac8676f0d3479c623c25fcd6f06843aef7792a8`. Both actual CLI invocations succeeded with identical flags other than the exact reviewed root list; same fixed timestamp. The aggregate records all four artifact hashes in both outputs.
+
+- Source: exact 71/71 roots, two current native symbol cohorts (45+26), 2,556/2,556 retained ordinary primitives byte-exact to the frozen M22 feature probe. 2,982 source primitives include six new analytic surface faces per root; 27,264 triangles in the repaired carrier, 106,124 total placed source triangles. Genuine empty native carrier omitted, eight nonempty carrier leaves per occurrence. The 15 disconnected held roots and 16 already saved ordinary controls remain outside this scope. No vendor IFC values were used to build geometry.
+- Actual source-to-IFC: every one of 568 per-occurrence carrier partition matches and all 71 full oriented triangle bijections passed, 106,124 triangles, zero unmatched or ambiguous triangles. Worst checked corner error **0.001151 mm** (rounded up), within 0.003048 mm gate. 69 mapped and two direct occurrences; rigid transforms independently resolved, same current native owner only for map reuse, no Closed=True on any tessellation leaf. The selected products retain exactly two existing geometry-free nested MEP ports each and no child geometry.
+- Actual independent IFC kernel: **106,124/106,124 exact oriented world-position triples**, no reversed or different triples, all 53,772 occurrence-level vertices independently exact to serialized coordinates. Maximum sampled bidirectional kernel-to-serialized distance below 1.24e-11 mm (limit 0.05 mm); zero changed-kernel position triples. This qualifies the explicit selected open-surface representation, **not** a volume/closed-BRep certificate.
+- Semantics: 7,211 existing building elements and existing IFC IDs preserved; all products, class metadata, placements, Qto, types, relationships (including ports), contexts and non-target bodies exact. Only the 71 explicitly selected Body representations and their review provenance metadata change. Material and visual graph exact. The diagnostics gate reconstructed precisely 71 selected-frame entries and 142 target decisions removed, boxes **91 → 20**, all unrelated JSON unchanged. This counts record-box bodies in this source, not general geometry accuracy.
+- Estimating/profile and colors: takeoff and colors sidecars are byte-identical, all existing quantity values unchanged. This file has 7,172 reported of 8,733 profile fields (82.1% coverage, not accuracy), 1,561 still missing; no additions. Native identity bridge binds 7,211/7,211 candidate occurrences, including all 71 reviewed valves; 398 independently verified stored-own aliases, 6,813 derived default aliases, zero withheld; no exported GUID changes.
+- Independent **vendor cross-export diagnostic only**: 71/71 linked review surfaces have bidirectional sampled worst distance at most **0.153 mm** vs 178.07–180.79 mm for the original boxes, using the vendor site's explicitly declared transform, no fit. Vendor IFC SHA-256 `25f3f21240fbe3c4ed7b2cc90d5072fd81d0535f1bbed911ca653d7d92d88c46`. Vendor tessellations are not closed by edge-incidence checks and no same-save Autodesk equivalence, vendor quantity accuracy, general export class mapping or native solid proof is claimed. Metric is sampled surface distance on these linked elements only.
+
+## Reproduction and independently bound inputs
+
+1. Use the exact reviewed feature source at this checkpoint; ordinary/reference build is separate. Build locked CI profile with unstable-research. Build `research/probe_m23_writer_source.rs` as a research-probe example or link the matching newly built feature rlib, anyhow, sha2, serde_json, without mixing rlibs. Measured M23 feature rlib SHA-256 `0b697343381c29fa09562fb5372bd99f09dc75a52dccd4e049662b27b315cc50`; writer-source probe `a1a880eee63d1b65e64d51331f709cb1c9e4adb682a373c51ead787032796110`.
+2. Run the direct ordinary source control `research/probe_m23_ordinary_carriers.rs` against the frozen M22 feature rlib SHA-256 `a34f0469b4fe522d41b49b52354d547872dcc906d5edc8fc6e6f8778c997055f` on the pinned RVT; ordinary controls hash primitive serialization (positions, normals, triangles, style, source owner, face tag). Run the M23 source probe with the same RVT and compact pin JSON, retaining both JSONL witnesses privately. Validate exact witness hashes recorded in the sanitized aggregate.
+3. Export the exact pinned RVT twice, separate create-only local output directories, using `SOURCE_DATE_EPOCH=946684800`, **no ambient RVT_* variables**, identical flags:
+   ```
+   rvt-ifc SOURCE.rvt -o model.ifc --mode geometry --revit-property-sets \
+     --diagnostics diagnostics.json --takeoff-report takeoff.json \
+     --color-report colors.json --element-provenance --export-decisions
+   ```
+   Add only `--review-faceted-id ELEMENT_ID` for each one of the 71 exact admitted IDs (sorted from the compact scope pins) to the second invocation. **No quantity recovery**, family extrusions, site lines, nested parts, placeholder/diagnostic proxy mode, anonymize or no-saved-meshes. Do not use M21 recovery-enabled output as baseline. Set resource/wall limits, stop on converter failure. Neither output should be treated as a production admission merely by conversion success.
+4. Generate fresh private native GUID alias evidence using `rvt_identity_alias.py` and its independently validated probe against the **actual candidate IFC and colors sidecar bytes**, not raw Tag matching. Do not mutate existing IFC IDs or use aliases to infer equivalence with arbitrary IFC exporters.
+5. Run the actual IFC gate:
+   ```
+   PYTHONPATH=REPO/bimcollect python REPO/bimcollect/audit_m23_actual_writer.py \
+     --repo REPO --rvt SOURCE.rvt --pins COMPACT-PINS.json \
+     --ordinary ORDINARY-SOURCE.jsonl --source M23-SOURCE.jsonl \
+     --alias CANDIDATE-ALIAS-PRIVATE.json --baseline BASELINE-DIRECTORY \
+     --candidate CANDIDATE-DIRECTORY --reference PINNED-VENDOR.ifc \
+     --output NEW-PRIVATE-AUDIT.json
+   ```
+   Optional `--bvh` uses separately validated M13 acceleration executable. This gate requires exact source primitive preservation and per-carrier/full root oriented matching, independently resolves direct/mapped placement and inverse map users, permits two geometry-free MEP ports per reviewed product, verifies actual kernel topology/winding/surface, exact semantic and visual graph outside selected Body/review updates, and exact takeoff/colors files and diagnostic change. Publish only aggregate evidence. Native geometry arrays, detailed per-root witnesses, coordinates, IDs, alias records and IFC/RVT are not part of publication.
+
+## Negative controls and ordinary behavior
+
+Feature ordinary parity: 17 positive runs / 68 exact artifact hashes versus final M22 feature, including 12 core, Villa, office 2027 and three recovery-off controls. Five M20 and eight M23 invalid selections/recovery combinations refused with no artifacts. Nine further actual feature requests refused **with no artifacts**: one-byte source mutation with admitted list, ambient RVT_* switch, no saved meshes, family extrusions, nested parts, site lines, placeholder mode, diagnostic proxies, anonymize. Total **22 feature refusals**. The ordinary non-feature release build/parity and rejection of research-only requests are a separate gate and reported separately; no production integration authorization or qualification follows from this explicit feature result.
+
+The [sanitized aggregate](benchmark-results/M23-VALVE-WRITER-PUBLIC-RESULTS.json) binds the actual source/reference, feature binary, all four artifact hashes, source witness/probe hashes, actual gate and existing regression results. It has no per-root private data or native geometry arrays. There is no release claim for arbitrary RVT or unmeasured classes.

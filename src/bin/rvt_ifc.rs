@@ -184,7 +184,8 @@ struct Args {
     /// Explicit native ElementId for an opt-in visual review surface.
     /// Repeat for up to 64 IDs. The 2026 lane accepts only pure authored
     /// facets; a research build also accepts the complete measured M20 public
-    /// 2024 fixture selection. Surfaces are not asserted closed or quantity verified.
+    /// 2024 fixture selection and the exact 71-root M23 public HVAC selection.
+    /// Surfaces are not asserted closed or quantity verified.
     #[arg(long = "review-faceted-id", value_name = "ELEMENT_ID",
           conflicts_with_all = ["placeholder", "diagnostic_proxies", "no_saved_meshes",
             "anonymize", "family_extrusions", "site_lines", "nested_parts", "recover_quantities"])]
@@ -355,8 +356,9 @@ fn run(args: Args) -> anyhow::Result<()> {
         use std::io::Read;
         let ids = args.review_faceted_ids.iter().copied().collect::<std::collections::BTreeSet<_>>();
         anyhow::ensure!(ids.len()==args.review_faceted_ids.len(), "M20 repeated selected root");
+        let m23 = rvt::research::native_saved_scene::m23_review_expected_file_sha(&ids);
         let expected = rvt::research::native_saved_scene::m20_review_expected_file_sha(&ids)
-            .ok_or_else(|| anyhow::anyhow!("M20 requires the exact complete selected public root set"))?;
+            .or(m23).ok_or_else(|| anyhow::anyhow!("M20 requires the exact complete selected public root set"))?;
         let limits = rvt::cli::open_limits(args.max_stream_bytes,args.max_inflate_bytes,args.large_model);
         // Reopen from the very buffer whose hash has been checked, so a
         // concurrent file edit cannot substitute different source bytes.
@@ -368,7 +370,11 @@ fn run(args: Args) -> anyhow::Result<()> {
         let actual: String = Sha256::digest(&bytes).iter().map(|b|format!("{b:02x}")).collect();
         anyhow::ensure!(actual==expected,
             "M20 requires the exact pinned public source file hash");
-        rf = RevitFile::open_bytes_with_limits(bytes, limits)?;
+        rf = if m23.is_some() {
+            RevitFile::open_m23_review_bytes_with_limits(bytes, limits)?
+        } else {
+            RevitFile::open_bytes_with_limits(bytes, limits)?
+        };
     }
     let open_ms = profile_start.map(|t| t.elapsed().as_secs_f64() * 1000.0);
     let export_start = args.profile_timings.then(std::time::Instant::now);

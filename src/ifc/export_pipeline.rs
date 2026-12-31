@@ -865,9 +865,15 @@ pub fn run_export_with_limits_and_control(
         let layout_release = rf.layout_release()?;
         let m20 = saved_release == 2024 && layout_release == 2024
             && crate::native_saved_scene::m20_review_expected_file_sha(&ids).is_some();
+        let m23 = saved_release == 2024 && layout_release == 2024
+            && crate::native_saved_scene::m23_review_expected_file_sha(&ids).is_some();
+        if m23 && (!rf.m23_review_source_verified() || std::env::vars_os().any(|(k,_)|k.to_string_lossy().starts_with("RVT_"))) {
+            return Err(crate::Error::InvalidInput(
+                "M23 requires its verified pinned-byte constructor and ordinary saved graphics without ambient RVT_ switches".into()));
+        }
         if ids.len() != options.review_faceted_ids.len()
             || ids.contains(&0)
-            || ids.len() > 64
+            || (ids.len() > 64 && !m23)
             || options.kind != ExportKind::Document
             || matches!(
                 options.saved_meshes,
@@ -877,7 +883,7 @@ pub fn run_export_with_limits_and_control(
             || options.family_extrusions
             || options.site_lines
             || options.nested_parts
-            || (!(saved_release == 2026 && layout_release == 2026) && !m20)
+            || (!(saved_release == 2026 && layout_release == 2026) && !m20 && !m23)
         {
             return Err(crate::Error::InvalidInput(
                 "visual faceted review requires 1–64 unique positive native IDs, a 2026 document with 2026 layout or the complete measured M20 2024 pinned fixture selection (research build), and ordinary saved graphics; incompatible with recovery, family extrusions, nested parts or site lines".into()));
@@ -1070,11 +1076,13 @@ fn run_export_steps(
             Err(error) => {
                 control.check()?;
                 if model.global_ids.revit_version == Some(2024)
-                    && crate::native_saved_scene::m20_review_expected_file_sha(
+                    && (crate::native_saved_scene::m20_review_expected_file_sha(
                         &options.review_faceted_ids.iter().copied().collect()).is_some()
+                    || crate::native_saved_scene::m23_review_expected_file_sha(
+                        &options.review_faceted_ids.iter().copied().collect()).is_some())
                 {
                     return Err(crate::Error::InvalidInput(format!(
-                        "M20 selected native visual review refused; no IFC written: {error:#}"
+                        "2024 selected native visual review refused; no IFC written: {error:#}"
                     )));
                 }
                 notes.push(ExportNote::SavedMeshesSkipped {
@@ -1418,21 +1426,24 @@ fn run_export_steps(
         let requested: BTreeSet<u64> = options.review_faceted_ids.iter().copied().collect();
         let m20 = model.global_ids.revit_version == Some(2024)
             && crate::native_saved_scene::m20_review_expected_file_sha(&requested).is_some();
+        let m23 = model.global_ids.revit_version == Some(2024)
+            && crate::native_saved_scene::m23_review_expected_file_sha(&requested).is_some();
         let expected_source = if m20 { crate::native_saved_scene::M20_REVIEW_BODY_SOURCE }
+            else if m23 { crate::native_saved_scene::M23_REVIEW_BODY_SOURCE }
             else { "research_review_native_faceted_surface" };
-        let recovered: BTreeSet<u64> = model.entities.iter().filter_map(|e| {
+        let recovered_ids: Vec<u64> = model.entities.iter().filter_map(|e| {
             let IfcEntity::BuildingElement {
                 type_guid: Some(tag), solid_shape: Some(shape),
-                property_set: Some(set), ..
+                property_set: Some(set), ifc_type, ..
             } = e else { return None };
             // M20 conservatively partitions the exact same open source facets
             // into native carrier items. Preserve this fail-closed final guard:
             // only 3/4 nonempty, finite, in-bounds tessellated leaves, with the
             // independently witnessed extra empty carrier in the marker.
             // The older M12 branch still requires one triangulated face set.
-            let shape_ok = if m20 {
+            let shape_ok = if m20 || m23 {
                 if let SolidShape::Compound(items) = shape {
-                    matches!(items.len(), 3 | 4)
+                    (if m23 {ifc_type=="IFCVALVE" && items.len()==8} else {matches!(items.len(), 3 | 4)})
                         && set.properties.iter().any(|p|
                             p.name == "GeometryReviewNativeCarrierCount"
                                 && matches!(&p.value, PropertyValue::Integer(n)
@@ -1454,9 +1465,11 @@ fn run_export_steps(
                 p.name == "BodySource" && matches!(&p.value, PropertyValue::Text(s) if s == expected_source)))
                 .then_some(id)
         }).collect();
-        if m20 && recovered != requested {
+        let recovered: BTreeSet<_> = recovered_ids.iter().copied().collect();
+        if (m20 || m23) && (recovered != requested || (m23 && recovered_ids.len() != requested.len())) {
             return Err(crate::Error::InvalidInput(format!(
-                "M20 review requires every requested source body; no IFC written; refused {:?}",
+                "{} review requires every requested source body; no IFC written; refused {:?}",
+                if m23 {"M23"} else {"M20"},
                 requested.difference(&recovered).collect::<Vec<_>>()
             )));
         }

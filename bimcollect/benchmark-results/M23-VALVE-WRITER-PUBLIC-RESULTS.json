@@ -1,0 +1,277 @@
+{
+  "actual_feature_writer": {
+    "all_existing_quantities_unchanged": true,
+    "all_ifc_leaf_closed_flags_not_true": true,
+    "all_map_reuse_same_native_symbol": true,
+    "all_map_transforms_rigid": true,
+    "all_source_ifc_bijections": true,
+    "bijection_corner_limit_mm": 0.003048,
+    "body_source_counts_after": {
+      "native_duct_line": 701,
+      "partition_element_record_bbox": 20,
+      "partition_pipe_axis": 2132,
+      "research_review_native_valve_annular_surface": 71,
+      "saved_graphics_mesh": 4287
+    },
+    "body_source_counts_before": {
+      "native_duct_line": 701,
+      "partition_element_record_bbox": 91,
+      "partition_pipe_axis": 2132,
+      "saved_graphics_mesh": 4287
+    },
+    "building_elements": 7211,
+    "building_elements_with_geometry_including_boxes": 7211,
+    "byte_exact_sidecars": {
+      "colors.json": "a5eb1d206b5e642996aba3595c6c18909e6358b9453794f83f4fcc30307cc5e9",
+      "takeoff.json": "3e1af74da81d83eca1dc64c2e232698ea295ed6adc551ecc31698e8145e11c82"
+    },
+    "cohort": 71,
+    "diagnostic_gate": {
+      "box_bodies_after": 20,
+      "box_bodies_before": 91,
+      "exact_diagnostic_delta_only": true,
+      "selected_frame_source_entries_removed": 71,
+      "target_body_decisions_removed": 142
+    },
+    "direct_occurrences": 2,
+    "held_disconnected_roots": 15,
+    "kernel": {
+      "different_position_triples": 0,
+      "exact_kernel_vertex_subset_count": 71,
+      "exact_oriented_position_triples": 106124,
+      "exact_reversed_position_triples": 0,
+      "max_bidirectional_sampled_surface_mm": 1.2329037272302994e-11,
+      "max_kernel_to_serialized_vertex_mm": 0.0,
+      "passed": 71,
+      "surface_limit_mm": 0.05,
+      "triangles": 106124,
+      "vertex_count": 53772
+    },
+    "leaf_count_per_root": 8,
+    "mapped_occurrences": 69,
+    "max_bijection_corner_mm": 0.0011503797686053445,
+    "native_carrier_partition_matches": 568,
+    "nested_ports_per_selected_root": 2,
+    "observed_color_coverage": {
+      "elements": 7211,
+      "elements_with_color": 1156,
+      "elements_with_native_match": 1156,
+      "elements_with_saved_mesh_parts": 0,
+      "model_materials": 241,
+      "model_materials_with_color": 240,
+      "model_materials_with_native_match": 240,
+      "native_materials": 240,
+      "native_materials_with_color": 240,
+      "saved_mesh_parts": 0,
+      "saved_mesh_parts_with_color": 0
+    },
+    "observed_takeoff_coverage_not_accuracy": {
+      "expected_fields": 8733,
+      "missing_fields": 1561,
+      "profile_by_class": {
+        "IFCBUILDINGELEMENTPROXY": {
+          "elements": 273,
+          "expected_fields": 273,
+          "missing_fields": 198,
+          "missing_fields_with_review_alternative": 0,
+          "reported_fields": 75
+        },
+        "IFCCOVERING": {
+          "elements": 1363,
+          "expected_fields": 1363,
+          "missing_fields": 1363,
+          "missing_fields_with_review_alternative": 0,
+          "reported_fields": 0
+        },
+        "IFCDUCTSEGMENT": {
+          "elements": 701,
+          "expected_fields": 701,
+          "missing_fields": 0,
+          "missing_fields_with_review_alternative": 0,
+          "reported_fields": 701
+        },
+        "IFCPIPESEGMENT": {
+          "elements": 2132,
+          "expected_fields": 6396,
+          "missing_fields": 0,
+          "missing_fields_with_review_alternative": 0,
+          "reported_fields": 6396
+        }
+      },
+      "reported_fields": 7172
+    },
+    "ordinary_saved_negative_roots": 16,
+    "repaired_carrier_triangles": 27264,
+    "retained_mesh_primitives_byte_exact": 2556,
+    "semantic_graph_exact_except_selected_body_and_review_metadata": true,
+    "source_and_serialized_triangles": 106124,
+    "source_mesh_primitives_total": 2982,
+    "visual_material_graph_exact_counts": {
+      "IfcIndexedColourMap": 0,
+      "IfcIndexedTextureMap": 0,
+      "IfcMaterialDefinition": 307,
+      "IfcMaterialDefinitionRepresentation": 240,
+      "IfcPresentationLayerAssignment": 0,
+      "IfcPresentationStyle": 240,
+      "IfcRelAssociatesMaterial": 23,
+      "IfcStyledItem": 240
+    }
+  },
+  "additional_feature_negative_controls": {
+    "all_refused_no_artifacts": true,
+    "cases": 9,
+    "results": [
+      {
+        "artifact_count": 0,
+        "case": "modified_source_bytes",
+        "exit_code": 1
+      },
+      {
+        "artifact_count": 0,
+        "case": "ambient_RVT_switch",
+        "exit_code": 1
+      },
+      {
+        "artifact_count": 0,
+        "case": "no-saved-meshes",
+        "exit_code": 2
+      },
+      {
+        "artifact_count": 0,
+        "case": "family-extrusions",
+        "exit_code": 2
+      },
+      {
+        "artifact_count": 0,
+        "case": "nested-parts",
+        "exit_code": 2
+      },
+      {
+        "artifact_count": 0,
+        "case": "site-lines",
+        "exit_code": 2
+      },
+      {
+        "artifact_count": 0,
+        "case": "placeholder",
+        "exit_code": 2
+      },
+      {
+        "artifact_count": 0,
+        "case": "diagnostic-proxies",
+        "exit_code": 2
+      },
+      {
+        "artifact_count": 0,
+        "case": "anonymize",
+        "exit_code": 2
+      }
+    ]
+  },
+  "alias_evidence": {
+    "all_existing_ifc_ids_preserved": true,
+    "candidate_links": 7211,
+    "default_aliases": 6813,
+    "identity_only": true,
+    "selected_valve_links": 71,
+    "stored_own_verified": 398,
+    "withheld": 0
+  },
+  "artifact_sha256": {
+    "baseline": {
+      "colors.json": "a5eb1d206b5e642996aba3595c6c18909e6358b9453794f83f4fcc30307cc5e9",
+      "diagnostics.json": "a7615df6fdeed41915682859398192c8fde136d1c29c33cea2b2b40feb392a41",
+      "model.ifc": "78b7762264a9c8b54f896709491e6248684b9fba8470d20e46b1e4bd32115d57",
+      "takeoff.json": "3e1af74da81d83eca1dc64c2e232698ea295ed6adc551ecc31698e8145e11c82"
+    },
+    "candidate": {
+      "colors.json": "a5eb1d206b5e642996aba3595c6c18909e6358b9453794f83f4fcc30307cc5e9",
+      "diagnostics.json": "6c32c2b50c5adcdd5dae62c0fef30f676520bacd18beb79c880ee48b9d5a814c",
+      "model.ifc": "99d225f1998ee31dba88f5ae1ac8676f0d3479c623c25fcd6f06843aef7792a8",
+      "takeoff.json": "3e1af74da81d83eca1dc64c2e232698ea295ed6adc551ecc31698e8145e11c82"
+    }
+  },
+  "feature_refusal_total": 22,
+  "hashes": {
+    "actual_writer_audit": "14a3c20b16dadb465a2978c5dd56c74b5a394606c50025de7c4e2789ffd83d5e",
+    "actual_writer_auditor": "96add7627e6d857ca8dcc6cf172de8dd89ab81a6d2e7bbf5d370b0edead57aa9",
+    "approved_source_scope": "d791fa585ab378f5ac897c4715a5fedd24f41c259c7d70f8986f9d08c1b5d496",
+    "candidate_alias_aggregate": "6dac912b4a0c694ef9bd0f8f2e9c02be499ae8792dab9a4d3cccec944fc45383",
+    "candidate_alias_private_witness": "9f64492137e910c4baf362596899dce63ef0140d588cc98d9d58a07846b765a6",
+    "default_feature_regression": "66ae6b94b27aa3aac7bde169c73d5971fae4a6b87d81232841d29b2a635680e9",
+    "extra_feature_refusal_controls": "f8967b3da1c1cbfd04cb51a9b25c5a9bdedf18f6ff4ac43e791070e7c93bc366",
+    "feature_binary": "5ffd2176e1497ab125cb0e44edf52235ef3ca65fa1267b4dce086a2b329441d8",
+    "ordinary_source_probe": "f74e112946c33b8d50c83321027972d764cd41825953c1bfe9d7baa57e3b68d4",
+    "ordinary_source_witness": "5d54c55e15e64196b5bde919bf7e240f8c6bc00e9b3c49bb8ecb3a5776d88482",
+    "replacement_source_witness": "f3d2fec43d2d8b9603689d2a65a6fadadfda4e429b17d9dc1e13ed747bc682e5",
+    "source_rvt": "7b8fec73381b87f4d44d6265ec0ac568deefd641ad93df796ca0f4eac47e24ba",
+    "vendor_ifc": "25f3f21240fbe3c4ed7b2cc90d5072fd81d0535f1bbed911ca653d7d92d88c46",
+    "writer_source_probe": "a1a880eee63d1b65e64d51331f709cb1c9e4adb682a373c51ead787032796110"
+  },
+  "limitations": [
+    "Selected public model SHA and exact 71 current-source roots only; requires unstable-research opt-in.",
+    "15 disconnected held roots and all other ordinary boxes remain unresolved; no inferred geometry.",
+    "Vendor cross-export sampled distance is not same-save Autodesk reference evidence or a solid-volume certificate.",
+    "Takeoff coverage is observation, not quantity accuracy; no quantities promoted.",
+    "No default geometry change, no identity migration, no production deployment, no actual BIMCollect viewer qualification."
+  ],
+  "ordinary_feature_regression": {
+    "all_passed": true,
+    "byte_exact_artifacts": 68,
+    "negative_cases": 13,
+    "positive_cases": 17
+  },
+  "schema_version": 1,
+  "scope": "Exact public Revit 2024 Nordic HVAC selected source-bound M23 valve open-surface review. Not an ordinary/production geometry path, same-save Autodesk reference, solid-volume certificate, quantity accuracy validation or release claim.",
+  "vendor_cross_export_diagnostic_only": {
+    "original_box": {
+      "bidirectional_worst_sample_mm": {
+        "max": 180.78308812188007,
+        "min": 178.06965315479133
+      },
+      "candidate_to_vendor_sampled_distance_mm": {
+        "max": 180.78308812188007,
+        "min": 178.06965315479133
+      },
+      "candidate_triangles": 852,
+      "computed": 71,
+      "vendor_bad_oriented_edges_max": 222,
+      "vendor_closed_edge_incidence_count": 0,
+      "vendor_to_candidate_sampled_distance_mm": {
+        "max": 74.99998999999521,
+        "min": 74.9994999999965
+      },
+      "vendor_triangles": 111186,
+      "within_0_2mm_bidirectional_worst_count": 0,
+      "world_bounds_delta_mm": {
+        "max": 143.7500000000063,
+        "min": 143.74999999998897
+      }
+    },
+    "scope": "Independently bound native default aliases, explicit declared site transforms; no fitted geometry, no vendor same-save or authoring truth claim, vendor tessellation not closed. No quantities promoted.",
+    "source_review": {
+      "bidirectional_worst_sample_mm": {
+        "max": 0.15287898217887083,
+        "min": 0.1528771327017245
+      },
+      "candidate_to_vendor_sampled_distance_mm": {
+        "max": 0.15287898217887083,
+        "min": 0.1528771327017245
+      },
+      "candidate_triangles": 106124,
+      "computed": 71,
+      "vendor_bad_oriented_edges_max": 222,
+      "vendor_closed_edge_incidence_count": 0,
+      "vendor_to_candidate_sampled_distance_mm": {
+        "max": 0.13272901970634002,
+        "min": 0.1327246095009311
+      },
+      "vendor_triangles": 111186,
+      "within_0_2mm_bidirectional_worst_count": 71,
+      "world_bounds_delta_mm": {
+        "max": 8.083741727205052e-06,
+        "min": 2.143418532796204e-06
+      }
+    }
+  }
+}

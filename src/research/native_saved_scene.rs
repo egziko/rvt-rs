@@ -14,6 +14,12 @@ use std::sync::Mutex;
 #[cfg(feature = "unstable-research")]
 mod m20_review;
 #[cfg(feature = "unstable-research")]
+mod m23_review;
+#[cfg(feature = "unstable-research")]
+mod m23_valve_shell;
+#[cfg(feature = "unstable-research")]
+pub use m23_review::extract as m23_extract_selected_review;
+#[cfg(feature = "unstable-research")]
 pub use m20_review::extract as m20_extract_selected_review;
 
 /// This marker describes an explicit open visual-review surface only.
@@ -33,6 +39,20 @@ pub fn m20_review_expected_file_sha(ids: &BTreeSet<u64>) -> Option<&'static str>
         let _ = ids;
         None
     }
+}
+
+/// Independent source-pinned M23 valve visual review (research only).
+pub(crate) const M23_REVIEW_BODY_SOURCE: &str = "research_review_native_valve_annular_surface";
+pub(crate) const M23_REVIEW_POLICY: &str =
+    "M23 selected native HVAC valve surface review only; not proven closed; no new quantities";
+#[cfg(feature = "unstable-research")]
+pub(crate) const M23_REVIEW_FILE_SHA: &str = m23_review::SOURCE_SHA;
+
+pub fn m23_review_expected_file_sha(ids: &BTreeSet<u64>) -> Option<&'static str> {
+    #[cfg(feature = "unstable-research")]
+    { m23_review::expected_file_sha(ids) }
+    #[cfg(not(feature = "unstable-research"))]
+    { let _ = ids; None }
 }
 
 /// The fields of a graphics record's objects that meshing reads, which are the

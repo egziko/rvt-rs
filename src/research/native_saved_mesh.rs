@@ -4437,6 +4437,9 @@ pub struct GraphicsMeshes {
     /// Explicit pinned analytic source review, never ordinary geometry or quantity evidence.
     #[serde(default, skip_serializing_if = "is_false")]
     pub m20_review_sink_surface: bool,
+    /// Pinned M23 source-only valve review, never ordinary or quantity evidence.
+    #[serde(default, skip_serializing_if = "is_false")]
+    pub m23_review_valve_surface: bool,
 
     /// One validated primitive per pure authored review carrier.
     #[serde(default, skip_serializing_if = "is_zero")]

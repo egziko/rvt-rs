@@ -668,6 +668,40 @@ fn m20_review_carrier_shape(
     Some((SolidShape::Compound(items), total))
 }
 
+// Exact M23 source census: eight nonempty carriers, 42 native faces.
+// All ordinary and reconstructed facets keep their original ordering within
+// each carrier. The ninth selected carrier is proved empty in the raw graph.
+// As on the ordinary 2024 valve route, no face has a separately assigned
+// material in the writer; the existing element material/style is inherited.
+fn m23_review_carrier_shape(
+    primitives: &[Primitive],
+    origin: [f64; 3],
+    turn: Option<f64>,
+) -> Option<(SolidShape, usize)> {
+    if primitives.len()!=42 { return None; }
+    let owner=primitives.first()?.source_owner_id?;
+    if !matches!(owner,5918188|5982769) { return None; }
+    let mut items=Vec::new(); let mut total=0usize;
+    let expected=[6,6,4,4,6,4,4,8];
+    for (i, faces) in primitives.chunk_by(|a,b|a.object_index==b.object_index).enumerate() {
+        if faces.len()!=*expected.get(i)? || faces.iter().any(|p|p.source_owner_id!=Some(owner)
+            || p.object_index!=89+i || p.hidden || p.filtered || !p.regions.is_empty()
+            || p.vertices.is_empty() || p.triangles.is_empty()
+            || !p.vertices.iter().flatten().all(|v|v.is_finite())
+            || p.triangles.iter().any(|t|t.iter().any(|&v|(v as usize)>=p.vertices.len()))) {
+            return None;
+        }
+        let (vertices_feet,triangles)=local_mesh(faces,origin,turn);
+        if triangles.len()!=faces.iter().map(|p|p.triangles.len()).sum::<usize>()
+            || !vertices_feet.iter().flatten().all(|v|v.is_finite())
+            || (i==4 && triangles.len()!=384) { return None; }
+        total=total.checked_add(triangles.len())?;
+        items.push(SolidShape::TriangulatedFaceSet{vertices_feet,triangles});
+    }
+    (items.len()==8&&total==primitives.iter().map(|p|p.triangles.len()).sum::<usize>())
+        .then_some((SolidShape::Compound(items),total))
+}
+
 #[cfg(test)]
 mod m21_carrier_partition_tests {
     use super::*;
@@ -1105,6 +1139,13 @@ fn attach_impl(
     let strict = release < 2023;
     let m20_selected_review = release == 2024
         && crate::native_saved_scene::m20_review_expected_file_sha(&m12_review_faceted_ids).is_some();
+    let m23_selected_review = release == 2024
+        && crate::native_saved_scene::m23_review_expected_file_sha(&m12_review_faceted_ids).is_some();
+    anyhow::ensure!(!m23_selected_review || (rf.m23_review_source_verified() && !rendered_content
+        && !site_lines && recovery.is_none()
+        && !std::env::vars_os().any(|(k,_)|k.to_string_lossy().starts_with("RVT_"))),
+        "M23 exact review requires verified source bytes and ordinary saved graphics");
+
 
     // Read the source record's category, never the possibly overridden IFC class.
     // An attach without a production walk cannot qualify a collapsed body.
@@ -1457,6 +1498,12 @@ fn attach_impl(
         {
             return Ok(());
         }
+        if m23_selected_review
+            && m12_review_faceted_ids.contains(&element.identity.element_id)
+            && !element.meshes.m23_review_valve_surface
+        {
+            return Ok(());
+        }
         if [&by_id, &rooms, &beam_lines]
             .iter()
             .any(|kind| kind.contains_key(&element.identity.element_id))
@@ -1507,14 +1554,18 @@ fn attach_impl(
             }
             return Ok(());
         }
-        if element.meshes.m12_review_faceted_surface {
+        if element.meshes.m12_review_faceted_surface || element.meshes.m23_review_valve_surface {
             let m20 = element.meshes.m20_review_sink_surface;
+            let m23 = element.meshes.m23_review_valve_surface;
             // Review-only visual experiment: never feed this mesh to a quantity,
             // host, room, structural, or ordinary save-graphics admission path.
             let Some([index]) = by_id.get(&element.identity.element_id).map(Vec::as_slice) else {
                 return Ok(());
             };
-            let allowed = if m20 {
+            let allowed = if m23 {
+                m23_selected_review && !m20
+                    && category == Some(crate::partition_element_records::OST_PIPE_ACCESSORY)
+            } else if m20 {
                 m20_selected_review
                     && category == Some(crate::partition_element_records::OST_PLUMBING_FIXTURES)
             } else {
@@ -1530,7 +1581,17 @@ fn attach_impl(
             // The independent 2026 witness is all authored facet carriers:
             // not one meshed analytic face or guessed trim. Empty native
             // geometry carriers produce no primitives and do not add a surface.
-            let pure = if m20 {
+            let pure = if m23 {
+                let meshes=&element.meshes;
+                !meshes.m12_review_faceted_surface && meshes.m12_review_faceted_carriers==9
+                    && meshes.primitives.len()==42 && meshes.diagnostics.is_empty()
+                    && meshes.unbounded_faces==0 && meshes.empty_trim_faces==0
+                    && meshes.quantity_auxiliary_faces==0 && !meshes.has_collapsed_ruled_profile
+                    && meshes.excluded_rendered_assets==0
+                    && element.referenced_graph_sources.len()==1
+                    && element.source["body_sha256"].as_str().is_some_and(|v|v.len()==64)
+                    && element.referenced_graph_sources.values().all(|v|v["body_sha256"].as_str().is_some_and(|s|s.len()==64))
+            } else if m20 {
                 // The separate exact owner/face census has already been
                 // checked against current complete raw record digests.
                 // Repeat basic bounds before the only review writer branch.
@@ -1554,7 +1615,7 @@ fn attach_impl(
             };
             if !allowed
                 || rendered
-                || release != (if m20 { 2024 } else { 2026 })
+                || release != (if m20 || m23 { 2024 } else { 2026 })
                 || !pure
                 || !m12_review_faceted_ids.contains(&element.identity.element_id)
                 || element.meshes.unbounded_faces != 0
@@ -1568,13 +1629,13 @@ fn attach_impl(
                 ));
                 return Ok(());
             }
-            if m20
+            if (m20 || m23)
                 && (model.body_pieces.contains_key(index)
                     || matches!(&model.entities[*index], IfcEntity::BuildingElement {
                         representation_map_index: Some(_), ..
                     }))
             {
-                refusals.push((*index, "M20 review requires an unshared direct record box".into()));
+                refusals.push((*index, if m23{"M23 review requires an unshared direct record box"}else{"M20 review requires an unshared direct record box"}.into()));
                 return Ok(());
             }
             let IfcEntity::BuildingElement {
@@ -1588,15 +1649,24 @@ fn attach_impl(
             else {
                 return Ok(());
             };
-            if (m20 && ifc_type != "IFCSANITARYTERMINAL")
-                || !matches!(ifc_type.as_str(), "IFCSANITARYTERMINAL" | "IFCFURNITURE")
+            if (m23 && ifc_type != "IFCVALVE")
+                || (!m23 && ((m20 && ifc_type != "IFCSANITARYTERMINAL")
+                    || !matches!(ifc_type.as_str(), "IFCSANITARYTERMINAL" | "IFCFURNITURE")))
                 || set.name != "RvtElementRecordGeometry"
                 || !is_replaceable_box(ifc_type, &set.properties)
             {
                 refusals.push((*index, "review faceted class or provenance refused".into()));
                 return Ok(());
             }
-            let (review_shape, review_triangles) = if m20 {
+            let (review_shape, review_triangles) = if m23 {
+                let Some(partition)=m23_review_carrier_shape(
+                    &element.meshes.primitives,*origin,*rotation_radians,
+                ) else {
+                    refusals.push((*index,"M23 review carrier partition refused".into()));
+                    return Ok(());
+                };
+                partition
+            } else if m20 {
                 let Some(partition) = m20_review_carrier_shape(
                     &element.meshes.primitives,
                     *origin,
@@ -1623,7 +1693,9 @@ fn attach_impl(
             for p in &mut set.properties {
                 if p.name == "BodySource" {
                     p.value = PropertyValue::Text(
-                        if m20 {
+                        if m23 {
+                            crate::native_saved_scene::M23_REVIEW_BODY_SOURCE
+                        } else if m20 {
                             crate::native_saved_scene::M20_REVIEW_BODY_SOURCE
                         } else {
                             "research_review_native_faceted_surface"
@@ -1640,7 +1712,9 @@ fn attach_impl(
             set.properties.push(Property {
                 name: "GeometryReviewPolicy".into(),
                 value: PropertyValue::Text(
-                    if m20 {
+                    if m23 {
+                        crate::native_saved_scene::M23_REVIEW_POLICY
+                    } else if m20 {
                         crate::native_saved_scene::M20_REVIEW_POLICY
                     } else {
                         "M12 source-selected surface review only; not proven closed; no new quantities"
@@ -2159,7 +2233,7 @@ fn attach_impl(
         crate::native_saved_scene::BatchPass {
             rendered_assets: false,
             site_marking_ids: Some(&site_marking_ids),
-            m12_review_faceted_ids: (!m20_selected_review).then_some(&m12_review_faceted_ids),
+            m12_review_faceted_ids: (!m20_selected_review && !m23_selected_review).then_some(&m12_review_faceted_ids),
             quantity_auxiliary: None,
         },
         |element| place(element, false),
@@ -2173,6 +2247,16 @@ fn attach_impl(
         )?;
         for element in reviewed {
             place(element, false)?;
+        }
+    }
+
+    #[cfg(feature = "unstable-research")]
+    if m23_selected_review {
+        let reviewed=crate::native_saved_scene::m23_extract_selected_review(
+            rf,&m12_review_faceted_ids,limits.max_graph_values.get(),control,
+        )?;
+        for element in reviewed {
+            place(element,false)?;
         }
     }
 

@@ -187,6 +187,9 @@ impl std::fmt::Display for UnreadStream {
 /// Opened Revit file. Holds the CFB handle + cached stream bytes.
 pub struct RevitFile {
     cfb: CompoundFile<Cursor<Vec<u8>>>,
+    // Only the dedicated feature-gated constructor can set this.
+    #[cfg(feature = "unstable-research")]
+    m23_review_source_verified: bool,
     /// Limits to apply on subsequent reads. Copied from the
     /// `OpenLimits` passed at construction; defaults to
     /// `OpenLimits::default()` for back-compat `open`/`open_bytes`.
@@ -571,6 +574,31 @@ impl RevitFile {
         Self::open_bytes_with_limits(bytes, OpenLimits::default())
     }
 
+    /// Research-only exact public HVAC source constructor. A hash verified
+    /// by the caller or a matching selected ID list is not authority; the
+    /// bytes actually consumed must match the internal source pin.
+    #[cfg(feature = "unstable-research")]
+    pub fn open_m23_review_bytes_with_limits(bytes: Vec<u8>, limits: OpenLimits) -> Result<Self> {
+        use sha2::{Digest,Sha256};
+        if (bytes.len() as u64)>limits.max_file_bytes {
+            return Err(Error::TooLarge{what:"M23 review source".into(),size:bytes.len() as u64,limit:limits.max_file_bytes});
+        }
+        let actual:String=Sha256::digest(&bytes).iter().map(|b|format!("{b:02x}")).collect();
+        if actual!=crate::native_saved_scene::M23_REVIEW_FILE_SHA {
+            return Err(Error::InvalidInput("M23 requires the exact pinned public source bytes".into()));
+        }
+        let mut rf=Self::open_bytes_with_limits(bytes,limits)?;
+        rf.m23_review_source_verified=true;
+        Ok(rf)
+    }
+
+    pub(crate) fn m23_review_source_verified(&self) -> bool {
+        #[cfg(feature = "unstable-research")]
+        { self.m23_review_source_verified }
+        #[cfg(not(feature = "unstable-research"))]
+        { false }
+    }
+
     /// Open-bytes variant with explicit limits. The byte count check
     /// has already been done by the caller if they came through
     /// [`Self::open_with_limits`]; here it's repeated for in-memory
@@ -610,6 +638,8 @@ impl RevitFile {
         })?;
         Ok(Self {
             cfb,
+            #[cfg(feature = "unstable-research")]
+            m23_review_source_verified: false,
             limits,
             inflated: std::collections::HashMap::new(),
             inflated_bytes: 0,

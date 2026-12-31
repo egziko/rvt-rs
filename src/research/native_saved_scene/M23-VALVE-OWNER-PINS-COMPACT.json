@@ -1,0 +1,1598 @@
+{
+  "notes": "Exact public root/source and ordered placement digest list; source prototype only, no IFC or production qualification. Sequence digest = SHA256(b\"M23-selected-v1\\0\"+u32_le(count)+repeated(u64_le(owner id),32-byte owner body SHA,u64_le(carrier),32-byte transform SHA)). Transform digest is SHA256 of row-major binary64 little-endian. Refuse hidden/filtered, unknown/duplicate owner records, incomplete source, unrecognized native graph. All coordinates are kept local.",
+  "root_count": 102,
+  "roots": [
+    {
+      "category": "IFCVALVE",
+      "group": "ordinary_saved_control",
+      "qualified_source_review_candidate": false,
+      "root_graph_body_sha256": "d713cb77599bbc31de6a45b0dae53ccea26abcdbcfca9fa722178ab9194cb5a7",
+      "root_public_native_id": 4982631,
+      "selected_placement_sequence_sha256": "f0f09345930a716de17e5e4d90482fc0047ea1f51c3d1633b79121fab3cd9a71",
+      "selected_placements": 4,
+      "target_placement_indices": []
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "disconnected_hold",
+      "qualified_source_review_candidate": false,
+      "root_graph_body_sha256": "35af05816555e79ca80ee475325134c0d69495a96a13a3441673c36fabe09148",
+      "root_public_native_id": 4983255,
+      "selected_placement_sequence_sha256": "874ff584cca5b23e2c57ac5a09e4cfbdf702a8f83ef4730bac7ae9d431d938ea",
+      "selected_placements": 16,
+      "target_placement_indices": []
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "disconnected_hold",
+      "qualified_source_review_candidate": false,
+      "root_graph_body_sha256": "ff886b7dd4956178cd426c67fa81d39a63c64847872b4ca3a599dedf4f4c4ce1",
+      "root_public_native_id": 4983260,
+      "selected_placement_sequence_sha256": "30a5ec00be41bc8c76ee5a887e40abbcae0882fcb7f9ef06d5ed25de9342b743",
+      "selected_placements": 16,
+      "target_placement_indices": []
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "ordinary_saved_control",
+      "qualified_source_review_candidate": false,
+      "root_graph_body_sha256": "a0ef4bc5c8c292534a147802988fecee949837f012079c901f9700312157495e",
+      "root_public_native_id": 4983294,
+      "selected_placement_sequence_sha256": "0a30f5f06f9cec4facfd1c64282d89982a679edb9d7760b2f5faf0f49ba02b02",
+      "selected_placements": 4,
+      "target_placement_indices": []
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "disconnected_hold",
+      "qualified_source_review_candidate": false,
+      "root_graph_body_sha256": "663925755cac40664fcc6897f81b6836be4207de9867ed4aafed07054c33eb65",
+      "root_public_native_id": 4983850,
+      "selected_placement_sequence_sha256": "8a44eebe5811ceb469ca91901774c522723eab54b38903c37521c32f5d11cf07",
+      "selected_placements": 16,
+      "target_placement_indices": []
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "disconnected_hold",
+      "qualified_source_review_candidate": false,
+      "root_graph_body_sha256": "56c09d6ba9c9778508b0471dbe3a1e5ac15b2a5b7973bff817ce5f4dc7c51cd7",
+      "root_public_native_id": 4983855,
+      "selected_placement_sequence_sha256": "93cdffa47b225a69410e71e171cddb19059c290fa8add9027bb5603b103a674c",
+      "selected_placements": 16,
+      "target_placement_indices": []
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "ordinary_saved_control",
+      "qualified_source_review_candidate": false,
+      "root_graph_body_sha256": "bcdb992c650ee1d02f6ec68e5a557bc1cf7d47c552b669b1186b26daba863f6b",
+      "root_public_native_id": 5219301,
+      "selected_placement_sequence_sha256": "3340047cc1e3e005488ca96ec849ba7c0f5c7c52f07d2dee7cdb5e2add6b7753",
+      "selected_placements": 18,
+      "target_placement_indices": []
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "ordinary_saved_control",
+      "qualified_source_review_candidate": false,
+      "root_graph_body_sha256": "22dd5ab1abe700e0ba79a1dccc95b26c09c12252f987852f02977b7e1edc0302",
+      "root_public_native_id": 5849714,
+      "selected_placement_sequence_sha256": "62de5e10c0f8a902890d977cdcfab235e174bc67335998450f83bb6a7e5121ea",
+      "selected_placements": 8,
+      "target_placement_indices": []
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "disconnected_hold",
+      "qualified_source_review_candidate": false,
+      "root_graph_body_sha256": "353ae41f5af3a89148336b0fff5d08be8193aeed0e5d616de73e1eb17bd53f95",
+      "root_public_native_id": 5884452,
+      "selected_placement_sequence_sha256": "38a707d0ba0e8635cfd2236c8dca7b85eb3d1a0981467cdc7c086e1082274da1",
+      "selected_placements": 16,
+      "target_placement_indices": []
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "disconnected_hold",
+      "qualified_source_review_candidate": false,
+      "root_graph_body_sha256": "d4866f83c32cfe1d52e94862d06be2745bb2e8af901a70f5b05495ff36a57ed6",
+      "root_public_native_id": 5884457,
+      "selected_placement_sequence_sha256": "685f7cb5f839098030bbad0ee2feaab0b809d3d33b21ff3a86d87c07bb56c924",
+      "selected_placements": 16,
+      "target_placement_indices": []
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "ordinary_saved_control",
+      "qualified_source_review_candidate": false,
+      "root_graph_body_sha256": "075c8c684cbc29354afbb42d18c5633fc354bca922391021a64531d58cc3f456",
+      "root_public_native_id": 5893461,
+      "selected_placement_sequence_sha256": "1633ad053b0f2d839eac7f30568b7a2ffa4c5c608849ffc3aaf1e6c8d061e9b3",
+      "selected_placements": 4,
+      "target_placement_indices": []
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "3324a4fa8da1089b5648cd6819aadc24120d0f9374d2cc1ebbd02dcc40ab78ec",
+      "root_public_native_id": 5923374,
+      "selected_placement_sequence_sha256": "4189a7342833343b2e091be50932b4ed1d84ec6811d0e2d772290ded199339fa",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "cacaade7b9366dbbb1526f8b660c9574f06900726dfab4d9ea5130104ed91b63",
+        "native_owner_id": 5918188,
+        "rigid_transform_binary64_le_sha256": "5cdb244990803dbd7e4b3cb81115f5410f2172acadba404f9b0798439cdc733f"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "c2aa4d8595068954b6f9678b4d75f09d9b7befa8258d46dde2e8e439d2a0b1f5",
+      "root_public_native_id": 5923399,
+      "selected_placement_sequence_sha256": "950fa3f6e091f6c73c2c2acf1ff418ae222cbb74c980565b3401883d289f625a",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "cacaade7b9366dbbb1526f8b660c9574f06900726dfab4d9ea5130104ed91b63",
+        "native_owner_id": 5918188,
+        "rigid_transform_binary64_le_sha256": "1b68bcb2fa4f3487a4cfc7aeecc297bd0104a76a113ffa2a801dad2e7e4b1397"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "47901d45800d41ab2106e97557cfd239f75bda815040a78aead2f842a1214772",
+      "root_public_native_id": 5923401,
+      "selected_placement_sequence_sha256": "6de44e0d6b8481102b2028ca101d2131b1d4b0ede98527652527837a9e6998ce",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "cacaade7b9366dbbb1526f8b660c9574f06900726dfab4d9ea5130104ed91b63",
+        "native_owner_id": 5918188,
+        "rigid_transform_binary64_le_sha256": "c4f1a6d9bf4a98adad20b9453c7f2c06dcce656a2f913c92f488f1c5c538efe8"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "e7be33e335fcb2889d36acc60e7c464bcc52e339f60a006de23ac18b1325d087",
+      "root_public_native_id": 5923403,
+      "selected_placement_sequence_sha256": "8dc25372733c64f783aefdbe5e948ec85957512da78452d8dbff10652030334b",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "cacaade7b9366dbbb1526f8b660c9574f06900726dfab4d9ea5130104ed91b63",
+        "native_owner_id": 5918188,
+        "rigid_transform_binary64_le_sha256": "0796260ef5cc1114a22c2842eda57aa130ec083a1692ee697da9ebeceea879c3"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "fc2a02bf1327d202c8b7c08d5538f7b22c34267e63c63e1634489eea1858bcad",
+      "root_public_native_id": 5923405,
+      "selected_placement_sequence_sha256": "98767019e9a80171f6faf59c1641922a7d876dc86cb9f3d917fe077c1374139d",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "cacaade7b9366dbbb1526f8b660c9574f06900726dfab4d9ea5130104ed91b63",
+        "native_owner_id": 5918188,
+        "rigid_transform_binary64_le_sha256": "e6e89c9d5c0bdfe564e343d7534b3c85d7a8b47f7f87ba4055158cada766620a"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "73fb9ed299bad9eb420b9658c8ac8530df21e3d59d85f9590cd432c2830fec95",
+      "root_public_native_id": 5923426,
+      "selected_placement_sequence_sha256": "2b04101a15fca6b4d74439f6cc9e40692bca98d21b02d3530c947582ecd523b5",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "cacaade7b9366dbbb1526f8b660c9574f06900726dfab4d9ea5130104ed91b63",
+        "native_owner_id": 5918188,
+        "rigid_transform_binary64_le_sha256": "c655a560687c7c77e3b40a1aa38861fb1c22af7a6c89ddf02f24e1895902b84f"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "ba099ee04811418d6a0d44154b13434b8de80bd4bb5f61e3e233386bb4c6c20b",
+      "root_public_native_id": 5923428,
+      "selected_placement_sequence_sha256": "56249b6454f7cea0d76aef3f590e0fac71abfd13c632f3fdfe60e094e47b1a55",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "cacaade7b9366dbbb1526f8b660c9574f06900726dfab4d9ea5130104ed91b63",
+        "native_owner_id": 5918188,
+        "rigid_transform_binary64_le_sha256": "85dbd61f5bd01c697d6f1ca5a653d9237b91e751212e686c62c86e52b21d1b3f"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "965a68c4925f8426610d4a05ead9b8e62b2d83ccc098eb21a145f4f194119984",
+      "root_public_native_id": 5923430,
+      "selected_placement_sequence_sha256": "d69b841d47b63ed2d1d46ba396e63b61408046b238a963a7da21fe92b6e88dc2",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "cacaade7b9366dbbb1526f8b660c9574f06900726dfab4d9ea5130104ed91b63",
+        "native_owner_id": 5918188,
+        "rigid_transform_binary64_le_sha256": "5868be3572ae1009988cfc160226386cb5553b7b69251cdb52fcaee832dee4d3"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "ordinary_saved_control",
+      "qualified_source_review_candidate": false,
+      "root_graph_body_sha256": "5af70be7b2b5b7e1f89ba0838a193dc31b5d4d8323a105ff73593f84654867dd",
+      "root_public_native_id": 5923431,
+      "selected_placement_sequence_sha256": "49d4314ccdb0eafd69d2450dc10d18a0e0a924972fbb407088db5c1cfeb8c489",
+      "selected_placements": 13,
+      "target_placement_indices": []
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "29afb6fc89e72e5f5523922c0b3e6f5fee83c94e0cfd8eef53c3cf785b0f798c",
+      "root_public_native_id": 5923519,
+      "selected_placement_sequence_sha256": "3955398d1a493f56e7e5139987b770e23d3f3621a3d14a232ed048fb467d6179",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "cacaade7b9366dbbb1526f8b660c9574f06900726dfab4d9ea5130104ed91b63",
+        "native_owner_id": 5918188,
+        "rigid_transform_binary64_le_sha256": "0cb3e72ac536c7dba0aec6c5026fbf580f02c2c9971d766371f5d1dfdc572292"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "fc555efb48426001366c9d0dbb59a3935b06d789bcce2081b52dac052c2e64eb",
+      "root_public_native_id": 5936403,
+      "selected_placement_sequence_sha256": "51209cb5d4238665941a8596cfb4b23e5797c1f40a84c739b973834e84dc85c1",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "cacaade7b9366dbbb1526f8b660c9574f06900726dfab4d9ea5130104ed91b63",
+        "native_owner_id": 5918188,
+        "rigid_transform_binary64_le_sha256": "e4105d8192c5cf95b96d21f55300195d7b881ab18b8e7a1e733d229cff0ce0e4"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "e0f5e4a2cf376081a4f6ddd8ef0e3d7eb367616292b76cdc6f4dbafd7e41da72",
+      "root_public_native_id": 5936426,
+      "selected_placement_sequence_sha256": "9344e0757533cbf1a90675776d9957ed4a6b6e4942ff5ceb410704326eb6bb12",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "cacaade7b9366dbbb1526f8b660c9574f06900726dfab4d9ea5130104ed91b63",
+        "native_owner_id": 5918188,
+        "rigid_transform_binary64_le_sha256": "5b2c557749988379ab4b544e48954ac442893644d70de79de9e027b8b36f6122"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "74df6602bfca4fd38cea889adfc0cb0d14baddfbc029ec3df6251b1e0e6edf21",
+      "root_public_native_id": 5936428,
+      "selected_placement_sequence_sha256": "e9bd8ffff986678b955ad45539cd41b0b1174dfde7720bb4b95de35c6c9a3b00",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "cacaade7b9366dbbb1526f8b660c9574f06900726dfab4d9ea5130104ed91b63",
+        "native_owner_id": 5918188,
+        "rigid_transform_binary64_le_sha256": "8d88de514c4fbc4a41623a37197b4d14fb223840813dde43d4ec3d77d6a57611"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "b071b40f4d9aea13e6e2c295ef175468a26d777af7ea64807f89a30896f5acca",
+      "root_public_native_id": 5936430,
+      "selected_placement_sequence_sha256": "cd8f7cff73719d14a8793b4738acf58bc6d96d0e42106f2a24a1ab1f66eaf79b",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "cacaade7b9366dbbb1526f8b660c9574f06900726dfab4d9ea5130104ed91b63",
+        "native_owner_id": 5918188,
+        "rigid_transform_binary64_le_sha256": "a613d4ca0c8c00296fd03a1a63f85b5c039deddb5d56f990cb7ae7aa8f607e54"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "5a4754f42aafa33fcd6a0e1c1d8a660ba375fe4739487bf8e32721e3d6a73ff8",
+      "root_public_native_id": 5936541,
+      "selected_placement_sequence_sha256": "9307a74315dbb33309639729ea97077e07674f3a83771bee153a282daccb0fb7",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "cacaade7b9366dbbb1526f8b660c9574f06900726dfab4d9ea5130104ed91b63",
+        "native_owner_id": 5918188,
+        "rigid_transform_binary64_le_sha256": "ca9e357bb7db7b772012d79e4c01dc9d023fcd87b64fb273ae47fafc9c5d3e28"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "49f7bd2adc28f0a7d218ba5d27c461a4a9490b984a26514bdf18b3f605caae1c",
+      "root_public_native_id": 5944090,
+      "selected_placement_sequence_sha256": "6d885ffdb42166d7b55fbc3d016519aa76ac62f05d6111a4ff6edbea54b902f8",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "cacaade7b9366dbbb1526f8b660c9574f06900726dfab4d9ea5130104ed91b63",
+        "native_owner_id": 5918188,
+        "rigid_transform_binary64_le_sha256": "2a2fc3f749598b592625fc2cd67ab7d41dc1a22da8ac315244d290be72d5a5fd"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "a8018241a7b5d2a5579e9f2141e6a511757e37b25c4e5331bad997d18b41c08c",
+      "root_public_native_id": 5948993,
+      "selected_placement_sequence_sha256": "5d6781b299dc2dd13e959046fd822e703399a1f0b2c9769caa88d96880e78969",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "cacaade7b9366dbbb1526f8b660c9574f06900726dfab4d9ea5130104ed91b63",
+        "native_owner_id": 5918188,
+        "rigid_transform_binary64_le_sha256": "d8a1ca17e409117073f8241101bc05509aded438beec9343c61e317e001fcf62"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "3b8ef4a460ba10173c5f103fbbb8f9791ab6abac09c7f58acd34aa0f046106b9",
+      "root_public_native_id": 5948999,
+      "selected_placement_sequence_sha256": "5b2114af02aa16059949fbdf1bf82a89cc619a335cab0af5f474976f49bd8dea",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "cacaade7b9366dbbb1526f8b660c9574f06900726dfab4d9ea5130104ed91b63",
+        "native_owner_id": 5918188,
+        "rigid_transform_binary64_le_sha256": "edd3a0aad2d3257eb28714a30f3ed7186619bae6536e6429879ee4b7aca7711c"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "07961dbed486130c1222611660c2af203eefb5cb84b81923b9d4dcd8e6a44764",
+      "root_public_native_id": 5949001,
+      "selected_placement_sequence_sha256": "87523cb86f2ef919d162e7542cf7f6d14cb09567575ed6476c8308c1eaf413da",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "cacaade7b9366dbbb1526f8b660c9574f06900726dfab4d9ea5130104ed91b63",
+        "native_owner_id": 5918188,
+        "rigid_transform_binary64_le_sha256": "5b642383a64da22be77db445b60e8ded06659b077fd7c6f26ca1a4cd99a6afb2"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "e6f27c5f395dd3e79d56cba989700a4facf8d1709f0c60ed4f8404f7b2a76743",
+      "root_public_native_id": 5949003,
+      "selected_placement_sequence_sha256": "fb63f1dfea79b02be06dc3cc1b2fb887d8c3b4ad71f6f6e55b4996c72aa6a53f",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "cacaade7b9366dbbb1526f8b660c9574f06900726dfab4d9ea5130104ed91b63",
+        "native_owner_id": 5918188,
+        "rigid_transform_binary64_le_sha256": "524020ab6ce9bc8498a0289f320f489cbcdf7e64b7db145934f5205651ca72eb"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "d1d70e421e027d8bbb4bf00ce336e6524827e42c531c31869440863e6b45c883",
+      "root_public_native_id": 5949005,
+      "selected_placement_sequence_sha256": "419a9c1678dcbc0d00125ab8e9d69f6e1544610d726eacc29986c6c8ae99cab8",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "cacaade7b9366dbbb1526f8b660c9574f06900726dfab4d9ea5130104ed91b63",
+        "native_owner_id": 5918188,
+        "rigid_transform_binary64_le_sha256": "13c50ea567dd5c0d866468eafa57a6dfd55dcace46fe407b2cd982cf47c443ff"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "15643ba494e9c57af0875df613b8e0db1284437e321b7a36090a009c5c534b15",
+      "root_public_native_id": 5949010,
+      "selected_placement_sequence_sha256": "45fc9444cb23ce28edbcf0448a803e328414825bbf23b8e5f1bfd58938264f35",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "cacaade7b9366dbbb1526f8b660c9574f06900726dfab4d9ea5130104ed91b63",
+        "native_owner_id": 5918188,
+        "rigid_transform_binary64_le_sha256": "9a4fb860d91535374ed4fed7b2b954f0c2c0c8016202e936ed1aad9a8bf69772"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "b14ea43f60ffd6c3ed823534129ddccbca1ede0f5f6ef3b964dccdd0ff87b4dc",
+      "root_public_native_id": 5949012,
+      "selected_placement_sequence_sha256": "3d6dea049659688d47e3e0430caf5e4e6972cbf3b4d21ce18cc6aad8c7777633",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "cacaade7b9366dbbb1526f8b660c9574f06900726dfab4d9ea5130104ed91b63",
+        "native_owner_id": 5918188,
+        "rigid_transform_binary64_le_sha256": "c4b3011ec21c5eede1f67327705cbbf5397dc34c69197854438f01cc6b671826"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "a8e04f24553ecc9a95392b4ef13cd9c943598a6548f52df3b0a1e7241f2d8a16",
+      "root_public_native_id": 5949014,
+      "selected_placement_sequence_sha256": "f50de933cc48169cbf4237b3b60fd5dd5b25d021f25fa2365646f6d43d239acc",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "cacaade7b9366dbbb1526f8b660c9574f06900726dfab4d9ea5130104ed91b63",
+        "native_owner_id": 5918188,
+        "rigid_transform_binary64_le_sha256": "a0388b12b900730be1f80c74a184257cad808ac1a79995c8b959914bae535722"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "570b5143a92a1d31262fe6176f99d178d9c51ffd3e0d833f9af837567f03ed7c",
+      "root_public_native_id": 5949017,
+      "selected_placement_sequence_sha256": "e3fd608755951800e10534343f93387c27851b9f5ba93ad1397f2916f778b8a3",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "cacaade7b9366dbbb1526f8b660c9574f06900726dfab4d9ea5130104ed91b63",
+        "native_owner_id": 5918188,
+        "rigid_transform_binary64_le_sha256": "27a743d164c4439045c69afdfa4a1b3e9894565a97ff961de5ef4b12a8d8287c"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "965ea453618dd18f5586f5249f63dc6ce4b882536fafa71c006ce6c7b2834867",
+      "root_public_native_id": 5949021,
+      "selected_placement_sequence_sha256": "75709e21fda4ae9395b400cf19e801cff2191090ad14b0a01efafde44b29e199",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "cacaade7b9366dbbb1526f8b660c9574f06900726dfab4d9ea5130104ed91b63",
+        "native_owner_id": 5918188,
+        "rigid_transform_binary64_le_sha256": "15541f1fb47e1f04fa5a0f3996100ce1687affbcd834210f2fa51322dab9e00b"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "ordinary_saved_control",
+      "qualified_source_review_candidate": false,
+      "root_graph_body_sha256": "df6c5dfc764c6225358b7c0af0e062ac9163f1e89f7b89a690994f60e214b508",
+      "root_public_native_id": 5949022,
+      "selected_placement_sequence_sha256": "d3d484faba6ee1f9a2a78718ee482975a888ba6b0c2e722856c45988c4fa3e20",
+      "selected_placements": 13,
+      "target_placement_indices": []
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "2eb4932e500226a61ee64613fba5774b2bdf470180cd8d699d74b324f806255e",
+      "root_public_native_id": 5949028,
+      "selected_placement_sequence_sha256": "372d65453c81647e65c66ba17af0f1c09977c5148ba710a9c6308507fc8cf1fa",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "cacaade7b9366dbbb1526f8b660c9574f06900726dfab4d9ea5130104ed91b63",
+        "native_owner_id": 5918188,
+        "rigid_transform_binary64_le_sha256": "37bc547b37f48d0201178a57eac7a905808db00cb3638526c34346ff24320c6a"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "ebdb0e74048f961a124ad0fb0c81e76b61b9418beb0ca694a2ce2d2e2035cdcc",
+      "root_public_native_id": 5949030,
+      "selected_placement_sequence_sha256": "f3321ca4b4863f1a3a71d15855d76a433251c907144e93eacbb485951f81dcc3",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "cacaade7b9366dbbb1526f8b660c9574f06900726dfab4d9ea5130104ed91b63",
+        "native_owner_id": 5918188,
+        "rigid_transform_binary64_le_sha256": "dd1bc6dce7e50d04ffafba001e1a5a59fb6784be2891217435b443829d2930d8"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "00efe1021da4ce7f9990d483352d34ab924257ea1e1c7127b595440f0721e7fa",
+      "root_public_native_id": 5949032,
+      "selected_placement_sequence_sha256": "0e73115c2679ce5fff0dccb3e53496b442680e655c259fc617f0a3f3af723252",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "cacaade7b9366dbbb1526f8b660c9574f06900726dfab4d9ea5130104ed91b63",
+        "native_owner_id": 5918188,
+        "rigid_transform_binary64_le_sha256": "522514987bc58822074036a179047d2743b6254e28143ab4df2c8329d78483ca"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "e32be9ff3d5091bea8e53d60b685e9590cd2190abd2d27ff90c5210d842b1e72",
+      "root_public_native_id": 5949035,
+      "selected_placement_sequence_sha256": "b40676d630d4aeb8dd0ef0301bce51e0668ae2af5bf95e8a8014616b5948d95f",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "cacaade7b9366dbbb1526f8b660c9574f06900726dfab4d9ea5130104ed91b63",
+        "native_owner_id": 5918188,
+        "rigid_transform_binary64_le_sha256": "aba0d1d29b0c59909c90fa7037b64c741e8fa72947b5157395525dacaabc794c"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "63177840a93004b9105127053d970c1b558531e3ec45cb122de5994759d5997f",
+      "root_public_native_id": 5949038,
+      "selected_placement_sequence_sha256": "43a630e35a5ef5601f23d63743c2585bdb22de757a62f744ce083b4d442a0cc0",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "cacaade7b9366dbbb1526f8b660c9574f06900726dfab4d9ea5130104ed91b63",
+        "native_owner_id": 5918188,
+        "rigid_transform_binary64_le_sha256": "a677403801041c8cc956f927ee775ca013290c8de3397b54de34c03c5c7c94c2"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "46a1545b81801418cbf85ad15fdaa5ab1f9ec3d36cbf01c62e92e64cc6492ee1",
+      "root_public_native_id": 5949339,
+      "selected_placement_sequence_sha256": "30d0c878c15f05b6bb7d615cf17010d607ceb0c2cd0b1ba52c504f2133f0b692",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "cacaade7b9366dbbb1526f8b660c9574f06900726dfab4d9ea5130104ed91b63",
+        "native_owner_id": 5918188,
+        "rigid_transform_binary64_le_sha256": "e7c6eb1fdd8b759994b3b0116f7a070627f88ed913b8c3a22d084ad2fe9bb728"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "2b8f314bf56b45a703af08862c200df0ac96c8368aaac63cb95d55de90e8df69",
+      "root_public_native_id": 5949345,
+      "selected_placement_sequence_sha256": "d882a5a4b961878bd7b6bcb793e09077a90ed3f1335a6fd202d75fbe09424b80",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "cacaade7b9366dbbb1526f8b660c9574f06900726dfab4d9ea5130104ed91b63",
+        "native_owner_id": 5918188,
+        "rigid_transform_binary64_le_sha256": "769a4631a5bb82193fdce570f9e2a37aba6ec5ee3d18f8f54a2013f936d0c62c"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "6d263e6771e9ab44f36d9dd674b5e9ea465f856727bf093ffe5b498bc1dc68fb",
+      "root_public_native_id": 5949347,
+      "selected_placement_sequence_sha256": "3e929236edc1d7d267373bb3b4b372ef6a997d7f767bf07b68c4bb4a8767f4e1",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "cacaade7b9366dbbb1526f8b660c9574f06900726dfab4d9ea5130104ed91b63",
+        "native_owner_id": 5918188,
+        "rigid_transform_binary64_le_sha256": "0d14a21fe24e243387b1917233cd566ab4ea7d4dba2d8f5146f38f4acaaff0c1"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "5628792c045d7a767efa2324f0e94fdb0d55968fe96c62884e070cb7db480945",
+      "root_public_native_id": 5949349,
+      "selected_placement_sequence_sha256": "93b3fd301394590e69a8c33a0c56fce1fba7c8607a21b19feff9548077e60172",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "cacaade7b9366dbbb1526f8b660c9574f06900726dfab4d9ea5130104ed91b63",
+        "native_owner_id": 5918188,
+        "rigid_transform_binary64_le_sha256": "c5113a80246517d99eae32b4a521078b985695fe6d709dec73acdfcd8d439048"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "c0fb3cd46813f39c8fdcf57e3ae05d393ae23f4569c98e072990928f8e69ba76",
+      "root_public_native_id": 5949351,
+      "selected_placement_sequence_sha256": "50905feefbc15b50e4790a31bbde8e6fe212d2708fc58eaa95d23af715e5105f",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "cacaade7b9366dbbb1526f8b660c9574f06900726dfab4d9ea5130104ed91b63",
+        "native_owner_id": 5918188,
+        "rigid_transform_binary64_le_sha256": "6be9ea36b06d059e8961ad98ddbc8ce37345004509847d722829a05509d0a972"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "d12bc04ecd0b44bd8694be775a89c0f8074d714875f40cec6f049fa06d14f427",
+      "root_public_native_id": 5949356,
+      "selected_placement_sequence_sha256": "d8feda6cbaaee7fb6b7f635a645e5efd8db5dd21f800a2ae77448fa8fa15724f",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "cacaade7b9366dbbb1526f8b660c9574f06900726dfab4d9ea5130104ed91b63",
+        "native_owner_id": 5918188,
+        "rigid_transform_binary64_le_sha256": "982b8a52ab555313b7bdea6308ba8e6ebef1c2a20627230536b8c9e77ca77bda"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "ece8f87de0dde390d61a7124630ddf4dd673389bc4b1d3eea69bb3203813925a",
+      "root_public_native_id": 5949358,
+      "selected_placement_sequence_sha256": "db3aa432168903127c0da97b42fcb694b769892cda127ef96d92f98331bbc12c",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "cacaade7b9366dbbb1526f8b660c9574f06900726dfab4d9ea5130104ed91b63",
+        "native_owner_id": 5918188,
+        "rigid_transform_binary64_le_sha256": "17660d234e7f41063d4b22754aa4255da5d58958286435b64be5925689066c35"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "6d71448499d2c0349698ca41aafe466888e83edaf7f88d0524f96d0b5714254c",
+      "root_public_native_id": 5949360,
+      "selected_placement_sequence_sha256": "d441c68764e959fbb0634f906770c2ac3d2a2846ef112aff77b5e38d92877254",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "cacaade7b9366dbbb1526f8b660c9574f06900726dfab4d9ea5130104ed91b63",
+        "native_owner_id": 5918188,
+        "rigid_transform_binary64_le_sha256": "95a2b66137f79209729628db8ed93c894339573c6e87ca3462d797d090418836"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "d0c6259782cc040d4db218218aa0948bd18e111ad4b2ddb3a5167d7338db85d6",
+      "root_public_native_id": 5949363,
+      "selected_placement_sequence_sha256": "d9e83fb26bb8689dd707dc488d088e29cddb549edffaff1109dbdde335ce518e",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "cacaade7b9366dbbb1526f8b660c9574f06900726dfab4d9ea5130104ed91b63",
+        "native_owner_id": 5918188,
+        "rigid_transform_binary64_le_sha256": "50cc3e2f24d36feff03b8d4276a68a54e457bfc259442f3d3ac4f42182c36626"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "cbb6ab5f26a057d3765dab14e075a9aec72664dc4c611567371b101a97c858c7",
+      "root_public_native_id": 5949367,
+      "selected_placement_sequence_sha256": "8c9fb39ea48b923574705eec5813ed79adaf9e367dfdc3df79ecb562d9e901d6",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "cacaade7b9366dbbb1526f8b660c9574f06900726dfab4d9ea5130104ed91b63",
+        "native_owner_id": 5918188,
+        "rigid_transform_binary64_le_sha256": "cfc67fb848be2480fbdd38f21aeab7cbf9e37a7ae52f6c2bafb8f5ca2187e06b"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "41ecbe6bf985d950f073beaa8aec86ed0c4cfb70854f7067816ee4971c9af58d",
+      "root_public_native_id": 5949374,
+      "selected_placement_sequence_sha256": "ebf8db9a8199b79d90afeba152d25cd5270ed1fb07f6dabc5820ba01f1f7acd5",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "cacaade7b9366dbbb1526f8b660c9574f06900726dfab4d9ea5130104ed91b63",
+        "native_owner_id": 5918188,
+        "rigid_transform_binary64_le_sha256": "57d2eac874cb641b10cd2e28e378c5c6aee01243b40ca9712e4c624777da7ef8"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "a77157c6af6f07d280b125a48dbe028653e5a9be3f77d029a1106b35ecf7ee96",
+      "root_public_native_id": 5949376,
+      "selected_placement_sequence_sha256": "ca7d214946b278ba6e42a8ec0bb3fda4b4080c8f92a8f5fa72f404601daceb47",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "cacaade7b9366dbbb1526f8b660c9574f06900726dfab4d9ea5130104ed91b63",
+        "native_owner_id": 5918188,
+        "rigid_transform_binary64_le_sha256": "4d7ed72d90b84098bf5fbde6226ffb6f9462c515ccdc4864419d046f8a5d16bd"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "59d3a01a2331eb57116b9733a6eb7f5c977a0892b9ac2130408a9147c27589ba",
+      "root_public_native_id": 5949378,
+      "selected_placement_sequence_sha256": "a50362395b0257263e01e19d705b25c45161dd3272ee2d3d4baf2766650af335",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "cacaade7b9366dbbb1526f8b660c9574f06900726dfab4d9ea5130104ed91b63",
+        "native_owner_id": 5918188,
+        "rigid_transform_binary64_le_sha256": "ecddbd1ad421dcc594866a50ac49673ad22a2a8e7a6c2fefdeac4a39c42713c6"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "ordinary_saved_control",
+      "qualified_source_review_candidate": false,
+      "root_graph_body_sha256": "e631d6eacaa5ad2111f9189fd94a100107254c64c5d1b1fe68f7d991d9d22bb8",
+      "root_public_native_id": 5949379,
+      "selected_placement_sequence_sha256": "dc26ac4a4f395d29cc1bf5cbe5caef48aabd78319c87bb24cabf76d92ea43567",
+      "selected_placements": 13,
+      "target_placement_indices": []
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "36bf73393bd560138faf69434e7940f656a7f5f1620467ea42955d89e2d36349",
+      "root_public_native_id": 5949381,
+      "selected_placement_sequence_sha256": "fc72dfaf318440996d5b4511c9b85a0e9e8ff6939bfaec48045e342cb69e8a87",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "cacaade7b9366dbbb1526f8b660c9574f06900726dfab4d9ea5130104ed91b63",
+        "native_owner_id": 5918188,
+        "rigid_transform_binary64_le_sha256": "e103d649bbc0083ee0bf1830c0d1b26faccfbc1f340daf38af55e672e930f4df"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "f9e781d3656eddacf68beb9a002a7c086c88a0b1666474454b35d842e1bec93a",
+      "root_public_native_id": 5949384,
+      "selected_placement_sequence_sha256": "2eb8c6274508430c9d3b4d04732857ea8915409c02793c94bc5149d7a6217969",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "cacaade7b9366dbbb1526f8b660c9574f06900726dfab4d9ea5130104ed91b63",
+        "native_owner_id": 5918188,
+        "rigid_transform_binary64_le_sha256": "ee2c2bbd06730964df6d2d611c9462ae422d79ea1290a021158b9659fd1bb473"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "ordinary_saved_control",
+      "qualified_source_review_candidate": false,
+      "root_graph_body_sha256": "cac51d02d3ec6e6c5b68e1b485637656f487c365374cdaf58faba0969ce992ea",
+      "root_public_native_id": 5949761,
+      "selected_placement_sequence_sha256": "5ac4c4180ed9500c132ce0b70c164b6a05d58ccfe32554035d891bdab7a1b7a8",
+      "selected_placements": 22,
+      "target_placement_indices": []
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "disconnected_hold",
+      "qualified_source_review_candidate": false,
+      "root_graph_body_sha256": "c126f90f1702c466a6ae70351775029f1bd3eeb19f0b0c81077a1160d7686800",
+      "root_public_native_id": 5949807,
+      "selected_placement_sequence_sha256": "4c3f21e3132016f1bfbb0280599d9fd45e2c899cd6387a0d625599909183b5ab",
+      "selected_placements": 16,
+      "target_placement_indices": []
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "disconnected_hold",
+      "qualified_source_review_candidate": false,
+      "root_graph_body_sha256": "c5116268cadd2243f2cfdacbf34fe4ade288dd0f0539c44a653dd46fc019186d",
+      "root_public_native_id": 5949810,
+      "selected_placement_sequence_sha256": "a6793f10f3e5c73dabe1387e4967bcf21c77d2480c6ccc151800c27c195db99f",
+      "selected_placements": 16,
+      "target_placement_indices": []
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "ordinary_saved_control",
+      "qualified_source_review_candidate": false,
+      "root_graph_body_sha256": "d6a2519ce1f58b7f7f57a2d95fa03518915fc0d8b94f156653e9f665ae7715c0",
+      "root_public_native_id": 5950129,
+      "selected_placement_sequence_sha256": "4805157f3ab61e08f65f319b86f892a8325f60a65111fd4c44cfb4a2c3c253e5",
+      "selected_placements": 13,
+      "target_placement_indices": []
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "disconnected_hold",
+      "qualified_source_review_candidate": false,
+      "root_graph_body_sha256": "b567fecf6510bec8ecfbf5a0239d3b2f8e57711b05a8896de40bbed9100246f8",
+      "root_public_native_id": 5950236,
+      "selected_placement_sequence_sha256": "1b3195d7e9bb4c3b11993a6544bea4050717b2bdc25fb0ebac94ac3d7fde6600",
+      "selected_placements": 16,
+      "target_placement_indices": []
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "disconnected_hold",
+      "qualified_source_review_candidate": false,
+      "root_graph_body_sha256": "5aaab0b52b6daed6b3ea8181b30aaeb6d0c202da43d9573b978884bbc2216ef1",
+      "root_public_native_id": 5950239,
+      "selected_placement_sequence_sha256": "b7371966a381c55ea33d3986f51b0838debd33a6e88211ec4f28adf69f127197",
+      "selected_placements": 16,
+      "target_placement_indices": []
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "ordinary_saved_control",
+      "qualified_source_review_candidate": false,
+      "root_graph_body_sha256": "e5bb2b5b125e03c4118f7d720d12113892aa3928610f9cba915a3f6318f1e016",
+      "root_public_native_id": 5951048,
+      "selected_placement_sequence_sha256": "b86e6e656601626cf3c8696af3fd5fbe5ce06150f9a4d6cb62505e818f5c98e7",
+      "selected_placements": 4,
+      "target_placement_indices": []
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "disconnected_hold",
+      "qualified_source_review_candidate": false,
+      "root_graph_body_sha256": "ad18a28fdf3311cb41776248284c1e098181123f30c9bb7874a2940dafb0f279",
+      "root_public_native_id": 5951150,
+      "selected_placement_sequence_sha256": "d618caec5d2c7db383dd28a64c8703fb43c03010f065620199545eda36abedbf",
+      "selected_placements": 16,
+      "target_placement_indices": []
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "disconnected_hold",
+      "qualified_source_review_candidate": false,
+      "root_graph_body_sha256": "7168400b3f7ef4b158c6a85d89cf6befbd70166550028c401845d5ddc72c3f00",
+      "root_public_native_id": 5951153,
+      "selected_placement_sequence_sha256": "50c1d78152e012e36d44e8739ae92db7ed7f503f0d9172d51d191668c57b0666",
+      "selected_placements": 16,
+      "target_placement_indices": []
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "ordinary_saved_control",
+      "qualified_source_review_candidate": false,
+      "root_graph_body_sha256": "8077b26e6697e39d9140f81249fc8d0078a2698aaddc92eeb7a9bcf7ab7c9dfa",
+      "root_public_native_id": 5951204,
+      "selected_placement_sequence_sha256": "607937306fe671715dace4fd12d112d4ce102e0ba86a6473c4bdb8efa9959163",
+      "selected_placements": 4,
+      "target_placement_indices": []
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "disconnected_hold",
+      "qualified_source_review_candidate": false,
+      "root_graph_body_sha256": "f33dd20f900d9704e99bf823b0102322ec7c664514e3ac20b96bd83f099c73f6",
+      "root_public_native_id": 5951579,
+      "selected_placement_sequence_sha256": "2ef8d61ae6eb140f298c436d5fe26269058c5f0772d205969208b3d0fae5f196",
+      "selected_placements": 16,
+      "target_placement_indices": []
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "disconnected_hold",
+      "qualified_source_review_candidate": false,
+      "root_graph_body_sha256": "98df782b8c69747de4fec2dc74380c37856a86626e8b215c0cca25a778aee82b",
+      "root_public_native_id": 5951582,
+      "selected_placement_sequence_sha256": "8d4577610735e4f43f09d07daaf4289d49841f34eca6eca5d44f24b874bf677a",
+      "selected_placements": 16,
+      "target_placement_indices": []
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "ordinary_saved_control",
+      "qualified_source_review_candidate": false,
+      "root_graph_body_sha256": "67f43f79578d076d5cf9ff96de674057684a7b239041407f741889b69d10484d",
+      "root_public_native_id": 5952141,
+      "selected_placement_sequence_sha256": "54d56b03c8454daf9db3bc84324b68ca340d607214c4358bb94d030593824e76",
+      "selected_placements": 7,
+      "target_placement_indices": []
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "302bc9c4abb1f0d866a5f326bf0ebe4d38227f9d6a0430e89a75f13f46dc285e",
+      "root_public_native_id": 5982786,
+      "selected_placement_sequence_sha256": "d9269d4ddd27809e2c870c29559a0b5b796f4695872a6224641875b031f3bc3b",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "a548e02e02043b28a9816fe49ea5ace2b450b9beaf2f3879e34b814a7c730d5e",
+        "native_owner_id": 5982769,
+        "rigid_transform_binary64_le_sha256": "0b20c74ffce7f27c279e617e268d73972ab58ddd40c06b617fe8f4c5dfdd16d1"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "f84c6228ca54425c83d7b41dcf2091a6d4ee93b2d136c859854266bf9af8a36f",
+      "root_public_native_id": 5982790,
+      "selected_placement_sequence_sha256": "f53bf0ea388fff90f8949e50522ed20baf634eec6c870d3f221668d028888a70",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "a548e02e02043b28a9816fe49ea5ace2b450b9beaf2f3879e34b814a7c730d5e",
+        "native_owner_id": 5982769,
+        "rigid_transform_binary64_le_sha256": "a165c4326c5a541b310b816f22c2399626148a5615ed4673b36752c63a937d09"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "2d034b26e3a256094187e029171aa6c2f21627427508a1eb2fda5a257261c041",
+      "root_public_native_id": 5982792,
+      "selected_placement_sequence_sha256": "1a0495747899acfcb21d4813c4b2e303ea70b41de7f7ec3664b6c0e2d2cefbe1",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "a548e02e02043b28a9816fe49ea5ace2b450b9beaf2f3879e34b814a7c730d5e",
+        "native_owner_id": 5982769,
+        "rigid_transform_binary64_le_sha256": "6c8b624a6dc6340b4f5504e2d26e7c2b580edd846b844ae1363d138b0136963e"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "107b6b95cb545e1c197e96255c7ff3dde317232d2fa34052ce109486e8acef96",
+      "root_public_native_id": 5982820,
+      "selected_placement_sequence_sha256": "fcc871c8d41777702243176596f3bf4a138bdd3ee6d17c4316e8bab0f105ecef",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "a548e02e02043b28a9816fe49ea5ace2b450b9beaf2f3879e34b814a7c730d5e",
+        "native_owner_id": 5982769,
+        "rigid_transform_binary64_le_sha256": "fa1c6753c2f7c288904a95d24229e9d93778553ced0cdebcbd06c895212104bf"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "4c59f0bad8a4bf97608f920a7e4d15d09fa75059cc771ddbf361d031d2ab5037",
+      "root_public_native_id": 5982822,
+      "selected_placement_sequence_sha256": "2d21f3bc58fbf48ffc8870cd0433bf963860bd1e6b2161f747d1c6c34be8ef69",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "a548e02e02043b28a9816fe49ea5ace2b450b9beaf2f3879e34b814a7c730d5e",
+        "native_owner_id": 5982769,
+        "rigid_transform_binary64_le_sha256": "125d9d2d768870b21c9e41329a548c2cd18967e6da578c479d77c70485689e92"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "c4bb8ff984ab6e95ff37c730e5314e9438689e3827765e27e7f2a7e22dfc3414",
+      "root_public_native_id": 5982824,
+      "selected_placement_sequence_sha256": "05024d33a77ef844afd6b1110f036ee0a9abdd429e54adea205c3c60b4eee5c5",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "a548e02e02043b28a9816fe49ea5ace2b450b9beaf2f3879e34b814a7c730d5e",
+        "native_owner_id": 5982769,
+        "rigid_transform_binary64_le_sha256": "a8a0b9305199edfcc98656f26d976a2ed199a0e68d5726bc3eafa042830cc82b"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "19f0ba319242103423179c0bff7cc4103e245e6c4ad05258f474f753be10c9e5",
+      "root_public_native_id": 5991230,
+      "selected_placement_sequence_sha256": "7ef5b5903c314aff39b3c5c690622d60c120564ad00239492a77832e23edb858",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "a548e02e02043b28a9816fe49ea5ace2b450b9beaf2f3879e34b814a7c730d5e",
+        "native_owner_id": 5982769,
+        "rigid_transform_binary64_le_sha256": "58e2bfe72852c2c693ba63d2bf42cad0ec403cf1060d50b1b94f46104e50fb4a"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "4aff7389ffb406b0001821dba68546edf2c8ced76ea2454ea4c0000565884e33",
+      "root_public_native_id": 5991232,
+      "selected_placement_sequence_sha256": "7dbb554106ce17be00a79cace6801e9c613af32fa1747229bf2cc9d9f052bf14",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "a548e02e02043b28a9816fe49ea5ace2b450b9beaf2f3879e34b814a7c730d5e",
+        "native_owner_id": 5982769,
+        "rigid_transform_binary64_le_sha256": "e1dfd26dc4fedeb61d9a4fed66a6fb15e9cb9ee9ab1190f25977ebe560102472"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "54938c9442d6b03e8366abc3d336150bf0ab6996b2724e2d81282d25da019960",
+      "root_public_native_id": 5991256,
+      "selected_placement_sequence_sha256": "1862f16686956ed8e52d7bcbb5798966518c8c8e14413c731db9ae603e268d4b",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "a548e02e02043b28a9816fe49ea5ace2b450b9beaf2f3879e34b814a7c730d5e",
+        "native_owner_id": 5982769,
+        "rigid_transform_binary64_le_sha256": "483910590375f7685de5dfe390b64024d0ab88eb615a779375b1c0cb81e8436a"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "2daf622f996b93afbbe457aa84ff50a901dd8af74f17e2e4d5a8a6676d9a9b05",
+      "root_public_native_id": 5991329,
+      "selected_placement_sequence_sha256": "92f31a941f32ce7f7416a47216c9e7033619e8831c579c341e1e139f965376ee",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "a548e02e02043b28a9816fe49ea5ace2b450b9beaf2f3879e34b814a7c730d5e",
+        "native_owner_id": 5982769,
+        "rigid_transform_binary64_le_sha256": "20fa5066d07698f167de7538a78f89e23e90adfb5280132b894a7097c69a8305"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "e17275dc860a77c3015f48560a2bc1f4e50571d7d876989f58ee4cfc9e7b1f3d",
+      "root_public_native_id": 5991550,
+      "selected_placement_sequence_sha256": "7f077213598000de6177139ff7e452614915a63d139db011d473c2fff457b4df",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "a548e02e02043b28a9816fe49ea5ace2b450b9beaf2f3879e34b814a7c730d5e",
+        "native_owner_id": 5982769,
+        "rigid_transform_binary64_le_sha256": "9e1a1f5031077c6125d0e27c3d80f2a45090f4976b1eee09352d9bff738f14cb"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "ordinary_saved_control",
+      "qualified_source_review_candidate": false,
+      "root_graph_body_sha256": "cd242764981cd2adc5cc04982bbebb6d23d002f0cd5169dcbb38eacecee14f7e",
+      "root_public_native_id": 5991551,
+      "selected_placement_sequence_sha256": "9bb85820129b742badf6000fd661a48ea3018dc63f4a842ada1ab8b2b116c86c",
+      "selected_placements": 13,
+      "target_placement_indices": []
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "6cb2aa5018db958519983c5204e009b9a37dae60297c2e4d6eac381d39d3ebb4",
+      "root_public_native_id": 5992582,
+      "selected_placement_sequence_sha256": "2f82d0378520906b4d70728832d57abf88db98e6b0d17378695e043142ef4577",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "a548e02e02043b28a9816fe49ea5ace2b450b9beaf2f3879e34b814a7c730d5e",
+        "native_owner_id": 5982769,
+        "rigid_transform_binary64_le_sha256": "a489c6148c575b1d30b0d64d10c5f1f5722c0638e558ab16ae764dbb458be4c8"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "334504ca2d8684f420a95cf5cd2700d67663b5ae71b52d5a1cb9ff74b6151f2e",
+      "root_public_native_id": 6001786,
+      "selected_placement_sequence_sha256": "5d6f172eb122826ea4565ba1334a8ae697bfbf47d3673e1833acb66e83a3c69d",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "a548e02e02043b28a9816fe49ea5ace2b450b9beaf2f3879e34b814a7c730d5e",
+        "native_owner_id": 5982769,
+        "rigid_transform_binary64_le_sha256": "6fff4c271700cd3674166e1baf42bb834ec4353ed022404110b9de0f20137222"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "5a7980190fde51ceaa05b80c621a426fcd210ba2270b95419a5455e49457987e",
+      "root_public_native_id": 6001796,
+      "selected_placement_sequence_sha256": "5944315c57d007ec5470ea41e80f0a0cdd9ccfa2ba56dc91f275189419f2b9df",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "a548e02e02043b28a9816fe49ea5ace2b450b9beaf2f3879e34b814a7c730d5e",
+        "native_owner_id": 5982769,
+        "rigid_transform_binary64_le_sha256": "8d72f02e53454a468b95f5606051fa8158d5992cd4e73e35c4b9ea86aafd4c6d"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "0b34a49037122d288d8e3ec4d342a77ff1fc508af6993c4caa3a4012c39306d9",
+      "root_public_native_id": 6001810,
+      "selected_placement_sequence_sha256": "37ef6fa9b4f198c1c4eb314531c9b01db8e86de80759e13b9a6cd8416fd20eb7",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "a548e02e02043b28a9816fe49ea5ace2b450b9beaf2f3879e34b814a7c730d5e",
+        "native_owner_id": 5982769,
+        "rigid_transform_binary64_le_sha256": "13db477fc709fa9025f027006d79ec2a27817a3129857fa3b405aa6d8aee04a5"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "420b104cabae935aa8027174c5b87ecd5da165914f7fc57ee95a0a91779196d1",
+      "root_public_native_id": 6001872,
+      "selected_placement_sequence_sha256": "fde2bd3110cda5f768641a25fea0970690f74e530ffab57d5975e0b094540116",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "a548e02e02043b28a9816fe49ea5ace2b450b9beaf2f3879e34b814a7c730d5e",
+        "native_owner_id": 5982769,
+        "rigid_transform_binary64_le_sha256": "a9304717772cb542b429da3a54b72ef28887e63ebd4894edff8f0ab7b4c8b36d"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "38dc72f7c9fc951d6db836fa294be2cd80f17bbd6ceff131b2c5f1f9fb88e864",
+      "root_public_native_id": 6002032,
+      "selected_placement_sequence_sha256": "076a178e1320e4d11aabc43b62549e5d59393beae9eac6fbe5054d9e97e741d2",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "a548e02e02043b28a9816fe49ea5ace2b450b9beaf2f3879e34b814a7c730d5e",
+        "native_owner_id": 5982769,
+        "rigid_transform_binary64_le_sha256": "4ab95b8c8017341fa05a2a2f13282619631b9080ce97ea8eb7286f7d86650ca2"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "5d3853cc2acf19d1a63f5cafbcbf2e0d95a280f55c9c24fa4874e38af4c06cc8",
+      "root_public_native_id": 6002061,
+      "selected_placement_sequence_sha256": "d629508fb4bff0a6c33d56c9016ebd1f25f75b436528986df43892a47e13f680",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "a548e02e02043b28a9816fe49ea5ace2b450b9beaf2f3879e34b814a7c730d5e",
+        "native_owner_id": 5982769,
+        "rigid_transform_binary64_le_sha256": "ea54798fcfdaa1237e459566ea282d7dc63f5079750a49f65fe60d6529547c5f"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "f4acea2a743d1c8b358e18471ede5c10eb64e734a2accf5b23ed4b5c2169d677",
+      "root_public_native_id": 6002109,
+      "selected_placement_sequence_sha256": "4985d338506aac3d0ffab91863e22e3cfb8770994de155dc41f0720a1295d3e5",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "a548e02e02043b28a9816fe49ea5ace2b450b9beaf2f3879e34b814a7c730d5e",
+        "native_owner_id": 5982769,
+        "rigid_transform_binary64_le_sha256": "614486f9207583d618577c46d44617251637ddc11fef3843f16a8fd8017dc576"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "ff6ae1a0be8b5171b013087ba852f52c2faf79cbef145640aacbdcb7456b7d75",
+      "root_public_native_id": 6002148,
+      "selected_placement_sequence_sha256": "2e87ba466a34a2a543cf261a38f64f4d6b571701141c425efdec4a0a16bfec61",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "a548e02e02043b28a9816fe49ea5ace2b450b9beaf2f3879e34b814a7c730d5e",
+        "native_owner_id": 5982769,
+        "rigid_transform_binary64_le_sha256": "eacad3bfcff4546ca2707d50683d08c948fa2f2e8ab3cb2e5f74be2064ce6aa6"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "8ba4ca197b4ccaeba56982385c463870ccf2443ff392e0cfc247a9208dd20e1b",
+      "root_public_native_id": 6002215,
+      "selected_placement_sequence_sha256": "b57ebcc12c1ffba73cbfa44dfbeed81d73bd603098a3d903fefcdf965c516e19",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "a548e02e02043b28a9816fe49ea5ace2b450b9beaf2f3879e34b814a7c730d5e",
+        "native_owner_id": 5982769,
+        "rigid_transform_binary64_le_sha256": "42cf6e1c21e7c991dbcf6be42b505a4aa8b0a54d755555febd036304af7d8397"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "6c9f0fde482f201d7aed8dcd684b6adfde387d3762fcf4fc99b0b9deabcb8a99",
+      "root_public_native_id": 6009637,
+      "selected_placement_sequence_sha256": "d9964d5184e7b87d3cf069dfa353bc35b6a61e086caeba5dac12c6b858114de5",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "a548e02e02043b28a9816fe49ea5ace2b450b9beaf2f3879e34b814a7c730d5e",
+        "native_owner_id": 5982769,
+        "rigid_transform_binary64_le_sha256": "2261d605cda7fee8cd94602bbd9d78ad00aa1d0f4636b40e4924e98b55f65e67"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "caf5b524cf56aff8b9af1fff6f3da318c86580673bbef332ec45a7b78dc4dc93",
+      "root_public_native_id": 6010659,
+      "selected_placement_sequence_sha256": "d2bc6dd097ef021248aa900b2af65417514eba9c56115a16ee20c6631dcd91fa",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "a548e02e02043b28a9816fe49ea5ace2b450b9beaf2f3879e34b814a7c730d5e",
+        "native_owner_id": 5982769,
+        "rigid_transform_binary64_le_sha256": "4503bbf487576b5a3e5b6ee79213ca2b46cf2e7ec96133c50cb1df9e4615d336"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "ce74d2f0a8a1f78df60b7b92f6cfaec295acfb8859b339895c5c468a04cd702c",
+      "root_public_native_id": 6010662,
+      "selected_placement_sequence_sha256": "34b378a78bf2093f72b0b3939923daf0f8b7f347f1ce20f1f22f5edf49ed6737",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "a548e02e02043b28a9816fe49ea5ace2b450b9beaf2f3879e34b814a7c730d5e",
+        "native_owner_id": 5982769,
+        "rigid_transform_binary64_le_sha256": "8d5c4b5cb63b48b3cf7ff2a3c15ff45c97ec07e2c3e313a7aa8c37ae588d8384"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "92c8231377570b6cb6f14a718cc05ca6900c4e33da6ab4de37c313ab93920350",
+      "root_public_native_id": 6011569,
+      "selected_placement_sequence_sha256": "c7aaefabebe0173ab2a7e6a5850584bd092a3e809f806a986551a051430c90b3",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "a548e02e02043b28a9816fe49ea5ace2b450b9beaf2f3879e34b814a7c730d5e",
+        "native_owner_id": 5982769,
+        "rigid_transform_binary64_le_sha256": "37ebeb856c22f5745dffb961c5109324562dc3f6df7e7358ccd18a2d250a3c4f"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "ordinary_saved_control",
+      "qualified_source_review_candidate": false,
+      "root_graph_body_sha256": "0e0a6c6b0113106f4eb36fa5ba1104d422f413222aed67e1ff5dc97f30a42e22",
+      "root_public_native_id": 6020662,
+      "selected_placement_sequence_sha256": "e56257e4854297944dc1ecd251dc823fe84ad6b14cb26c1f36ac77c160261530",
+      "selected_placements": 22,
+      "target_placement_indices": []
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "ordinary_saved_control",
+      "qualified_source_review_candidate": false,
+      "root_graph_body_sha256": "adcd12dd230dc0f51ef371ac562dcf0536ac1d9f32b868dc43b9c993c589c2e3",
+      "root_public_native_id": 6021106,
+      "selected_placement_sequence_sha256": "50ee97b8f0152b92e027e1d686f9ee4aae8269455677e0c6137bba35fe48bbd4",
+      "selected_placements": 13,
+      "target_placement_indices": []
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "annular_candidate",
+      "qualified_source_review_candidate": true,
+      "root_graph_body_sha256": "7c8492d89d83a90adc44334cfe9ad03519f1aef6951eb4f25ccb90ccd7593b50",
+      "root_public_native_id": 6059194,
+      "selected_placement_sequence_sha256": "b20cf52ceeb35161949c0cd8aba138e62e38e60596a0483b343448bd078facc7",
+      "selected_placements": 9,
+      "target": {
+        "carrier_index": 93,
+        "native_owner_body_sha256": "a548e02e02043b28a9816fe49ea5ace2b450b9beaf2f3879e34b814a7c730d5e",
+        "native_owner_id": 5982769,
+        "rigid_transform_binary64_le_sha256": "b03dc1c4e33143f1d81f596d61de302af58fe430eedee4915ae1bc9b8dcf0fb9"
+      },
+      "target_placement_indices": [
+        4
+      ]
+    },
+    {
+      "category": "IFCVALVE",
+      "group": "disconnected_hold",
+      "qualified_source_review_candidate": false,
+      "root_graph_body_sha256": "2c501a23aa3c21c647a1d8f67bf23ee129187473d0c59054ce74ef69ae6f1a5e",
+      "root_public_native_id": 6059665,
+      "selected_placement_sequence_sha256": "1d1cde0b695dc7c52328c6544fa7c71af28e84cff159fd594a089821927885b6",
+      "selected_placements": 16,
+      "target_placement_indices": []
+    }
+  ],
+  "schema_version": 1,
+  "source_review_qualified_candidate_count": 71,
+  "source_schema_sha256": "0bfb947b3c9a0cec2ea9692873e3b0325f1c9387caaffddbce4cc2509e77cf21",
+  "source_sha256": "7b8fec73381b87f4d44d6265ec0ac568deefd641ad93df796ca0f4eac47e24ba"
+}
