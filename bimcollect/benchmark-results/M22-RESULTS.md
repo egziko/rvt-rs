@@ -142,8 +142,7 @@ and [MEP baseline](M22-NORDIC-HVAC-BASELINE-PUBLIC-RESULTS.json).
 436 Rust library tests, 810 Python tests (808 passed, 2 skipped)
 completed with no failures. All feature integration test targets also
 compile successfully (a test-only SHA-256 formatting compatibility fix
-was required; no converter behavior change). Normal non-feature actual
-binary parity remains an additional release gate.
+was required; no converter behavior change). Normal Linux non-feature binary SHA256 `a27d79f07d6d8d321d69f162ed0ba9916ed0a82ab206e5ca27c7ebb7537a8834` passed **24/24 actual positive cases, 96/96 exact artifact hashes**, including all 12 core models, Villa, 2027 office, recovery-off controls, Area/beam and clean/repairable DIFAT. All 12 unsafe DIFAT corruption variants and valid research-only 2024 review requests refused before artifact output. [Normal binary parity](M22-PRODUCTION-PARITY-PUBLIC-RESULTS.json).
 The wrapper's exact-source admission rule still refuses the Villa
 candidate (no self-consistency error, eight exact-zero triangle warnings,
 remaining unsupported geometry and quantities, source not qualified).

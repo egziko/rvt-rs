@@ -110,6 +110,6 @@ Area metadata values with explicit reference-convention scope, 28 beam
 refusal diagnostics and strict DIFAT repair controls passed. 12 ordinary
 feature-capable regressions remain qualified; 436 Rust library tests and
 all feature test targets compile, and 810 Python tests ran with two skips.
-Normal non-feature parity is a separate gate. The new realistic MEP source remains not qualified for
+Normal non-feature parity also passed 24 positive cases (96 artifact hashes exact) and 13 actual refusal controls. The new realistic MEP source remains not qualified for
 accuracy: 86 valve approximations and the candidate/vendor identity
 namespace need source-proven resolution. See [M22 results](../benchmark-results/M22-RESULTS.md).
