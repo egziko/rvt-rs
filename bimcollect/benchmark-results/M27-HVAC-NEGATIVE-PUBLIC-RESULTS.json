@@ -1,0 +1,86 @@
+{
+  "source_sha256": "7b8fec73381b87f4d44d6265ec0ac568deefd641ad93df796ca0f4eac47e24ba",
+  "feature_sha256": "dc728169504d73283824ad910679605aac4ff8ea06a37850d94f459d5534134e",
+  "negative_case_count": 13,
+  "all_refused_no_artifacts": true,
+  "cases": [
+    {
+      "case": "missing",
+      "exit_code": 1,
+      "artifact_count": 0,
+      "refused_no_artifacts": true
+    },
+    {
+      "case": "extra_held",
+      "exit_code": 1,
+      "artifact_count": 0,
+      "refused_no_artifacts": true
+    },
+    {
+      "case": "substitute_held",
+      "exit_code": 1,
+      "artifact_count": 0,
+      "refused_no_artifacts": true
+    },
+    {
+      "case": "substitute_saved",
+      "exit_code": 1,
+      "artifact_count": 0,
+      "refused_no_artifacts": true
+    },
+    {
+      "case": "duplicate",
+      "exit_code": 1,
+      "artifact_count": 0,
+      "refused_no_artifacts": true
+    },
+    {
+      "case": "wrong_file",
+      "exit_code": 1,
+      "artifact_count": 0,
+      "refused_no_artifacts": true
+    },
+    {
+      "case": "modified_bytes",
+      "exit_code": 1,
+      "artifact_count": 0,
+      "refused_no_artifacts": true
+    },
+    {
+      "case": "ambient_env",
+      "exit_code": 1,
+      "artifact_count": 0,
+      "refused_no_artifacts": true
+    },
+    {
+      "case": "recover_quantities",
+      "exit_code": 2,
+      "artifact_count": 0,
+      "refused_no_artifacts": true
+    },
+    {
+      "case": "no_saved_meshes",
+      "exit_code": 2,
+      "artifact_count": 0,
+      "refused_no_artifacts": true
+    },
+    {
+      "case": "family_extrusions",
+      "exit_code": 2,
+      "artifact_count": 0,
+      "refused_no_artifacts": true
+    },
+    {
+      "case": "nested_parts",
+      "exit_code": 2,
+      "artifact_count": 0,
+      "refused_no_artifacts": true
+    },
+    {
+      "case": "site_lines",
+      "exit_code": 2,
+      "artifact_count": 0,
+      "refused_no_artifacts": true
+    }
+  ]
+}

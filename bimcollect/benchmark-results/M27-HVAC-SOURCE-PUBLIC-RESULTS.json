@@ -1,0 +1,103 @@
+{
+  "actual_M23_review_candidate_ifc_sha256": "99d225f1998ee31dba88f5ae1ac8676f0d3479c623c25fcd6f06843aef7792a8",
+  "covering_targets": {
+    "box_or_baseline_to_vendor_worst_samples_mm": [
+      76.78130152429749,
+      108.215275068667,
+      160.04376105253044,
+      219.14073279285697
+    ],
+    "count": 4,
+    "source_bad_oriented_edges": 0,
+    "source_closed_incidence_count": 4,
+    "source_degenerate_facets": 0,
+    "source_duplicate_facets": 0,
+    "source_to_candidate_max_sample_mm": 219.150440588054,
+    "source_to_vendor_worst_samples_mm": [
+      0.10730436637197027,
+      0.14506797128427376,
+      0.16340287296115208,
+      0.16293534341200616
+    ],
+    "source_triangles": 1248
+  },
+  "limitations": [
+    "Vendor cross-export identity exact; save equivalence and classification not established.",
+    "Sampled bidirectional distances only; not continuous bounds.",
+    "Source edge incidence is diagnostic only; no closed-volume or authoritative quantity inference.",
+    "Review candidate isolated; actual IFC write, regression and kernel still required."
+  ],
+  "native_probe_sha256": "09a97746aa8bbc4e3a23b564c9500dfddfb795177222f4fb0cee4502475aa007",
+  "native_rlib_sha256": "b488c909be629722d7a21a3eff292685eeeca2fca71881ece6b6dfa39d693c2d",
+  "native_witness_sha256": "fdee2c201a9a1e6554c9930281cbd4cf204de2d45c2f4f3d51c659b6869ea25b",
+  "ordinary_saved_controls": {
+    "box_or_baseline_to_vendor_worst_samples_mm": [
+      79.56136485246108,
+      99.51824724992471,
+      79.56136485246198,
+      79.56161678609055,
+      0.496445221554193,
+      0.2933129701882543,
+      1.5047256304504815,
+      0.33602775180686834
+    ],
+    "count": 8,
+    "source_bad_oriented_edges": 513,
+    "source_closed_incidence_count": 5,
+    "source_degenerate_facets": 0,
+    "source_duplicate_facets": 0,
+    "source_to_candidate_max_sample_mm": 0.0010070866989504172,
+    "source_to_vendor_worst_samples_mm": [
+      79.56175136359845,
+      99.51847011832149,
+      79.56175136359937,
+      79.56176312728961,
+      0.49580170876919455,
+      0.2929212310481261,
+      1.504274060189573,
+      0.33622956865024606
+    ],
+    "source_triangles": 12232
+  },
+  "schema_sha256": "0bfb947b3c9a0cec2ea9692873e3b0325f1c9387caaffddbce4cc2509e77cf21",
+  "scope": "Exact public-pinned source-only visual review proposal, not actual writer proof or same-save vendor oracle",
+  "source_manifest_sha256": "3589c302650835511264af4612af8492946beb6ce0d98e1ffa3b3e5f8c776243",
+  "source_raw_census": {
+    "collapsed_carriers": 5,
+    "collapsed_faces": 20,
+    "current_complete_owner_records": 18,
+    "held_15_disconnected_valves_excluded": true,
+    "independent_point_to_GArc_analytic_eval_max_mm": 0.0,
+    "loop_gap_max_mm": 9.39439360950687e-14,
+    "raw_carrier_faces": 50,
+    "raw_reciprocal_edges": 82,
+    "raw_reciprocal_sample_pairs": 272,
+    "reciprocal_max_mm": 6.125621522007228e-12,
+    "refused_current_owner_records": 0,
+    "selected_roots": 13,
+    "selected_target_owners": 6,
+    "selected_target_roots": 5,
+    "target_native_selected_carriers": 28,
+    "target_nonempty_carriers": 27,
+    "target_primitives": 188,
+    "target_triangles": 5470,
+    "unread_partitions": 0
+  },
+  "source_sha256": "7b8fec73381b87f4d44d6265ec0ac568deefd641ad93df796ca0f4eac47e24ba",
+  "terminal_targets": {
+    "box_or_baseline_to_vendor_worst_samples_mm": [
+      159.12953996229805
+    ],
+    "count": 1,
+    "source_bad_oriented_edges": 55,
+    "source_closed_incidence_count": 0,
+    "source_degenerate_facets": 0,
+    "source_duplicate_facets": 0,
+    "source_to_candidate_max_sample_mm": 159.1295329574792,
+    "source_to_vendor_worst_samples_mm": [
+      0.8587371222903724
+    ],
+    "source_triangles": 4222
+  },
+  "vendor_ifc_sha256": "25f3f21240fbe3c4ed7b2cc90d5072fd81d0535f1bbed911ca653d7d92d88c46"
+}

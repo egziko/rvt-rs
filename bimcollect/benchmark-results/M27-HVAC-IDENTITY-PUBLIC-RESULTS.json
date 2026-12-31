@@ -1,0 +1,39 @@
+{
+  "candidate_eligible_products": 7211,
+  "candidate_identity_proofs": {
+    "verified_document_seeded_writer_fallback": 7211
+  },
+  "candidate_ifc_sha256": "0597646c7dbc68709dd477fc44690a3f7a07ff8bac07fbd58daea9db02f5c3ea",
+  "candidate_unique_numeric_tags": 7211,
+  "colors_sha256": "a5eb1d206b5e642996aba3595c6c18909e6358b9453794f83f4fcc30307cc5e9",
+  "legacy_schema_resolution": {
+    "declared_count": 48279,
+    "legacy_map_count": 0,
+    "legacy_reader_ok": true,
+    "release": 2024,
+    "requested": 7211,
+    "stored_full_declared_count": 398,
+    "stored_full_declared_duplicate_values": 0,
+    "stored_scanner_ok": true,
+    "stored_selected_count": 398,
+    "unread_stream_count": 0
+  },
+  "limits": [
+    "Explicit sidecar only; no modification of IFC GlobalIds or source data.",
+    "Current selected product-domain uniqueness; not global authoring-ID migration approval or proof of saved version equality with another IFC.",
+    "Native stored own source alias priority within validated selected domain only; exporter-specific reserved IDs/type-split selection policy not replaced."
+  ],
+  "linked_current_owners": 7211,
+  "preferred_source_alias_status": {
+    "native_default_no_stored_scan_value": 6813,
+    "unique_current_stored_own": 398
+  },
+  "probe_sha256": "3bb5892e51edb54a6a1dd59a852cb12559e0ed1798b0473b85812f65b0fdea42",
+  "schema_version": 1,
+  "scope": "explicit Revit 2024 ordinary output owner alias evidence, identity only",
+  "source_sha256": "7b8fec73381b87f4d44d6265ec0ac568deefd641ad93df796ca0f4eac47e24ba",
+  "stored_own_alias_verified": 398,
+  "withheld_reasons": {
+    "missing_invalid_or_duplicate_numeric_candidate_tag": 0
+  }
+}
