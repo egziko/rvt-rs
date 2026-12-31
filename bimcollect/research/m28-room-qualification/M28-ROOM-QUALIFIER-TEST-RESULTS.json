@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "scope": "Generic offline qualification audit only; no runtime or model changes.",
+  "test_results": {
+    "synthetic_cli_cases": 41,
+    "passed": 41,
+    "synthetic_positive": 3,
+    "negative_controls": 38,
+    "failures": 0
+  },
+  "real_negative": {
+    "retained_cross_save_ifc2x3_reference": "REFUSED by IFC4 schema gate",
+    "fabricated_provenance": false
+  },
+  "real_positive_qualified": 0,
+  "qualification_limit": "Legacy runs lack full profile and execution attestation; historical Nordic reference save counters differ by one. Genuine same-save IFC4 with typed quantities, independent native owner evidence, and contemporaneous witnessed runs required.",
+  "runtime_modified": false,
+  "ifc_modified": false,
+  "publication": false,
+  "automatic_release_admission": false,
+  "source_sha256": "68f5b73438c775d8b0060abd5901a18d301dd9d393f1367bc2d32da057809460",
+  "tests_sha256": "61aaaabeaca534b387e73c76aa9027998604286682bfca77495f378e85fe0b31",
+  "readme_sha256": "e126bbd92018d35526cae2c677099162902abeee55d1aa797f6e593dacb490cc",
+  "independent_review_fixes": [
+    "reject reference bytes identical to baseline or candidate",
+    "exact canonical new stock-writer quantity attribute form",
+    "exclusive intended occurrence Qto inverse in all three artifacts",
+    "refuse parser diagnostics including duplicate STEP declarations",
+    "typed SI held Height and NetVolume and takeoff corroboration with original relative predicate"
+  ],
+  "reference_origin_independently_verified": false,
+  "native_owner_evidence_independently_decoded_by_tool": false
+}
