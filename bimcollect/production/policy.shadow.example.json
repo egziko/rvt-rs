@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "converter_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "qualified_sources": {},
+  "limits": {
+    "max_box_bodies": 0,
+    "max_box_spaces": 0,
+    "max_missing_geometry": 0,
+    "max_uncut_openings": 0,
+    "max_dropped_decisions": 0,
+    "max_diag_warnings": 0,
+    "max_unexported_records": 0,
+    "max_step_bytes": 536870912,
+    "max_triangles": 2000000,
+    "max_input_bytes": 536870912,
+    "max_sidecar_bytes": 536870912
+  },
+  "allowed_unsupported_features": [],
+  "allowed_audit_warning_counts": {},
+  "minimum_qto_coverage": 0.99,
+  "minimum_qto_by_class": {
+    "IFCDOOR": 0.99,
+    "IFCWINDOW": 0.99,
+    "IFCWALL": 0.99,
+    "IFCSLAB": 0.99
+  }
+}

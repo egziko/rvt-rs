@@ -1,0 +1,270 @@
+"""Synthetic gate contracts, including actual IFC parser and both sidecars."""
+from __future__ import annotations
+import copy
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+from acceptance_gate import ARTIFACTS, check_coverage, check_diagnostics, evaluate, read_policy, sha256
+from test_rvt_ifc_quality import make_model, takeoff, write_mesh, POINTS, TETRA, GUID
+from test_verify_colors import fixture as color_fixture
+
+HERE = Path(__file__).resolve().parent
+BINARY = "a" * 64
+
+
+def diagnostics():
+    return {"schema_version": 1, "mode": "default", "input": {"revit_version": 2025},
+            "exported": {"building_elements": 1, "building_elements_with_geometry": 1,
+                         "building_elements_carried_by_parts": 0, "bounding_box_bodies": 0,
+                         "bounding_box_spaces": 0, "body_sources": {"saved_graphics_mesh": 1}},
+            "warnings": [], "unsupported_features": [],
+            "confidence": {"unexported_element_records": 0, "level":"geometry",
+                           "has_typed_elements":True,"has_geometry":True,"has_diagnostic_proxies":False},
+            "formats_latest_integrity":{"integrity_status":"ok","schema_scan_truncated":False},
+            "export_decisions": {"dropped": 0, "reasons": {}}}
+
+
+class GateTest(unittest.TestCase):
+    def setUp(self):
+        self.dir = tempfile.TemporaryDirectory()
+        self.addCleanup(self.dir.cleanup)
+        self.root = Path(self.dir.name)
+        self.input = self.root / "input.rvt"
+        self.input.write_bytes(b"synthetic input, not a Revit file")
+        self.paths = {name: self.root / ("model.ifc" if name == "ifc" else name + ".json")
+                      for name in ARTIFACTS}
+        f, wall, _, _ = make_model()
+        # The positive fixture must really contain the body claimed below.
+        import ifcopenshell.guid
+        axis = f.create_entity("IfcAxis2Placement3D", Location=f.create_entity("IfcCartesianPoint", Coordinates=(0.0, 0.0, 0.0)))
+        context = f.create_entity("IfcGeometricRepresentationContext", ContextType="Model", CoordinateSpaceDimension=3, Precision=1e-5, WorldCoordinateSystem=axis)
+        f.by_type("IfcProject")[0].RepresentationContexts = [context]
+        mesh = write_mesh(f, POINTS, TETRA, closed=True)
+        rep = f.create_entity("IfcShapeRepresentation", ContextOfItems=context, RepresentationIdentifier="Body", RepresentationType="Tessellation", Items=[mesh])
+        wall.Representation = f.create_entity("IfcProductDefinitionShape", Representations=[rep])
+        prop = f.create_entity("IfcPropertySingleValue", Name="BodySource", NominalValue=f.create_entity("IfcLabel", "saved_graphics_mesh"))
+        pset = f.create_entity("IfcPropertySet", GlobalId=ifcopenshell.guid.new(), Name="RvtBodyEvidence", HasProperties=[prop])
+        f.create_entity("IfcRelDefinesByProperties", GlobalId=ifcopenshell.guid.new(), RelatedObjects=[wall], RelatingPropertyDefinition=pset)
+        f.write(str(self.paths["ifc"]))
+        self.write("diagnostics", diagnostics())
+        t = takeoff()
+        t["elements"][0]["geometry_source"] = "saved_graphics_mesh"
+        self.write("takeoff", t)
+        c = color_fixture()
+        c["elements"][0].update(ifc_global_id=GUID, element_id="17", ifc_class="IFCWALL")
+        self.write("colors", c)
+        self.policy_path = self.root / "policy.json"
+        self.p = json.loads((HERE / "policy.shadow.example.json").read_text())
+        self.p["converter_sha256"] = BINARY
+        # Explicitly lower coverage only for this deliberately incomplete
+        # synthetic positive fixture; not a real release qualification.
+        self.p["minimum_qto_coverage"] = 0.125
+        self.p["minimum_qto_by_class"] = {"IFCWALL": 0.125}
+        self.save_policy()
+
+    def write(self, key, data):
+        self.paths[key].write_text(json.dumps(data))
+
+    def save_policy(self):
+        self.policy_path.write_text(json.dumps(self.p))
+
+    def qualify(self):
+        self.p["qualified_sources"][sha256(self.input)] = {
+            "revit_version": 2025, "reference_evidence_sha256": "b" * 64,
+            "artifacts": {k: sha256(v) for k, v in self.paths.items()}}
+        self.save_policy()
+
+    def gate(self, binary=BINARY):
+        return evaluate(self.policy_path, self.input, binary, self.paths)
+
+    def cli(self, report):
+        args = [sys.executable, str(HERE / "acceptance_gate.py"),
+                "--input", str(self.input), "--policy", str(self.policy_path),
+                "--report", str(report), "--converter-sha256", BINARY]
+        for key, path in self.paths.items():
+            args += ["--" + key, str(path)]
+        return subprocess.run(args, capture_output=True, text=True)
+
+    def test_synthetic_qualified_positive_real_ifc(self):
+        self.qualify()
+        r = self.gate()
+        self.assertTrue(r["admitted"], r)
+        self.assertEqual(r["status"], "admitted")
+        self.assertEqual(r["bindings"]["input_sha256"], sha256(self.input))
+        self.assertEqual(r["bindings"]["artifact_sha256"], {k:sha256(v) for k,v in self.paths.items()})
+        self.assertEqual(r["quantity_coverage"]["positive"], 1)
+
+    def test_qualified_body_absent_or_diagnostic_count_conflict(self):
+        import ifcopenshell
+        f = ifcopenshell.open(str(self.paths["ifc"]))
+        wall = f.by_type("IfcWall")[0]
+        wall.Representation = None
+        f.write(str(self.paths["ifc"]))
+        self.qualify()
+        r = self.gate()
+        self.assertFalse(r["admitted"], r)
+        self.assertIn("ifc_diagnostic_occurrence_geometry_disagreement", r["reasons"])
+        self.assertIn("empty_ifc_body_geometry", r["reasons"])
+
+    def test_qualified_takeoff_missing_body_source(self):
+        self.write("takeoff", takeoff())  # valid quantities but hides IFC BodySource
+        self.qualify()
+        self.assertIn("ifc_takeoff_body_source_disagreement", self.gate()["reasons"])
+
+    def test_uncut_openings_conservative_upper_bound(self):
+        d = diagnostics()
+        d["export_decisions"]["reasons"]["opening"] = {"stage":"opening_not_cut","total":1,"recorded":1,"dropped":0}
+        d["exported"]["wall_cut_openings_left_out"] = {"another_opening":1}
+        self.p["limits"]["max_uncut_openings"] = 1
+        self.write("diagnostics", d)
+        self.qualify()
+        r = self.gate()
+        self.assertEqual(r["diagnostic_counts"]["max_uncut_openings"], 2)
+        self.assertIn("limit_uncut_openings", r["reasons"])
+
+    def test_qualified_color_report_empty(self):
+        color = json.loads(self.paths["colors"].read_text())
+        color["elements"] = []
+        for key in color["coverage"]:
+            if key.startswith("elements") or key.startswith("saved_mesh_parts"):
+                color["coverage"][key] = 0
+        self.write("colors", color)
+        self.qualify()
+        r = self.gate()
+        self.assertFalse(r["admitted"], r)
+        self.assertIn("incomplete_color_occurrence_identity", r["reasons"])
+
+    def test_qualified_body_source_conflict(self):
+        d = diagnostics()
+        d["exported"]["body_sources"] = {"invented_source": 1}
+        self.write("diagnostics", d)
+        self.qualify()
+        self.assertIn("ifc_diagnostic_body_source_disagreement", self.gate()["reasons"])
+
+    def test_unqualified_unknown_source_fallback(self):
+        r = self.gate()
+        self.assertFalse(r["admitted"])
+        self.assertIn("source_not_qualified", r["reasons"])
+        self.qualify()
+        self.input.write_bytes(b"modified input")
+        self.assertIn("source_not_qualified", self.gate()["reasons"])
+
+    def test_converter_pin(self):
+        self.qualify()
+        self.assertIn("converter_not_qualified", self.gate("c"*64)["reasons"])
+
+    def test_artifact_pin_even_consistent(self):
+        self.qualify()
+        self.paths["colors"].write_text(self.paths["colors"].read_text()+"\n")
+        self.assertIn("artifact_not_qualified", self.gate()["reasons"])
+
+    def test_wrong_release(self):
+        self.qualify()
+        self.p["qualified_sources"][sha256(self.input)]["revit_version"] = 2024
+        self.save_policy()
+        self.assertIn("release_not_qualified", self.gate()["reasons"])
+
+    def test_review_forbidden_even_with_matched_record(self):
+        d = diagnostics()
+        d["exported"]["body_sources"] = {"research_review_native_hermite_surface": 1}
+        self.write("diagnostics", d)
+        self.qualify()
+        self.assertIn("review_geometry_forbidden", self.gate()["reasons"])
+
+    def test_geometric_diagnostics_thresholds(self):
+        d = diagnostics()
+        d["exported"]["building_elements_with_geometry"] = 0
+        d["exported"]["bounding_box_bodies"] = 1
+        d["export_decisions"]["reasons"]["x"] = {"stage":"opening_not_cut","total":2,"recorded":2,"dropped":0}
+        d["unsupported_features"] = ["unknown_unsupported_feature"]
+        self.write("diagnostics", d)
+        self.qualify()
+        r = self.gate()["reasons"]
+        self.assertTrue({"limit_missing_geometry","limit_box_bodies","limit_uncut_openings",
+                         "unapproved_unsupported_features"}.issubset(r))
+
+    def test_corrupt_source_and_proxy_confidence(self):
+        d = diagnostics()
+        d["formats_latest_integrity"]["schema_scan_truncated"] = True
+        d["confidence"]["has_diagnostic_proxies"] = True
+        self.write("diagnostics",d)
+        self.qualify()
+        self.assertTrue({"source_stream_integrity_unproven","source_geometry_confidence_unproven"}.issubset(self.gate()["reasons"]))
+
+    def test_quantity_thresholds_and_zero(self):
+        self.p["minimum_qto_coverage"] = 1
+        self.p["minimum_qto_by_class"] = {"IFCWALL": 1}
+        self.qualify()
+        r=self.gate()["reasons"]
+        self.assertIn("insufficient_quantity_coverage",r)
+        self.assertIn("insufficient_class_quantity_coverage:IFCWALL",r)
+        t=takeoff()
+        t["elements"][0]["quantities"]["Height"]["value"] = 0
+        cov, rs=check_coverage(t, 0.125, {})
+        self.assertEqual(cov["reported"],1)
+        self.assertEqual(cov["positive"],0)
+        self.assertIn("insufficient_quantity_coverage",rs)
+
+    def test_ifc_and_takeoff_agree_on_wrong_dimension(self):
+        import ifcopenshell
+        f = ifcopenshell.open(str(self.paths["ifc"]))
+        f.by_type("IfcElementQuantity")[0].Quantities = [f.create_entity("IfcQuantityArea", Name="Height", AreaValue=2.5)]
+        f.write(str(self.paths["ifc"]))
+        t = json.loads(self.paths["takeoff"].read_text())
+        t["elements"][0]["quantities"]["Height"]["unit"] = "m2"
+        t["recovered_quantities"][0]["unit"] = "m2"
+        self.write("takeoff", t)
+        self.qualify()
+        r = self.gate()
+        self.assertIn("wrong_profile_quantity_dimension", r["reasons"])
+        self.assertEqual(r["quantity_coverage"]["positive"], 0)
+        self.assertFalse(r["admitted"])
+
+    def test_invented_quantity_fails_even_when_digest_qualified(self):
+        t=takeoff()
+        t["elements"][0]["geometry_source"] = "saved_graphics_mesh"
+        t["elements"][0]["quantities"]["Height"]["value"] = 12.0
+        self.write("takeoff",t)
+        self.qualify()
+        self.assertIn("ifc_self_consistency_failed",self.gate()["reasons"])
+
+    def test_invalid_color_identity_fails_closed(self):
+        c=json.loads(self.paths["colors"].read_text())
+        c["elements"][0]["element_id"]="18"
+        self.write("colors",c)
+        self.qualify()
+        report=self.root/"report.json"
+        self.assertEqual(self.cli(report).returncode,1)
+        self.assertEqual(json.loads(report.read_text())["status"],"input_error")
+
+    def test_symlink_and_duplicate_policy_rejected(self):
+        self.paths["colors"].unlink()
+        self.paths["colors"].symlink_to(self.paths["takeoff"])
+        with self.assertRaises(ValueError): self.gate()
+        self.policy_path.write_text('{"schema_version":1,"schema_version":1}')
+        with self.assertRaises(ValueError): read_policy(self.policy_path)
+
+    def test_cli_report_exit_and_no_clobber(self):
+        report=self.root/"report.json"
+        self.assertEqual(self.cli(report).returncode,2)
+        stored=report.read_bytes()
+        self.qualify()
+        self.assertEqual(self.cli(report).returncode,1)
+        self.assertEqual(report.read_bytes(),stored)
+        report.unlink()
+        self.assertEqual(self.cli(report).returncode,0)
+        self.assertTrue(json.loads(report.read_bytes())["admitted"])
+
+    def test_invalid_policy_types_and_unknown_fields(self):
+        for key,value in (("schema_version",True),("minimum_qto_coverage",True),("extra",True)):
+            old=copy.deepcopy(self.p)
+            self.p[key]=value;self.save_policy()
+            with self.assertRaises(ValueError): read_policy(self.policy_path)
+            self.p=old;self.save_policy()
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,38 @@
+{
+  "source_only": true,
+  "native_default_refusal_retained": true,
+  "no_ifc_or_quantity_claim": true,
+  "new_distinct_cone_faces": 2,
+  "new_placed_cone_faces": 10,
+  "new_complete_source_holdout_bodies": 0,
+  "results": [
+    {
+      "sampled_sag_ft": 0.00018372779649823234,
+      "exact_zero_triangles_omitted": 32,
+      "all_omitted_analytic_apex_coincident": true,
+      "retained_negative_chart_triangles": 16,
+      "high_precision_analytic_winding_count": 25,
+      "grid_cells": 272,
+      "peer_Rust_SurfRev_stations": 6,
+      "peer_same_native_cone_chart_stations": 10,
+      "max_source_peer_gap_mm": 6.62577078195953e-10,
+      "apex_successor_exact_rational_speed_bound_mm": 5.943580151674623e-11,
+      "tag": 27,
+      "triangles": 521
+    },
+    {
+      "sampled_sag_ft": 0.00018372779649633022,
+      "exact_zero_triangles_omitted": 32,
+      "all_omitted_analytic_apex_coincident": true,
+      "retained_negative_chart_triangles": 16,
+      "high_precision_analytic_winding_count": 25,
+      "grid_cells": 272,
+      "peer_Rust_SurfRev_stations": 6,
+      "peer_same_native_cone_chart_stations": 10,
+      "max_source_peer_gap_mm": 6.758500900890781e-10,
+      "apex_successor_exact_rational_speed_bound_mm": 5.943580151674626e-11,
+      "tag": 48,
+      "triangles": 521
+    }
+  ]
+}

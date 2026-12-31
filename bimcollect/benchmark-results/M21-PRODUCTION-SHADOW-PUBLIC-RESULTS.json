@@ -1,0 +1,1410 @@
+{
+  "actual_worker_smoke": {
+    "converter_binary_sha256": "1f24bfb9a014a676786bac189deb8a38cf01c20d58498a2d99f8a2688bca970a",
+    "converter_exit": 0,
+    "fixture": "public RE1 Mechanical",
+    "gate_exit": 2,
+    "output_published": false,
+    "staging_leftovers": 0,
+    "worker_exit": 2
+  },
+  "container_built": false,
+  "dependency_lock": {
+    "ifcopenshell": "0.9.0.post1",
+    "numpy": "2.5.4",
+    "requirements": "tools/ci/requirements-ifc.txt"
+  },
+  "gate_tests_passed": 20,
+  "host_tests_passed": 11,
+  "models": {
+    "2019": {
+      "audit": {
+        "error_count": 0,
+        "findings": {
+          "error": {},
+          "info": {},
+          "warning": {}
+        },
+        "occurrence_count": 6,
+        "status": "pass",
+        "warning_count": 0
+      },
+      "diagnostic_counts": {
+        "max_box_bodies": 0,
+        "max_box_spaces": 0,
+        "max_diag_warnings": 5,
+        "max_dropped_decisions": 0,
+        "max_missing_geometry": 0,
+        "max_uncut_openings": 1,
+        "max_unexported_records": 0
+      },
+      "error_type": null,
+      "quantity_coverage": {
+        "by_class": {
+          "IFCWALL": {
+            "expected": 48,
+            "fraction": 0.4166666666666667,
+            "positive": 20,
+            "reported": 20
+          }
+        },
+        "expected": 48,
+        "fraction": 0.4166666666666667,
+        "positive": 20,
+        "reported": 20
+      },
+      "rc": 2,
+      "reasons": [
+        "insufficient_class_quantity_coverage:IFCWALL",
+        "insufficient_quantity_coverage",
+        "limit_diag_warnings",
+        "limit_uncut_openings",
+        "source_not_qualified",
+        "unapproved_unsupported_features"
+      ],
+      "revit_version": 2019,
+      "seconds": 0.606,
+      "status": "fallback"
+    },
+    "2020": {
+      "audit": {
+        "error_count": 0,
+        "findings": {
+          "error": {},
+          "info": {},
+          "warning": {}
+        },
+        "occurrence_count": 8,
+        "status": "pass",
+        "warning_count": 0
+      },
+      "diagnostic_counts": {
+        "max_box_bodies": 0,
+        "max_box_spaces": 0,
+        "max_diag_warnings": 4,
+        "max_dropped_decisions": 0,
+        "max_missing_geometry": 0,
+        "max_uncut_openings": 0,
+        "max_unexported_records": 0
+      },
+      "error_type": null,
+      "quantity_coverage": {
+        "by_class": {
+          "IFCSPACE": {
+            "expected": 10,
+            "fraction": 0.4,
+            "positive": 4,
+            "reported": 4
+          },
+          "IFCWALL": {
+            "expected": 48,
+            "fraction": 0.5,
+            "positive": 24,
+            "reported": 24
+          }
+        },
+        "expected": 58,
+        "fraction": 0.4827586206896552,
+        "positive": 28,
+        "reported": 28
+      },
+      "rc": 2,
+      "reasons": [
+        "insufficient_class_quantity_coverage:IFCWALL",
+        "insufficient_quantity_coverage",
+        "limit_diag_warnings",
+        "source_not_qualified",
+        "unapproved_unsupported_features"
+      ],
+      "revit_version": 2020,
+      "seconds": 0.594,
+      "status": "fallback"
+    },
+    "2022": {
+      "audit": {
+        "error_count": 0,
+        "findings": {
+          "error": {},
+          "info": {},
+          "warning": {}
+        },
+        "occurrence_count": 41,
+        "status": "pass",
+        "warning_count": 0
+      },
+      "diagnostic_counts": {
+        "max_box_bodies": 1,
+        "max_box_spaces": 0,
+        "max_diag_warnings": 4,
+        "max_dropped_decisions": 0,
+        "max_missing_geometry": 0,
+        "max_uncut_openings": 0,
+        "max_unexported_records": 0
+      },
+      "error_type": null,
+      "quantity_coverage": {
+        "by_class": {
+          "IFCDOOR": {
+            "expected": 9,
+            "fraction": 0.6666666666666666,
+            "positive": 6,
+            "reported": 6
+          },
+          "IFCMEMBER": {
+            "expected": 8,
+            "fraction": 0.75,
+            "positive": 6,
+            "reported": 6
+          },
+          "IFCRAILING": {
+            "expected": 2,
+            "fraction": 0.0,
+            "positive": 0,
+            "reported": 0
+          },
+          "IFCSLAB": {
+            "expected": 8,
+            "fraction": 0.5,
+            "positive": 4,
+            "reported": 4
+          },
+          "IFCSPACE": {
+            "expected": 20,
+            "fraction": 0.55,
+            "positive": 11,
+            "reported": 11
+          },
+          "IFCSTAIRFLIGHT": {
+            "expected": 2,
+            "fraction": 0.0,
+            "positive": 0,
+            "reported": 0
+          },
+          "IFCWALL": {
+            "expected": 80,
+            "fraction": 0.25,
+            "positive": 20,
+            "reported": 20
+          },
+          "IFCWINDOW": {
+            "expected": 36,
+            "fraction": 0.6666666666666666,
+            "positive": 24,
+            "reported": 24
+          }
+        },
+        "expected": 165,
+        "fraction": 0.4303030303030303,
+        "positive": 71,
+        "reported": 71
+      },
+      "rc": 2,
+      "reasons": [
+        "insufficient_class_quantity_coverage:IFCDOOR",
+        "insufficient_class_quantity_coverage:IFCSLAB",
+        "insufficient_class_quantity_coverage:IFCWALL",
+        "insufficient_class_quantity_coverage:IFCWINDOW",
+        "insufficient_quantity_coverage",
+        "limit_box_bodies",
+        "limit_diag_warnings",
+        "source_not_qualified",
+        "unapproved_unsupported_features"
+      ],
+      "revit_version": 2022,
+      "seconds": 1.012,
+      "status": "fallback"
+    },
+    "2026": {
+      "audit": {
+        "error_count": 0,
+        "findings": {
+          "error": {},
+          "info": {},
+          "warning": {
+            "exact_zero_area_triangle": 528
+          }
+        },
+        "occurrence_count": 128,
+        "status": "pass_with_warnings",
+        "warning_count": 528
+      },
+      "diagnostic_counts": {
+        "max_box_bodies": 18,
+        "max_box_spaces": 0,
+        "max_diag_warnings": 4,
+        "max_dropped_decisions": 0,
+        "max_missing_geometry": 0,
+        "max_uncut_openings": 4,
+        "max_unexported_records": 0
+      },
+      "error_type": null,
+      "quantity_coverage": {
+        "by_class": {
+          "IFCBUILDINGELEMENTPROXY": {
+            "expected": 5,
+            "fraction": 0.0,
+            "positive": 0,
+            "reported": 0
+          },
+          "IFCDOOR": {
+            "expected": 39,
+            "fraction": 1.0,
+            "positive": 39,
+            "reported": 39
+          },
+          "IFCROOF": {
+            "expected": 2,
+            "fraction": 0.0,
+            "positive": 0,
+            "reported": 0
+          },
+          "IFCSLAB": {
+            "expected": 32,
+            "fraction": 0.3125,
+            "positive": 10,
+            "reported": 10
+          },
+          "IFCSPACE": {
+            "expected": 65,
+            "fraction": 0.4,
+            "positive": 26,
+            "reported": 26
+          },
+          "IFCWALL": {
+            "expected": 472,
+            "fraction": 0.5084745762711864,
+            "positive": 240,
+            "reported": 240
+          },
+          "IFCWINDOW": {
+            "expected": 48,
+            "fraction": 1.0,
+            "positive": 48,
+            "reported": 48
+          }
+        },
+        "expected": 663,
+        "fraction": 0.5475113122171946,
+        "positive": 363,
+        "reported": 363
+      },
+      "rc": 2,
+      "reasons": [
+        "insufficient_class_quantity_coverage:IFCSLAB",
+        "insufficient_class_quantity_coverage:IFCWALL",
+        "insufficient_quantity_coverage",
+        "limit_box_bodies",
+        "limit_diag_warnings",
+        "limit_observed_ifc_box_bodies",
+        "limit_uncut_openings",
+        "source_not_qualified",
+        "unapproved_ifc_audit_warning",
+        "unapproved_unsupported_features"
+      ],
+      "revit_version": 2026,
+      "seconds": 5.363,
+      "status": "fallback"
+    },
+    "2027": {
+      "audit": {
+        "error_count": 0,
+        "findings": {
+          "error": {},
+          "info": {},
+          "warning": {}
+        },
+        "occurrence_count": 90,
+        "status": "pass",
+        "warning_count": 0
+      },
+      "diagnostic_counts": {
+        "max_box_bodies": 1,
+        "max_box_spaces": 0,
+        "max_diag_warnings": 4,
+        "max_dropped_decisions": 0,
+        "max_missing_geometry": 0,
+        "max_uncut_openings": 0,
+        "max_unexported_records": 0
+      },
+      "error_type": null,
+      "quantity_coverage": {
+        "by_class": {
+          "IFCBUILDINGELEMENTPROXY": {
+            "expected": 48,
+            "fraction": 1.0,
+            "positive": 48,
+            "reported": 48
+          },
+          "IFCDOOR": {
+            "expected": 9,
+            "fraction": 0.6666666666666666,
+            "positive": 6,
+            "reported": 6
+          },
+          "IFCMEMBER": {
+            "expected": 8,
+            "fraction": 0.75,
+            "positive": 6,
+            "reported": 6
+          },
+          "IFCRAILING": {
+            "expected": 2,
+            "fraction": 1.0,
+            "positive": 2,
+            "reported": 2
+          },
+          "IFCROOF": {
+            "expected": 2,
+            "fraction": 0.0,
+            "positive": 0,
+            "reported": 0
+          },
+          "IFCSLAB": {
+            "expected": 8,
+            "fraction": 0.75,
+            "positive": 6,
+            "reported": 6
+          },
+          "IFCSPACE": {
+            "expected": 20,
+            "fraction": 0.4,
+            "positive": 8,
+            "reported": 8
+          },
+          "IFCSTAIRFLIGHT": {
+            "expected": 2,
+            "fraction": 1.0,
+            "positive": 2,
+            "reported": 2
+          },
+          "IFCWALL": {
+            "expected": 80,
+            "fraction": 0.75,
+            "positive": 60,
+            "reported": 60
+          },
+          "IFCWINDOW": {
+            "expected": 36,
+            "fraction": 0.6666666666666666,
+            "positive": 24,
+            "reported": 24
+          }
+        },
+        "expected": 215,
+        "fraction": 0.7534883720930232,
+        "positive": 162,
+        "reported": 162
+      },
+      "rc": 2,
+      "reasons": [
+        "insufficient_class_quantity_coverage:IFCDOOR",
+        "insufficient_class_quantity_coverage:IFCSLAB",
+        "insufficient_class_quantity_coverage:IFCWALL",
+        "insufficient_class_quantity_coverage:IFCWINDOW",
+        "insufficient_quantity_coverage",
+        "limit_box_bodies",
+        "limit_diag_warnings",
+        "source_not_qualified",
+        "unapproved_unsupported_features"
+      ],
+      "revit_version": 2027,
+      "seconds": 2.065,
+      "status": "fallback"
+    },
+    "architecture": {
+      "audit": {
+        "error_count": 0,
+        "findings": {
+          "error": {},
+          "info": {},
+          "warning": {
+            "exact_zero_area_triangle": 309
+          }
+        },
+        "occurrence_count": 84,
+        "status": "pass_with_warnings",
+        "warning_count": 309
+      },
+      "diagnostic_counts": {
+        "max_box_bodies": 2,
+        "max_box_spaces": 0,
+        "max_diag_warnings": 4,
+        "max_dropped_decisions": 0,
+        "max_missing_geometry": 0,
+        "max_uncut_openings": 1,
+        "max_unexported_records": 0
+      },
+      "error_type": null,
+      "quantity_coverage": {
+        "by_class": {
+          "IFCBUILDINGELEMENTPROXY": {
+            "expected": 9,
+            "fraction": 0.6666666666666666,
+            "positive": 6,
+            "reported": 6
+          },
+          "IFCCOVERING": {
+            "expected": 6,
+            "fraction": 1.0,
+            "positive": 6,
+            "reported": 6
+          },
+          "IFCCURTAINWALL": {
+            "expected": 1,
+            "fraction": 1.0,
+            "positive": 1,
+            "reported": 1
+          },
+          "IFCDOOR": {
+            "expected": 15,
+            "fraction": 0.8,
+            "positive": 12,
+            "reported": 12
+          },
+          "IFCMEMBER": {
+            "expected": 40,
+            "fraction": 1.0,
+            "positive": 40,
+            "reported": 40
+          },
+          "IFCPLATE": {
+            "expected": 4,
+            "fraction": 1.0,
+            "positive": 4,
+            "reported": 4
+          },
+          "IFCRAILING": {
+            "expected": 1,
+            "fraction": 0.0,
+            "positive": 0,
+            "reported": 0
+          },
+          "IFCSLAB": {
+            "expected": 8,
+            "fraction": 0.5,
+            "positive": 4,
+            "reported": 4
+          },
+          "IFCSPACE": {
+            "expected": 55,
+            "fraction": 0.4,
+            "positive": 22,
+            "reported": 22
+          },
+          "IFCWALL": {
+            "expected": 56,
+            "fraction": 0.6785714285714286,
+            "positive": 38,
+            "reported": 38
+          }
+        },
+        "expected": 195,
+        "fraction": 0.6820512820512821,
+        "positive": 133,
+        "reported": 133
+      },
+      "rc": 2,
+      "reasons": [
+        "insufficient_class_quantity_coverage:IFCDOOR",
+        "insufficient_class_quantity_coverage:IFCSLAB",
+        "insufficient_class_quantity_coverage:IFCWALL",
+        "insufficient_quantity_coverage",
+        "limit_box_bodies",
+        "limit_diag_warnings",
+        "limit_observed_ifc_box_bodies",
+        "limit_uncut_openings",
+        "source_not_qualified",
+        "unapproved_ifc_audit_warning",
+        "unapproved_unsupported_features"
+      ],
+      "revit_version": 2025,
+      "seconds": 1.916,
+      "status": "fallback"
+    },
+    "autodesk2023": {
+      "audit": {
+        "error_count": 0,
+        "findings": {
+          "error": {},
+          "info": {},
+          "warning": {
+            "exact_zero_area_triangle": 104159
+          }
+        },
+        "occurrence_count": 6969,
+        "status": "pass_with_warnings",
+        "warning_count": 104159
+      },
+      "diagnostic_counts": {
+        "max_box_bodies": 5,
+        "max_box_spaces": 0,
+        "max_diag_warnings": 6,
+        "max_dropped_decisions": 2063,
+        "max_missing_geometry": 0,
+        "max_uncut_openings": 20,
+        "max_unexported_records": 0
+      },
+      "error_type": null,
+      "quantity_coverage": {
+        "by_class": {
+          "IFCBUILDINGELEMENTPROXY": {
+            "expected": 648,
+            "fraction": 0.7947530864197531,
+            "positive": 515,
+            "reported": 515
+          },
+          "IFCCOLUMN": {
+            "expected": 540,
+            "fraction": 0.02962962962962963,
+            "positive": 16,
+            "reported": 16
+          },
+          "IFCCOVERING": {
+            "expected": 43,
+            "fraction": 1.0,
+            "positive": 43,
+            "reported": 43
+          },
+          "IFCCURTAINWALL": {
+            "expected": 33,
+            "fraction": 1.0,
+            "positive": 33,
+            "reported": 33
+          },
+          "IFCDOOR": {
+            "expected": 372,
+            "fraction": 0.0,
+            "positive": 0,
+            "reported": 0
+          },
+          "IFCDUCTSEGMENT": {
+            "expected": 837,
+            "fraction": 0.8649940262843488,
+            "positive": 724,
+            "reported": 724
+          },
+          "IFCMEMBER": {
+            "expected": 5800,
+            "fraction": 0.5,
+            "positive": 2900,
+            "reported": 2900
+          },
+          "IFCPIPESEGMENT": {
+            "expected": 1473,
+            "fraction": 1.0,
+            "positive": 1473,
+            "reported": 1473
+          },
+          "IFCPLATE": {
+            "expected": 1258,
+            "fraction": 0.994435612082671,
+            "positive": 1251,
+            "reported": 1251
+          },
+          "IFCRAILING": {
+            "expected": 14,
+            "fraction": 0.0,
+            "positive": 0,
+            "reported": 0
+          },
+          "IFCSLAB": {
+            "expected": 84,
+            "fraction": 0.3333333333333333,
+            "positive": 28,
+            "reported": 28
+          },
+          "IFCSPACE": {
+            "expected": 815,
+            "fraction": 0.1263803680981595,
+            "positive": 103,
+            "reported": 103
+          },
+          "IFCWALL": {
+            "expected": 1064,
+            "fraction": 0.7368421052631579,
+            "positive": 784,
+            "reported": 784
+          }
+        },
+        "expected": 12981,
+        "fraction": 0.6062707033356444,
+        "positive": 7870,
+        "reported": 7870
+      },
+      "rc": 2,
+      "reasons": [
+        "insufficient_class_quantity_coverage:IFCDOOR",
+        "insufficient_class_quantity_coverage:IFCSLAB",
+        "insufficient_class_quantity_coverage:IFCWALL",
+        "insufficient_quantity_coverage",
+        "limit_box_bodies",
+        "limit_diag_warnings",
+        "limit_dropped_decisions",
+        "limit_observed_ifc_box_bodies",
+        "limit_uncut_openings",
+        "source_not_qualified",
+        "unapproved_ifc_audit_warning",
+        "unapproved_unsupported_features"
+      ],
+      "revit_version": 2023,
+      "seconds": 73.349,
+      "status": "fallback"
+    },
+    "electrical": {
+      "audit": {
+        "error_count": 0,
+        "findings": {
+          "error": {},
+          "info": {},
+          "warning": {}
+        },
+        "occurrence_count": 49,
+        "status": "pass",
+        "warning_count": 0
+      },
+      "diagnostic_counts": {
+        "max_box_bodies": 2,
+        "max_box_spaces": 0,
+        "max_diag_warnings": 3,
+        "max_dropped_decisions": 0,
+        "max_missing_geometry": 0,
+        "max_uncut_openings": 0,
+        "max_unexported_records": 0
+      },
+      "error_type": null,
+      "quantity_coverage": {
+        "by_class": {
+          "IFCBUILDINGELEMENTPROXY": {
+            "expected": 30,
+            "fraction": 0.7333333333333333,
+            "positive": 22,
+            "reported": 22
+          }
+        },
+        "expected": 30,
+        "fraction": 0.7333333333333333,
+        "positive": 22,
+        "reported": 22
+      },
+      "rc": 2,
+      "reasons": [
+        "insufficient_quantity_coverage",
+        "limit_box_bodies",
+        "limit_diag_warnings",
+        "limit_observed_ifc_box_bodies",
+        "source_not_qualified",
+        "unapproved_unsupported_features"
+      ],
+      "revit_version": 2025,
+      "seconds": 0.9,
+      "status": "fallback"
+    },
+    "housing": {
+      "audit": {
+        "error_count": 0,
+        "findings": {
+          "error": {},
+          "info": {},
+          "warning": {
+            "exact_zero_area_triangle": 2603
+          }
+        },
+        "occurrence_count": 1583,
+        "status": "pass_with_warnings",
+        "warning_count": 2603
+      },
+      "diagnostic_counts": {
+        "max_box_bodies": 43,
+        "max_box_spaces": 0,
+        "max_diag_warnings": 3,
+        "max_dropped_decisions": 0,
+        "max_missing_geometry": 0,
+        "max_uncut_openings": 19,
+        "max_unexported_records": 0
+      },
+      "error_type": null,
+      "quantity_coverage": {
+        "by_class": {
+          "IFCBEAM": {
+            "expected": 88,
+            "fraction": 1.0,
+            "positive": 88,
+            "reported": 88
+          },
+          "IFCBUILDINGELEMENTPROXY": {
+            "expected": 3,
+            "fraction": 1.0,
+            "positive": 3,
+            "reported": 3
+          },
+          "IFCCOLUMN": {
+            "expected": 28,
+            "fraction": 1.0,
+            "positive": 28,
+            "reported": 28
+          },
+          "IFCCOVERING": {
+            "expected": 88,
+            "fraction": 0.5795454545454546,
+            "positive": 51,
+            "reported": 51
+          },
+          "IFCCURTAINWALL": {
+            "expected": 20,
+            "fraction": 1.0,
+            "positive": 20,
+            "reported": 20
+          },
+          "IFCDOOR": {
+            "expected": 222,
+            "fraction": 0.8918918918918919,
+            "positive": 198,
+            "reported": 198
+          },
+          "IFCMEMBER": {
+            "expected": 1424,
+            "fraction": 0.9985955056179775,
+            "positive": 1422,
+            "reported": 1422
+          },
+          "IFCPLATE": {
+            "expected": 156,
+            "fraction": 1.0,
+            "positive": 156,
+            "reported": 156
+          },
+          "IFCRAILING": {
+            "expected": 43,
+            "fraction": 0.3488372093023256,
+            "positive": 15,
+            "reported": 15
+          },
+          "IFCRAMPFLIGHT": {
+            "expected": 2,
+            "fraction": 1.0,
+            "positive": 2,
+            "reported": 2
+          },
+          "IFCROOF": {
+            "expected": 8,
+            "fraction": 0.0,
+            "positive": 0,
+            "reported": 0
+          },
+          "IFCSLAB": {
+            "expected": 180,
+            "fraction": 0.6222222222222222,
+            "positive": 112,
+            "reported": 112
+          },
+          "IFCSPACE": {
+            "expected": 725,
+            "fraction": 0.37103448275862067,
+            "positive": 269,
+            "reported": 269
+          },
+          "IFCSTAIRFLIGHT": {
+            "expected": 22,
+            "fraction": 0.8181818181818182,
+            "positive": 18,
+            "reported": 18
+          },
+          "IFCWALL": {
+            "expected": 2952,
+            "fraction": 0.7601626016260162,
+            "positive": 2244,
+            "reported": 2244
+          },
+          "IFCWINDOW": {
+            "expected": 192,
+            "fraction": 1.0,
+            "positive": 192,
+            "reported": 192
+          }
+        },
+        "expected": 6153,
+        "fraction": 0.7830326669917114,
+        "positive": 4818,
+        "reported": 4818
+      },
+      "rc": 2,
+      "reasons": [
+        "insufficient_class_quantity_coverage:IFCDOOR",
+        "insufficient_class_quantity_coverage:IFCSLAB",
+        "insufficient_class_quantity_coverage:IFCWALL",
+        "insufficient_quantity_coverage",
+        "limit_box_bodies",
+        "limit_diag_warnings",
+        "limit_observed_ifc_box_bodies",
+        "limit_uncut_openings",
+        "source_not_qualified",
+        "unapproved_ifc_audit_warning",
+        "unapproved_unsupported_features"
+      ],
+      "revit_version": 2024,
+      "seconds": 16.724,
+      "status": "fallback"
+    },
+    "housing_review": {
+      "audit": {
+        "error_count": 0,
+        "findings": {
+          "error": {},
+          "info": {},
+          "warning": {
+            "exact_zero_area_triangle": 6266,
+            "opposite_winding_failure_edges": 1457
+          }
+        },
+        "occurrence_count": 1583,
+        "status": "pass_with_warnings",
+        "warning_count": 7723
+      },
+      "diagnostic_counts": {
+        "max_box_bodies": 36,
+        "max_box_spaces": 0,
+        "max_diag_warnings": 3,
+        "max_dropped_decisions": 0,
+        "max_missing_geometry": 0,
+        "max_uncut_openings": 19,
+        "max_unexported_records": 0
+      },
+      "error_type": null,
+      "quantity_coverage": {
+        "by_class": {
+          "IFCBEAM": {
+            "expected": 88,
+            "fraction": 1.0,
+            "positive": 88,
+            "reported": 88
+          },
+          "IFCBUILDINGELEMENTPROXY": {
+            "expected": 3,
+            "fraction": 1.0,
+            "positive": 3,
+            "reported": 3
+          },
+          "IFCCOLUMN": {
+            "expected": 28,
+            "fraction": 1.0,
+            "positive": 28,
+            "reported": 28
+          },
+          "IFCCOVERING": {
+            "expected": 88,
+            "fraction": 0.5568181818181818,
+            "positive": 49,
+            "reported": 49
+          },
+          "IFCCURTAINWALL": {
+            "expected": 20,
+            "fraction": 1.0,
+            "positive": 20,
+            "reported": 20
+          },
+          "IFCDOOR": {
+            "expected": 222,
+            "fraction": 0.8783783783783784,
+            "positive": 195,
+            "reported": 195
+          },
+          "IFCMEMBER": {
+            "expected": 1424,
+            "fraction": 0.7471910112359551,
+            "positive": 1064,
+            "reported": 1064
+          },
+          "IFCPLATE": {
+            "expected": 156,
+            "fraction": 1.0,
+            "positive": 156,
+            "reported": 156
+          },
+          "IFCRAILING": {
+            "expected": 43,
+            "fraction": 0.09302325581395349,
+            "positive": 4,
+            "reported": 4
+          },
+          "IFCRAMPFLIGHT": {
+            "expected": 2,
+            "fraction": 1.0,
+            "positive": 2,
+            "reported": 2
+          },
+          "IFCROOF": {
+            "expected": 8,
+            "fraction": 0.0,
+            "positive": 0,
+            "reported": 0
+          },
+          "IFCSLAB": {
+            "expected": 180,
+            "fraction": 0.48333333333333334,
+            "positive": 87,
+            "reported": 87
+          },
+          "IFCSPACE": {
+            "expected": 725,
+            "fraction": 0.25517241379310346,
+            "positive": 185,
+            "reported": 185
+          },
+          "IFCSTAIRFLIGHT": {
+            "expected": 22,
+            "fraction": 0.8181818181818182,
+            "positive": 18,
+            "reported": 18
+          },
+          "IFCWALL": {
+            "expected": 2952,
+            "fraction": 0.69579945799458,
+            "positive": 2054,
+            "reported": 2054
+          },
+          "IFCWINDOW": {
+            "expected": 192,
+            "fraction": 0.90625,
+            "positive": 174,
+            "reported": 174
+          }
+        },
+        "expected": 6153,
+        "fraction": 0.6707297253372339,
+        "positive": 4127,
+        "reported": 4127
+      },
+      "rc": 2,
+      "reasons": [
+        "insufficient_class_quantity_coverage:IFCDOOR",
+        "insufficient_class_quantity_coverage:IFCSLAB",
+        "insufficient_class_quantity_coverage:IFCWALL",
+        "insufficient_class_quantity_coverage:IFCWINDOW",
+        "insufficient_quantity_coverage",
+        "limit_box_bodies",
+        "limit_diag_warnings",
+        "limit_observed_ifc_box_bodies",
+        "limit_uncut_openings",
+        "review_geometry_forbidden",
+        "source_not_qualified",
+        "unapproved_ifc_audit_warning",
+        "unapproved_unsupported_features"
+      ],
+      "revit_version": 2024,
+      "seconds": 23.886,
+      "status": "fallback"
+    },
+    "mechanical": {
+      "audit": {
+        "error_count": 0,
+        "findings": {
+          "error": {},
+          "info": {},
+          "warning": {
+            "exact_zero_area_triangle": 566
+          }
+        },
+        "occurrence_count": 74,
+        "status": "pass_with_warnings",
+        "warning_count": 566
+      },
+      "diagnostic_counts": {
+        "max_box_bodies": 0,
+        "max_box_spaces": 0,
+        "max_diag_warnings": 3,
+        "max_dropped_decisions": 0,
+        "max_missing_geometry": 0,
+        "max_uncut_openings": 0,
+        "max_unexported_records": 0
+      },
+      "error_type": null,
+      "quantity_coverage": {
+        "by_class": {
+          "IFCBUILDINGELEMENTPROXY": {
+            "expected": 1,
+            "fraction": 1.0,
+            "positive": 1,
+            "reported": 1
+          },
+          "IFCDUCTSEGMENT": {
+            "expected": 25,
+            "fraction": 1.0,
+            "positive": 25,
+            "reported": 25
+          },
+          "IFCPIPESEGMENT": {
+            "expected": 18,
+            "fraction": 1.0,
+            "positive": 18,
+            "reported": 18
+          }
+        },
+        "expected": 44,
+        "fraction": 1.0,
+        "positive": 44,
+        "reported": 44
+      },
+      "rc": 2,
+      "reasons": [
+        "limit_diag_warnings",
+        "source_not_qualified",
+        "unapproved_ifc_audit_warning",
+        "unapproved_unsupported_features"
+      ],
+      "revit_version": 2025,
+      "seconds": 1.367,
+      "status": "fallback"
+    },
+    "office": {
+      "audit": {
+        "error_count": 0,
+        "findings": {
+          "error": {},
+          "info": {},
+          "warning": {
+            "exact_zero_area_triangle": 9363
+          }
+        },
+        "occurrence_count": 12975,
+        "status": "pass_with_warnings",
+        "warning_count": 9363
+      },
+      "diagnostic_counts": {
+        "max_box_bodies": 69,
+        "max_box_spaces": 0,
+        "max_diag_warnings": 5,
+        "max_dropped_decisions": 0,
+        "max_missing_geometry": 1,
+        "max_uncut_openings": 81,
+        "max_unexported_records": 0
+      },
+      "error_type": null,
+      "quantity_coverage": {
+        "by_class": {
+          "IFCBEAM": {
+            "expected": 32,
+            "fraction": 1.0,
+            "positive": 32,
+            "reported": 32
+          },
+          "IFCBUILDINGELEMENTPROXY": {
+            "expected": 12,
+            "fraction": 0.6666666666666666,
+            "positive": 8,
+            "reported": 8
+          },
+          "IFCCOLUMN": {
+            "expected": 1116,
+            "fraction": 0.9973118279569892,
+            "positive": 1113,
+            "reported": 1113
+          },
+          "IFCCOVERING": {
+            "expected": 111,
+            "fraction": 0.8108108108108109,
+            "positive": 90,
+            "reported": 90
+          },
+          "IFCCURTAINWALL": {
+            "expected": 220,
+            "fraction": 0.990909090909091,
+            "positive": 218,
+            "reported": 218
+          },
+          "IFCDOOR": {
+            "expected": 807,
+            "fraction": 0.990086741016109,
+            "positive": 799,
+            "reported": 799
+          },
+          "IFCMEMBER": {
+            "expected": 40012,
+            "fraction": 0.997700689793062,
+            "positive": 39920,
+            "reported": 39920
+          },
+          "IFCPIPESEGMENT": {
+            "expected": 36,
+            "fraction": 1.0,
+            "positive": 36,
+            "reported": 36
+          },
+          "IFCPLATE": {
+            "expected": 520,
+            "fraction": 0.9942307692307693,
+            "positive": 517,
+            "reported": 517
+          },
+          "IFCRAILING": {
+            "expected": 41,
+            "fraction": 0.14634146341463414,
+            "positive": 6,
+            "reported": 6
+          },
+          "IFCRAMPFLIGHT": {
+            "expected": 2,
+            "fraction": 1.0,
+            "positive": 2,
+            "reported": 2
+          },
+          "IFCSLAB": {
+            "expected": 252,
+            "fraction": 0.5595238095238095,
+            "positive": 141,
+            "reported": 141
+          },
+          "IFCSPACE": {
+            "expected": 1540,
+            "fraction": 0.37337662337662336,
+            "positive": 575,
+            "reported": 575
+          },
+          "IFCSTAIRFLIGHT": {
+            "expected": 70,
+            "fraction": 0.9714285714285714,
+            "positive": 68,
+            "reported": 68
+          },
+          "IFCWALL": {
+            "expected": 4856,
+            "fraction": 0.7378500823723229,
+            "positive": 3583,
+            "reported": 3583
+          },
+          "IFCWINDOW": {
+            "expected": 807,
+            "fraction": 1.0,
+            "positive": 807,
+            "reported": 807
+          }
+        },
+        "expected": 50434,
+        "fraction": 0.950053535313479,
+        "positive": 47915,
+        "reported": 47915
+      },
+      "rc": 2,
+      "reasons": [
+        "insufficient_class_quantity_coverage:IFCSLAB",
+        "insufficient_class_quantity_coverage:IFCWALL",
+        "insufficient_quantity_coverage",
+        "limit_box_bodies",
+        "limit_diag_warnings",
+        "limit_missing_geometry",
+        "limit_observed_ifc_box_bodies",
+        "limit_uncut_openings",
+        "source_not_qualified",
+        "unapproved_ifc_audit_warning",
+        "unapproved_unsupported_features"
+      ],
+      "revit_version": 2024,
+      "seconds": 93.183,
+      "status": "fallback"
+    },
+    "office_review": {
+      "audit": {
+        "error_count": 0,
+        "findings": {
+          "error": {},
+          "info": {},
+          "warning": {
+            "exact_zero_area_triangle": 16999,
+            "opposite_winding_failure_edges": 2774
+          }
+        },
+        "occurrence_count": 12975,
+        "status": "pass_with_warnings",
+        "warning_count": 19773
+      },
+      "diagnostic_counts": {
+        "max_box_bodies": 61,
+        "max_box_spaces": 0,
+        "max_diag_warnings": 5,
+        "max_dropped_decisions": 0,
+        "max_missing_geometry": 1,
+        "max_uncut_openings": 81,
+        "max_unexported_records": 0
+      },
+      "error_type": null,
+      "quantity_coverage": {
+        "by_class": {
+          "IFCBEAM": {
+            "expected": 32,
+            "fraction": 1.0,
+            "positive": 32,
+            "reported": 32
+          },
+          "IFCBUILDINGELEMENTPROXY": {
+            "expected": 12,
+            "fraction": 0.6666666666666666,
+            "positive": 8,
+            "reported": 8
+          },
+          "IFCCOLUMN": {
+            "expected": 1116,
+            "fraction": 0.9973118279569892,
+            "positive": 1113,
+            "reported": 1113
+          },
+          "IFCCOVERING": {
+            "expected": 111,
+            "fraction": 0.8108108108108109,
+            "positive": 90,
+            "reported": 90
+          },
+          "IFCCURTAINWALL": {
+            "expected": 220,
+            "fraction": 0.990909090909091,
+            "positive": 218,
+            "reported": 218
+          },
+          "IFCDOOR": {
+            "expected": 807,
+            "fraction": 0.7286245353159851,
+            "positive": 588,
+            "reported": 588
+          },
+          "IFCMEMBER": {
+            "expected": 40012,
+            "fraction": 0.7471258622413276,
+            "positive": 29894,
+            "reported": 29894
+          },
+          "IFCPIPESEGMENT": {
+            "expected": 36,
+            "fraction": 1.0,
+            "positive": 36,
+            "reported": 36
+          },
+          "IFCPLATE": {
+            "expected": 520,
+            "fraction": 0.9942307692307693,
+            "positive": 517,
+            "reported": 517
+          },
+          "IFCRAILING": {
+            "expected": 41,
+            "fraction": 0.0975609756097561,
+            "positive": 4,
+            "reported": 4
+          },
+          "IFCRAMPFLIGHT": {
+            "expected": 2,
+            "fraction": 1.0,
+            "positive": 2,
+            "reported": 2
+          },
+          "IFCSLAB": {
+            "expected": 252,
+            "fraction": 0.4444444444444444,
+            "positive": 112,
+            "reported": 112
+          },
+          "IFCSPACE": {
+            "expected": 1540,
+            "fraction": 0.30974025974025976,
+            "positive": 477,
+            "reported": 477
+          },
+          "IFCSTAIRFLIGHT": {
+            "expected": 70,
+            "fraction": 0.9714285714285714,
+            "positive": 68,
+            "reported": 68
+          },
+          "IFCWALL": {
+            "expected": 4856,
+            "fraction": 0.6981054365733114,
+            "positive": 3390,
+            "reported": 3390
+          },
+          "IFCWINDOW": {
+            "expected": 807,
+            "fraction": 1.0,
+            "positive": 807,
+            "reported": 807
+          }
+        },
+        "expected": 50434,
+        "fraction": 0.7406908038228179,
+        "positive": 37356,
+        "reported": 37356
+      },
+      "rc": 2,
+      "reasons": [
+        "insufficient_class_quantity_coverage:IFCDOOR",
+        "insufficient_class_quantity_coverage:IFCSLAB",
+        "insufficient_class_quantity_coverage:IFCWALL",
+        "insufficient_quantity_coverage",
+        "limit_box_bodies",
+        "limit_diag_warnings",
+        "limit_missing_geometry",
+        "limit_observed_ifc_box_bodies",
+        "limit_uncut_openings",
+        "review_geometry_forbidden",
+        "source_not_qualified",
+        "unapproved_ifc_audit_warning",
+        "unapproved_unsupported_features"
+      ],
+      "revit_version": 2024,
+      "seconds": 83.536,
+      "status": "fallback"
+    },
+    "plumbing": {
+      "audit": {
+        "error_count": 0,
+        "findings": {
+          "error": {},
+          "info": {},
+          "warning": {
+            "exact_zero_area_triangle": 952
+          }
+        },
+        "occurrence_count": 123,
+        "status": "pass_with_warnings",
+        "warning_count": 952
+      },
+      "diagnostic_counts": {
+        "max_box_bodies": 0,
+        "max_box_spaces": 0,
+        "max_diag_warnings": 3,
+        "max_dropped_decisions": 0,
+        "max_missing_geometry": 0,
+        "max_uncut_openings": 0,
+        "max_unexported_records": 0
+      },
+      "error_type": null,
+      "quantity_coverage": {
+        "by_class": {
+          "IFCPIPESEGMENT": {
+            "expected": 189,
+            "fraction": 1.0,
+            "positive": 189,
+            "reported": 189
+          }
+        },
+        "expected": 189,
+        "fraction": 1.0,
+        "positive": 189,
+        "reported": 189
+      },
+      "rc": 2,
+      "reasons": [
+        "limit_diag_warnings",
+        "source_not_qualified",
+        "unapproved_ifc_audit_warning",
+        "unapproved_unsupported_features"
+      ],
+      "revit_version": 2025,
+      "seconds": 2.038,
+      "status": "fallback"
+    }
+  },
+  "ordinary_unqualified_fallbacks": 12,
+  "production_qualification": false,
+  "review_unqualified_fallbacks": 2,
+  "schema_version": 1,
+  "source": "public M20 baseline output artifacts; actual native M21 v1 host wrapper smoke separately",
+  "staging_tests_passed": 5,
+  "timing_caveat": "shared concurrent development machine; durations are not quiet benchmark"
+}

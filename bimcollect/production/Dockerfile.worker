@@ -1,0 +1,26 @@
+# Build from the explicit staging context produced by stage_worker.py.
+# Operator must provide a reviewed digest-pinned Python 3.12 Debian runtime
+# compatible with the verified GNU executable. No model or project checkout
+# is part of the context.
+ARG PYTHON_IMAGE
+FROM ${PYTHON_IMAGE}
+
+WORKDIR /opt/rvt-rs
+COPY requirements-ifc.txt /opt/requirements-ifc.txt
+COPY wheels/ /opt/wheels/
+RUN python -m pip install --no-cache-dir --no-index --find-links=/opt/wheels \
+    --require-hashes -r /opt/requirements-ifc.txt
+
+COPY bin/rvt-ifc /opt/rvt-rs/bin/rvt-ifc
+COPY bimcollect/ /opt/rvt-rs/bimcollect/
+COPY RELEASE-MANIFEST.json /opt/rvt-rs/RELEASE-MANIFEST.json
+COPY LICENSE NOTICE /opt/rvt-rs/
+RUN chmod 0555 /opt/rvt-rs/bin/rvt-ifc && \
+    /opt/rvt-rs/bin/rvt-ifc --help >/dev/null && \
+    python -I /opt/rvt-rs/bimcollect/production/acceptance_gate.py --help >/dev/null && \
+    python -I -c "import ifcopenshell; assert ifcopenshell.version == '0.9.0.post1'"
+
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+WORKDIR /job
+USER 65532:65532
+ENTRYPOINT ["python", "-I", "/opt/rvt-rs/bimcollect/production/host_convert.py", "--converter", "/opt/rvt-rs/bin/rvt-ifc", "--gate", "/opt/rvt-rs/bimcollect/production/acceptance_gate.py"]

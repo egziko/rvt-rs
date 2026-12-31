@@ -1,0 +1,69 @@
+{
+  "source_only": true,
+  "not_ifc_or_quantity_claim": true,
+  "new_distinct_source_faces": 74,
+  "new_placed_faces": 420,
+  "remaining_distinct_faces": 11,
+  "remaining_placed_faces": 60,
+  "new_complete_source_roots": 0,
+  "test_count": 8,
+  "maximum_sampled_sag_mm": 0.15227479329252414,
+  "groups": [
+    {
+      "group": "office-1",
+      "source_only": true,
+      "new_local_repairs": 20,
+      "new_placed_repairs": 150,
+      "remaining_local_failures": 2,
+      "remaining_placed_failures": 15,
+      "complete_source_roots": 0,
+      "repairs_by_category": {
+        "disjoint": 12,
+        "adaptive": 8
+      },
+      "new_source_triangles_distinct": 460916,
+      "maximum_sampled_sag_mm": 0.15227479329252414,
+      "maximum_grid_cells": 37492,
+      "remaining_refusals": {
+        "unqualified_measured_plane_successor_gap_over_existing_bound": 2
+      }
+    },
+    {
+      "group": "housing-5",
+      "source_only": true,
+      "new_local_repairs": 54,
+      "new_placed_repairs": 270,
+      "remaining_local_failures": 9,
+      "remaining_placed_failures": 45,
+      "complete_source_roots": 0,
+      "repairs_by_category": {
+        "station": 1,
+        "hermite": 26,
+        "canonical_budget": 4,
+        "corners": 2,
+        "cyl": 18,
+        "hermite_bounded": 2,
+        "periodic": 1
+      },
+      "new_source_triangles_distinct": 42700,
+      "maximum_sampled_sag_mm": 0.14024820133560137,
+      "maximum_grid_cells": 23074,
+      "remaining_refusals": {
+        "self_crossing_native_ring_or_no_unique_shell": 4,
+        "revolution_native_trim_nonsimple": 3,
+        "cone_native_source_evaluator_refusal": 2
+      },
+      "exact_Hermite_near_pole_bound_max_mm": 2.5583097341109267e-06,
+      "exact_Hermite_bounded_connector_max_mm": 0.03320912093648654,
+      "exact_cylinder_L1_speed_bound_max_mm": 0.0037284833833095,
+      "periodic_source_proof": {
+        "type": "native_periodic_v_flag_missing_duplicate_row",
+        "paired_source_edges": 14,
+        "paired_source_stations": 85,
+        "maximum_peer_station_gap_mm": 0.11864048300227888,
+        "maximum_period_equivalent_sample_gap_mm": 4.281244100482054e-13
+      },
+      "canonical_corner_choice_not_all_corner_endpoints": 4
+    }
+  ]
+}

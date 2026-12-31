@@ -552,10 +552,14 @@ def attribute_validation(model, findings):
 
 
 def audit(ifc, takeoff=None, diagnostics=None, *, max_step_bytes=512*1024**2,
-          max_triangles=2_000_000, sample_limit=0, validate_schema=False):
+          max_triangles=2_000_000, sample_limit=0, validate_schema=False,
+          _loaded_model=None, _takeoff_data=None, _diagnostic_data=None):
+    # Internal worker path may reuse a model parsed from this same immutable
+    # staged IFC and sidecars already read with read_strict_json. The public
+    # CLI always opens its own files; the caller must bind the supplied data.
     import ifcopenshell
     findings=Findings(sample_limit)
-    model=ifcopenshell.open(str(ifc))
+    model=ifcopenshell.open(str(ifc)) if _loaded_model is None else _loaded_model
     schema=model.schema
     if schema not in SCHEMAS:
         findings.add("error","unsupported_ifc_schema")
@@ -605,9 +609,9 @@ def audit(ifc, takeoff=None, diagnostics=None, *, max_step_bytes=512*1024**2,
             "step_reference_check":reference,"project_units":unit_report,"quantities":quantities,"geometry":geometry,
             "takeoff":None,"diagnostics":None}
     if takeoff is not None:
-        result["takeoff"]=check_takeoff(read_strict_json(takeoff),occurrences,normalized,findings)
+        result["takeoff"]=check_takeoff(read_strict_json(takeoff) if _takeoff_data is None else _takeoff_data,occurrences,normalized,findings)
     if diagnostics is not None:
-        result["diagnostics"]=diagnostic_summary(read_strict_json(diagnostics),findings)
+        result["diagnostics"]=diagnostic_summary(read_strict_json(diagnostics) if _diagnostic_data is None else _diagnostic_data,findings)
     result["schema_attribute_validation"]=(attribute_validation(model,findings) if validate_schema
                                             else {"status":"not_requested"})
     result.update(findings.report())

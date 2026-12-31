@@ -337,6 +337,7 @@ fn propose_2026_window_variants(
 }
 
 const LEGACY_OPENING_DIMENSION: &str = "native_legacy_opening_type_and_cut_nominal_dimension";
+pub(super) const LEGACY_OPENING_PERIMETER: &str = "native_2022_opening_closed_rectangular_cut_perimeter";
 
 /// Native type-sized 2022 hosted openings. The strict native current
 /// owner census supplies nominal values; the saved cut loop and emitted
@@ -449,6 +450,20 @@ fn propose_legacy_openings(
         let [w,h] = size.map(|x| x*FT);
         for (field,value) in [("Width",w),("Height",h)] {
             out.push(Proposal { element,qto_set,field,value,unit:"m",method:LEGACY_OPENING_DIMENSION });
+        }
+        // A nominal rectangle product is not sufficient. The exact current
+        // drawn-symbol cut graph must independently prove its four sides,
+        // and this lane is only the measured 2022 saved/layout cohort.
+        let qto = match sets.get(&(element, qto_set)).map(Vec::as_slice) {
+            None => None,
+            Some([s]) => Some(*s),
+            _ => continue,
+        };
+        if missing(qto, "Perimeter")
+            && let Some(perimeter) = crate::research::native_opening_dimension_witness::corroborated_2022_opening_perimeter(&census, id, type_id)
+        {
+            out.push(Proposal { element, qto_set, field: "Perimeter",
+                value: perimeter * FT, unit: "m", method: LEGACY_OPENING_PERIMETER });
         }
     }
     out

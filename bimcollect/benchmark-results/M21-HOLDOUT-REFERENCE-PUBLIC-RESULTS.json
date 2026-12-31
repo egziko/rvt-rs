@@ -1,0 +1,248 @@
+{
+  "IFC_geometry_or_quantity_change": false,
+  "all_toilet_void_fill_diagnostic": {
+    "all_strict_1mm_gate_fail": true,
+    "all_worst_reverse_outliers_classified_as_reference_kernel_void_fill": true,
+    "max_attributed_raw_polygon_kernel_triangle_area_outside_source_trim_mm2": 26474.002730201893,
+    "max_source_mesh_outside_native_trim_area_mm2": 9.642953486122476e-10,
+    "maximum_classified_mm": 14.541093517772198,
+    "min_classified_raw_polygon_boundary_margin_mm": 1.0961564873042953,
+    "raw_reference_polygon_invalid_reason": "Ring Self-intersection",
+    "source_plane_native_inner_ring_count": 3,
+    "source_plane_triangles_per_occurrence": 106,
+    "tested_occurrences": 6,
+    "total_classified_void_fill_outliers": 468,
+    "total_reverse_outliers_over_1mm": 2994,
+    "total_unclassified_reverse_outliers": 2526
+  },
+  "continuous_error_bound_certified": false,
+  "production_default_promoted": false,
+  "raw_source_mesh_sha256": {
+    "housing-3": "8755ed09c601911a2ddef038f4ed89e929622078250e862066ef5b4a71fb3a90",
+    "housing-4": "3e252afb175394b199900a6c7121a7f23b9e34a6beb8c04eba9de6016dd2b886",
+    "office-0": "a9924a965682a92e0dac4060930b636e5d3fc568fe577087bf2ccfb1455b6f77",
+    "office-2": "6b77c383e208b0eb288ad222ae055ae19a9c84f674176c3daddf5a55f56ed2a0"
+  },
+  "reference_used_to_generate_geometry": false,
+  "representative_outlier_diagnostics": [
+    {
+      "forward_sample_outliers_over_1mm": 47601,
+      "forward_worst_mm": 6.375404776059989,
+      "forward_worst_source_face_class": "CylSurf",
+      "forward_worst_source_face_tag": 65,
+      "group": "office-0",
+      "kernel_only_reference_vertex_outliers_over_1mm": 0,
+      "max_reference_vertex_error_mm": 1.5150785326453622,
+      "public_root": 1832412,
+      "reference_triangles": 49494,
+      "reverse_sample_outliers_over_1mm": 2350,
+      "reverse_worst_mm": 6.49369577027316,
+      "reverse_worst_source_face_class": "CylSurf",
+      "reverse_worst_source_face_tag": 65,
+      "source_triangles": 209950,
+      "used_raw_step_reference_vertex_outliers_over_1mm": 202
+    },
+    {
+      "forward_sample_outliers_over_1mm": 21594,
+      "forward_worst_mm": 3.808212261643704,
+      "forward_worst_source_face_class": "HermiteSurf",
+      "forward_worst_source_face_tag": 9,
+      "group": "office-2",
+      "kernel_only_reference_vertex_outliers_over_1mm": 0,
+      "max_reference_vertex_error_mm": 1.174902648992595,
+      "public_root": 2576358,
+      "reference_triangles": 4400,
+      "reverse_sample_outliers_over_1mm": 380,
+      "reverse_worst_mm": 3.767170638866348,
+      "reverse_worst_source_face_class": "HermiteSurf",
+      "reverse_worst_source_face_tag": 9,
+      "source_triangles": 180766,
+      "used_raw_step_reference_vertex_outliers_over_1mm": 1
+    },
+    {
+      "forward_sample_outliers_over_1mm": 21594,
+      "forward_worst_mm": 3.8082122616274385,
+      "forward_worst_source_face_class": "HermiteSurf",
+      "forward_worst_source_face_tag": 9,
+      "group": "office-2",
+      "kernel_only_reference_vertex_outliers_over_1mm": 0,
+      "max_reference_vertex_error_mm": 1.174902648992596,
+      "public_root": 2607905,
+      "reference_triangles": 4400,
+      "reverse_sample_outliers_over_1mm": 380,
+      "reverse_worst_mm": 3.767170638848694,
+      "reverse_worst_source_face_class": "HermiteSurf",
+      "reverse_worst_source_face_tag": 9,
+      "source_triangles": 180877,
+      "used_raw_step_reference_vertex_outliers_over_1mm": 1
+    },
+    {
+      "forward_sample_outliers_over_1mm": 111654,
+      "forward_worst_mm": 4.45726810569908,
+      "forward_worst_source_face_class": "HermiteSurf",
+      "forward_worst_source_face_tag": 617,
+      "group": "housing-3",
+      "kernel_only_reference_vertex_outliers_over_1mm": 0,
+      "max_reference_vertex_error_mm": 1.576270652410139,
+      "public_root": 1496170,
+      "reference_triangles": 20552,
+      "reverse_sample_outliers_over_1mm": 499,
+      "reverse_worst_mm": 14.541093517772197,
+      "reverse_worst_source_face_class": "Plane",
+      "reverse_worst_source_face_tag": 597,
+      "source_triangles": 869228,
+      "used_raw_step_reference_vertex_outliers_over_1mm": 18
+    }
+  ],
+  "representative_same_face_chord_diagnostics": [
+    {
+      "forward": {
+        "max_actual_outlier_mm": 6.375404776059989,
+        "max_unclassified_outlier_mm": 6.173348240221071,
+        "outliers_over_1mm": 47601,
+        "same_face_actual_chord_witness_outliers": 15552,
+        "unclassified_outliers": 32049
+      },
+      "group": "office-0",
+      "native_ref_corner_residual_limit_mm": 0.05,
+      "public_root": 1832412,
+      "reverse": {
+        "max_actual_outlier_mm": 6.49369577027316,
+        "max_unclassified_outlier_mm": 2.8429903105842924,
+        "outliers_over_1mm": 2350,
+        "same_face_actual_chord_witness_outliers": 692,
+        "unclassified_outliers": 1658
+      },
+      "source_sample_sag_limit_mm": 0.1524
+    },
+    {
+      "forward": {
+        "max_actual_outlier_mm": 3.808212261643704,
+        "max_unclassified_outlier_mm": 3.552273595726165,
+        "outliers_over_1mm": 21594,
+        "same_face_actual_chord_witness_outliers": 18062,
+        "unclassified_outliers": 3532
+      },
+      "group": "office-2",
+      "native_ref_corner_residual_limit_mm": 0.05,
+      "public_root": 2576358,
+      "reverse": {
+        "max_actual_outlier_mm": 3.767170638866348,
+        "max_unclassified_outlier_mm": 1.884671261737584,
+        "outliers_over_1mm": 380,
+        "same_face_actual_chord_witness_outliers": 341,
+        "unclassified_outliers": 39
+      },
+      "source_sample_sag_limit_mm": 0.1524
+    },
+    {
+      "forward": {
+        "max_actual_outlier_mm": 3.8082122616274385,
+        "max_unclassified_outlier_mm": 3.552273595708836,
+        "outliers_over_1mm": 21594,
+        "same_face_actual_chord_witness_outliers": 18055,
+        "unclassified_outliers": 3539
+      },
+      "group": "office-2",
+      "native_ref_corner_residual_limit_mm": 0.05,
+      "public_root": 2607905,
+      "reverse": {
+        "max_actual_outlier_mm": 3.767170638848694,
+        "max_unclassified_outlier_mm": 1.884671261720269,
+        "outliers_over_1mm": 380,
+        "same_face_actual_chord_witness_outliers": 342,
+        "unclassified_outliers": 38
+      },
+      "source_sample_sag_limit_mm": 0.1524
+    }
+  ],
+  "scope": "Exact public 2024 Nordic same-save RVT/IFC holdouts; source-only M20 mesh arrays",
+  "source_complete_and_actual_reference_scored": 46,
+  "strict_1mm_gate_pass_count": 0,
+  "strict_scoring_groups": [
+    {
+      "all_improved_over_record_box_both_directions": true,
+      "baseline_forward_max_mm": 614.2070881856879,
+      "baseline_reverse_max_mm": 138.00000648499133,
+      "family": "Shower_columns_15486:SU-1",
+      "finite_reference_to_source_mm_range": [
+        6.493695770244642,
+        6.493695770276224
+      ],
+      "finite_source_to_reference_mm_range": [
+        6.375404776037458,
+        6.375404776076867
+      ],
+      "group": "office-0",
+      "max_actual_reference_vertex_error_mm": 1.5150785326775897,
+      "max_world_aabb_delta_mm": 1.1947217522503253,
+      "score_provenance": "M20 actual all-shower occurrence measurements",
+      "source_complete_and_scored": 10,
+      "source_triangles_total": 2099506,
+      "strict_1mm_gate_pass_count": 0
+    },
+    {
+      "all_improved_over_record_box_both_directions": true,
+      "baseline_forward_max_mm": 614.2066214911916,
+      "baseline_reverse_max_mm": 138.00000648498266,
+      "family": "Suihku 1:SU-1",
+      "finite_reference_to_source_mm_range": [
+        6.493695770257124,
+        6.493695770268738
+      ],
+      "finite_source_to_reference_mm_range": [
+        6.375404776048797,
+        6.375404776071012
+      ],
+      "group": "housing-4",
+      "max_actual_reference_vertex_error_mm": 1.5150785328886993,
+      "max_world_aabb_delta_mm": 1.1947217522329994,
+      "score_provenance": "M20 actual all-shower occurrence measurements",
+      "source_complete_and_scored": 11,
+      "source_triangles_total": 2309466,
+      "strict_1mm_gate_pass_count": 0
+    },
+    {
+      "all_improved_over_record_box_both_directions": true,
+      "baseline_forward_max_mm": 77.26255789886817,
+      "baseline_reverse_max_mm": 71.72090216071885,
+      "family": "IDO Glow washbasin 11461_11561:PA-4",
+      "finite_reference_to_source_mm_range": [
+        3.7671706388425807,
+        3.767170638884527
+      ],
+      "finite_source_to_reference_mm_range": [
+        3.8082122616192127,
+        3.808212262095176
+      ],
+      "group": "office-2",
+      "max_actual_reference_vertex_error_mm": 1.1749026494596673,
+      "max_world_aabb_delta_mm": 0.08795159948258516,
+      "score_provenance": "M21 actual all occurrence measurements",
+      "source_complete_and_scored": 19,
+      "source_triangles_total": 3435664,
+      "strict_1mm_gate_pass_count": 0
+    },
+    {
+      "all_improved_over_record_box_both_directions": true,
+      "baseline_forward_max_mm": 221.47114427158928,
+      "baseline_reverse_max_mm": 137.78315919267868,
+      "family": "sein\u00e4wc-istuin:WC-2",
+      "finite_reference_to_source_mm_range": [
+        14.54109351748632,
+        14.541093517772198
+      ],
+      "finite_source_to_reference_mm_range": [
+        4.45726810569908,
+        4.457268105784878
+      ],
+      "group": "housing-3",
+      "max_actual_reference_vertex_error_mm": 1.5762706524127965,
+      "max_world_aabb_delta_mm": 0.00023047607755302126,
+      "score_provenance": "M21 actual all occurrence measurements",
+      "source_complete_and_scored": 6,
+      "source_triangles_total": 5215368,
+      "strict_1mm_gate_pass_count": 0
+    }
+  ]
+}

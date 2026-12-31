@@ -1,0 +1,65 @@
+{
+  "actual_converter_sha256": "1f24bfb9a014a676786bac189deb8a38cf01c20d58498a2d99f8a2688bca970a",
+  "baseline_converter_sha256": "647a7a342a547f8e3be57e7d3ae73c73515bd5df53d55d8ce78ebd14e87330bd",
+  "cases": {
+    "house22": {
+      "actual_candidate_artifact_sha256": {
+        "colors.json": "24d4732f8292a811e57397d18d866d5716b7acfebc19b19385a44950dcbdc0c5",
+        "diagnostics.json": "9743a708a040daedce35fd6cd58b2da1d4c28b5597418f510de8775be400cf5b",
+        "model.ifc": "83dfa4cbd1917307347fbcf2056afc9358d1e5af89e4d8fd70be8c76c0d3aa13",
+        "takeoff.json": "e6c95bacaa83dfef6cd7e10059ee0e45f0a90c55ad8e84f19caabea38c7837a2"
+      },
+      "actual_candidate_verified": true,
+      "all_four_recovery_off_artifacts_byte_identical": true,
+      "all_non_qto_graph_exact": true,
+      "area_refusals_preserved": 15,
+      "case": "house22",
+      "diagnostics_and_colors_byte_identical": true,
+      "max_source_reference_absolute_error_m": 1.545430450278218e-13,
+      "new_standard_qto_fields": 15,
+      "prior_quantity_sets_preserved": 48,
+      "prior_recovery_rows_preserved": 70,
+      "recovery_off_artifact_sha256": {
+        "colors.json": "24d4732f8292a811e57397d18d866d5716b7acfebc19b19385a44950dcbdc0c5",
+        "diagnostics.json": "3713d40018568ec1fcdca98b2dbb48595f3c00f249ee97c8f8ec8701bd9c9b7f",
+        "model.ifc": "cf9ebaecad23401d82579c4671621a16b68c998ce8bd341fbb62c9a8abf1fec0",
+        "takeoff.json": "0e87222f1c72adf64750d56771eeced3018f181b247cc0b54437109bcffa8b93"
+      },
+      "reference_perimeters_verified": 15,
+      "source_rectangles_verified": 15
+    },
+    "office22": {
+      "actual_candidate_artifact_sha256": {
+        "colors.json": "6b58c0e27ed0d8b43c212fe36fa9bf26a2a73b83b540b7adaccc24dc831f7586",
+        "diagnostics.json": "53bddcc5d5a6a5543bab80795f8aefb8c3011db3f624e5352b22bd1108e47c5d",
+        "model.ifc": "8fe7aa2eb5cd2eb1923185997c34493e73b12ed59cff972895fc3ac471fabb2f",
+        "takeoff.json": "1a512c6f3ca9cf89e89c4fc99401717fe1760ead4532f950eda02dcb273e08e9"
+      },
+      "actual_candidate_verified": true,
+      "all_four_recovery_off_artifacts_byte_identical": true,
+      "all_non_qto_graph_exact": true,
+      "area_refusals_preserved": 14,
+      "case": "office22",
+      "diagnostics_and_colors_byte_identical": true,
+      "max_source_reference_absolute_error_m": 1.545430450278218e-13,
+      "new_standard_qto_fields": 14,
+      "prior_quantity_sets_preserved": 43,
+      "prior_recovery_rows_preserved": 61,
+      "recovery_off_artifact_sha256": {
+        "colors.json": "6b58c0e27ed0d8b43c212fe36fa9bf26a2a73b83b540b7adaccc24dc831f7586",
+        "diagnostics.json": "c6107a544ec4d1f535f5f68088dad79f4519711b9b28c7d2693cb126182265cb",
+        "model.ifc": "97b023b8bca1b70498c642977b97f59c7163e1c4564ca9b220f2e0c94c39e8d7",
+        "takeoff.json": "14effb736482a4a11b373fe1deb087aa16ffc2060c3d69ab1bbedfcfecb2d331"
+      },
+      "reference_perimeters_verified": 14,
+      "source_rectangles_verified": 14
+    }
+  },
+  "core_profile_expected_fields_unchanged": true,
+  "max_source_reference_absolute_error_m": 1.545430450278218e-13,
+  "total_area_refusals_preserved": 29,
+  "total_new_standard_nonprofile_quantity_fields": 29,
+  "total_prior_quantity_sets_preserved": 91,
+  "total_prior_recovery_rows_preserved": 131,
+  "total_recovery_off_artifacts_byte_identical": 8
+}
