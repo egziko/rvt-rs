@@ -8,6 +8,9 @@
 
 #[path = "../allocator.rs"]
 mod allocator;
+#[path = "rvt_ifc/output.rs"]
+mod output;
+use output::{ArtifactBatch, ArtifactPaths};
 
 use clap::{Parser, ValueEnum};
 use rvt::{
@@ -20,7 +23,7 @@ use rvt::{
     },
     walker::WalkerLimits,
 };
-use std::{num::NonZeroUsize, path::PathBuf};
+use std::{io::Write, num::NonZeroUsize, path::PathBuf};
 
 #[derive(Debug, Clone, Copy, ValueEnum)]
 #[value(rename_all = "kebab-case")]
@@ -313,7 +316,7 @@ fn main() -> std::process::ExitCode {
     match run(Args::parse()) {
         Ok(()) => std::process::ExitCode::SUCCESS,
         Err(e) => {
-            eprintln!("error: {e}");
+            let _ = writeln!(std::io::stderr().lock(), "error: {e}");
             if e.downcast_ref::<PartialRead>().is_some() {
                 std::process::ExitCode::from(3)
             } else {
@@ -338,9 +341,13 @@ fn run(args: Args) -> anyhow::Result<()> {
             args.input.display()
         );
     }
-    if args.takeoff_report.is_some() || args.color_report.is_some() {
-        check_evidence_paths(&args, &out_path)?;
-    }
+    let ifc_path = ArtifactPaths::new(&out_path)?;
+    let diagnostics_path = args.diagnostics.as_deref().map(ArtifactPaths::new).transpose()?;
+    let takeoff_path = args.takeoff_report.as_deref().map(ArtifactPaths::new).transpose()?;
+    let color_path = args.color_report.as_deref().map(ArtifactPaths::new).transpose()?;
+    let observation_path = args.observation.as_deref().map(ArtifactPaths::new).transpose()?;
+    let paths = [Some(&ifc_path), diagnostics_path.as_ref(), takeoff_path.as_ref(), color_path.as_ref(), observation_path.as_ref()];
+    output::check_paths(&args.input, &paths.into_iter().flatten().collect::<Vec<_>>())?;
     let profile_start = args.profile_timings.then(std::time::Instant::now);
     let mut rf = RevitFile::open_with_limits(
         &args.input,
@@ -392,9 +399,9 @@ fn run(args: Args) -> anyhow::Result<()> {
     for note in &run.notes {
         // The room fallback names a phase, the project's own text.
         if args.anonymize {
-            eprintln!("rvt-ifc: {}", note.anonymized());
+            let _ = writeln!(std::io::stderr().lock(), "rvt-ifc: {}", note.anonymized());
         } else {
-            eprintln!("rvt-ifc: {note}");
+            let _ = writeln!(std::io::stderr().lock(), "rvt-ifc: {note}");
         }
     }
 
@@ -402,36 +409,36 @@ fn run(args: Args) -> anyhow::Result<()> {
     // read, and the export is still written, with this warning (Griffin,
     // 2026-11-12, "Write it, with a warning").
     if let Some(stops) = diagnostics.work_budget_stops() {
-        eprintln!(
+        let _ = writeln!(std::io::stderr().lock(), 
             "rvt-ifc: warning: {} reader(s) stopped at a work budget, so the export leaves out what they would have read:",
             stops.len()
         );
         for line in rvt::cli::work_budget_report(stops) {
-            eprintln!("{line}");
+            let _ = writeln!(std::io::stderr().lock(), "{line}");
         }
     }
     if diagnostics.is_partial() {
         if !run.unread.is_empty() {
-            eprintln!(
+            let _ = writeln!(std::io::stderr().lock(), 
                 "rvt-ifc: {} stream(s) not read whole, so the export is missing what they hold:",
                 run.unread.len()
             );
             for line in rvt::cli::unread_stream_report(&run.unread) {
-                eprintln!("{line}");
+                let _ = writeln!(std::io::stderr().lock(), "{line}");
             }
         }
         if !args.allow_partial {
-            if let Some(diagnostics_path) = &args.diagnostics {
-                write_diagnostics_sidecar(diagnostics_path, &diagnostics, args.anonymize)?;
+            if let Some(path) = &diagnostics_path {
+                write_refusal_diagnostics(path, &diagnostics, args.anonymize)?;
             }
             return Err(PartialRead.into());
         }
-        eprintln!("rvt-ifc: writing the incomplete export (--allow-partial)");
+        let _ = writeln!(std::io::stderr().lock(), "rvt-ifc: writing the incomplete export (--allow-partial)");
     }
 
     if let Err(err) = quality_mode.validate(&diagnostics) {
-        if let Some(diagnostics_path) = &args.diagnostics {
-            write_diagnostics_sidecar(diagnostics_path, &diagnostics, args.anonymize)?;
+        if let Some(path) = &diagnostics_path {
+            write_refusal_diagnostics(path, &diagnostics, args.anonymize)?;
         }
         anyhow::bail!("{err}");
     }
@@ -455,10 +462,10 @@ fn run(args: Args) -> anyhow::Result<()> {
     // it is built, after the file handle and the partitions it holds inflated
     // are released (#1075).
     let mut observed_step = None;
+    let mut batch = ArtifactBatch::default();
     drop(rf);
     let written = if args.observation.is_some() {
-        // Built through the streaming writer, which refuses a model holding a
-        // non-finite number rather than write a file no IFC reader opens.
+        // The observation consumes exact STEP bytes; keep the existing path.
         let mut bytes = Vec::new();
         if args.revit_set_placement {
             write_step_to_with_space_materials(&model, &options, &mut bytes)?;
@@ -466,80 +473,56 @@ fn run(args: Args) -> anyhow::Result<()> {
             write_step_to(&model, &options, &mut bytes)?;
         }
         let step = String::from_utf8(bytes)?;
-        write_whole(&out_path, step.as_bytes())?;
+        batch.stage_bytes(&ifc_path, step.as_bytes())?;
         let written = step.len() as u64;
         observed_step = Some(step);
         written
     } else {
-        // Written beside the output and renamed when whole, so a failed or
-        // killed export never leaves a truncated IFC under the output's name.
-        let mut partial = out_path.clone().into_os_string();
-        partial.push(".partial");
-        let partial = PathBuf::from(partial);
-        let streamed = std::fs::File::create(&partial)
-            .and_then(|file| {
-                if args.revit_set_placement {
-                    write_step_to_with_space_materials(&model, &options, file)
-                } else {
-                    write_step_to(&model, &options, file)
-                }
-            })
-            .and_then(|written| std::fs::rename(&partial, &out_path).map(|()| written));
-        match streamed {
-            Ok(written) => written,
-            Err(error) => {
-                let _ = std::fs::remove_file(&partial);
-                return Err(error.into());
-            }
-        }
+        // Stream to a file created exclusively, not a preexisting .partial.
+        batch.stage(&ifc_path, |file| {
+            let written = if args.revit_set_placement {
+                write_step_to_with_space_materials(&model, &options, file)?
+            } else {
+                write_step_to(&model, &options, file)?
+            };
+            Ok(written)
+        })?
     };
     let writer_ms = writer_start.map(|t| t.elapsed().as_secs_f64() * 1000.0);
     let sidecars_start = args.profile_timings.then(std::time::Instant::now);
-    eprintln!("rvt-ifc: wrote {written} bytes to {}", out_path.display());
-    for line in export_summary(
+    // Serialize and stage every requested output before publishing any of
+    // them. IFC is the final commit marker, not the first output installed.
+    let mut sidecars = Vec::new();
+    if let Some(path) = &diagnostics_path {
+        let json = diagnostics_bytes(&diagnostics, args.anonymize)?;
+        batch.stage_bytes(path, &json)?;
+        sidecars.push(("diagnostics", json.len(), &path.final_path));
+    }
+    if let (Some(path), Some(report)) = (&takeoff_path, &takeoff) {
+        let json = serde_json::to_vec_pretty(report)?;
+        batch.stage_bytes(path, &json)?;
+        sidecars.push(("takeoff evidence", json.len(), &path.final_path));
+    }
+    if let (Some(path), Some(report)) = (&color_path, &color_report) {
+        let json = serde_json::to_vec_pretty(report)?;
+        batch.stage_bytes(path, &json)?;
+        sidecars.push(("color evidence", json.len(), &path.final_path));
+    }
+    if let (Some(path), Some(step)) = (&observation_path, &observed_step) {
+        let json = observation_bytes(&args.input, args.artifact_id.as_deref(), &diagnostics, step)?;
+        batch.stage_bytes(path, &json)?;
+        sidecars.push(("observation", json.len(), &path.final_path));
+    }
+    // Prepare all fallible status computations before the commit marker.
+    // Profiling includes staging and summary preparation, not publication or
+    // writing to stderr. Logging failures must not turn an installed IFC
+    // into a failed conversion.
+    let summary = export_summary(
         &diagnostics,
         args.diagnostics.is_some(),
         is_family_file(&args.input),
-    ) {
-        eprintln!("{line}");
-    }
-    if let Some(diagnostics_path) = &args.diagnostics {
-        write_diagnostics_sidecar(diagnostics_path, &diagnostics, args.anonymize)?;
-    }
-    if let (Some(path), Some(report)) = (&args.takeoff_report, &takeoff) {
-        let json = serde_json::to_vec_pretty(report)?;
-        write_whole(path, &json)?;
-        eprintln!(
-            "rvt-ifc: wrote takeoff evidence {} bytes to {}",
-            json.len(),
-            path.display()
-        );
-    }
-    if let (Some(path), Some(report)) = (&args.color_report, &color_report) {
-        let json = serde_json::to_vec_pretty(report)?;
-        write_whole(path, &json)?;
-        eprintln!(
-            "rvt-ifc: wrote color evidence {} bytes to {}",
-            json.len(),
-            path.display()
-        );
-    }
-    if let (Some(observation_path), Some(step)) = (&args.observation, &observed_step) {
-        write_observation(
-            observation_path,
-            &args.input,
-            args.artifact_id.as_deref(),
-            &diagnostics,
-            step,
-        )?;
-    }
-    if model.project_name.is_none() {
-        eprintln!(
-            "note: no project name extracted; output IFC uses \"Untitled\". \
-             Title typically comes from PartAtom — this file may not have one."
-        );
-    }
-    if let (Some(total), Some(open), Some(export), Some(writer), Some(sidecars)) =
+    );
+    let profile_json = if let (Some(total), Some(open), Some(export), Some(writer), Some(sidecars)) =
         (profile_start, open_ms, export_ms, writer_ms, sidecars_start)
     {
         profile.insert("open", open);
@@ -550,79 +533,28 @@ fn run(args: Args) -> anyhow::Result<()> {
             sidecars.elapsed().as_secs_f64() * 1000.0,
         );
         profile.insert("total", total.elapsed().as_secs_f64() * 1000.0);
-        eprintln!("rvt-ifc-profile: {}", serde_json::to_string(&profile)?);
-    }
-    Ok(())
-}
-
-/// With a takeoff or color report every output must have its own destination, including
-/// the scratch files used by the atomic writers. Run before opening the input
-/// so even aliasing paths to a not-yet-created output cannot lead to writes.
-fn check_evidence_paths(args: &Args, out: &std::path::Path) -> anyhow::Result<()> {
-    let partial = |path: &std::path::Path| {
-        let mut name = path.as_os_str().to_owned();
-        name.push(".partial");
-        PathBuf::from(name)
+        Some(serde_json::to_string(&profile)?)
+    } else {
+        None
     };
-    let mut paths = vec![
-        ("input", args.input.clone()),
-        ("IFC", out.to_owned()),
-        ("IFC partial", partial(out)),
-    ];
-    if let Some(path) = &args.color_report {
-        paths.push(("color report", path.clone()));
-        paths.push(("color report partial", partial(path)));
+    batch.commit(&ifc_path)?;
+    let mut stderr = std::io::stderr().lock();
+    let _ = writeln!(stderr, "rvt-ifc: wrote {written} bytes to {}", out_path.display());
+    for line in summary {
+        let _ = writeln!(stderr, "{line}");
     }
-    if let Some(path) = &args.takeoff_report {
-        paths.push(("takeoff report", path.clone()));
-        paths.push(("takeoff report partial", partial(path)));
+    for (label, bytes, path) in sidecars {
+        let _ = writeln!(stderr, "rvt-ifc: wrote {label} {bytes} bytes to {}", path.display());
     }
-    if let Some(path) = &args.diagnostics {
-        paths.push(("diagnostics", path.clone()));
+    if model.project_name.is_none() {
+        let _ = writeln!(
+            stderr,
+            "note: no project name extracted; output IFC uses \"Untitled\". \
+             Title typically comes from PartAtom — this file may not have one."
+        );
     }
-    if let Some(path) = &args.observation {
-        paths.push(("observation", path.clone()));
-    }
-    let normal = |p: &std::path::Path| {
-        p.parent()
-            .and_then(|parent| {
-                std::fs::canonicalize(if parent.as_os_str().is_empty() {
-                    std::path::Path::new(".")
-                } else {
-                    parent
-                })
-                .ok()
-            })
-            .and_then(|parent| p.file_name().map(|name| parent.join(name)))
-    };
-    for (i, (name, path)) in paths.iter().enumerate() {
-        // A pre-existing scratch path may be a symlink or hard link to an
-        // unrelated file. Do not truncate it; use another output destination.
-        if name.ends_with(" partial") && std::fs::symlink_metadata(path).is_ok() {
-            anyhow::bail!(
-                "{name} already exists; choose an unused output path when using --takeoff-report or --color-report"
-            );
-        }
-        if std::fs::symlink_metadata(path).is_ok_and(|info| info.file_type().is_symlink()) {
-            // Direct writers (diagnostics/observation) follow links, too. An
-            // unresolved link may alias an output that is created later in
-            // this run, so fail closed if its destination cannot be checked.
-            if std::fs::canonicalize(path).is_err() {
-                anyhow::bail!(
-                    "{name} must not be an unresolved symbolic link when using --takeoff-report or --color-report"
-                );
-            }
-        }
-        for (other_name, other) in &paths[..i] {
-            if path == other
-                || rvt::cli::same_file(path, other)
-                || normal(path).zip(normal(other)).is_some_and(|(a, b)| a == b)
-            {
-                anyhow::bail!(
-                    "--takeoff-report/--color-report require distinct paths: {name} conflicts with {other_name}"
-                );
-            }
-        }
+    if let Some(json) = profile_json {
+        let _ = writeln!(stderr, "rvt-ifc-profile: {json}");
     }
     Ok(())
 }
@@ -712,24 +644,24 @@ fn source_date_epoch() -> anyhow::Result<Option<i64>> {
     }
 }
 
-fn write_diagnostics_sidecar(
-    path: &std::path::Path,
-    diagnostics: &ExportDiagnostics,
-    anonymize: bool,
-) -> anyhow::Result<()> {
-    let json = if anonymize {
+fn diagnostics_bytes(diagnostics: &ExportDiagnostics, anonymize: bool) -> anyhow::Result<Vec<u8>> {
+    Ok(if anonymize {
         let mut anonymized = diagnostics.clone();
         anonymized.anonymize();
         serde_json::to_vec_pretty(&anonymized)?
     } else {
         serde_json::to_vec_pretty(diagnostics)?
-    };
-    std::fs::write(path, &json)?;
-    eprintln!(
-        "rvt-ifc: wrote diagnostics {} bytes to {}",
-        json.len(),
-        path.display()
-    );
+    })
+}
+
+// A quality/partial-read refusal intentionally publishes diagnostics alone.
+// It must still obey exclusive staging and the same path checks.
+fn write_refusal_diagnostics(path: &ArtifactPaths, diagnostics: &ExportDiagnostics, anonymize: bool) -> anyhow::Result<()> {
+    let json = diagnostics_bytes(diagnostics, anonymize)?;
+    let mut batch = ArtifactBatch::default();
+    batch.stage_bytes(path, &json)?;
+    batch.commit(path)?;
+    let _ = writeln!(std::io::stderr().lock(), "rvt-ifc: wrote diagnostics {} bytes to {}", json.len(), path.final_path.display());
     Ok(())
 }
 
@@ -737,13 +669,12 @@ fn write_diagnostics_sidecar(
 /// output — keys sorted (no `preserve_order`), no whitespace — which is
 /// byte-identical to the Python witnesses' `sort_keys` + compact separators,
 /// so the payload hash is comparable across languages.
-fn write_observation(
-    path: &std::path::Path,
+fn observation_bytes(
     input: &std::path::Path,
     artifact_id: Option<&str>,
     diagnostics: &ExportDiagnostics,
     step: &str,
-) -> anyhow::Result<()> {
+) -> anyhow::Result<Vec<u8>> {
     use sha2::{Digest, Sha256};
     let bytes = std::fs::read(input)?;
     let input_hash = lower_hex(&Sha256::digest(&bytes));
@@ -788,13 +719,7 @@ fn write_observation(
     });
     let mut json = serde_json::to_vec_pretty(&observation)?;
     json.push(b'\n');
-    std::fs::write(path, &json)?;
-    eprintln!(
-        "rvt-ifc: wrote observation ({} bytes) to {}",
-        json.len(),
-        path.display()
-    );
-    Ok(())
+    Ok(json)
 }
 
 /// Attribute index of `Tag` on every `IfcElement` subtype in IFC4.
@@ -1394,33 +1319,20 @@ fn ifc_type_display(upper: &str) -> String {
 
 fn warn_about_export_quality(diagnostics: &ExportDiagnostics) {
     if diagnostics.confidence.level == "scaffold" {
-        eprintln!(
+        let _ = writeln!(std::io::stderr().lock(), 
             "warning: export confidence is scaffold-only; no validated building elements were exported. \
              Re-run with `--diagnostics <path>` for a shareable readiness report."
         );
     }
     let unexported = diagnostics.confidence.unexported_element_records;
     if unexported > 0 {
-        eprintln!(
+        let _ = writeln!(std::io::stderr().lock(), 
             "warning: {unexported} element record(s) belong to ElementIds the file's element table \
              does not declare and were not exported (RE-30, RE-35). On the one model compared with \
              Revit's export of the same save, such records were elements deleted since the file's \
              last Save As (#1838); if nothing was deleted, the IFC is likely incomplete."
         );
     }
-}
-
-/// `bytes` written beside `path` and renamed when whole, so a failed or killed
-/// run never leaves a truncated file under `path`.
-fn write_whole(path: &std::path::Path, bytes: &[u8]) -> std::io::Result<()> {
-    let mut partial = path.as_os_str().to_owned();
-    partial.push(".partial");
-    let partial = PathBuf::from(partial);
-    let result = std::fs::write(&partial, bytes).and_then(|()| std::fs::rename(&partial, path));
-    if result.is_err() {
-        let _ = std::fs::remove_file(&partial);
-    }
-    result
 }
 
 /// `bytes` as lowercase hex, two digits a byte.

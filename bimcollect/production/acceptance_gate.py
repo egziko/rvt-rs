@@ -343,6 +343,8 @@ def evaluate(policy_path, input_path, converter_sha, paths):
     t = quality.read_strict_json(paths["takeoff"])
     coverage, rs = check_coverage(t, policy["minimum_qto_coverage"], policy["minimum_qto_by_class"])
     reasons.extend(rs)
+    preflight = quality.step_preflight(paths["ifc"], limits["max_step_bytes"])
+    require(preflight is not None, "step_preflight_byte_budget")
     import ifcopenshell
     model = ifcopenshell.open(str(paths["ifc"]))
     coverage["physical_scope"], rs = check_profile_scope(model)
@@ -350,7 +352,7 @@ def evaluate(policy_path, input_path, converter_sha, paths):
     a = quality.audit(paths["ifc"], paths["takeoff"], paths["diagnostics"],
                       max_step_bytes=limits["max_step_bytes"], max_triangles=limits["max_triangles"],
                       validate_schema=True, sample_limit=0, _loaded_model=model,
-                      _takeoff_data=t, _diagnostic_data=diag)
+                      _takeoff_data=t, _diagnostic_data=diag, _preflight_result=preflight)
     if a["ifc_schema"] != "IFC4":
         reasons.append("unexpected_ifc_schema")
     if a["error_count"] or a["status"] == "fail":
@@ -417,6 +419,8 @@ def main(argv=None):
         # Do not surface potentially sensitive parser messages or paths.
         result = {"schema_version": 1, "status": "input_error", "admitted": False,
                   "reasons": ["validation_input_error"], "error_type": type(exc).__name__, "limits": LIMITS_TEXT}
+        if isinstance(exc, quality.StepEnvelopeError):
+            result["step_preflight_error"] = exc.code
     try:
         atomic_json(args.report, result)
     except OSError:

@@ -7,6 +7,7 @@ certified by this audit. Direct indexed topology is measured, not repaired.
 from __future__ import annotations
 
 import argparse
+import codecs
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 import json
@@ -79,6 +80,316 @@ def step_references(path, max_bytes):
         else:
             refs.add(number)
     return definitions, refs - definitions, duplicate
+
+
+
+# The native parser is intentionally tolerant of malformed exchange-file
+# envelopes.  Only audit the conventional, single-DATA, local STEP encoding
+# emitted by RVT-RS.  No anchors, cross-file references, parameterized DATA
+# or complex entity components are admitted by this narrow preflight.
+_STEP_SPACE = re.compile(rb"[ \t\r\n\f]+")
+_STEP_WORD = re.compile(rb"[A-Za-z_][A-Za-z0-9_-]*")
+# Tokens are checked in list/value context, not merely as balanced delimiters.
+# This covers the conventional local parameter grammar, not EXPRESS types,
+# arities, or cardinalities.
+_STEP_VALUE = re.compile(rb"[+-]?[0-9]+(?:\.[0-9]*(?:[Ee][+-]?[0-9]+)?)?|\.[A-Za-z_][A-Za-z0-9_]*\.|[A-Za-z_][A-Za-z0-9_]*")
+_STEP_DIGITS = re.compile(rb"[0-9]+")
+_STEP_BINARY = re.compile(rb"[0-3][0-9A-Fa-f]*")
+_STEP_MAX_LOCAL_IDS = 5_000_000
+_STEP_MAX_HEADER_BYTES = 1024 * 1024
+_STEP_MAX_HEADER_STRINGS = 4096
+# Plain IFC schema identifiers supported by the conventional local scope.
+# The later model/production schema checks still enforce their own policy.
+_STEP_HEADER_SCHEMAS = {
+    b"IFC2X3", b"IFC2X3_TC1",
+    b"IFC4", b"IFC4_ADD1", b"IFC4_ADD2", b"IFC4_ADD2_TC1",
+    b"IFC4X3", b"IFC4X3_ADD1", b"IFC4X3_ADD2",
+}
+
+
+class StepEnvelopeError(ValueError):
+    """Sanitized lexical/envelope refusal; never includes model text or IDs."""
+    def __init__(self, code):
+        self.code = code
+        super().__init__(code)
+
+
+class _StepPreflight:
+    def __init__(self, data):
+        self.data = data
+        self.n = len(data)
+        self.pos = 3 if data.startswith(b"\xef\xbb\xbf") else 0
+        self.definitions = set()
+        self.references = set()
+
+    def fail(self, code):
+        raise StepEnvelopeError(code)
+
+    def comment(self, pos):
+        end = self.data.find(b"*/", pos + 2)
+        if end < 0:
+            self.fail("unterminated_step_comment")
+        return end + 2
+
+    def skip(self):
+        while self.pos < self.n:
+            m = _STEP_SPACE.match(self.data, self.pos)
+            if m:
+                self.pos = m.end()
+            elif self.data.startswith(b"/*", self.pos):
+                self.pos = self.comment(self.pos)
+            else:
+                break
+
+    def word(self):
+        self.skip()
+        m = _STEP_WORD.match(self.data, self.pos)
+        if m is None:
+            self.fail("invalid_step_envelope")
+        self.pos = m.end()
+        return m.group().upper()
+
+    def literal(self, token):
+        self.skip()
+        if not self.data.startswith(token, self.pos):
+            self.fail("invalid_step_envelope")
+        self.pos += len(token)
+
+    def semicolon(self):
+        self.literal(b";")
+
+    def reference(self, pos):
+        m = _STEP_DIGITS.match(self.data, pos + 1)
+        # Bound numeric parsing and match the local native STEP ID domain.
+        if m is None or m.end() - m.start() > 10:
+            self.fail("invalid_step_instance_id")
+        number = int(m.group())
+        if not 0 < number <= 2147483647:
+            self.fail("invalid_step_instance_id")
+        if m.end() < self.n and self.data[m.end()] not in b" \t\r\n\f,)=/":
+            self.fail("invalid_step_instance_id")
+        return number, m.end()
+
+    def quoted(self, pos, quote):
+        start = pos + 1
+        cursor = start
+        while True:
+            end = self.data.find(quote, cursor)
+            if end < 0:
+                self.fail("unterminated_step_literal")
+            if quote == b"'" and self.data.startswith(b"''", end):
+                cursor = end + 2
+                continue
+            if quote == b'"' and _STEP_BINARY.fullmatch(self.data, start, end) is None:
+                self.fail("invalid_step_binary_literal")
+            return end + 1
+
+    def payload(self):
+        self.literal(b"(")
+        # Stack states: 0 = list initially empty or awaiting first value,
+        # 1 = value required after comma, 2 = separator/close after value,
+        # 3 = exactly one value required by a typed parameter,
+        # 4 = close required by a typed parameter.
+        stack = [0]
+        while stack:
+            self.skip()
+            if self.pos == self.n:
+                self.fail("unterminated_step_record")
+            c = self.data[self.pos:self.pos+1]
+            state = stack[-1]
+            if c == b")":
+                if state in (1, 3):
+                    self.fail("invalid_step_argument_list")
+                self.pos += 1
+                stack.pop()
+                continue
+            if state in (2, 4):
+                if state == 2 and c == b",":
+                    self.pos += 1
+                    stack[-1] = 1
+                    continue
+                self.fail("invalid_step_argument_list")
+            # A value is required here. Mark its parent's state complete
+            # before descending into any nested list or typed parameter.
+            stack[-1] = 4 if state == 3 else 2
+            if c == b"(":
+                self.pos += 1
+                stack.append(0)
+            elif c in (b"'", b'"'):
+                self.pos = self.quoted(self.pos, c)
+            elif c == b"#":
+                number, self.pos = self.reference(self.pos)
+                self.references.add(number)
+                if len(self.references) > _STEP_MAX_LOCAL_IDS:
+                    self.fail("step_identity_budget")
+            elif c in (b"$", b"*"):
+                self.pos += 1
+            else:
+                token = _STEP_VALUE.match(self.data, self.pos)
+                if token is None:
+                    self.fail("invalid_step_argument_token")
+                self.pos = token.end()
+                if c.isalpha() or c == b"_":
+                    # Bare identifiers are not parameter values. A typed
+                    # constructor admits exactly one nested parameter.
+                    self.literal(b"(")
+                    stack.append(3)
+            if len(stack) > 256:
+                self.fail("step_nesting_budget")
+
+    def header_budget(self):
+        if self.pos > _STEP_MAX_HEADER_BYTES:
+            self.fail("step_header_budget")
+
+    def header_string(self):
+        self.skip()
+        self.header_budget()
+        if self.data[self.pos:self.pos+1] != b"'":
+            self.fail("invalid_step_header_string")
+        start = self.pos + 1
+        self.pos = self.quoted(self.pos, b"'")
+        self.header_budget()
+        return start, self.pos - 1
+
+    def header_strings(self):
+        self.literal(b"(")
+        self.header_string()
+        count = 1
+        while True:
+            self.skip()
+            if self.data[self.pos:self.pos+1] == b")":
+                self.pos += 1
+                return
+            self.literal(b",")
+            count += 1
+            if count > _STEP_MAX_HEADER_STRINGS:
+                self.fail("step_header_budget")
+            self.header_string()
+
+    def required_header(self):
+        # The native parser assumes mandatory header argument types/shapes.
+        # Enforce the three conventional records before any native open.
+        if self.word() != b"FILE_DESCRIPTION":
+            self.fail("invalid_step_header_order")
+        self.literal(b"(")
+        self.header_strings()
+        self.literal(b",")
+        self.header_string()
+        self.literal(b")")
+        self.semicolon()
+        if self.word() != b"FILE_NAME":
+            self.fail("invalid_step_header_order")
+        self.literal(b"(")
+        self.header_string()
+        self.literal(b",")
+        self.header_string()
+        self.literal(b",")
+        self.header_strings()
+        self.literal(b",")
+        self.header_strings()
+        for _ in range(3):
+            self.literal(b",")
+            self.header_string()
+        self.literal(b")")
+        self.semicolon()
+        if self.word() != b"FILE_SCHEMA":
+            self.fail("invalid_step_header_order")
+        self.literal(b"(")
+        self.literal(b"(")
+        start, end = self.header_string()
+        if end - start > 64 or self.data[start:end].upper() not in _STEP_HEADER_SCHEMAS:
+            self.fail("unsupported_step_schema_identifier")
+        self.literal(b")")
+        self.literal(b")")
+        self.semicolon()
+        # Optional/extension header records are outside the converter's
+        # conventional profile. Do not feed unqualified structures to the
+        # native reader, even if their generic lexical syntax is balanced.
+        if self.word() != b"ENDSEC":
+            self.fail("unsupported_step_header_record")
+        self.semicolon()
+        self.header_budget()
+
+    def run(self):
+        # The hyphenated exchange marker is not an entity name.
+        if self.word() != b"ISO-10303-21":
+            self.fail("invalid_step_start")
+        self.semicolon()
+        if self.word() != b"HEADER":
+            self.fail("missing_step_header")
+        self.semicolon()
+        self.required_header()
+        if self.word() != b"DATA":
+            self.fail("unsupported_step_data_section")
+        self.semicolon()
+        while True:
+            self.skip()
+            if self.pos < self.n and self.data[self.pos:self.pos+1] == b"#":
+                number, self.pos = self.reference(self.pos)
+                if number in self.definitions:
+                    self.fail("duplicate_step_definition")
+                self.definitions.add(number)
+                if len(self.definitions) > _STEP_MAX_LOCAL_IDS:
+                    self.fail("step_identity_budget")
+                self.literal(b"=")
+                entity = self.word()
+                if re.fullmatch(rb"[A-Z_][A-Z0-9_]*", entity) is None:
+                    self.fail("invalid_step_entity_name")
+                self.payload()
+                self.semicolon()
+            else:
+                if self.word() != b"ENDSEC":
+                    self.fail("invalid_step_data_record")
+                self.semicolon()
+                break
+        if not self.definitions:
+            self.fail("empty_step_data")
+        if self.word() != b"END-ISO-10303-21":
+            self.fail("missing_step_terminal")
+        self.semicolon()
+        self.skip()
+        if self.pos != self.n:
+            self.fail("trailing_step_content")
+        if self.references - self.definitions:
+            self.fail("dangling_step_reference")
+        # Keep the existing STEP census shape and parser cross-check.
+        return self.definitions, set(), set()
+
+
+def step_preflight(path, max_bytes):
+    """Validate bounded lexical structure and local identity before native open.
+
+    Conventional UTF-8/ASCII single-DATA and local parameter syntax only,
+    limited to the three mandatory header records and one known plain IFC
+    identifier. Header bound: 1 MiB and 4096 strings per header aggregate,
+    with at most five million unique
+    local definitions and references and 256 nested parentheses per payload.
+    This is not full EXPRESS/IDS validation. On byte budget exhaustion the
+    standalone audit retains its explicit unscanned warning; the production
+    gate rejects budget exhaustion without opening the native parser.
+    """
+    size = path.stat().st_size
+    if size > max_bytes:
+        return None
+    # Read only the known bounded size plus a single growth-detection byte,
+    # not a max-budget-sized buffer for every small file.
+    with path.open("rb") as handle:
+        data = handle.read(size + 1)
+    if len(data) != size:
+        raise StepEnvelopeError("step_input_size_changed")
+    # Native STEP readers may replace malformed raw strings silently. ASCII
+    # needs no decoding; validate non-ASCII incrementally without retaining a
+    # second complete copy of the bounded file.
+    if not data.isascii():
+        decoder = codecs.getincrementaldecoder("utf-8")("strict")
+        try:
+            for offset in range(0, len(data), 65536):
+                decoder.decode(data[offset:offset+65536])
+            decoder.decode(b"", final=True)
+        except UnicodeDecodeError:
+            raise StepEnvelopeError("invalid_step_utf8") from None
+    return _StepPreflight(data).run()
+
 
 
 def kind(entity, name):
@@ -553,12 +864,14 @@ def attribute_validation(model, findings):
 
 def audit(ifc, takeoff=None, diagnostics=None, *, max_step_bytes=512*1024**2,
           max_triangles=2_000_000, sample_limit=0, validate_schema=False,
-          _loaded_model=None, _takeoff_data=None, _diagnostic_data=None):
+          _loaded_model=None, _takeoff_data=None, _diagnostic_data=None,
+          _preflight_result=None):
     # Internal worker path may reuse a model parsed from this same immutable
     # staged IFC and sidecars already read with read_strict_json. The public
     # CLI always opens its own files; the caller must bind the supplied data.
     import ifcopenshell
     findings=Findings(sample_limit)
+    step=step_preflight(ifc,max_step_bytes) if _preflight_result is None else _preflight_result
     model=ifcopenshell.open(str(ifc)) if _loaded_model is None else _loaded_model
     schema=model.schema
     if schema not in SCHEMAS:
@@ -572,7 +885,6 @@ def audit(ifc, takeoff=None, diagnostics=None, *, max_step_bytes=512*1024**2,
             findings.add("error","duplicate_ifc_root_globalid",guid)
         else:
             root_ids[guid]=e
-    step=step_references(ifc,max_step_bytes)
     reference={"status":"not_scanned_byte_budget"} if step is None else {"status":"checked"}
     if step is None:
         findings.add("warning","step_reference_scan_byte_budget")
@@ -647,8 +959,11 @@ def main():
         result=audit(a.ifc,a.takeoff,a.diagnostics,max_step_bytes=a.max_step_bytes,max_triangles=a.max_triangles,sample_limit=a.sample_limit,validate_schema=a.validate_schema)
     except (OSError,RuntimeError,ValueError,TypeError,AttributeError,IndexError,ImportError,OverflowError) as exc:
         # Input errors should not expose model contents or private paths.
-        print(json.dumps({"audit_schema_version":1,"status":"input_error","error_type":type(exc).__name__,
-                          "reference_ifc":"not_supplied"}))
+        error={"audit_schema_version":1,"status":"input_error","error_type":type(exc).__name__,
+               "reference_ifc":"not_supplied"}
+        if isinstance(exc,StepEnvelopeError):
+            error["step_preflight_error"]=exc.code
+        print(json.dumps(error))
         return 1
     print(json.dumps(result,indent=2,sort_keys=True,allow_nan=False))
     return 2 if result["status"]=="fail" else 0

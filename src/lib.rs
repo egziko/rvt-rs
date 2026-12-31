@@ -171,6 +171,7 @@
 pub mod arc_wall_record;
 pub mod basic_file_info;
 mod budget;
+mod cfb_ownership;
 pub mod capability;
 pub mod class_index;
 #[doc(hidden)]

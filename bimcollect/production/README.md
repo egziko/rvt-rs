@@ -70,8 +70,18 @@ The wrapper:
 5. By default runs as **shadow**: no IFC is published even if the gate
    admits. Only with explicit operator flag `--admit-qualified` is an
    accepted exact-file output created atomically, without replacing an
-   existing output. All temporary model files and reports are removed at
-   attempt end. Crash/kill cleanup is also the outer worker's responsibility.
+   existing output. The last pre-link checkpoint checks the deadline and
+   pending SIGINT/SIGTERM. The host's commit point is the successful no-replace
+   link and directory fsync. Once this window has durably committed, later
+   cooperative cancellation cannot turn the admitted result into fallback;
+   the application may still discard the result if the user cancelled.
+   Temporary model files and reports are cleaned at attempt end; a postcommit
+   cleanup failure keeps the successful result and emits an optional
+   `cleanup_warning` on the admitted event. Outer worker cleanup remains
+   mandatory for leftovers, crash or hard kill. The guarantee assumes an
+   isolated trusted per-job directory, not a hostile concurrent writer;
+   rollback checks the linked inode before unlinking, but no atomic
+   compare-and-unlink operation exists.
 
 Exit codes:
 
@@ -82,8 +92,18 @@ Exit codes:
 | 2 | Unsupported, conversion/gate failure, mismatch, timeout, cancellation, missing quality evidence | Preserve incumbent route; distinguish actual user cancellation from retry |
 | 3 | Gate admitted shadow conversion; no output published | Keep incumbent result, collect shadow acceptance metric |
 
-A generic nonzero result never means successful conversion. Do not treat
-the fallback or shadow lane as an additional billable user request.
+A generic nonzero result never means successful conversion. A preexisting
+or foreign output is never accepted as this attempt's result. If the host
+reports `publish_rollback_failed` (for example if the filesystem refuses to
+remove a linked output after directory fsync fails), quarantine the entire
+job directory; do not upload the file or reuse that target for fallback.
+Likewise quarantine any unexpected output accompanying a nonzero exit. Exit
+0 and a verified output in the fresh job directory, not a delivered log
+message, are the admission result. A closed event pipe after commit must not
+turn that result into nonzero; the worker may observe no terminal event and
+must verify output existence/size and any available qualification digest
+before use. Do not treat the fallback or shadow lane as an additional billable
+user request.
 Conversion failures and gate refusals produce a bounded machine-readable
 event stream (stage timings, exit code, reason category and optional gate
 refusal codes), not source content, filenames or digest values. Gate
@@ -143,12 +163,19 @@ publishes **only** an accepted IFC to the legacy output location.
 ## Verification performed for this host contract
 
 Run `python -m unittest discover -s bimcollect/production -p 'test_host_convert.py'`.
-Ten test groups exercise the actual subprocess CLI with synthetic protocol
+Twenty test groups exercise the actual subprocess CLI with synthetic protocol
 doubles: atomic success and default no-output shadow, native crashes,
 missing/empty/symlink output, input mutation, gate refusal/missing report/
 invalid report/admission mismatch/artifact or policy mutation, timeout,
-pin mismatch, input size, input symlink, unsupported extension, and
-no overwrite of an existing output. They test the wrapper, not IFC accuracy.
+pin mismatch, input size, input symlink, unsupported extension, no overwrite
+of an existing output, cancellation before link and after the durable commit
+window, cancellation during stage cleanup, postcommit cleanup error, closed
+event reader after commit and before a failed conversion, directory fsync
+rollback, fatal rollback failure and preservation of another writer's
+output. Deterministic test-only hooks inject signals and IO errors at real
+syscall boundaries in the child wrapper process. They test the wrapper, not
+IFC accuracy or real host integration; SIGKILL, crashes and arbitrary
+filesystem failure cannot be made transactional by this process alone.
 
 An actual entry-point smoke used public RE1 Mechanical (3,379,200 bytes)
 and the M20 v3 research-capable binary **with ordinary flags only**,

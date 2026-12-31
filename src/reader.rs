@@ -631,6 +631,11 @@ impl RevitFile {
             return Err(Error::NotACfbFile);
         }
         crate::difat::end_chain(&mut bytes);
+        crate::cfb_ownership::verify(&bytes).map_err(|source| Error::Cfb {
+            op: "verify stream ownership",
+            path: None,
+            source,
+        })?;
         let cfb = CompoundFile::open(Cursor::new(bytes)).map_err(|e| Error::Cfb {
             op: "open",
             path: None,

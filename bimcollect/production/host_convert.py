@@ -43,9 +43,18 @@ def event(name: str, **fields):
     # Logs consumed by the parent worker must not include client filenames,
     # content, source hashes, paths, or the native subprocess's diagnostic text.
     try:
-        print(json.dumps({"schema_version": 1, "provider": "rvt-rs",
-                          "event": name, **fields}, separators=(",", ":")), flush=True)
-    except OSError:
+        # Do not leave failed writes buffered on sys.stdout: a closed parent
+        # reader could otherwise cause Python's final flush to exit 120 after
+        # an already-committed publication, incorrectly signaling fallback.
+        data = memoryview((json.dumps({"schema_version": 1, "provider": "rvt-rs",
+                                      "event": name, **fields}, separators=(",", ":")) + "\n").encode("ascii"))
+        fd = sys.stdout.fileno()
+        while data:
+            written = os.write(fd, data)
+            if written <= 0:
+                break
+            data = data[written:]
+    except (OSError, ValueError):
         pass
 
 
@@ -229,8 +238,28 @@ def run(argv, stage, timeout, deadline, max_artifact, label):
     return rc
 
 
-def interrupt(_signum, _frame):
-    raise Refusal("job_cancelled")
+FINAL_SIGNALS = {signal.SIGTERM, signal.SIGINT}
+
+
+class PublicationState:
+    """A successful durable link is the host command's commit point.
+
+    Cooperative cancellation before the final publication window must refuse;
+    after commit it must not turn a valid, published IFC into a fallback.
+    The application still owns user cancellation and result disposal.
+    """
+    def __init__(self):
+        self.committed_bytes: int | None = None
+        self.cleanup_warning = False
+        self.rollback_failed = False
+
+    def interrupt(self, _signum, _frame):
+        if self.committed_bytes is None and not self.rollback_failed:
+            raise Refusal("job_cancelled")
+
+    def check_pending(self):
+        if signal.sigpending() & FINAL_SIGNALS:
+            raise Refusal("job_cancelled")
 
 
 def ensure_pin(path, expected, deadline, label, max_bytes=4 * 1024**3):
@@ -267,33 +296,62 @@ def refusal_metrics(report):
     event("gate_refusal", reason_codes=codes, reason_count=len(reasons))
 
 
-def publish(source: Path, target: Path):
+def rollback_publication(target: Path, owned_inode):
+    # Trusted per-job directory is required; no atomic compare-and-unlink
+    # syscall exists. Never knowingly unlink a replacement by another writer.
+    try:
+        actual = target.lstat()
+        if (actual.st_dev, actual.st_ino) == owned_inode:
+            target.unlink()
+    except FileNotFoundError:
+        pass
+    except OSError:
+        raise Refusal("publish_rollback_failed", EXIT_ERROR) from None
+
+
+def publish(source: Path, target: Path, publication: PublicationState, deadline):
     # Same-filesystem hard link performs a no-replace atomic publication.
-    # Both stage and destination are inside an isolated parent job directory.
-    # fsync before publication is required; if directory fsync fails, remove
-    # only the just-created hardlink. No caller output is overwritten.
-    previous = signal.pthread_sigmask(signal.SIG_BLOCK, {signal.SIGTERM, signal.SIGINT})
+    # Block cancellation until the durable link has committed or any failed
+    # publication is rolled back. A signal after the last pre-link checkpoint
+    # is handled as commit-window cancellation: successful commit wins.
+    previous = signal.pthread_sigmask(signal.SIG_BLOCK, FINAL_SIGNALS)
+    owned_inode = None
     linked = False
     try:
+        with source.open("rb") as f:
+            s = os.fstat(f.fileno())
+            owned_inode = (s.st_dev, s.st_ino)
+            os.fsync(f.fileno())
+        check_deadline(deadline)
+        publication.check_pending()
+        os.link(source, target, follow_symlinks=False)
+        linked = True
+        dfd = os.open(target.parent, os.O_DIRECTORY | os.O_RDONLY)
         try:
-            with source.open("rb") as f:
-                os.fsync(f.fileno())
-            os.link(source, target, follow_symlinks=False)
-            linked = True
-            dfd = os.open(target.parent, os.O_DIRECTORY | os.O_RDONLY)
-            try:
-                os.fsync(dfd)
-            finally:
-                os.close(dfd)
+            os.fsync(dfd)
         finally:
-            signal.pthread_sigmask(signal.SIG_SETMASK, previous)
-    except (OSError, Refusal):
+            os.close(dfd)
+        # This state is set before restoring the signal mask. Any pending or
+        # later SIGINT/SIGTERM will then be harmless, including during stage
+        # cleanup, terminal event emission and process exit.
+        publication.committed_bytes = s.st_size
+    except (OSError, Refusal) as exc:
         if linked:
-            target.unlink()
+            try:
+                rollback_publication(target, owned_inode)
+            except Refusal:
+                # Preserve the fatal rollback diagnostic even if cancellation
+                # was pending; the supervisor must quarantine the job dir.
+                publication.rollback_failed = True
+                raise
+        if isinstance(exc, Refusal):
+            raise
         raise Refusal("publish_failed", EXIT_ERROR) from None
+    finally:
+        signal.pthread_sigmask(signal.SIG_SETMASK, previous)
 
 
-def convert(args):
+def convert(args, publication):
     deadline = time.monotonic() + args.job_timeout_seconds
     if sys.platform != "linux":
         raise Refusal("linux_required", EXIT_ERROR)
@@ -379,9 +437,10 @@ def convert(args):
         if not args.admit_qualified:
             event("shadow_admitted", output_bytes=(stage / ARTIFACTS[0]).stat().st_size)
             return SHADOW
-        size = (stage / ARTIFACTS[0]).stat().st_size
-        publish(stage / ARTIFACTS[0], output)
-    event("admitted", output_bytes=size)
+        publish(stage / ARTIFACTS[0], output, publication, deadline)
+    # TemporaryDirectory may suppress some cleanup errors by design. Surface
+    # any observed remaining stage without falsely reporting fallback.
+    publication.cleanup_warning = os.path.lexists(stage)
     return 0
 
 
@@ -407,19 +466,31 @@ def parse_args(argv=None):
 
 def main(argv=None):
     args = parse_args(argv)
-    signal.signal(signal.SIGTERM, interrupt)
-    signal.signal(signal.SIGINT, interrupt)
+    publication = PublicationState()
+    signal.signal(signal.SIGTERM, publication.interrupt)
+    signal.signal(signal.SIGINT, publication.interrupt)
     started = time.monotonic()
     try:
-        return convert(args)
-    except Refusal as exc:
-        event("not_admitted", reason=exc.reason, code=exc.code,
-              duration_ms=round((time.monotonic() - started) * 1000))
-        return exc.code
-    except (OSError, ValueError, RuntimeError, RecursionError):
-        event("not_admitted", reason="host_error", code=EXIT_ERROR,
-              duration_ms=round((time.monotonic() - started) * 1000))
-        return EXIT_ERROR
+        rc = convert(args, publication)
+    except Exception as exc:
+        if publication.committed_bytes is None:
+            if not isinstance(exc, (Refusal, OSError, ValueError, RuntimeError, RecursionError)):
+                raise
+            reason, code = (exc.reason, exc.code) if isinstance(exc, Refusal) else ("host_error", EXIT_ERROR)
+            event("not_admitted", reason=reason, code=code,
+                  duration_ms=round((time.monotonic() - started) * 1000))
+            return code
+        # Admission is already durable. Do not tell the parent to start an
+        # incumbent conversion merely because stage teardown failed. The
+        # parent owns cleanup of the entire isolated job directory.
+        publication.cleanup_warning = True
+        rc = 0
+    if publication.committed_bytes is not None:
+        fields = {"output_bytes": publication.committed_bytes}
+        if publication.cleanup_warning:
+            fields["cleanup_warning"] = True
+        event("admitted", **fields)
+    return rc
 
 
 if __name__ == "__main__":

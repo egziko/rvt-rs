@@ -5851,6 +5851,27 @@ pub(crate) fn record_work_budget_stops(
 pub fn recount_exported(diagnostics: &mut ExportDiagnostics, model: &IfcModel) {
     diagnostics.exported = exported_model_diagnostics(model);
     diagnostics.decoded.parameter_value_count = pset_property_value_count(model);
+    if let Some(coverage) = &mut diagnostics.source_coverage {
+        // The third share, of the elements read, doesn't change after the model is built.
+        let exported = &diagnostics.exported;
+        if coverage.exported_element_fraction.is_some() {
+            coverage.exported_element_fraction = share(
+                exported.building_elements,
+                diagnostics.decoded.production_walker_elements,
+            );
+        }
+        if coverage.geometry_element_fraction.is_some() {
+            coverage.geometry_element_fraction = share(
+                exported.building_elements_with_geometry,
+                exported.building_elements,
+            );
+        }
+    }
+}
+
+/// `part` as a share of `whole`, where there is any.
+fn share(part: usize, whole: usize) -> Option<f32> {
+    (whole > 0).then(|| part as f32 / whole as f32)
 }
 
 /// Leave every base quantity out of `model`: each [`entities::PropertySet`]
@@ -6990,5 +7011,183 @@ fn export_confidence_summary(
         has_diagnostic_proxies,
         warning_count,
         unexported_element_records,
+    }
+}
+
+// BIMCollect: M29 coverage-fraction subset of upstream #2573. The
+// total_entities arena-count change is withheld without a corpus oracle.
+// Synthetic model transitions require no native RVT or reference IFC.
+#[cfg(test)]
+mod recount_exported_tests {
+    use super::*;
+
+    fn element(tag: &str, drawn: bool) -> entities::IfcEntity {
+        entities::IfcEntity::BuildingElement {
+            ifc_type: "IFCWALL".into(),
+            name: "synthetic wall".into(),
+            type_guid: Some(tag.into()),
+            predefined_type: None,
+            storey_index: None,
+            material_index: None,
+            property_set: None,
+            location_feet: Some([0.0, 0.0, 0.0]),
+            rotation_radians: None,
+            extrusion: drawn.then_some(entities::Extrusion {
+                width_feet: 2.0,
+                depth_feet: 0.5,
+                height_feet: 8.0,
+                profile_override: None,
+            }),
+            host_element_index: None,
+            material_layer_set_index: None,
+            material_profile_set_index: None,
+            solid_shape: None,
+            representation_map_index: None,
+        }
+    }
+
+    fn diagnostic_fixture(model: &IfcModel) -> ExportDiagnostics {
+        let exported = exported_model_diagnostics(model);
+        let confidence = export_confidence_summary(
+            ExportDiagnosticsMode::Default,
+            &exported,
+            false,
+            0,
+            0,
+            0,
+        );
+        ExportDiagnostics {
+            schema_version: EXPORT_DIAGNOSTICS_SCHEMA_VERSION,
+            mode: ExportDiagnosticsMode::Default,
+            input: ExportInputDiagnostics {
+                revit_version: None,
+                build: None,
+                original_path: None,
+                project_name: None,
+                stream_count: 0,
+                has_basic_file_info: false,
+                has_part_atom: false,
+                has_formats_latest: false,
+                has_global_latest: false,
+                release_support: None,
+            },
+            decoded: DecodedExportDiagnostics {
+                production_walker_elements: 8,
+                diagnostic_proxy_candidates: 0,
+                arcwall_records: 0,
+                class_counts: Default::default(),
+                production_class_counts: Default::default(),
+                parameter_value_count: pset_property_value_count(model),
+                mean_element_confidence: None,
+                elements_below_min_confidence: 0,
+                min_element_confidence: crate::walker::DEFAULT_MIN_ELEMENT_CONFIDENCE,
+                recovered_unit_identifiers: Vec::new(),
+                unknown_unit_identifiers: Vec::new(),
+                project_display_units: Default::default(),
+                wall_curve_lengths_feet: Default::default(),
+                walls_type_confirmed: Default::default(),
+                element_provenance: None,
+                element_record_stages: None,
+            },
+            source_coverage: Some(SourceCoverageDiagnostics::measure(
+                8,
+                exported.building_elements,
+                exported.building_elements_with_geometry,
+                Some(10),
+            )),
+            exported,
+            skipped: Vec::new(),
+            unsupported_features: Vec::new(),
+            warnings: Vec::new(),
+            confidence,
+            formats_latest_integrity: None,
+            export_decisions: None,
+            room_phase_fallback: None,
+            revit_property_sets_local_only_values: None,
+        }
+    }
+
+    fn synthetic_model() -> IfcModel {
+        IfcModel {
+            entities: vec![
+                entities::IfcEntity::Project {
+                    name: None,
+                    description: None,
+                    long_name: None,
+                },
+                element("1", true),
+                element("2", true),
+                element("3", false),
+                element("4", false),
+            ],
+            ..IfcModel::default()
+        }
+    }
+
+    #[test]
+    fn recount_updates_final_coverage_but_not_decoded_share_or_model() {
+        let mut model = synthetic_model();
+        let mut diagnostics = diagnostic_fixture(&model);
+        let initial = diagnostics.source_coverage.as_ref().unwrap();
+        assert_eq!(initial.decoded_element_fraction, Some(0.8));
+        assert_eq!(initial.exported_element_fraction, Some(0.5));
+        assert_eq!(initial.geometry_element_fraction, Some(0.5));
+        assert_eq!(diagnostics.exported.total_entities, 5);
+
+        // Earlier stages recorded four walls; a later stage removes one
+        // drawn element but leaves its arena index in place.
+        model.entities[2] = entities::IfcEntity::LeftOut {
+            tag: Some("2".into()),
+            reference: None,
+        };
+        let before = serde_json::to_value(&model).unwrap();
+        recount_exported(&mut diagnostics, &model);
+
+        assert_eq!(serde_json::to_value(&model).unwrap(), before);
+        assert_eq!(model.entities.len(), 5);
+        // Arena count semantics intentionally remain unchanged in this
+        // partial backport; only the coverage fractions are qualified.
+        assert_eq!(diagnostics.exported.total_entities, 5);
+        assert_eq!(diagnostics.exported.building_elements, 3);
+        assert_eq!(diagnostics.exported.building_elements_with_geometry, 1);
+        let final_coverage = diagnostics.source_coverage.as_ref().unwrap();
+        assert_eq!(final_coverage.decoded_element_fraction, Some(0.8));
+        assert_eq!(final_coverage.exported_element_fraction, Some(3.0 / 8.0));
+        assert_eq!(final_coverage.geometry_element_fraction, Some(1.0 / 3.0));
+    }
+
+    #[test]
+    fn recount_preserves_absence_and_does_not_invent_unmeasured_fractions() {
+        let model = synthetic_model();
+        let mut diagnostics = diagnostic_fixture(&model);
+        diagnostics.source_coverage = None;
+        recount_exported(&mut diagnostics, &model);
+        assert!(diagnostics.source_coverage.is_none());
+
+        diagnostics.source_coverage = Some(SourceCoverageDiagnostics::unset());
+        let before = diagnostics.source_coverage.clone();
+        recount_exported(&mut diagnostics, &model);
+        assert_eq!(diagnostics.source_coverage, before);
+    }
+
+    #[test]
+    fn recount_loses_geometry_denominator_when_all_building_elements_are_left_out() {
+        let mut model = synthetic_model();
+        let mut diagnostics = diagnostic_fixture(&model);
+        for entity in &mut model.entities[1..] {
+            *entity = entities::IfcEntity::LeftOut {
+                tag: None,
+                reference: None,
+            };
+        }
+        recount_exported(&mut diagnostics, &model);
+        assert_eq!(diagnostics.exported.total_entities, 5);
+        assert_eq!(diagnostics.exported.building_elements, 0);
+        assert_eq!(diagnostics.exported.building_elements_with_geometry, 0);
+        let coverage = diagnostics.source_coverage.as_ref().unwrap();
+        assert_eq!(coverage.decoded_element_fraction, Some(0.8));
+        assert_eq!(coverage.exported_element_fraction, Some(0.0));
+        assert_eq!(coverage.geometry_element_fraction, None);
+        assert_eq!(share(7, 0), None);
     }
 }
