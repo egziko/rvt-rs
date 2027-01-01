@@ -1,0 +1,28 @@
+{
+  "native_reference_quantity_hits": 2,
+  "maximum_IFC_writer_delta_m": 3.5983150681317966e-07,
+  "prior_recoveries_unchanged": 85,
+  "prior_dimensional_qto_unchanged": 738,
+  "products_unchanged": 271,
+  "ordinary_artifact_hashes_identical": 4,
+  "opt_in_color_identical": true,
+  "opt_in_diagnostics_entity_count_only_delta": 2,
+  "unchanged_existing_STEP_entities": 16484,
+  "new_STEP_entities": 6,
+  "curtain_wall_coverage_before_after_expected": [
+    4,
+    6,
+    6
+  ],
+  "experimental_binary_sha256": "5adbd7b3e875b7d99ccb66dc423b966a6fe377b049d39ca836dcba0ad22d0811",
+  "experimental_patch_sha256": "ded25bc10bb63648a10d3ea144b3edf567803bdc0405a0f2977d80649ed57daa",
+  "ordinary_baseline_binary_sha256": "361925154006c3029f7a2f1ff51dde4f5062433ca6d524aa555d7f00a18e7653",
+  "other_actual_conversion_cases_exact": 17,
+  "other_actual_artifact_hashes_exact": 68,
+  "no_base_quantities_artifact_hashes_exact": 3,
+  "negative_cli_option_pairs_refused_without_outputs": 3,
+  "source_synthetic_test_groups_passed": 4,
+  "source_adverse_cases_refused": 24,
+  "admission": "research_only_rejected_exact_saved_revision",
+  "runtime_promoted": false
+}

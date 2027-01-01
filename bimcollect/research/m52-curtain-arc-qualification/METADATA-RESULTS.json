@@ -1,0 +1,12 @@
+{
+  "reference_content_matches_native_history_offset22": true,
+  "reference_version_matches_native_basicfileinfo": false,
+  "reference_saves_match_native_increments_and_central_version": true,
+  "reference_version_found_native_history": false,
+  "native_version_found_native_history": true,
+  "reference_save_count": 5,
+  "revit_release": 2026,
+  "native_basicfileinfo_sha256": "04ede97dc3acc8f1e474280277cc62974c4cd569c8372b434de4ac0da7dcc6ba",
+  "native_history_raw_sha256": "d1bc081b344e8a015d606e0761d2d9eacad687ed54bf8a0c56aad3fc4bb67ce1",
+  "native_history_gzip_member_sha256": "4ed70b1455d43a177ba052cf04244d63f53cf41ccc989fbe679e719dc41559e7"
+}

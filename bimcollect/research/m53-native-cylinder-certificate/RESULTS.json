@@ -1,0 +1,13 @@
+{
+  "source_count": 34,
+  "source_station_pairs": 1904,
+  "maximum_source_station_delta_ft": 7.105427357601002e-15,
+  "source_mutations_refused": 12,
+  "actual_other_source_class_controls_refused": 10,
+  "independent_native_reference_relative_max_errors": {
+    "CrossSectionArea": 0.00013372091330772165,
+    "GrossVolume": 0.0001337209133077593,
+    "NetVolume": 3.722067347175613e-05
+  },
+  "reference_quantity_pairs": 102
+}

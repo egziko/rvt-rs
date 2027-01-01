@@ -1,0 +1,199 @@
+--- a/src/research/partition_element_records.rs
++++ b/src/research/partition_element_records.rs
+@@ -1410,13 +1410,12 @@
+ /// `out[i]` holds the records of `builtin_categories[i]`, exactly as a call
+ /// for that category alone returns them.
+ ///
+-/// A call per category searches the whole partition once per category, and
+-/// the product sweep asks for dozens. Category ids share their top six
+-/// bytes (`e1 ff ff ff ff ff` for every `OST_*` id read so far), so the
+-/// categories are grouped by those bytes, each group costs one search, and
+-/// each hit's low two bytes pick its category. Every occurrence of a
+-/// category's 8 bytes carries its group's 6 at `+2`, and the search steps
+-/// one byte past each hit, so no occurrence is missed.
++/// A valid frame has the exact bbox marker at its fixed offset, regardless
++/// of category. Search for that required marker once, then use the category
++/// word of each potential frame to select the same category-specific
++/// decoder. Step by one after each match, including overlapping markers
++/// supplied by callers. All declaration and geometry checks remain in
++/// `decode_at_with_marker`.
+ pub fn find_categories_records_assigned(
+     stream: &str,
+     buf: &[u8],
+@@ -1426,38 +1425,34 @@
+     assigned: &BTreeMap<usize, u32>,
+ ) -> Vec<Vec<PartitionElementRecord>> {
+     let mut out: Vec<Vec<PartitionElementRecord>> = vec![Vec::new(); builtin_categories.len()];
+-    if buf.len() >= RECORD_MIN_LEN {
+-        let mut groups: BTreeMap<[u8; 6], Vec<(usize, [u8; 2])>> = BTreeMap::new();
+-        for (index, category) in builtin_categories.iter().enumerate() {
+-            let bytes = (*category as u64).to_le_bytes();
+-            let suffix: [u8; 6] = bytes[2..].try_into().expect("6 bytes");
+-            groups
+-                .entry(suffix)
+-                .or_default()
+-                .push((index, [bytes[0], bytes[1]]));
+-        }
+-        for (suffix, members) in &groups {
+-            let finder = memchr::memmem::Finder::new(suffix);
+-            let mut cursor = 2usize;
+-            while cursor + suffix.len() <= buf.len() {
+-                let Some(found) = finder.find(&buf[cursor..]) else {
+-                    break;
+-                };
+-                let at = cursor + found - 2;
+-                cursor += found + 1;
+-                let low = [buf[at], buf[at + 1]];
+-                for (index, _) in members.iter().filter(|(_, bytes)| *bytes == low) {
+-                    if at >= CATEGORY_OFFSET {
+-                        if let Some(record) = decode_at_with_marker(
+-                            stream,
+-                            buf,
+-                            at - CATEGORY_OFFSET,
+-                            declared_ids,
+-                            marker,
+-                        ) {
+-                            out[*index].push(record);
+-                        }
+-                    }
++    if buf.len() >= RECORD_MIN_LEN && !builtin_categories.is_empty() {
++        let mut wanted: BTreeMap<i64, Vec<usize>> = BTreeMap::new();
++        for (index, &category) in builtin_categories.iter().enumerate() {
++            wanted.entry(category).or_default().push(index);
++        }
++        let finder = memchr::memmem::Finder::new(marker);
++        let mut cursor = 0usize;
++        while cursor + marker.len() <= buf.len() {
++            let Some(found) = finder.find(&buf[cursor..]) else {
++                break;
++            };
++            let hit = cursor + found;
++            cursor = hit + 1;
++            let Some(offset) = hit.checked_sub(BBOX_MARKER_OFFSET) else {
++                continue;
++            };
++            let Some(category) = le_bytes::u64_at(buf, offset + CATEGORY_OFFSET).map(|v| v as i64)
++            else {
++                continue;
++            };
++            let Some(indices) = wanted.get(&category) else {
++                continue;
++            };
++            for &index in indices {
++                if let Some(record) =
++                    decode_at_with_marker(stream, buf, offset, declared_ids, marker)
++                {
++                    out[index].push(record);
+                 }
+             }
+         }
+@@ -1922,3 +1917,109 @@
+     }
+     Ok(per_category.into_iter().flatten().collect())
+ }
++
++#[cfg(test)]
++mod marker_scan_tests {
++    use super::*;
++
++    const CATEGORIES: [i64; 6] = [-2000011, -2000014, -2000011, -2000099, 0, -2000014];
++
++    fn put_frame(buf: &mut [u8], at: usize, id: u64, category: i64, marker: &[u8; 8]) {
++        let f = &mut buf[at..at + RECORD_MIN_LEN];
++        f.fill(0);
++        f[..8].copy_from_slice(&id.to_le_bytes());
++        f[CATEGORY_OFFSET..CATEGORY_OFFSET + 8].copy_from_slice(&category.to_le_bytes());
++        f[BBOX_MARKER_OFFSET..BBOX_MARKER_OFFSET + 8].copy_from_slice(marker);
++        for (index, v) in [0.0_f64, 1.0, 2.0, 3.0, 4.0, 5.0].into_iter().enumerate() {
++            let pos = BBOX_OFFSET + index * 8;
++            f[pos..pos + 8].copy_from_slice(&v.to_le_bytes());
++        }
++    }
++
++    fn compare(
++        buf: &[u8],
++        marker: &[u8; 8],
++        cats: &[i64],
++        declared: &BTreeSet<u32>,
++        assigned: &BTreeMap<usize, u32>,
++    ) {
++        let actual = find_categories_records_assigned("Partitions/2", buf, cats, declared, marker, assigned);
++        let expected: Vec<_> = cats.iter().map(|&cat|
++            find_category_records_assigned("Partitions/2", buf, cat, declared, marker, assigned)
++        ).collect();
++        assert_eq!(actual, expected);
++    }
++
++    #[test]
++    fn batched_marker_matches_independent_category_scans() {
++        let declared = BTreeSet::from([1, 2, 3, 4, 8]);
++        for marker in [BBOX_MARKER, BBOX_MARKER_2025, BBOX_MARKER_2026, BBOX_MARKER_2027, [0x5a; 8]] {
++            let mut bytes = vec![0xa5; 1600];
++            // Odd and even offsets; category requests include duplicates.
++            put_frame(&mut bytes, 1, 1, CATEGORIES[0], &marker);
++            put_frame(&mut bytes, 160, 2, CATEGORIES[1], &marker);
++            put_frame(&mut bytes, 321, 3, CATEGORIES[3], &marker);
++            put_frame(&mut bytes, 480, 0, CATEGORIES[0], &marker);
++            put_frame(&mut bytes, 640, 99, CATEGORIES[0], &marker); // undeclared
++            put_frame(&mut bytes, 800, 4, CATEGORIES[1], &marker);
++            bytes[800 + 0x10] = 1; // invalid prologue
++            put_frame(&mut bytes, 960, 4, CATEGORIES[1], &marker);
++            bytes[960 + BBOX_OFFSET..960 + BBOX_OFFSET + 8].copy_from_slice(&f64::NAN.to_le_bytes());
++            put_frame(&mut bytes, 1120, 8, CATEGORIES[0], &marker);
++            // Category-only decoy with wrong marker; unrelated marker-only decoy.
++            bytes[1120 + BBOX_MARKER_OFFSET] ^= 1;
++            bytes[1300..1308].copy_from_slice(&marker);
++            // Preserve deliberately supplied overlap with first-prologue hit, as
++            // the independent assigned API appends it, then stable-sorts.
++            let assigned = BTreeMap::from([(1, 8), (480, 4), (800, 2), (1300, 3)]);
++            compare(&bytes, &marker, &CATEGORIES, &declared, &assigned);
++            let rows = find_categories_records_assigned("Partitions/2", &bytes, &CATEGORIES, &declared, &marker, &assigned);
++            assert_eq!(rows[0].iter().map(|r| (r.offset, r.element_id, r.id_from_enclosing_record)).collect::<Vec<_>>(),
++                       vec![(1, 1, false), (1, 8, true), (480, 4, true)]);
++            assert_eq!(rows[0], rows[2]);
++            assert_eq!(rows[1], rows[5]);
++            for end in [0, 1, RECORD_MIN_LEN - 1, RECORD_MIN_LEN, 1 + RECORD_MIN_LEN, 160 + RECORD_MIN_LEN, 1600] {
++                compare(&bytes[..end], &marker, &CATEGORIES, &declared, &BTreeMap::new());
++            }
++            compare(&bytes, &marker, &[], &declared, &assigned);
++            compare(&bytes, &marker, &CATEGORIES, &BTreeSet::new(), &assigned);
++        }
++    }
++
++    #[test]
++    fn batched_marker_randomized_differential() {
++        let mut state = 0x6bb29237_u32;
++        let mut random = || {
++            state ^= state << 13;
++            state ^= state >> 17;
++            state ^= state << 5;
++            state
++        };
++        let declared = BTreeSet::from([1, 2, 3, 4]);
++        for _ in 0..100 {
++            let marker = if random() & 1 == 0 { BBOX_MARKER } else {[0; 8]};
++            let mut buf = vec![0u8; 1024];
++            for v in &mut buf {
++                *v = random() as u8;
++            }
++            let mut assigned = BTreeMap::new();
++            for offset in [1, 160, 321, 480, 640, 800] {
++                let id = u64::from(random() % 6);
++                let category = CATEGORIES[(random() as usize) % CATEGORIES.len()];
++                put_frame(&mut buf, offset, id, category, &marker);
++                if random() & 3 == 0 {
++                    let corrupt = offset + random() as usize % RECORD_MIN_LEN;
++                    buf[corrupt] ^= 1;
++                }
++                if random() & 1 == 0 {
++                    assigned.insert(offset, random() % 4 + 1);
++                }
++            }
++            let end = random() as usize % (buf.len() + 1);
++            // Only supply offsets inside the candidate byte range, to mirror
++            // the production assignment index.
++            assigned.retain(|offset, _| *offset < end);
++            compare(&buf[..end], &marker, &CATEGORIES, &declared, &assigned);
++        }
++    }
++}

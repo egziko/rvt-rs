@@ -1,0 +1,10 @@
+{
+  "native_current_owner_records": 15,
+  "source_certificates": 2,
+  "source_class_or_curtain_context_refusals": 13,
+  "cross_save_typed_reference_comparisons": 2,
+  "max_source_reference_delta_m": 0.0,
+  "basic_arc_negative_control_count": 8,
+  "basic_arc_length_mismatches_over_1e_6m": 2,
+  "basic_arc_max_reference_delta_m": 0.0010282507233441152
+}
