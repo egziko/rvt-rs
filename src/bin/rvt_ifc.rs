@@ -1433,6 +1433,11 @@ fn warn_about_export_quality(diagnostics: &ExportDiagnostics) {
         };
         let _ = writeln!(std::io::stderr().lock(), "warning: {} {message}; terrain completeness is not established.", item.count);
     }
+    let withheld = diagnostics.exported.toposolid_bodies_withheld;
+    if withheld > 0 {
+        let _ = writeln!(std::io::stderr().lock(),
+            "warning: {withheld} exported native Toposolid occurrence(s) have no body or drawn parts after withholding unsafe record boxes; terrain geometry is incomplete.");
+    }
     let unexported = diagnostics.confidence.unexported_element_records;
     if unexported > 0 {
         let _ = writeln!(std::io::stderr().lock(), 

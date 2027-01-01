@@ -1570,6 +1570,7 @@ fn run_export_steps(
             refused_ids: requested.difference(&recovered).copied().collect(),
         });
     }
+    super::finalize_toposolid_coverage(&mut diagnostics);
     Ok(ExportRun {
         model,
         diagnostics,

@@ -999,6 +999,11 @@ pub struct ExportedModelDiagnostics {
     /// `partition_wall_centreline` or `partition_element_record_bbox`.
     #[serde(default)]
     pub body_sources: std::collections::BTreeMap<String, usize>,
+    /// Emitted native Toposolid occurrences whose unsafe record box was
+    /// withheld and whose final model has neither a body nor drawn parts.
+    /// These are not omitted native owners (RE-524).
+    #[serde(default, skip_serializing_if = "zero_toposolid_count")]
+    pub toposolid_bodies_withheld: usize,
     /// Bodies that are only the element record's bounding box: a
     /// `partition_element_record_bbox` body with no recovered plan profile.
     /// They are placed and sized correctly but are not the element's shape
@@ -5937,6 +5942,32 @@ pub fn recount_exported(diagnostics: &mut ExportDiagnostics, model: &IfcModel) {
     }
 }
 
+/// Finalize the narrow Toposolid geometry warning once, after all model
+/// transformations. Keep the existing element/type score and omission counts;
+/// only discount the 0.25 geometry term by confirmed bodyless Toposolids'
+/// share of the same exported-plus-known-omitted occurrence denominator.
+pub(crate) fn finalize_toposolid_coverage(diagnostics: &mut ExportDiagnostics) {
+    let withheld = diagnostics.exported.toposolid_bodies_withheld;
+    if withheld == 0 {
+        return;
+    }
+    diagnostics.warnings.push(format!(
+        "{withheld} exported native Toposolid occurrence(s) have no body or drawn parts after withholding unsafe record boxes; terrain geometry is incomplete."
+    ));
+    diagnostics.confidence.warning_count = diagnostics.warnings.len();
+    if diagnostics.confidence.has_geometry {
+        let omitted = diagnostics.skipped.iter()
+            .filter(|item| item.reason == "native_site_surface_not_exported")
+            .fold(diagnostics.confidence.unexported_element_records,
+                |count, item| count.saturating_add(item.count));
+        let denominator = diagnostics.exported.building_elements.saturating_add(omitted);
+        if let Some(fraction) = share(withheld, denominator) {
+            diagnostics.confidence.score =
+                (diagnostics.confidence.score - 0.25 * fraction).clamp(0.0, 1.0);
+        }
+    }
+}
+
 /// `part` as a share of `whole`, where there is any.
 fn share(part: usize, whole: usize) -> Option<f32> {
     (whole > 0).then(|| part as f32 / whole as f32)
@@ -5976,6 +6007,10 @@ pub fn leave_out_base_quantities(model: &mut IfcModel) -> usize {
     left_out
 }
 
+fn zero_toposolid_count(count: &usize) -> bool {
+    *count == 0
+}
+
 fn exported_model_diagnostics(model: &IfcModel) -> ExportedModelDiagnostics {
     let mut by_ifc_type = std::collections::BTreeMap::<String, usize>::new();
     let mut building_elements = 0usize;
@@ -5984,6 +6019,7 @@ fn exported_model_diagnostics(model: &IfcModel) -> ExportedModelDiagnostics {
     let wholes = wholes_carried_by_parts(model);
     let mut building_elements_carried_by_parts = 0usize;
     let mut body_sources = std::collections::BTreeMap::<String, usize>::new();
+    let mut toposolid_bodies_withheld = 0usize;
     let mut bounding_box_bodies = 0usize;
     let mut bounding_box_spaces = 0usize;
     let mut area_body_refusals = std::collections::BTreeMap::<String, usize>::new();
@@ -6159,6 +6195,11 @@ fn exported_model_diagnostics(model: &IfcModel) -> ExportedModelDiagnostics {
                 building_elements_with_geometry += 1;
             } else if wholes.contains(&index) {
                 building_elements_carried_by_parts += 1;
+            } else if source.is_some_and(|text| text == saved_meshes::TOPOSOLID_NO_BODY_SOURCE) {
+                // Count only the native Toposolid withholding marker on an
+                // actual final bodyless occurrence, not unrelated bodyless
+                // elements, folded children or later recovered bodies.
+                toposolid_bodies_withheld += 1;
             }
         }
     }
@@ -6193,6 +6234,7 @@ fn exported_model_diagnostics(model: &IfcModel) -> ExportedModelDiagnostics {
             .collect(),
         layered_element_count: model.element_layers.len(),
         body_sources,
+        toposolid_bodies_withheld,
         bounding_box_bodies,
         bounding_box_spaces,
         area_body_refusals,
@@ -7204,6 +7246,62 @@ mod recount_exported_tests {
             ],
             ..IfcModel::default()
         }
+    }
+
+    #[test]
+    fn final_toposolid_warning_only_counts_unrepresented_marked_occurrences() {
+        fn terrain(tag: &str, drawn: bool, source: &str) -> entities::IfcEntity {
+            let mut e = element(tag, drawn);
+            if let entities::IfcEntity::BuildingElement { ifc_type, property_set, .. } = &mut e {
+                *ifc_type = "IFCGEOGRAPHICELEMENT".into();
+                *property_set = Some(entities::PropertySet {
+                    name: "RvtElementRecordGeometry".into(),
+                    properties: vec![entities::Property {
+                        name: "BodySource".into(),
+                        value: entities::PropertyValue::Text(source.into()),
+                    }],
+                });
+            }
+            e
+        }
+        let marker = saved_meshes::TOPOSOLID_NO_BODY_SOURCE;
+        let mut model = IfcModel {
+            entities: vec![
+                terrain("1", false, marker),
+                terrain("2", true, "saved_graphics_mesh"),
+                // A later restored body with a stale marker is not bodyless.
+                terrain("3", true, marker),
+                // No marker: unrelated bodyless native record.
+                terrain("4", false, "none"),
+                terrain("5", false, marker),
+                element("6", true),
+                entities::IfcEntity::Aggregate { whole: 4, parts: vec![5] },
+            ],
+            ..IfcModel::default()
+        };
+        let mut diagnostics = diagnostic_fixture(&model);
+        assert_eq!(diagnostics.exported.toposolid_bodies_withheld, 1);
+        assert_eq!(diagnostics.exported.body_sources[marker], 3);
+        assert_eq!(diagnostics.exported.building_elements_carried_by_parts, 1);
+        assert_eq!(diagnostics.exported.building_elements, 6);
+        let score = diagnostics.confidence.score;
+        let before = serde_json::to_value(&model).unwrap();
+        finalize_toposolid_coverage(&mut diagnostics);
+        assert!((diagnostics.confidence.score - (score - 0.25 / 6.0)).abs() < 1e-6);
+        assert_eq!(diagnostics.confidence.warning_count, 1);
+        assert!(diagnostics.warnings[0].contains("1 exported native Toposolid"));
+        assert!(diagnostics.skipped.is_empty());
+        assert_eq!(diagnostics.confidence.unexported_element_records, 0);
+        assert_eq!(serde_json::to_value(&model).unwrap(), before);
+
+        // If the originally withheld occurrence is restored in a later pass,
+        // the final recount should have no positive count or added warning.
+        model.entities[0] = terrain("1", true, "saved_graphics_mesh");
+        let mut restored = diagnostic_fixture(&model);
+        let before = serde_json::to_value(&restored).unwrap();
+        finalize_toposolid_coverage(&mut restored);
+        assert_eq!(serde_json::to_value(&restored).unwrap(), before);
+        assert!(before["exported"].get("toposolid_bodies_withheld").is_none());
     }
 
     #[test]

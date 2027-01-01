@@ -147,7 +147,14 @@ def check_diagnostics(d, limits, allowed):
             and integer(item.get("count")) for item in skipped), "diagnostic_skipped_counts")
     terrain_reasons = {"native_site_surface_not_exported", "native_site_surface_scope_unproven",
                        "native_site_surface_census_unproven"}
-    terrain_unproven = any(item["reason"] in terrain_reasons and item["count"] > 0 for item in skipped)
+    withheld = exp.get("toposolid_bodies_withheld", 0)
+    require(integer(withheld) and withheld <= total - geom - parts,
+            "diagnostic_toposolid_withheld_count")
+    # Retain fail-closed behavior for older converters lacking the explicit
+    # final-body count (and contradictory/stale marker reports).
+    terrain_unproven = (withheld > 0
+                        or exp["body_sources"].get("none_toposolid_record_box_withheld", 0) > 0
+                        or any(item["reason"] in terrain_reasons and item["count"] > 0 for item in skipped))
     dec = d["export_decisions"]
     require(integer(dec["dropped"]) and type(dec["reasons"]) is dict, "diagnostic_decision_counts")
     uncut = 0
@@ -162,7 +169,8 @@ def check_diagnostics(d, limits, allowed):
     if terrain_unproven:
         # Open terrain is not represented by the building-element count, so
         # neither a perfect geometry fraction nor operator warning allowance
-        # can qualify a known missing or scope-unproven legacy ground.
+        # can qualify a known missing or scope-unproven legacy ground, or
+        # an emitted native Toposolid without a verified body.
         reasons.append("native_terrain_coverage_unproven")
     require(sum(v["dropped"] for v in dec["reasons"].values()) == dec["dropped"], "diagnostic_dropped_count")
     # Some additional reasons are recorded outside export_decisions. With
@@ -344,6 +352,9 @@ def check_ifc_occurrence_evidence(model, diag, takeoff, color_elements, limits):
         reasons.append("ifc_diagnostic_occurrence_geometry_disagreement")
     if dict(source_counts) != exported["body_sources"]:
         reasons.append("ifc_diagnostic_body_source_disagreement")
+    if source_counts["none_toposolid_record_box_withheld"]:
+        # A tampered sidecar cannot clear the actual IFC provenance marker.
+        reasons.append("native_terrain_coverage_unproven")
     if any(row.get("geometry_source") != occurrence_sources.get(row["ifc_global_id"])
            for row in takeoff["elements"]):
         reasons.append("ifc_takeoff_body_source_disagreement")

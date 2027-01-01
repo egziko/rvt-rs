@@ -253,6 +253,44 @@ class GateTest(unittest.TestCase):
                 self.qualify()
                 self.assertIn("native_terrain_coverage_unproven", self.gate()["reasons"])
 
+    def test_toposolid_body_withheld_unconditionally_refused(self):
+        limits = dict(self.p["limits"], max_missing_geometry=4, max_diag_warnings=1)
+        marker = "none_toposolid_record_box_withheld"
+        d = diagnostics()
+        d["exported"]["building_elements"] = 5
+        d["exported"]["toposolid_bodies_withheld"] = 4
+        d["exported"]["body_sources"][marker] = 4
+        for remove in (None, "toposolid_bodies_withheld", "body_sources"):
+            with self.subTest(remove=remove):
+                test = copy.deepcopy(d)
+                if remove == "body_sources":
+                    del test["exported"]["body_sources"][marker]
+                elif remove is not None:
+                    del test["exported"][remove]
+                _, counts, reasons = check_diagnostics(test, limits, [])
+                self.assertEqual(counts["max_missing_geometry"], 4)
+                self.assertEqual(reasons, ["native_terrain_coverage_unproven"])
+        unchanged = diagnostics()
+        unchanged["exported"]["toposolid_bodies_withheld"] = 0
+        self.assertEqual(check_diagnostics(unchanged, limits, [])[2], [])
+        malformed = copy.deepcopy(d)
+        malformed["exported"]["toposolid_bodies_withheld"] = 5
+        with self.assertRaisesRegex(ValueError, "diagnostic_toposolid_withheld_count"):
+            check_diagnostics(malformed, limits, [])
+
+        # Actual IFC marker independently refuses even when the diagnostic
+        # marker/count are absent and exact source/artifact hashes qualify.
+        import ifcopenshell
+        f = ifcopenshell.open(str(self.paths["ifc"]))
+        prop = next(p for p in f.by_type("IfcPropertySingleValue") if p.Name == "BodySource")
+        prop.NominalValue = f.create_entity("IfcLabel", marker)
+        f.write(str(self.paths["ifc"]))
+        self.qualify()
+        r = self.gate()
+        self.assertFalse(r["admitted"], r)
+        self.assertIn("native_terrain_coverage_unproven", r["reasons"])
+        self.assertIn("ifc_diagnostic_body_source_disagreement", r["reasons"])
+
     def test_unprofiled_physical_element_refused_even_with_exact_qualification(self):
         import ifcopenshell
         import ifcopenshell.guid
