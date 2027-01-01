@@ -1248,6 +1248,9 @@ fn run_export_steps(
                     0,
                     diagnostics.warnings.len(),
                     diagnostics.confidence.unexported_element_records,
+                    diagnostics.skipped.iter()
+                        .filter(|item| item.reason == "native_site_surface_not_exported")
+                        .map(|item| item.count).sum(),
                 );
                 notes.push(ExportNote::FamilyRevolutions { added });
             }

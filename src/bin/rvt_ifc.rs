@@ -1329,6 +1329,15 @@ fn warn_about_export_quality(diagnostics: &ExportDiagnostics) {
              Re-run with `--diagnostics <path>` for a shareable readiness report."
         );
     }
+    for item in &diagnostics.skipped {
+        let message = match item.reason.as_str() {
+            "native_site_surface_not_exported" => "placed native SiteSurface owner records are not exported as terrain",
+            "native_site_surface_scope_unproven" => "current native SiteSurface owner records have unproven export scope",
+            "native_site_surface_census_unproven" => "modern native terrain-owner census pass is unproven (not an owner count)",
+            _ => continue,
+        };
+        let _ = writeln!(std::io::stderr().lock(), "warning: {} {message}; terrain completeness is not established.", item.count);
+    }
     let unexported = diagnostics.confidence.unexported_element_records;
     if unexported > 0 {
         let _ = writeln!(std::io::stderr().lock(), 

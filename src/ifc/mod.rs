@@ -5121,6 +5121,39 @@ pub(crate) fn build_export_diagnostics_and_decisions(
         phase_excluded.elements,
         ClassesBy::Class,
     );
+    // Legacy topography is not part of this converter's geometry model. The
+    // current native phase pass already observed its ElementBase records;
+    // a flat surface is a placed owner even with zero Z extent. Keep this
+    // count separate from undeclared/unattributed partition frames (RE-30).
+    let (terrain_omitted, terrain_uncertain, terrain_census_unproven) = if mode == ExportDiagnosticsMode::Default {
+        let phases = rf.memoised_phase_filter();
+        let options = rf.memoised_design_options();
+        let (known, uncertain) = phases.terrain_omissions(&options);
+        let unproven = phases.terrain_census_unproven(layout);
+        (known, uncertain, unproven)
+    } else {
+        (Vec::new(), Vec::new(), false)
+    };
+    let terrain_omitted_count = terrain_omitted.len();
+    let terrain_uncertain_count = terrain_uncertain.len();
+    record_left_out(
+        &mut skipped, &mut decisions, "native_site_surface_not_exported", None,
+        terrain_omitted, ClassesBy::Class,
+    );
+    record_left_out(
+        &mut skipped, &mut decisions, "native_site_surface_scope_unproven", None,
+        terrain_uncertain, ClassesBy::Class,
+    );
+    if terrain_census_unproven {
+        // A single failed census witness, not one invented missing owner.
+        record_left_out(
+            &mut skipped, &mut decisions, "native_site_surface_census_unproven", None,
+            vec![crate::partition_element_records::LeftOutElement {
+                element_id: None, class: "SiteSurfaceCensus".into(), stream: None,
+                offset: None, detail: None,
+            }], ClassesBy::Class,
+        );
+    }
     // #1359: the rooms of the fallback phase, which the last phase's lack of
     // rooms brought in. The handle says so, as `rvt-schedule` and the Python
     // warnings do, and the scan above counts nothing for it, so a scan that
@@ -5186,6 +5219,19 @@ pub(crate) fn build_export_diagnostics_and_decisions(
 
     let recovered_units = recover_project_units(rf);
     let mut warnings = diagnostic_candidates.warnings;
+    if terrain_omitted_count > 0 {
+        warnings.push(format!(
+            "{terrain_omitted_count} placed native SiteSurface owner record(s) are not exported (pre-toposolid ground). These owners may hold open terrain surfaces rather than solids; the exported geometry fraction measures only exported building elements, not terrain."
+        ));
+    }
+    if terrain_uncertain_count > 0 {
+        warnings.push(format!(
+            "Scope could not be proven for {terrain_uncertain_count} current native SiteSurface owner record(s); they are not counted as confirmed omissions. Terrain completeness is unproven."
+        ));
+    }
+    if terrain_census_unproven {
+        warnings.push("The modern native phase pass did not establish a complete terrain-owner census; zero confirmed omitted SiteSurface owners does not exclude missing terrain.".into());
+    }
     // RE-333: a declared chain record whose entry block does not read is not
     // seen, an Area among them with it.
     let dropped_chain_entries = rf.dropped_chain_entries();
@@ -5597,6 +5643,7 @@ pub(crate) fn build_export_diagnostics_and_decisions(
         diagnostic_proxy_elements,
         warnings.len(),
         unattributed_total,
+        terrain_omitted_count,
     );
 
     let mut diagnostics = ExportDiagnostics {
@@ -6956,6 +7003,7 @@ fn export_confidence_summary(
     diagnostic_proxy_elements: usize,
     warning_count: usize,
     unexported_element_records: usize,
+    known_omitted_terrain_owners: usize,
 ) -> ExportConfidenceSummary {
     let has_typed_elements = exported
         .by_ifc_type
@@ -6995,10 +7043,10 @@ fn export_confidence_summary(
     // Records the scan found but could not export (RE-30) are elements the
     // IFC is missing, so the element terms only count for the exported
     // share. Metadata and units are recovered either way.
-    if unexported_element_records > 0 {
+    let known_omissions = unexported_element_records.saturating_add(known_omitted_terrain_owners);
+    if known_omissions > 0 {
         let exported_elements = exported.building_elements as f32;
-        element_score *=
-            exported_elements / (exported_elements + unexported_element_records as f32);
+        element_score *= exported_elements / (exported_elements + known_omissions as f32);
     }
     score += element_score;
     if has_diagnostic_proxies {
@@ -7049,12 +7097,24 @@ mod recount_exported_tests {
         }
     }
 
+    #[test]
+    fn known_terrain_omissions_penalize_score_not_unattributed_record_count() {
+        let model = IfcModel { entities: vec![element("1", true)], ..IfcModel::default() };
+        let exported = exported_model_diagnostics(&model);
+        let before = export_confidence_summary(ExportDiagnosticsMode::Default, &exported, true, 0, 0, 0, 0);
+        let after = export_confidence_summary(ExportDiagnosticsMode::Default, &exported, true, 0, 1, 0, 4);
+        assert!(after.score < before.score);
+        assert_eq!(after.unexported_element_records, 0);
+        assert_eq!(after.warning_count, 1);
+    }
+
     fn diagnostic_fixture(model: &IfcModel) -> ExportDiagnostics {
         let exported = exported_model_diagnostics(model);
         let confidence = export_confidence_summary(
             ExportDiagnosticsMode::Default,
             &exported,
             false,
+            0,
             0,
             0,
             0,

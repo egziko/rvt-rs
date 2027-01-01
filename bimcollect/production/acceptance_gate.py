@@ -142,6 +142,12 @@ def check_diagnostics(d, limits, allowed):
     warnings = d["warnings"]
     require(type(warnings) is list and all(type(k) is str for k in warnings), "diagnostic_warning_list")
     require(integer(conf["unexported_element_records"]), "diagnostic_unexported_count")
+    skipped = d.get("skipped", [])
+    require(type(skipped) is list and all(type(item) is dict and type(item.get("reason")) is str
+            and integer(item.get("count")) for item in skipped), "diagnostic_skipped_counts")
+    terrain_reasons = {"native_site_surface_not_exported", "native_site_surface_scope_unproven",
+                       "native_site_surface_census_unproven"}
+    terrain_unproven = any(item["reason"] in terrain_reasons and item["count"] > 0 for item in skipped)
     dec = d["export_decisions"]
     require(integer(dec["dropped"]) and type(dec["reasons"]) is dict, "diagnostic_decision_counts")
     uncut = 0
@@ -151,6 +157,13 @@ def check_diagnostics(d, limits, allowed):
                 and v["total"] == v["recorded"] + v["dropped"], "diagnostic_decision_counter")
         if v["stage"] == "opening_not_cut":
             uncut += v["total"]
+        if k in terrain_reasons and v["total"] > 0:
+            terrain_unproven = True
+    if terrain_unproven:
+        # Open terrain is not represented by the building-element count, so
+        # neither a perfect geometry fraction nor operator warning allowance
+        # can qualify a known missing or scope-unproven legacy ground.
+        reasons.append("native_terrain_coverage_unproven")
     require(sum(v["dropped"] for v in dec["reasons"].values()) == dec["dropped"], "diagnostic_dropped_count")
     # Some additional reasons are recorded outside export_decisions. With
     # no per-opening identity intersection available, their sum is a safe

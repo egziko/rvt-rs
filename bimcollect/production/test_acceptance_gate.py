@@ -176,6 +176,24 @@ class GateTest(unittest.TestCase):
         self.save_policy()
         self.assertEqual(self.gate()["reasons"], ["modern_slab_quantity_scope_refusal:modern_slab_candidate_budget"])
 
+    def test_native_terrain_diagnostic_refused_even_with_exact_qualification(self):
+        for reason in ("native_site_surface_not_exported", "native_site_surface_scope_unproven",
+                       "native_site_surface_census_unproven"):
+            with self.subTest(reason=reason):
+                d = diagnostics()
+                d["skipped"] = [{"reason": reason, "count": 4, "classes": {"SiteSurface": 4}}]
+                self.write("diagnostics", d)
+                self.qualify()
+                r = self.gate()
+                self.assertFalse(r["admitted"], r)
+                self.assertIn("native_terrain_coverage_unproven", r["reasons"])
+                # A retained per-record decision independently forces refusal.
+                d["skipped"] = []
+                d["export_decisions"]["reasons"][reason] = {"stage": "element_skipped", "total": 4, "recorded": 4, "dropped": 0}
+                self.write("diagnostics", d)
+                self.qualify()
+                self.assertIn("native_terrain_coverage_unproven", self.gate()["reasons"])
+
     def test_unprofiled_physical_element_refused_even_with_exact_qualification(self):
         import ifcopenshell
         import ifcopenshell.guid

@@ -61,10 +61,17 @@ use crate::native_json::{agree, identifier_i64};
 use crate::partition_element_records::{OST_MEP_SPACES, OST_ROOMS, PartitionElementRecord};
 use crate::{RevitFile, native_document};
 use std::collections::{BTreeMap, BTreeSet};
+mod terrain_census;
+use terrain_census::{At, BaseScope, Census, pass_unproven, source_scope};
 
 /// A project's phases, the export phase, and what does not exist in it.
 #[derive(Debug, Clone, Default)]
 pub struct PhaseFilter {
+    /// Current native pre-toposolid owners observed during the existing phase pass.
+    pub(crate) site_surfaces: Census,
+    /// The existing current-record phase pass could not census all native
+    /// project partitions. This is one unproven pass, not a missing owner count.
+    pub(crate) terrain_census_incomplete: bool,
     /// The project's phase ids, in order.
     pub order: Vec<i64>,
     /// The phases' names by ElementId (`ProjectPhase.m_name`).
@@ -117,6 +124,35 @@ pub enum PhaseExclusion {
 }
 
 impl PhaseFilter {
+    pub(crate) fn terrain_census_unproven(&self, layout: Option<u32>) -> bool {
+        pass_unproven(layout, self.read_error.is_some(), self.terrain_census_incomplete)
+    }
+
+    /// Native placed SiteSurface owners and ambiguous scope records, for
+    /// diagnostics only. Uses retained prefix data, no new native pass.
+    pub(crate) fn terrain_omissions(&self, options: &crate::partition_design_options::DesignOptions)
+        -> (Vec<crate::partition_element_records::LeftOutElement>, Vec<crate::partition_element_records::LeftOutElement>)
+    {
+        let mut design = BTreeMap::new();
+        for set in options.sets.values() {
+            for &option in &set.options {
+                // Disagreeing definitions never become known primary visibility.
+                design.entry(option).and_modify(|held| {
+                    if *held != Some(option == set.primary) { *held = None; }
+                }).or_insert(Some(option == set.primary));
+            }
+        }
+        let design = design.into_iter().filter_map(|(key, value)| value.map(|v| (key,v))).collect();
+        let (known, uncertain) = self.site_surfaces.selected(&self.order, self.export, &design);
+        let elements = |items: Vec<(u64, At)>| items.into_iter().map(|(id, at)| {
+            crate::partition_element_records::LeftOutElement {
+                element_id: u32::try_from(id).ok(), class: "SiteSurface".into(),
+                stream: Some(at.stream), offset: at.offset, detail: None,
+            }
+        }).collect();
+        (elements(known), elements(uncertain))
+    }
+
     /// The phase the export shows: the last of [`Self::order`], or the one
     /// chosen with `RevitFile::set_export_phase`.
     pub fn export_phase(&self) -> Option<i64> {
@@ -397,12 +433,26 @@ pub fn compute_phase_filter(rf: &mut RevitFile) -> anyhow::Result<PhaseFilter> {
         releases: native_document::NATIVE_RELEASES,
         ..native_document::Options::default()
     };
+    let terrain_layout = rf.layout_release().is_ok_and(|release| (2023..=2027).contains(&release));
+    let mut site_surfaces = Census::default();
     let mut order: Option<Vec<i64>> = None;
     let mut names: BTreeMap<i64, String> = BTreeMap::new();
     let mut phases: Vec<(u64, i64, i64)> = Vec::new();
     let mut rooms: BTreeMap<u64, Option<i64>> = BTreeMap::new();
     let mut bounded_by_link: BTreeSet<u64> = BTreeSet::new();
-    native_document::extract_graphs(rf, &options, |record| {
+    let phase_summary = native_document::extract_graphs(rf, &options, |record| {
+        // This pass already visits current channel-102 ElementBase prefixes.
+        // SiteSurface is not a graph class here: no additional graph read.
+        if terrain_layout && record.channel == 102 && record.class_name.as_deref() == Some("SiteSurface") {
+            let id = record.identity.element_id;
+            let scope = source_scope(record.source.group.content_key.is_some(), record.base.as_ref().map(|base| BaseScope {
+                valid_identity: base.class_name == "SiteSurface" && u64::try_from(base.id).ok() == Some(id) && id != 0,
+                document: base.document_token, family: base.family_id, unplaced_owner: base.unplaced_owner_id,
+                owner_view: base.owner_view_id, dummy: base.dummy, moribund: base.moribund,
+                created: base.created_phase_id, demolished: base.demolished_phase_id, design: base.design_option_id,
+            }));
+            site_surfaces.note(id, scope, At { stream: record.source.stream.clone(), offset: record.source.group.inflated_offset.and_then(|offset| offset.checked_add(record.source.group_record_offset)) });
+        }
         if let Some(base) = &record.base {
             if base.created_phase_id != -1 {
                 phases.push((
@@ -464,6 +514,16 @@ pub fn compute_phase_filter(rf: &mut RevitFile) -> anyhow::Result<PhaseFilter> {
         order = Some(ids);
         Ok(())
     })?;
+    // The summary's unread set initially contains size-limited streams;
+    // later cut-short partition reads are also recorded on the handle.
+    // No exhaustive no-terrain claim can follow an incomplete modern pass.
+    // A failed pass (Err) is retained as PhaseFilter.read_error by the handle.
+    let terrain_census_incomplete = terrain_layout && (
+        !phase_summary.unread_partitions.is_empty()
+        || !phase_summary.routed_to_unread_partitions.is_empty()
+        || rf.unread_streams().iter().any(|stream| stream.name.starts_with("Partitions/"))
+        || phase_summary.refused_graph_classes.keys().any(|class| matches!(class.as_str(), "AllProjectPhases" | "ProjectPhase"))
+    );
     let order = order.unwrap_or_default();
     let export = order.last().copied();
     let excluded = export.map_or_else(BTreeMap::new, |export| exclusions(&order, export, &phases));
@@ -473,6 +533,8 @@ pub fn compute_phase_filter(rf: &mut RevitFile) -> anyhow::Result<PhaseFilter> {
         .collect();
     let (room_fallback, room_fallback_rooms) = placed_room_fallback(rf, &order, &room_phases);
     Ok(PhaseFilter {
+        site_surfaces,
+        terrain_census_incomplete,
         order,
         names,
         export,
