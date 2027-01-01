@@ -1,0 +1,16 @@
+{
+  "archive_url": "https://cdn2.gopublic.dk/socialboligstyrelsennordic/Media/638596535832776143/HVAC.zip",
+  "total": 869825296,
+  "etag": "\"1dd634f3a04ef90\"",
+  "member": "HVAC/MAGICAD-FOR-REVIT/HVAC_NordicLCA_Housing_Concrete_BuildingPermit.rvt",
+  "sha256": "7b8fec73381b87f4d44d6265ec0ac568deefd641ad93df796ca0f4eac47e24ba",
+  "size": 89026560,
+  "compressed_bytes": 85414098,
+  "crc32": "26e12394",
+  "license": "CC-BY-SA-4.0",
+  "range": [
+    361918882,
+    447332979
+  ],
+  "full_archive_retrieved": false
+}

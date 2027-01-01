@@ -1,0 +1,1768 @@
+{
+  "scope": "direct non-overlapping recovery section instrumentation, not a speedup candidate",
+  "baseline_commit": "b413cebbabcbd2d12ea176acd1c303ee177f3a9e",
+  "baseline_sha": "80df2244065d43fd0df6ec22f929cffca3b8fa32d3e0a420348ba0a439f8e489",
+  "probe_sha": "f56b54ad401b4eee1c3c8effdc2c8a306b8fc9f6706981e5a2c09cf3d3ffa837",
+  "flags": [
+    "--mode",
+    "geometry",
+    "--revit-property-sets",
+    "--diagnostics",
+    "diagnostics.json",
+    "--element-provenance",
+    "--export-decisions",
+    "--takeoff-report",
+    "takeoff.json",
+    "--color-report",
+    "colors.json",
+    "--recover-quantities",
+    "--profile-timings"
+  ],
+  "source_date_epoch": 946684800,
+  "models": {
+    "Nordic_HVAC_2024": {
+      "source_sha": "7b8fec73381b87f4d44d6265ec0ac568deefd641ad93df796ca0f4eac47e24ba",
+      "source_bytes": 89026560,
+      "pairs": [
+        {
+          "order": "AB",
+          "A": {
+            "wall_s": 34.549684132,
+            "cpu_s": 38.549018999999994,
+            "rss_kib": 1525020,
+            "stages_ms": {
+              "build_takeoff_report": 188.732027,
+              "collect_takeoff": 5.592359,
+              "color_report": 9.524092,
+              "decode_and_build": 21089.207025,
+              "element_provenance": 21.629375,
+              "export_total": 32624.888423,
+              "finalize_model": 16.841012,
+              "initialize_export": 0.0037749999999999997,
+              "open": 110.136567,
+              "options_setup": 0.000408,
+              "post_mesh_geometry": 7.354012,
+              "pre_mesh_geometry": 1.133323,
+              "revit_parameter_sets": 8633.345809,
+              "saved_meshes": 2661.0240790000003,
+              "sidecars_and_summary": 112.196381,
+              "step_writer": 1521.620722,
+              "total": 34378.459072
+            },
+            "artifacts": {
+              "model.ifc": {
+                "bytes": 110308323,
+                "sha256": "8e16327d6867f923f0495a654495b5d6be8aa69762d620d0d0f31a446daa208d"
+              },
+              "diagnostics.json": {
+                "bytes": 7397072,
+                "sha256": "a7615df6fdeed41915682859398192c8fde136d1c29c33cea2b2b40feb392a41"
+              },
+              "takeoff.json": {
+                "bytes": 2959600,
+                "sha256": "fbd39424139d591fe8bb307eed4e1934112c3446458bfbd3777a2130016f70a3"
+              },
+              "colors.json": {
+                "bytes": 4545947,
+                "sha256": "a5eb1d206b5e642996aba3595c6c18909e6358b9453794f83f4fcc30307cc5e9"
+              }
+            }
+          },
+          "B": {
+            "wall_s": 36.147622688,
+            "cpu_s": 40.336101,
+            "rss_kib": 1519112,
+            "stages_ms": {
+              "build_takeoff_report": 243.09314700000002,
+              "collect_takeoff": 5.324948,
+              "color_report": 11.525177,
+              "decode_and_build": 21473.197496,
+              "element_provenance": 21.01681,
+              "export_total": 33588.453057,
+              "finalize_model": 36.59048,
+              "initialize_export": 0.002704,
+              "open": 55.628750999999994,
+              "options_setup": 0.005422,
+              "post_mesh_geometry": 5.630958000000001,
+              "pre_mesh_geometry": 0.9570409999999999,
+              "revit_parameter_sets": 9791.168075,
+              "saved_meshes": 2011.427609,
+              "sidecars_and_summary": 188.34173,
+              "step_writer": 2195.341165,
+              "total": 36039.428635
+            },
+            "artifacts": {
+              "model.ifc": {
+                "bytes": 110308323,
+                "sha256": "8e16327d6867f923f0495a654495b5d6be8aa69762d620d0d0f31a446daa208d"
+              },
+              "diagnostics.json": {
+                "bytes": 7397072,
+                "sha256": "a7615df6fdeed41915682859398192c8fde136d1c29c33cea2b2b40feb392a41"
+              },
+              "takeoff.json": {
+                "bytes": 2959600,
+                "sha256": "fbd39424139d591fe8bb307eed4e1934112c3446458bfbd3777a2130016f70a3"
+              },
+              "colors.json": {
+                "bytes": 4545947,
+                "sha256": "a5eb1d206b5e642996aba3595c6c18909e6358b9453794f83f4fcc30307cc5e9"
+              }
+            },
+            "profile": {
+              "segments": [
+                {
+                  "after_boundary": 0,
+                  "before_boundary": 1,
+                  "process_cpu_ticks": 391,
+                  "thread_cpu_ticks": 391,
+                  "wall_ms": 3927.1223600000003,
+                  "process_cpu_ms": 3910.0,
+                  "thread_cpu_ms": 3910.0
+                },
+                {
+                  "after_boundary": 1,
+                  "before_boundary": 2,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.009595000000000001,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 2,
+                  "before_boundary": 3,
+                  "process_cpu_ticks": 76,
+                  "thread_cpu_ticks": 76,
+                  "wall_ms": 770.9215740000001,
+                  "process_cpu_ms": 760.0,
+                  "thread_cpu_ms": 760.0
+                },
+                {
+                  "after_boundary": 3,
+                  "before_boundary": 4,
+                  "process_cpu_ticks": 35,
+                  "thread_cpu_ticks": 35,
+                  "wall_ms": 346.575115,
+                  "process_cpu_ms": 350.0,
+                  "thread_cpu_ms": 350.0
+                },
+                {
+                  "after_boundary": 4,
+                  "before_boundary": 5,
+                  "process_cpu_ticks": 22,
+                  "thread_cpu_ticks": 22,
+                  "wall_ms": 221.708393,
+                  "process_cpu_ms": 220.0,
+                  "thread_cpu_ms": 220.0
+                },
+                {
+                  "after_boundary": 5,
+                  "before_boundary": 6,
+                  "process_cpu_ticks": 49,
+                  "thread_cpu_ticks": 49,
+                  "wall_ms": 491.367235,
+                  "process_cpu_ms": 490.0,
+                  "thread_cpu_ms": 490.0
+                },
+                {
+                  "after_boundary": 6,
+                  "before_boundary": 7,
+                  "process_cpu_ticks": 15,
+                  "thread_cpu_ticks": 15,
+                  "wall_ms": 152.934379,
+                  "process_cpu_ms": 150.0,
+                  "thread_cpu_ms": 150.0
+                },
+                {
+                  "after_boundary": 7,
+                  "before_boundary": 8,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.098467,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 8,
+                  "before_boundary": 9,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.805503,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 9,
+                  "before_boundary": 10,
+                  "process_cpu_ticks": 21,
+                  "thread_cpu_ticks": 21,
+                  "wall_ms": 210.378316,
+                  "process_cpu_ms": 210.0,
+                  "thread_cpu_ms": 210.0
+                },
+                {
+                  "after_boundary": 10,
+                  "before_boundary": 11,
+                  "process_cpu_ticks": 1,
+                  "thread_cpu_ticks": 1,
+                  "wall_ms": 0.162621,
+                  "process_cpu_ms": 10.0,
+                  "thread_cpu_ms": 10.0
+                },
+                {
+                  "after_boundary": 11,
+                  "before_boundary": 12,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.009262999999999999,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 12,
+                  "before_boundary": 13,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.00882,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 13,
+                  "before_boundary": 14,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.018188,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 14,
+                  "before_boundary": 15,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.029094,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 15,
+                  "before_boundary": 16,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.018491999999999998,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 16,
+                  "before_boundary": 17,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.028313,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 17,
+                  "before_boundary": 18,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.012643999999999999,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 18,
+                  "before_boundary": 19,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.011331,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 19,
+                  "before_boundary": 20,
+                  "process_cpu_ticks": 140,
+                  "thread_cpu_ticks": 140,
+                  "wall_ms": 1407.073097,
+                  "process_cpu_ms": 1400.0,
+                  "thread_cpu_ms": 1400.0
+                },
+                {
+                  "after_boundary": 20,
+                  "before_boundary": 21,
+                  "process_cpu_ticks": 37,
+                  "thread_cpu_ticks": 37,
+                  "wall_ms": 369.17724899999996,
+                  "process_cpu_ms": 370.0,
+                  "thread_cpu_ms": 370.0
+                },
+                {
+                  "after_boundary": 21,
+                  "before_boundary": 22,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.227576,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 22,
+                  "before_boundary": 23,
+                  "process_cpu_ticks": 15,
+                  "thread_cpu_ticks": 15,
+                  "wall_ms": 147.957884,
+                  "process_cpu_ms": 150.0,
+                  "thread_cpu_ms": 150.0
+                },
+                {
+                  "after_boundary": 23,
+                  "before_boundary": 24,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 3.588704,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 24,
+                  "before_boundary": 25,
+                  "process_cpu_ticks": 7,
+                  "thread_cpu_ticks": 7,
+                  "wall_ms": 67.66483199999999,
+                  "process_cpu_ms": 70.0,
+                  "thread_cpu_ms": 70.0
+                },
+                {
+                  "after_boundary": 25,
+                  "before_boundary": 26,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.14735099999999998,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 26,
+                  "before_boundary": 27,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.016274,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 27,
+                  "before_boundary": 28,
+                  "process_cpu_ticks": 120,
+                  "thread_cpu_ticks": 120,
+                  "wall_ms": 1209.555059,
+                  "process_cpu_ms": 1200.0,
+                  "thread_cpu_ms": 1200.0
+                },
+                {
+                  "after_boundary": 28,
+                  "before_boundary": 29,
+                  "process_cpu_ticks": 50,
+                  "thread_cpu_ticks": 50,
+                  "wall_ms": 502.6801,
+                  "process_cpu_ms": 500.0,
+                  "thread_cpu_ms": 500.0
+                },
+                {
+                  "after_boundary": 29,
+                  "before_boundary": 30,
+                  "process_cpu_ticks": 31,
+                  "thread_cpu_ticks": 31,
+                  "wall_ms": 311.53823,
+                  "process_cpu_ms": 310.0,
+                  "thread_cpu_ms": 310.0
+                },
+                {
+                  "after_boundary": 30,
+                  "before_boundary": 31,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.5662440000000001,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 31,
+                  "before_boundary": 32,
+                  "process_cpu_ticks": 60,
+                  "thread_cpu_ticks": 60,
+                  "wall_ms": 612.612292,
+                  "process_cpu_ms": 600.0,
+                  "thread_cpu_ms": 600.0
+                },
+                {
+                  "after_boundary": 32,
+                  "before_boundary": 33,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.012407,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 33,
+                  "before_boundary": 34,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.23768699999999998,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 34,
+                  "before_boundary": 35,
+                  "process_cpu_ticks": 6,
+                  "thread_cpu_ticks": 6,
+                  "wall_ms": 57.247754,
+                  "process_cpu_ms": 60.0,
+                  "thread_cpu_ms": 60.0
+                },
+                {
+                  "after_boundary": 35,
+                  "before_boundary": 36,
+                  "process_cpu_ticks": 9,
+                  "thread_cpu_ticks": 9,
+                  "wall_ms": 95.749163,
+                  "process_cpu_ms": 90.0,
+                  "thread_cpu_ms": 90.0
+                },
+                {
+                  "after_boundary": 36,
+                  "before_boundary": 37,
+                  "process_cpu_ticks": 5,
+                  "thread_cpu_ticks": 5,
+                  "wall_ms": 49.220407,
+                  "process_cpu_ms": 50.0,
+                  "thread_cpu_ms": 50.0
+                },
+                {
+                  "after_boundary": 37,
+                  "before_boundary": 38,
+                  "process_cpu_ticks": 20,
+                  "thread_cpu_ticks": 20,
+                  "wall_ms": 198.909434,
+                  "process_cpu_ms": 200.0,
+                  "thread_cpu_ms": 200.0
+                },
+                {
+                  "after_boundary": 38,
+                  "before_boundary": 39,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.06939,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 39,
+                  "before_boundary": 40,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.256805,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 40,
+                  "before_boundary": 41,
+                  "process_cpu_ticks": 8,
+                  "thread_cpu_ticks": 8,
+                  "wall_ms": 80.05259600000001,
+                  "process_cpu_ms": 80.0,
+                  "thread_cpu_ms": 80.0
+                },
+                {
+                  "after_boundary": 41,
+                  "before_boundary": 42,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.08225400000000001,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 42,
+                  "before_boundary": 43,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.015170000000000001,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 43,
+                  "before_boundary": 44,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.011954,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 44,
+                  "before_boundary": 45,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.744158,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 45,
+                  "before_boundary": 46,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.039303,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 46,
+                  "before_boundary": 47,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.013739,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 47,
+                  "before_boundary": 48,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.009012,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 48,
+                  "before_boundary": 49,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.02829,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 49,
+                  "before_boundary": 50,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.019105999999999998,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 50,
+                  "before_boundary": 51,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 1.5815899999999998,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 51,
+                  "before_boundary": 52,
+                  "process_cpu_ticks": 1,
+                  "thread_cpu_ticks": 1,
+                  "wall_ms": 3.9759590000000005,
+                  "process_cpu_ms": 10.0,
+                  "thread_cpu_ms": 10.0
+                },
+                {
+                  "after_boundary": 52,
+                  "before_boundary": 53,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.031325000000000006,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 53,
+                  "before_boundary": 54,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 1.035873,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 54,
+                  "before_boundary": 55,
+                  "process_cpu_ticks": 33,
+                  "thread_cpu_ticks": 33,
+                  "wall_ms": 326.81557100000003,
+                  "process_cpu_ms": 330.0,
+                  "thread_cpu_ms": 330.0
+                },
+                {
+                  "after_boundary": 55,
+                  "before_boundary": 56,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 1.9842060000000001,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 56,
+                  "before_boundary": 57,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.057887,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 57,
+                  "before_boundary": 58,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.013972,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 58,
+                  "before_boundary": 59,
+                  "process_cpu_ticks": 7,
+                  "thread_cpu_ticks": 7,
+                  "wall_ms": 72.076589,
+                  "process_cpu_ms": 70.0,
+                  "thread_cpu_ms": 70.0
+                },
+                {
+                  "after_boundary": 59,
+                  "before_boundary": 60,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.013922,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 60,
+                  "before_boundary": 61,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.054435000000000004,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 61,
+                  "before_boundary": 62,
+                  "process_cpu_ticks": 52,
+                  "thread_cpu_ticks": 52,
+                  "wall_ms": 519.6324070000001,
+                  "process_cpu_ms": 520.0,
+                  "thread_cpu_ms": 520.0
+                },
+                {
+                  "after_boundary": 62,
+                  "before_boundary": 63,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.010359,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 63,
+                  "before_boundary": 64,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.012164000000000001,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 64,
+                  "before_boundary": 65,
+                  "process_cpu_ticks": 69,
+                  "thread_cpu_ticks": 69,
+                  "wall_ms": 693.655034,
+                  "process_cpu_ms": 690.0,
+                  "thread_cpu_ms": 690.0
+                },
+                {
+                  "after_boundary": 65,
+                  "before_boundary": 66,
+                  "process_cpu_ticks": 168,
+                  "thread_cpu_ticks": 168,
+                  "wall_ms": 1696.186448,
+                  "process_cpu_ms": 1680.0,
+                  "thread_cpu_ms": 1680.0
+                },
+                {
+                  "after_boundary": 66,
+                  "before_boundary": 67,
+                  "process_cpu_ticks": 1,
+                  "thread_cpu_ticks": 1,
+                  "wall_ms": 0.07654599999999999,
+                  "process_cpu_ms": 10.0,
+                  "thread_cpu_ms": 10.0
+                },
+                {
+                  "after_boundary": 67,
+                  "before_boundary": 68,
+                  "process_cpu_ticks": 53,
+                  "thread_cpu_ticks": 53,
+                  "wall_ms": 534.404545,
+                  "process_cpu_ms": 530.0,
+                  "thread_cpu_ms": 530.0
+                },
+                {
+                  "after_boundary": 68,
+                  "before_boundary": 69,
+                  "process_cpu_ticks": 89,
+                  "thread_cpu_ticks": 89,
+                  "wall_ms": 889.769654,
+                  "process_cpu_ms": 890.0,
+                  "thread_cpu_ms": 890.0
+                },
+                {
+                  "after_boundary": 69,
+                  "before_boundary": 70,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.142142,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 70,
+                  "before_boundary": 71,
+                  "process_cpu_ticks": 23,
+                  "thread_cpu_ticks": 23,
+                  "wall_ms": 227.83714999999998,
+                  "process_cpu_ms": 230.0,
+                  "thread_cpu_ms": 230.0
+                },
+                {
+                  "after_boundary": 71,
+                  "before_boundary": 72,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.021044999999999998,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 72,
+                  "before_boundary": 73,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.015791,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 73,
+                  "before_boundary": 74,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.008734,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 74,
+                  "before_boundary": 75,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.015512,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 75,
+                  "before_boundary": 76,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.009888,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 76,
+                  "before_boundary": 77,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.008364,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 77,
+                  "before_boundary": 78,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.135718,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 78,
+                  "before_boundary": 79,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.044062,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 79,
+                  "before_boundary": 80,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.01193,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 80,
+                  "before_boundary": 81,
+                  "process_cpu_ticks": 10,
+                  "thread_cpu_ticks": 10,
+                  "wall_ms": 98.131264,
+                  "process_cpu_ms": 100.0,
+                  "thread_cpu_ms": 100.0
+                },
+                {
+                  "after_boundary": 81,
+                  "before_boundary": 82,
+                  "process_cpu_ticks": 3,
+                  "thread_cpu_ticks": 3,
+                  "wall_ms": 29.501837,
+                  "process_cpu_ms": 30.0,
+                  "thread_cpu_ms": 30.0
+                },
+                {
+                  "after_boundary": 82,
+                  "before_boundary": 83,
+                  "process_cpu_ticks": 10,
+                  "thread_cpu_ticks": 10,
+                  "wall_ms": 99.67715100000001,
+                  "process_cpu_ms": 100.0,
+                  "thread_cpu_ms": 100.0
+                },
+                {
+                  "after_boundary": 83,
+                  "before_boundary": 84,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.270123,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 84,
+                  "before_boundary": 85,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.055257,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 85,
+                  "before_boundary": 86,
+                  "process_cpu_ticks": 109,
+                  "thread_cpu_ticks": 108,
+                  "wall_ms": 1096.512272,
+                  "process_cpu_ms": 1090.0,
+                  "thread_cpu_ms": 1080.0
+                }
+              ],
+              "version": 2024
+            }
+          }
+        }
+      ]
+    },
+    "Nordic_Housing_2024": {
+      "source_sha": "23675d6cb61dc917798ad346841fe897f7c66a8154c0397625aef86e8d48fe05",
+      "source_bytes": 17612800,
+      "pairs": [
+        {
+          "order": "AB",
+          "A": {
+            "wall_s": 4.989800831,
+            "cpu_s": 5.334114,
+            "rss_kib": 255748,
+            "stages_ms": {
+              "build_takeoff_report": 24.075434,
+              "collect_takeoff": 0.534355,
+              "color_report": 1.103061,
+              "decode_and_build": 3443.030771,
+              "element_provenance": 4.654205,
+              "export_total": 4665.613574,
+              "finalize_model": 3.101358,
+              "initialize_export": 0.00243,
+              "open": 14.237597,
+              "options_setup": 0.00048400000000000006,
+              "post_mesh_geometry": 4.3604400000000005,
+              "pre_mesh_geometry": 10.214569999999998,
+              "revit_parameter_sets": 493.85581499999995,
+              "saved_meshes": 681.759558,
+              "sidecars_and_summary": 38.203835,
+              "step_writer": 251.976739,
+              "total": 4971.837184
+            },
+            "artifacts": {
+              "model.ifc": {
+                "bytes": 10960457,
+                "sha256": "d563ad53190ec77017938f8857cdd9d90903ecfc9d8eb7ba2a51bb09482b3952"
+              },
+              "diagnostics.json": {
+                "bytes": 670166,
+                "sha256": "86fda65b06c4a8096402d280e94ea55e223d344eb2eac376060249fcb50a5ff3"
+              },
+              "takeoff.json": {
+                "bytes": 608750,
+                "sha256": "318b0fe1b59c59639b3ae7f1bb09a45103d2b38347d5fa2ed4c95466f0354043"
+              },
+              "colors.json": {
+                "bytes": 685775,
+                "sha256": "f325b31c1b0e56f028a31d4cb7e8ac71a547a2c2d904293013f49c0314eecaea"
+              }
+            }
+          },
+          "B": {
+            "wall_s": 4.379944433,
+            "cpu_s": 4.625655,
+            "rss_kib": 257044,
+            "stages_ms": {
+              "build_takeoff_report": 29.91977,
+              "collect_takeoff": 0.424512,
+              "color_report": 1.60748,
+              "decode_and_build": 2986.954325,
+              "element_provenance": 1.938824,
+              "export_total": 4061.5705430000003,
+              "finalize_model": 2.606232,
+              "initialize_export": 0.002739,
+              "open": 12.569202,
+              "options_setup": 0.0057350000000000005,
+              "post_mesh_geometry": 18.508968,
+              "pre_mesh_geometry": 4.523714,
+              "revit_parameter_sets": 363.639378,
+              "saved_meshes": 653.02352,
+              "sidecars_and_summary": 43.314231,
+              "step_writer": 234.292917,
+              "total": 4354.032818000001
+            },
+            "artifacts": {
+              "model.ifc": {
+                "bytes": 10960457,
+                "sha256": "d563ad53190ec77017938f8857cdd9d90903ecfc9d8eb7ba2a51bb09482b3952"
+              },
+              "diagnostics.json": {
+                "bytes": 670166,
+                "sha256": "86fda65b06c4a8096402d280e94ea55e223d344eb2eac376060249fcb50a5ff3"
+              },
+              "takeoff.json": {
+                "bytes": 608750,
+                "sha256": "318b0fe1b59c59639b3ae7f1bb09a45103d2b38347d5fa2ed4c95466f0354043"
+              },
+              "colors.json": {
+                "bytes": 685775,
+                "sha256": "f325b31c1b0e56f028a31d4cb7e8ac71a547a2c2d904293013f49c0314eecaea"
+              }
+            },
+            "profile": {
+              "segments": [
+                {
+                  "after_boundary": 0,
+                  "before_boundary": 1,
+                  "process_cpu_ticks": 52,
+                  "thread_cpu_ticks": 52,
+                  "wall_ms": 512.016483,
+                  "process_cpu_ms": 520.0,
+                  "thread_cpu_ms": 520.0
+                },
+                {
+                  "after_boundary": 1,
+                  "before_boundary": 2,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.009413,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 2,
+                  "before_boundary": 3,
+                  "process_cpu_ticks": 9,
+                  "thread_cpu_ticks": 9,
+                  "wall_ms": 95.598828,
+                  "process_cpu_ms": 90.0,
+                  "thread_cpu_ms": 90.0
+                },
+                {
+                  "after_boundary": 3,
+                  "before_boundary": 4,
+                  "process_cpu_ticks": 5,
+                  "thread_cpu_ticks": 5,
+                  "wall_ms": 43.98873,
+                  "process_cpu_ms": 50.0,
+                  "thread_cpu_ms": 50.0
+                },
+                {
+                  "after_boundary": 4,
+                  "before_boundary": 5,
+                  "process_cpu_ticks": 22,
+                  "thread_cpu_ticks": 22,
+                  "wall_ms": 223.638676,
+                  "process_cpu_ms": 220.0,
+                  "thread_cpu_ms": 220.0
+                },
+                {
+                  "after_boundary": 5,
+                  "before_boundary": 6,
+                  "process_cpu_ticks": 17,
+                  "thread_cpu_ticks": 17,
+                  "wall_ms": 199.10823,
+                  "process_cpu_ms": 170.0,
+                  "thread_cpu_ms": 170.0
+                },
+                {
+                  "after_boundary": 6,
+                  "before_boundary": 7,
+                  "process_cpu_ticks": 2,
+                  "thread_cpu_ticks": 2,
+                  "wall_ms": 18.416187,
+                  "process_cpu_ms": 20.0,
+                  "thread_cpu_ms": 20.0
+                },
+                {
+                  "after_boundary": 7,
+                  "before_boundary": 8,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 4.444667,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 8,
+                  "before_boundary": 9,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.068576,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 9,
+                  "before_boundary": 10,
+                  "process_cpu_ticks": 3,
+                  "thread_cpu_ticks": 3,
+                  "wall_ms": 24.098986999999997,
+                  "process_cpu_ms": 30.0,
+                  "thread_cpu_ms": 30.0
+                },
+                {
+                  "after_boundary": 10,
+                  "before_boundary": 11,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.021013999999999998,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 11,
+                  "before_boundary": 12,
+                  "process_cpu_ticks": 2,
+                  "thread_cpu_ticks": 2,
+                  "wall_ms": 21.504454,
+                  "process_cpu_ms": 20.0,
+                  "thread_cpu_ms": 20.0
+                },
+                {
+                  "after_boundary": 12,
+                  "before_boundary": 13,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.010379,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 13,
+                  "before_boundary": 14,
+                  "process_cpu_ticks": 1,
+                  "thread_cpu_ticks": 1,
+                  "wall_ms": 13.409874,
+                  "process_cpu_ms": 10.0,
+                  "thread_cpu_ms": 10.0
+                },
+                {
+                  "after_boundary": 14,
+                  "before_boundary": 15,
+                  "process_cpu_ticks": 3,
+                  "thread_cpu_ticks": 3,
+                  "wall_ms": 29.850094000000002,
+                  "process_cpu_ms": 30.0,
+                  "thread_cpu_ms": 30.0
+                },
+                {
+                  "after_boundary": 15,
+                  "before_boundary": 16,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.011155,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 16,
+                  "before_boundary": 17,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.008754,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 17,
+                  "before_boundary": 18,
+                  "process_cpu_ticks": 1,
+                  "thread_cpu_ticks": 1,
+                  "wall_ms": 3.862923,
+                  "process_cpu_ms": 10.0,
+                  "thread_cpu_ms": 10.0
+                },
+                {
+                  "after_boundary": 18,
+                  "before_boundary": 19,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.48659199999999997,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 19,
+                  "before_boundary": 20,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.021432,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 20,
+                  "before_boundary": 21,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 2.472211,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 21,
+                  "before_boundary": 22,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.018106,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 22,
+                  "before_boundary": 23,
+                  "process_cpu_ticks": 1,
+                  "thread_cpu_ticks": 1,
+                  "wall_ms": 11.371984,
+                  "process_cpu_ms": 10.0,
+                  "thread_cpu_ms": 10.0
+                },
+                {
+                  "after_boundary": 23,
+                  "before_boundary": 24,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.261251,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 24,
+                  "before_boundary": 25,
+                  "process_cpu_ticks": 1,
+                  "thread_cpu_ticks": 1,
+                  "wall_ms": 8.157899,
+                  "process_cpu_ms": 10.0,
+                  "thread_cpu_ms": 10.0
+                },
+                {
+                  "after_boundary": 25,
+                  "before_boundary": 26,
+                  "process_cpu_ticks": 1,
+                  "thread_cpu_ticks": 1,
+                  "wall_ms": 7.816223000000001,
+                  "process_cpu_ms": 10.0,
+                  "thread_cpu_ms": 10.0
+                },
+                {
+                  "after_boundary": 26,
+                  "before_boundary": 27,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.023944,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 27,
+                  "before_boundary": 28,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 1.537649,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 28,
+                  "before_boundary": 29,
+                  "process_cpu_ticks": 8,
+                  "thread_cpu_ticks": 8,
+                  "wall_ms": 80.132452,
+                  "process_cpu_ms": 80.0,
+                  "thread_cpu_ms": 80.0
+                },
+                {
+                  "after_boundary": 29,
+                  "before_boundary": 30,
+                  "process_cpu_ticks": 5,
+                  "thread_cpu_ticks": 5,
+                  "wall_ms": 46.092884,
+                  "process_cpu_ms": 50.0,
+                  "thread_cpu_ms": 50.0
+                },
+                {
+                  "after_boundary": 30,
+                  "before_boundary": 31,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.013900000000000001,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 31,
+                  "before_boundary": 32,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.010358,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 32,
+                  "before_boundary": 33,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.008323,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 33,
+                  "before_boundary": 34,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.012882,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 34,
+                  "before_boundary": 35,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.010485000000000001,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 35,
+                  "before_boundary": 36,
+                  "process_cpu_ticks": 1,
+                  "thread_cpu_ticks": 1,
+                  "wall_ms": 12.147055,
+                  "process_cpu_ms": 10.0,
+                  "thread_cpu_ms": 10.0
+                },
+                {
+                  "after_boundary": 36,
+                  "before_boundary": 37,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.31878,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 37,
+                  "before_boundary": 38,
+                  "process_cpu_ticks": 4,
+                  "thread_cpu_ticks": 4,
+                  "wall_ms": 40.333252,
+                  "process_cpu_ms": 40.0,
+                  "thread_cpu_ms": 40.0
+                },
+                {
+                  "after_boundary": 38,
+                  "before_boundary": 39,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 2.058856,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 39,
+                  "before_boundary": 40,
+                  "process_cpu_ticks": 1,
+                  "thread_cpu_ticks": 1,
+                  "wall_ms": 8.473284,
+                  "process_cpu_ms": 10.0,
+                  "thread_cpu_ms": 10.0
+                },
+                {
+                  "after_boundary": 40,
+                  "before_boundary": 41,
+                  "process_cpu_ticks": 1,
+                  "thread_cpu_ticks": 1,
+                  "wall_ms": 10.795291,
+                  "process_cpu_ms": 10.0,
+                  "thread_cpu_ms": 10.0
+                },
+                {
+                  "after_boundary": 41,
+                  "before_boundary": 42,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.051634,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 42,
+                  "before_boundary": 43,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.010721,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 43,
+                  "before_boundary": 44,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.009408,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 44,
+                  "before_boundary": 45,
+                  "process_cpu_ticks": 1,
+                  "thread_cpu_ticks": 1,
+                  "wall_ms": 11.331547,
+                  "process_cpu_ms": 10.0,
+                  "thread_cpu_ms": 10.0
+                },
+                {
+                  "after_boundary": 45,
+                  "before_boundary": 46,
+                  "process_cpu_ticks": 2,
+                  "thread_cpu_ticks": 2,
+                  "wall_ms": 21.922694999999997,
+                  "process_cpu_ms": 20.0,
+                  "thread_cpu_ms": 20.0
+                },
+                {
+                  "after_boundary": 46,
+                  "before_boundary": 47,
+                  "process_cpu_ticks": 7,
+                  "thread_cpu_ticks": 7,
+                  "wall_ms": 66.66049,
+                  "process_cpu_ms": 70.0,
+                  "thread_cpu_ms": 70.0
+                },
+                {
+                  "after_boundary": 47,
+                  "before_boundary": 48,
+                  "process_cpu_ticks": 4,
+                  "thread_cpu_ticks": 4,
+                  "wall_ms": 33.09295,
+                  "process_cpu_ms": 40.0,
+                  "thread_cpu_ms": 40.0
+                },
+                {
+                  "after_boundary": 48,
+                  "before_boundary": 49,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.019241,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 49,
+                  "before_boundary": 50,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.009542,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 50,
+                  "before_boundary": 51,
+                  "process_cpu_ticks": 5,
+                  "thread_cpu_ticks": 5,
+                  "wall_ms": 51.288432,
+                  "process_cpu_ms": 50.0,
+                  "thread_cpu_ms": 50.0
+                },
+                {
+                  "after_boundary": 51,
+                  "before_boundary": 52,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 1.856593,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 52,
+                  "before_boundary": 53,
+                  "process_cpu_ticks": 5,
+                  "thread_cpu_ticks": 6,
+                  "wall_ms": 55.830689,
+                  "process_cpu_ms": 50.0,
+                  "thread_cpu_ms": 60.0
+                },
+                {
+                  "after_boundary": 53,
+                  "before_boundary": 54,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 5.991525,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 54,
+                  "before_boundary": 55,
+                  "process_cpu_ticks": 4,
+                  "thread_cpu_ticks": 4,
+                  "wall_ms": 33.569885,
+                  "process_cpu_ms": 40.0,
+                  "thread_cpu_ms": 40.0
+                },
+                {
+                  "after_boundary": 55,
+                  "before_boundary": 56,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.122573,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 56,
+                  "before_boundary": 57,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 4.475367,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 57,
+                  "before_boundary": 58,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.014064,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 58,
+                  "before_boundary": 59,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.010954,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 59,
+                  "before_boundary": 60,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.007803,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 60,
+                  "before_boundary": 61,
+                  "process_cpu_ticks": 2,
+                  "thread_cpu_ticks": 2,
+                  "wall_ms": 18.887766,
+                  "process_cpu_ms": 20.0,
+                  "thread_cpu_ms": 20.0
+                },
+                {
+                  "after_boundary": 61,
+                  "before_boundary": 62,
+                  "process_cpu_ticks": 5,
+                  "thread_cpu_ticks": 5,
+                  "wall_ms": 53.409994000000005,
+                  "process_cpu_ms": 50.0,
+                  "thread_cpu_ms": 50.0
+                },
+                {
+                  "after_boundary": 62,
+                  "before_boundary": 63,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.012310999999999999,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 63,
+                  "before_boundary": 64,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.009427,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 64,
+                  "before_boundary": 65,
+                  "process_cpu_ticks": 7,
+                  "thread_cpu_ticks": 7,
+                  "wall_ms": 65.461504,
+                  "process_cpu_ms": 70.0,
+                  "thread_cpu_ms": 70.0
+                },
+                {
+                  "after_boundary": 65,
+                  "before_boundary": 66,
+                  "process_cpu_ticks": 19,
+                  "thread_cpu_ticks": 19,
+                  "wall_ms": 190.883047,
+                  "process_cpu_ms": 190.0,
+                  "thread_cpu_ms": 190.0
+                },
+                {
+                  "after_boundary": 66,
+                  "before_boundary": 67,
+                  "process_cpu_ticks": 1,
+                  "thread_cpu_ticks": 1,
+                  "wall_ms": 4.765231,
+                  "process_cpu_ms": 10.0,
+                  "thread_cpu_ms": 10.0
+                },
+                {
+                  "after_boundary": 67,
+                  "before_boundary": 68,
+                  "process_cpu_ticks": 9,
+                  "thread_cpu_ticks": 9,
+                  "wall_ms": 88.81589500000001,
+                  "process_cpu_ms": 90.0,
+                  "thread_cpu_ms": 90.0
+                },
+                {
+                  "after_boundary": 68,
+                  "before_boundary": 69,
+                  "process_cpu_ticks": 10,
+                  "thread_cpu_ticks": 10,
+                  "wall_ms": 100.57414200000001,
+                  "process_cpu_ms": 100.0,
+                  "thread_cpu_ms": 100.0
+                },
+                {
+                  "after_boundary": 69,
+                  "before_boundary": 70,
+                  "process_cpu_ticks": 1,
+                  "thread_cpu_ticks": 1,
+                  "wall_ms": 4.906281,
+                  "process_cpu_ms": 10.0,
+                  "thread_cpu_ms": 10.0
+                },
+                {
+                  "after_boundary": 70,
+                  "before_boundary": 71,
+                  "process_cpu_ticks": 2,
+                  "thread_cpu_ticks": 2,
+                  "wall_ms": 21.999270000000003,
+                  "process_cpu_ms": 20.0,
+                  "thread_cpu_ms": 20.0
+                },
+                {
+                  "after_boundary": 71,
+                  "before_boundary": 72,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.010881,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 72,
+                  "before_boundary": 73,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.010254000000000001,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 73,
+                  "before_boundary": 74,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.008629,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 74,
+                  "before_boundary": 75,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.017216,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 75,
+                  "before_boundary": 76,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.024403,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 76,
+                  "before_boundary": 77,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.008785,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 77,
+                  "before_boundary": 78,
+                  "process_cpu_ticks": 4,
+                  "thread_cpu_ticks": 4,
+                  "wall_ms": 38.698992000000004,
+                  "process_cpu_ms": 40.0,
+                  "thread_cpu_ms": 40.0
+                },
+                {
+                  "after_boundary": 78,
+                  "before_boundary": 79,
+                  "process_cpu_ticks": 8,
+                  "thread_cpu_ticks": 8,
+                  "wall_ms": 84.52077700000001,
+                  "process_cpu_ms": 80.0,
+                  "thread_cpu_ms": 80.0
+                },
+                {
+                  "after_boundary": 79,
+                  "before_boundary": 80,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.04329,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 80,
+                  "before_boundary": 81,
+                  "process_cpu_ticks": 2,
+                  "thread_cpu_ticks": 2,
+                  "wall_ms": 20.897545,
+                  "process_cpu_ms": 20.0,
+                  "thread_cpu_ms": 20.0
+                },
+                {
+                  "after_boundary": 81,
+                  "before_boundary": 82,
+                  "process_cpu_ticks": 1,
+                  "thread_cpu_ticks": 1,
+                  "wall_ms": 2.52491,
+                  "process_cpu_ms": 10.0,
+                  "thread_cpu_ms": 10.0
+                },
+                {
+                  "after_boundary": 82,
+                  "before_boundary": 83,
+                  "process_cpu_ticks": 1,
+                  "thread_cpu_ticks": 1,
+                  "wall_ms": 18.504430999999997,
+                  "process_cpu_ms": 10.0,
+                  "thread_cpu_ms": 10.0
+                },
+                {
+                  "after_boundary": 83,
+                  "before_boundary": 84,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.014908000000000001,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 84,
+                  "before_boundary": 85,
+                  "process_cpu_ticks": 0,
+                  "thread_cpu_ticks": 0,
+                  "wall_ms": 0.026661,
+                  "process_cpu_ms": 0.0,
+                  "thread_cpu_ms": 0.0
+                },
+                {
+                  "after_boundary": 85,
+                  "before_boundary": 86,
+                  "process_cpu_ticks": 11,
+                  "thread_cpu_ticks": 10,
+                  "wall_ms": 102.333404,
+                  "process_cpu_ms": 110.0,
+                  "thread_cpu_ms": 100.0
+                }
+              ],
+              "version": 2024
+            }
+          }
+        }
+      ]
+    }
+  }
+}
