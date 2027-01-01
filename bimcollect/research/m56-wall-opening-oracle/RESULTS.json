@@ -1,0 +1,524 @@
+{
+  "actual_cli_cases": {
+    "m-clean": {
+      "consistency_errors": 0,
+      "consistency_status": "pass",
+      "consistency_warnings": 0,
+      "ifc_sha256": "923623ceeb93734b61c9b15e8d635cd6e9916fd5d5109f04feaffeb902dbccc3",
+      "independent_exit": 0,
+      "independent_result": {
+        "authored_values_modified": false,
+        "cases": [
+          {
+            "authored_si": {
+              "GrossFootprintArea": 1.0,
+              "GrossSideArea": 15.0,
+              "GrossVolume": 3.0,
+              "Height": 3.0,
+              "Length": 5.0,
+              "NetSideArea": 15.0,
+              "NetVolume": 3.0,
+              "Width": 0.2
+            },
+            "case": "control",
+            "expected_si": {
+              "GrossFootprintArea": 1.0,
+              "GrossSideArea": 15.0,
+              "GrossVolume": 3.0,
+              "Height": 3.0,
+              "Length": 5.0,
+              "NetSideArea": 15.0,
+              "NetVolume": 3.0,
+              "Width": 0.2
+            },
+            "kernel_gross_side_areas_m2": [
+              15.0,
+              15.0
+            ],
+            "kernel_gross_volume_m3": 3.0,
+            "kernel_net_side_areas_m2": [
+              15.0,
+              15.0
+            ],
+            "kernel_net_volume_m3": 3.0
+          },
+          {
+            "authored_si": {
+              "GrossFootprintArea": 1.0,
+              "GrossSideArea": 15.0,
+              "GrossVolume": 3.0,
+              "Height": 3.0,
+              "Length": 5.0,
+              "NetSideArea": 13.0,
+              "NetVolume": 2.6,
+              "Width": 0.2
+            },
+            "case": "interior",
+            "expected_si": {
+              "GrossFootprintArea": 1.0,
+              "GrossSideArea": 15.0,
+              "GrossVolume": 3.0,
+              "Height": 3.0,
+              "Length": 5.0,
+              "NetSideArea": 13.0,
+              "NetVolume": 2.6,
+              "Width": 0.2
+            },
+            "kernel_gross_side_areas_m2": [
+              15.0,
+              15.0
+            ],
+            "kernel_gross_volume_m3": 3.0,
+            "kernel_net_side_areas_m2": [
+              13.0,
+              13.0
+            ],
+            "kernel_net_volume_m3": 2.5999999999999996
+          },
+          {
+            "authored_si": {
+              "GrossFootprintArea": 1.0,
+              "GrossSideArea": 15.0,
+              "GrossVolume": 3.0,
+              "Height": 3.0,
+              "Length": 5.0,
+              "NetSideArea": 13.0,
+              "NetVolume": 2.6,
+              "Width": 0.2
+            },
+            "case": "base",
+            "expected_si": {
+              "GrossFootprintArea": 1.0,
+              "GrossSideArea": 15.0,
+              "GrossVolume": 3.0,
+              "Height": 3.0,
+              "Length": 5.0,
+              "NetSideArea": 13.0,
+              "NetVolume": 2.6,
+              "Width": 0.2
+            },
+            "kernel_gross_side_areas_m2": [
+              15.0,
+              15.0
+            ],
+            "kernel_gross_volume_m3": 3.0,
+            "kernel_net_side_areas_m2": [
+              13.0,
+              13.0
+            ],
+            "kernel_net_volume_m3": 2.5999999999999996
+          }
+        ],
+        "dimensioned_fields_checked": 24,
+        "discrepancies": [],
+        "fixture_only": true,
+        "input_sha256": "923623ceeb93734b61c9b15e8d635cd6e9916fd5d5109f04feaffeb902dbccc3",
+        "status": "pass",
+        "walls_checked": 3
+      },
+      "matched_report_fields": 24,
+      "takeoff_sha256": "d196b3efdd162976348d144d6ce4ca34ce8e20e219a5a898aa5fa3c1db87db83"
+    },
+    "m-poisoned": {
+      "consistency_errors": 0,
+      "consistency_status": "pass",
+      "consistency_warnings": 0,
+      "ifc_sha256": "3a6e6dda44c9e5ffd3ee0b8eef29e8826ae9aed3e24fff876d3f9a5d1efad0e4",
+      "independent_exit": 2,
+      "independent_result": {
+        "authored_values_modified": false,
+        "cases": [
+          {
+            "authored_si": {
+              "GrossFootprintArea": 1.0,
+              "GrossSideArea": 15.0,
+              "GrossVolume": 3.0,
+              "Height": 3.0,
+              "Length": 5.0,
+              "NetSideArea": 15.0,
+              "NetVolume": 3.0,
+              "Width": 0.2
+            },
+            "case": "control",
+            "expected_si": {
+              "GrossFootprintArea": 1.0,
+              "GrossSideArea": 15.0,
+              "GrossVolume": 3.0,
+              "Height": 3.0,
+              "Length": 5.0,
+              "NetSideArea": 15.0,
+              "NetVolume": 3.0,
+              "Width": 0.2
+            },
+            "kernel_gross_side_areas_m2": [
+              15.0,
+              15.0
+            ],
+            "kernel_gross_volume_m3": 3.0,
+            "kernel_net_side_areas_m2": [
+              15.0,
+              15.0
+            ],
+            "kernel_net_volume_m3": 3.0
+          },
+          {
+            "authored_si": {
+              "GrossFootprintArea": 1.0,
+              "GrossSideArea": 15.0,
+              "GrossVolume": 3.0,
+              "Height": 3.0,
+              "Length": 5.0,
+              "NetSideArea": 13.0,
+              "NetVolume": 2.6,
+              "Width": 0.2
+            },
+            "case": "interior",
+            "expected_si": {
+              "GrossFootprintArea": 1.0,
+              "GrossSideArea": 15.0,
+              "GrossVolume": 3.0,
+              "Height": 3.0,
+              "Length": 5.0,
+              "NetSideArea": 13.0,
+              "NetVolume": 2.6,
+              "Width": 0.2
+            },
+            "kernel_gross_side_areas_m2": [
+              15.0,
+              15.0
+            ],
+            "kernel_gross_volume_m3": 3.0,
+            "kernel_net_side_areas_m2": [
+              13.0,
+              13.0
+            ],
+            "kernel_net_volume_m3": 2.5999999999999996
+          },
+          {
+            "authored_si": {
+              "GrossFootprintArea": 1.0,
+              "GrossSideArea": 13.0,
+              "GrossVolume": 2.6,
+              "Height": 3.0,
+              "Length": 5.0,
+              "NetSideArea": 13.0,
+              "NetVolume": 2.6,
+              "Width": 0.2
+            },
+            "case": "base",
+            "expected_si": {
+              "GrossFootprintArea": 1.0,
+              "GrossSideArea": 15.0,
+              "GrossVolume": 3.0,
+              "Height": 3.0,
+              "Length": 5.0,
+              "NetSideArea": 13.0,
+              "NetVolume": 2.6,
+              "Width": 0.2
+            },
+            "kernel_gross_side_areas_m2": [
+              15.0,
+              15.0
+            ],
+            "kernel_gross_volume_m3": 3.0,
+            "kernel_net_side_areas_m2": [
+              13.0,
+              13.0
+            ],
+            "kernel_net_volume_m3": 2.5999999999999996
+          }
+        ],
+        "dimensioned_fields_checked": 24,
+        "discrepancies": [
+          {
+            "absolute_si_error": 2.0,
+            "analytic_si": 15.0,
+            "authored_si": 13.0,
+            "case": "base",
+            "field": "GrossSideArea"
+          },
+          {
+            "absolute_si_error": 0.3999999999999999,
+            "analytic_si": 3.0,
+            "authored_si": 2.6,
+            "case": "base",
+            "field": "GrossVolume"
+          }
+        ],
+        "fixture_only": true,
+        "input_sha256": "3a6e6dda44c9e5ffd3ee0b8eef29e8826ae9aed3e24fff876d3f9a5d1efad0e4",
+        "status": "discrepancy",
+        "walls_checked": 3
+      },
+      "matched_report_fields": 24,
+      "takeoff_sha256": "29e42ad0fe7ae63fe8e1bc59923e00422edddc7e5f537593d37bdf9ef416487a"
+    },
+    "mm-clean": {
+      "consistency_errors": 0,
+      "consistency_status": "pass",
+      "consistency_warnings": 0,
+      "ifc_sha256": "8ee1709d9fd2171aa5d9bb788e0b4f075f855c528e85bc1a7c2bba0ab7fb78a0",
+      "independent_exit": 0,
+      "independent_result": {
+        "authored_values_modified": false,
+        "cases": [
+          {
+            "authored_si": {
+              "GrossFootprintArea": 1.0,
+              "GrossSideArea": 15.0,
+              "GrossVolume": 3.0,
+              "Height": 3.0,
+              "Length": 5.0,
+              "NetSideArea": 15.0,
+              "NetVolume": 3.0,
+              "Width": 0.2
+            },
+            "case": "control",
+            "expected_si": {
+              "GrossFootprintArea": 1.0,
+              "GrossSideArea": 15.0,
+              "GrossVolume": 3.0,
+              "Height": 3.0,
+              "Length": 5.0,
+              "NetSideArea": 15.0,
+              "NetVolume": 3.0,
+              "Width": 0.2
+            },
+            "kernel_gross_side_areas_m2": [
+              15.0,
+              15.0
+            ],
+            "kernel_gross_volume_m3": 3.0,
+            "kernel_net_side_areas_m2": [
+              15.0,
+              15.0
+            ],
+            "kernel_net_volume_m3": 3.0
+          },
+          {
+            "authored_si": {
+              "GrossFootprintArea": 1.0,
+              "GrossSideArea": 15.0,
+              "GrossVolume": 3.0,
+              "Height": 3.0,
+              "Length": 5.0,
+              "NetSideArea": 13.0,
+              "NetVolume": 2.6,
+              "Width": 0.2
+            },
+            "case": "interior",
+            "expected_si": {
+              "GrossFootprintArea": 1.0,
+              "GrossSideArea": 15.0,
+              "GrossVolume": 3.0,
+              "Height": 3.0,
+              "Length": 5.0,
+              "NetSideArea": 13.0,
+              "NetVolume": 2.6,
+              "Width": 0.2
+            },
+            "kernel_gross_side_areas_m2": [
+              15.0,
+              15.0
+            ],
+            "kernel_gross_volume_m3": 3.0,
+            "kernel_net_side_areas_m2": [
+              13.0,
+              13.0
+            ],
+            "kernel_net_volume_m3": 2.5999999999999996
+          },
+          {
+            "authored_si": {
+              "GrossFootprintArea": 1.0,
+              "GrossSideArea": 15.0,
+              "GrossVolume": 3.0,
+              "Height": 3.0,
+              "Length": 5.0,
+              "NetSideArea": 13.0,
+              "NetVolume": 2.6,
+              "Width": 0.2
+            },
+            "case": "base",
+            "expected_si": {
+              "GrossFootprintArea": 1.0,
+              "GrossSideArea": 15.0,
+              "GrossVolume": 3.0,
+              "Height": 3.0,
+              "Length": 5.0,
+              "NetSideArea": 13.0,
+              "NetVolume": 2.6,
+              "Width": 0.2
+            },
+            "kernel_gross_side_areas_m2": [
+              15.0,
+              15.0
+            ],
+            "kernel_gross_volume_m3": 3.0,
+            "kernel_net_side_areas_m2": [
+              13.0,
+              13.0
+            ],
+            "kernel_net_volume_m3": 2.5999999999999996
+          }
+        ],
+        "dimensioned_fields_checked": 24,
+        "discrepancies": [],
+        "fixture_only": true,
+        "input_sha256": "8ee1709d9fd2171aa5d9bb788e0b4f075f855c528e85bc1a7c2bba0ab7fb78a0",
+        "status": "pass",
+        "walls_checked": 3
+      },
+      "matched_report_fields": 24,
+      "takeoff_sha256": "d196b3efdd162976348d144d6ce4ca34ce8e20e219a5a898aa5fa3c1db87db83"
+    },
+    "mm-poisoned": {
+      "consistency_errors": 0,
+      "consistency_status": "pass",
+      "consistency_warnings": 0,
+      "ifc_sha256": "161b07a2fc1ddf111ac8b19e8ad9786131c1a377097659fea2462ae179fdb4c3",
+      "independent_exit": 2,
+      "independent_result": {
+        "authored_values_modified": false,
+        "cases": [
+          {
+            "authored_si": {
+              "GrossFootprintArea": 1.0,
+              "GrossSideArea": 15.0,
+              "GrossVolume": 3.0,
+              "Height": 3.0,
+              "Length": 5.0,
+              "NetSideArea": 15.0,
+              "NetVolume": 3.0,
+              "Width": 0.2
+            },
+            "case": "control",
+            "expected_si": {
+              "GrossFootprintArea": 1.0,
+              "GrossSideArea": 15.0,
+              "GrossVolume": 3.0,
+              "Height": 3.0,
+              "Length": 5.0,
+              "NetSideArea": 15.0,
+              "NetVolume": 3.0,
+              "Width": 0.2
+            },
+            "kernel_gross_side_areas_m2": [
+              15.0,
+              15.0
+            ],
+            "kernel_gross_volume_m3": 3.0,
+            "kernel_net_side_areas_m2": [
+              15.0,
+              15.0
+            ],
+            "kernel_net_volume_m3": 3.0
+          },
+          {
+            "authored_si": {
+              "GrossFootprintArea": 1.0,
+              "GrossSideArea": 15.0,
+              "GrossVolume": 3.0,
+              "Height": 3.0,
+              "Length": 5.0,
+              "NetSideArea": 13.0,
+              "NetVolume": 2.6,
+              "Width": 0.2
+            },
+            "case": "interior",
+            "expected_si": {
+              "GrossFootprintArea": 1.0,
+              "GrossSideArea": 15.0,
+              "GrossVolume": 3.0,
+              "Height": 3.0,
+              "Length": 5.0,
+              "NetSideArea": 13.0,
+              "NetVolume": 2.6,
+              "Width": 0.2
+            },
+            "kernel_gross_side_areas_m2": [
+              15.0,
+              15.0
+            ],
+            "kernel_gross_volume_m3": 3.0,
+            "kernel_net_side_areas_m2": [
+              13.0,
+              13.0
+            ],
+            "kernel_net_volume_m3": 2.5999999999999996
+          },
+          {
+            "authored_si": {
+              "GrossFootprintArea": 1.0,
+              "GrossSideArea": 13.0,
+              "GrossVolume": 2.6,
+              "Height": 3.0,
+              "Length": 5.0,
+              "NetSideArea": 13.0,
+              "NetVolume": 2.6,
+              "Width": 0.2
+            },
+            "case": "base",
+            "expected_si": {
+              "GrossFootprintArea": 1.0,
+              "GrossSideArea": 15.0,
+              "GrossVolume": 3.0,
+              "Height": 3.0,
+              "Length": 5.0,
+              "NetSideArea": 13.0,
+              "NetVolume": 2.6,
+              "Width": 0.2
+            },
+            "kernel_gross_side_areas_m2": [
+              15.0,
+              15.0
+            ],
+            "kernel_gross_volume_m3": 3.0,
+            "kernel_net_side_areas_m2": [
+              13.0,
+              13.0
+            ],
+            "kernel_net_volume_m3": 2.5999999999999996
+          }
+        ],
+        "dimensioned_fields_checked": 24,
+        "discrepancies": [
+          {
+            "absolute_si_error": 2.0,
+            "analytic_si": 15.0,
+            "authored_si": 13.0,
+            "case": "base",
+            "field": "GrossSideArea"
+          },
+          {
+            "absolute_si_error": 0.3999999999999999,
+            "analytic_si": 3.0,
+            "authored_si": 2.6,
+            "case": "base",
+            "field": "GrossVolume"
+          }
+        ],
+        "fixture_only": true,
+        "input_sha256": "161b07a2fc1ddf111ac8b19e8ad9786131c1a377097659fea2462ae179fdb4c3",
+        "status": "discrepancy",
+        "walls_checked": 3
+      },
+      "matched_report_fields": 24,
+      "takeoff_sha256": "29e42ad0fe7ae63fe8e1bc59923e00422edddc7e5f537593d37bdf9ef416487a"
+    }
+  },
+  "ifcopenshell_version": "0.9.0.post1",
+  "source_modified": false,
+  "synthetic_fixture_only": true,
+  "unit_test_byte_budget_refusals": 1,
+  "unit_test_clean_poison_subcases": 4,
+  "unit_test_groups": 3,
+  "unit_test_mutation_refusals": 22,
+  "unit_test_suite_exit": 0,
+  "unsupported_recess_cli": {
+    "authored_values_modified": false,
+    "fixture_only": true,
+    "reason": "ambiguous_or_nonopening_cut",
+    "status": "refused"
+  }
+}
