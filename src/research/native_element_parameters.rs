@@ -268,8 +268,9 @@ fn read_selected(
     // `records` is passed in, so the types its elements name can be read
     // from it between the two extractions.
     let mut visit =
-        |records: &mut BTreeMap<i64, RecordParameters>, record: native_document::Record| {
-            let (Some(graph), Some(metadata)) = (&record.graph, &record.saved_metadata) else {
+        |records: &mut BTreeMap<i64, RecordParameters>, record: native_document::Record,
+         registry: &crate::native_parameter_definitions::Registry, ids_of_definitions: Option<&BTreeSet<i64>>| {
+            let (Some(graph), Some(metadata), Some(definition_ids)) = (&record.graph, &record.saved_metadata, ids_of_definitions) else {
                 return Ok(());
             };
             let Ok(id) = i64::try_from(record.identity.element_id) else {
@@ -331,9 +332,12 @@ fn read_selected(
             if !ids.contains(&record.identity.element_id) && !is_type {
                 return Ok(());
             }
-            let definitions: BTreeMap<i64, &Definition> = metadata
-                .parameter_definitions
+            // In the same order as the former metadata definition list:
+            // the original registry keys, then each Definition's actual ID.
+            // The registry remains borrowed by the callback; no deep clone.
+            let definitions: BTreeMap<i64, &Definition> = definition_ids
                 .iter()
+                .filter_map(|id| registry.definitions.get(id))
                 .map(|definition| (definition.parameter_id, definition))
                 .collect();
             let class_name = root.class_name.clone();
@@ -420,7 +424,7 @@ fn read_selected(
             );
             Ok(())
         };
-    native_document::extract(file, &options, |record| visit(&mut records, record))?;
+    native_document::extract_parameter_records(file, &options, |record, registry, ids| visit(&mut records, record, registry, ids))?;
     if let Types::Values = types {
         // Only the types the elements name give them values: reading every
         // FamilySymbol and system type was most of this read on a Revit 2015
@@ -436,7 +440,7 @@ fn read_selected(
                 selected_ids: named,
                 ..options
             };
-            native_document::extract(file, &options, |record| visit(&mut records, record))?;
+            native_document::extract_parameter_records(file, &options, |record, registry, ids| visit(&mut records, record, registry, ids))?;
         }
     }
     let mut result = ElementParameters::default();

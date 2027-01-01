@@ -12,7 +12,7 @@ use crate::native_parameters::{ObjectGraph, Parameter};
 use crate::revit_global_ids::compress_ifc_guid;
 use anyhow::{Result, ensure};
 use serde::Serialize;
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 
 #[derive(Debug, Serialize)]
 pub struct SavedMetadata {
@@ -511,6 +511,29 @@ fn append_fields(
 /// Enrich local saved values using definitions from the same document namespace.
 /// Missing definitions remain unresolved, including negative built-in IDs.
 pub fn project_with_definitions(graph: &ObjectGraph, registry: &Registry) -> Result<SavedMetadata> {
+    let (mut result, builtin_ids, definition_ids) = project_parameter_ids(graph, registry)?;
+    result.builtin_parameter_definitions = builtin_ids
+        .iter()
+        .filter_map(|id| registry.builtin_definitions.get(id).cloned())
+        .collect();
+    result.parameter_definitions = definition_ids
+        .as_ref()
+        .unwrap_or(&builtin_ids)
+        .iter()
+        .filter_map(|id| registry.definitions.get(id).cloned())
+        .collect();
+    Ok(result)
+}
+
+/// The same full metadata validation as `project_with_definitions`, but return
+/// the exact ordered registry keys for the definition lists rather than clone
+/// the definitions. The internal saved-parameter reader consumes references
+/// within the registry's lifetime; it never exports this incomplete metadata.
+/// Built-in and custom keys are separate because bindings extend only custom.
+pub(crate) fn project_parameter_ids(
+    graph: &ObjectGraph,
+    registry: &Registry,
+) -> Result<(SavedMetadata, BTreeSet<i64>, Option<BTreeSet<i64>>)> {
     let mut result = project(graph)?;
     let root = &graph.objects[0];
     result.global_parameter_associations = project_global_associations(graph)?;
@@ -560,14 +583,10 @@ pub fn project_with_definitions(graph: &ObjectGraph, registry: &Registry) -> Res
                 .map(|slot| slot.parameter_id),
         )
         .collect();
-    result.builtin_parameter_definitions = ids
-        .iter()
-        .filter_map(|id| registry.builtin_definitions.get(id).cloned())
-        .collect();
-    result.parameter_definitions = ids
-        .iter()
-        .filter_map(|id| registry.definitions.get(id).cloned())
-        .collect();
+    // Keep the original set for built-ins. Custom definitions for families
+    // will use the same IDs recovered from the initially resolved definitions
+    // and from the declared custom states, exactly as the full projector.
+    let mut custom_ids = None;
     let root = &graph.objects[0];
     let owner_field = match root.class_name.as_str() {
         "Family" => Some("m_familyParams"),
@@ -701,9 +720,9 @@ pub fn project_with_definitions(graph: &ObjectGraph, registry: &Registry) -> Res
             }
         }
         result.declared_custom_parameters = states.into_values().collect();
-        let ids: std::collections::BTreeSet<_> = result
-            .parameter_definitions
+        custom_ids = Some(ids
             .iter()
+            .filter_map(|id| registry.definitions.get(id))
             .map(|definition| definition.parameter_id)
             .chain(
                 result
@@ -711,13 +730,9 @@ pub fn project_with_definitions(graph: &ObjectGraph, registry: &Registry) -> Res
                     .iter()
                     .map(|state| state.parameter_id),
             )
-            .collect();
-        result.parameter_definitions = ids
-            .iter()
-            .filter_map(|id| registry.definitions.get(id).cloned())
-            .collect();
+            .collect());
     }
-    Ok(result)
+    Ok((result, ids, custom_ids))
 }
 
 fn project_global_associations(graph: &ObjectGraph) -> Result<Vec<GlobalParameterAssociation>> {
@@ -892,4 +907,189 @@ pub fn derive_default_ifc_guid(unique_id: &str) -> Result<String> {
     );
     let value = u128::from_str_radix(&compact, 16)? ^ u128::from(u64::from_str_radix(suffix, 16)?);
     Ok(compress_ifc_guid(value.to_be_bytes()))
+}
+
+#[cfg(test)]
+mod m59_borrowed_parameter_definitions_tests {
+    use super::*;
+    use crate::native_parameter_definitions::{Binding, BuiltinDefinition};
+
+    fn fv(value: serde_json::Value) -> Fv { serde_json::from_value(value).unwrap() }
+
+    fn definition(id: i64, backlink: Option<i64>) -> Definition {
+        let mut owner = BTreeMap::from([("m_instanceParam".to_owned(), Fv::Bool(true))]);
+        if let Some(binding) = backlink {
+            owner.insert("m_bindingIds".to_owned(), fv(serde_json::json!([binding])));
+        }
+        Definition {
+            parameter_id:id, source_object:1, definition_class:"ParamDefInt".into(),
+            owner_class:"ParamElem".into(), caption:format!("param{id}"), type_id:None,
+            spec_type_id:Some("autodesk.spec:spec.int64-2.0.0".into()),
+            group_type_id:Some("autodesk.parameter.group:identityData-1.0.0".into()),
+            spec_evidence:"fixture", unit_type_id:None, unit_format_fields:None,
+            unit_resolution:"fixture".into(), shared_guid:None, is_shared:Some(false),
+            storage_type:Some("Integer".into()), storage_evidence:"fixture",
+            definition_fields:fv(serde_json::json!({"m_readOnly":false,"extra":[1,2,3]})),
+            owner_fields:owner,
+        }
+    }
+    fn registry(backlink: Option<i64>) -> Registry {
+        let mut registry = Registry::default();
+        registry.definitions.insert(42, definition(42, Some(100)));
+        registry.definitions.insert(44, definition(44, backlink));
+        registry.family_categories.insert(10, -2000001);
+        registry.symbol_families.insert(20, 10);
+        registry.bindings.insert(100, Binding {binding_id:100,parameter_id:42,category_id:-2000001,elem_or_symbol:1});
+        registry.bindings.insert(101, Binding {binding_id:101,parameter_id:44,category_id:-2000001,elem_or_symbol:1});
+        registry.builtin_definitions.insert(-5, BuiltinDefinition {
+            parameter_id:-5,caption:"builtin".into(),storage_type:"Integer".into(),
+            spec_type_id:"integer".into(),group_type_id:"id".into(),is_shared:false,
+            unit_type_id:None,unit_format_fields:None,unit_resolution:"fixture".into(),
+            definition_evidence:"fixture".into(),caption_locale:"en".into(),
+        });
+        registry.seal_bindings();
+        registry
+    }
+    fn graph(class: &str, with_edge: bool) -> ObjectGraph {
+        serde_json::from_value(serde_json::json!({
+            "consumed_bytes":200,
+            "objects":[
+                {"class_tag":1,"class_name":class,"token":1,"start":0,"fields_end":60,
+                 "fields":{"m_masterSymbolId":20,"m_pParamValueSetInt":{"pointer_token":2,"offset":20}}},
+                {"class_tag":2,"class_name":"ParamValueSetInt","token":2,"start":60,"fields_end":200,
+                 "fields":{"m_paramSet":[
+                   {"m_paramId":42,"m_value":3},{"m_paramId":-5,"m_value":4},{"m_paramId":43,"m_value":5}
+                 ]}}
+            ],
+            "edges":if with_edge {serde_json::json!([{"source_object_index":0,"pointer_offset":20,"pointer_token":2,"target_object_index":1,"target_class_tag":2}])}
+                else {serde_json::json!([])}
+        })).unwrap()
+    }
+    #[test]
+    fn custom_binding_union_and_builtin_lists_are_exact() {
+        let graph = graph("FamilyInstance", true);
+        let registry = registry(Some(101));
+        let (mut compact, original, custom) = project_parameter_ids(&graph, &registry).unwrap();
+        assert!(compact.parameter_definitions.is_empty() && compact.builtin_parameter_definitions.is_empty());
+        assert!(original.contains(&42) && original.contains(&43) && original.contains(&-5));
+        assert!(!original.contains(&44));
+        let custom = custom.unwrap();
+        assert_eq!(custom, BTreeSet::from([42,44]));
+        assert_eq!(compact.declared_custom_parameters.iter().map(|p|(p.parameter_id,p.has_value)).collect::<Vec<_>>(),vec![(42,true),(44,false)]);
+        let full = project_with_definitions(&graph, &registry).unwrap();
+        assert_eq!(full.parameter_definitions.iter().map(|d|d.parameter_id).collect::<Vec<_>>(),vec![42,44]);
+        assert_eq!(full.builtin_parameter_definitions.iter().map(|d|d.parameter_id).collect::<Vec<_>>(),vec![-5]);
+        compact.parameter_definitions=custom.iter().filter_map(|id|registry.definitions.get(id).cloned()).collect();
+        compact.builtin_parameter_definitions=original.iter().filter_map(|id|registry.builtin_definitions.get(id).cloned()).collect();
+        assert_eq!(serde_json::to_value(full).unwrap(),serde_json::to_value(compact).unwrap());
+    }
+    #[test]
+    fn nonfamily_uses_original_keys_and_not_category_binding() {
+        let graph=graph("SomeClass",true);
+        let registry=registry(Some(101));
+        let (_, original, custom)=project_parameter_ids(&graph,&registry).unwrap();
+        assert_eq!(original,BTreeSet::from([-5,42,43]));
+        assert!(custom.is_none());
+        let full=project_with_definitions(&graph,&registry).unwrap();
+        assert_eq!(full.parameter_definitions.iter().map(|d|d.parameter_id).collect::<Vec<_>>(),vec![42]);
+        assert!(full.declared_custom_parameters.is_empty());
+    }
+    #[test]
+    fn bad_binding_and_pointer_refused_in_both_paths() {
+        for (graph,registry,message) in [
+            (graph("FamilyInstance",true),registry(Some(999)),"parameter binding lacks definition backlink"),
+            (graph("FamilyInstance",false),registry(Some(101)),"owner parameter edge absent"),
+        ] {
+            assert_eq!(project_parameter_ids(&graph,&registry).unwrap_err().to_string(),message);
+            assert_eq!(project_with_definitions(&graph,&registry).unwrap_err().to_string(),message);
+        }
+    }
+    #[test]
+    fn inconsistent_registry_keys_preserve_order_and_collision() {
+        // Registry::insert ordinarily enforces key == definition.parameter_id.
+        // Still preserve the former public list and visitor's last-wins map
+        // even for a directly constructed inconsistent synthetic Registry.
+        let graph=graph("SomeClass",true);
+        let mut registry=Registry::default();
+        let mut first=definition(77,None);first.caption="first".into();
+        let mut last=definition(77,None);last.caption="last".into();
+        registry.definitions.insert(42,first);
+        registry.definitions.insert(43,last);
+        let (_, original, custom)=project_parameter_ids(&graph,&registry).unwrap();
+        assert!(custom.is_none());
+        let borrowed:BTreeMap<_,_>=original.iter().filter_map(|id|registry.definitions.get(id))
+            .map(|d|(d.parameter_id,d.caption.as_str())).collect();
+        let full=project_with_definitions(&graph,&registry).unwrap();
+        assert_eq!(full.parameter_definitions.iter().map(|d|(d.parameter_id,d.caption.as_str())).collect::<Vec<_>>(),
+            vec![(77,"first"),(77,"last")]);
+        let legacy:BTreeMap<_,_>=full.parameter_definitions.iter().map(|d|(d.parameter_id,d.caption.as_str())).collect();
+        assert_eq!(legacy,borrowed);
+        assert_eq!(borrowed,BTreeMap::from([(77,"last")]));
+        let mut family=serde_json::to_value(graph).unwrap();
+        family["objects"][0]["class_name"]=serde_json::json!("FamilyInstance");
+        let family:ObjectGraph=serde_json::from_value(family).unwrap();
+        let (_,_,custom)=project_parameter_ids(&family,&registry).unwrap();
+        // Family union starts with the resolved definition IDs (77), then
+        // adds both validated present owner parameter IDs (42 and 43).
+        assert_eq!(custom.unwrap(),BTreeSet::from([42,43,77]));
+        assert_eq!(project_with_definitions(&family,&registry).unwrap().parameter_definitions
+            .iter().map(|d|d.caption.as_str()).collect::<Vec<_>>(),vec!["first","last"]);
+    }
+
+    #[test]
+    fn duplicate_typed_and_family_slot_is_not_silently_projected() {
+        let mut json=serde_json::to_value(graph("FamilyInstance",true)).unwrap();
+        json["objects"][0]["fields"]["m_pInstParams"]=serde_json::json!({"pointer_token":3,"offset":30});
+        json["objects"].as_array_mut().unwrap().push(serde_json::json!({
+          "class_tag":3,"class_name":"FamilyParams","token":3,"start":200,"fields_end":250,
+          "fields":{"m_params":[{"m_paramId":42,"m_instance":true,"m_reporting":false,
+          "m_value":1.0,"m_int":3,"m_str":"","m_elemId":-1,"m_oExpression":{"pointer_token":0}}]}
+        }));
+        json["edges"].as_array_mut().unwrap().push(serde_json::json!({
+          "source_object_index":0,"pointer_offset":30,"pointer_token":3,"target_object_index":2,"target_class_tag":3
+        }));
+        let graph:ObjectGraph=serde_json::from_value(json).unwrap();
+        let registry=registry(Some(101));
+        let expected="custom parameter present in both owner typed set and family slots";
+        assert_eq!(project_parameter_ids(&graph,&registry).unwrap_err().to_string(),expected);
+        assert_eq!(project_with_definitions(&graph,&registry).unwrap_err().to_string(),expected);
+    }
+
+    #[test]
+    fn duplicate_global_driver_is_not_silently_projected() {
+        let mut json=serde_json::to_value(graph("FamilyInstance",true)).unwrap();
+        json["objects"][0]["fields"]["m_cellList"]=serde_json::json!({"pointer_token":3,"offset":30});
+        let objects=json["objects"].as_array_mut().unwrap();
+        objects.push(serde_json::json!({"class_tag":3,"class_name":"CellList","token":3,
+           "start":200,"fields_end":250,"fields":{"m_cells":[{"pointer_token":4,"offset":220}]}}));
+        let driver=serde_json::json!({"m_elemPropId":42,"m_famParamId":99,"m_bIsSymbol":false,"m_geomTag":-1});
+        objects.push(serde_json::json!({"class_tag":4,"class_name":"ProjectParametrizedElemParamsCell","token":4,
+           "start":250,"fields_end":300,"fields":{"m_paramDrivenData":[driver.clone(),driver]}}));
+        let edges=json["edges"].as_array_mut().unwrap();
+        edges.push(serde_json::json!({"source_object_index":0,"pointer_offset":30,"pointer_token":3,"target_object_index":2,"target_class_tag":3}));
+        edges.push(serde_json::json!({"source_object_index":2,"pointer_offset":220,"pointer_token":4,"target_object_index":3,"target_class_tag":4}));
+        let graph:ObjectGraph=serde_json::from_value(json).unwrap();
+        let mut registry=registry(Some(101));
+        let mut global=definition(99,None);global.owner_class="ParamElemGlobal".into();
+        registry.definitions.insert(99,global);
+        let expected="multiple global parameter drivers for owner parameter";
+        assert_eq!(project_parameter_ids(&graph,&registry).unwrap_err().to_string(),expected);
+        assert_eq!(project_with_definitions(&graph,&registry).unwrap_err().to_string(),expected);
+    }
+
+    #[test]
+    fn no_definitions_and_empty_record_keep_existing_boundaries() {
+        let graph=graph("FamilyInstance",true);
+        let registry=Registry::default();
+        let (compact,original,custom)=project_parameter_ids(&graph,&registry).unwrap();
+        assert!(original.contains(&42) && original.contains(&43));
+        assert!(custom.unwrap().is_empty());
+        assert_eq!(serde_json::to_value(compact).unwrap(),serde_json::to_value(project_with_definitions(&graph,&registry).unwrap()).unwrap());
+        let empty:ObjectGraph=serde_json::from_value(serde_json::json!({
+          "consumed_bytes":0,"objects":[],"edges":[]
+        })).unwrap();
+        assert_eq!(project_parameter_ids(&empty,&registry).unwrap_err().to_string(),"empty native graph");
+        assert_eq!(project_with_definitions(&empty,&registry).unwrap_err().to_string(),"empty native graph");
+    }
+
 }

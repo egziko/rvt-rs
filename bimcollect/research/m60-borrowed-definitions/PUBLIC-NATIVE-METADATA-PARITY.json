@@ -1,0 +1,143 @@
+{
+  "baseline_sha": "6607cb17776c057dcac53d2ecea74ae330efc8e53b6790676a0a8bd236e37c90",
+  "candidate_sha": "3f75b5d484d0b0d90160861e5e1440e8d5beaba3329d0ec44a3a83cffd376261",
+  "scope": "actual public native_document::extract JSON records + full Summary, normal/extras/filter/resource bounds",
+  "cases": {
+    "18_WallJoins-full": {
+      "source_sha": "e1a415e779f3f7bad21ba6ac7be9e1716ea6d2df1d130bfbea2247f031fba686",
+      "actual": {
+        "A": {
+          "exit": 0,
+          "stdout_bytes": 635495,
+          "stdout_sha": "46a699d8b6456a3ffb67a7c20829a3c2304f052376fd215c6ad401eba49b9c00",
+          "stderr_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "B": {
+          "exit": 0,
+          "stdout_bytes": 635495,
+          "stdout_sha": "46a699d8b6456a3ffb67a7c20829a3c2304f052376fd215c6ad401eba49b9c00",
+          "stderr_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "18_WallJoins-extras": {
+      "source_sha": "e1a415e779f3f7bad21ba6ac7be9e1716ea6d2df1d130bfbea2247f031fba686",
+      "actual": {
+        "A": {
+          "exit": 0,
+          "stdout_bytes": 639527,
+          "stdout_sha": "7b3463a114c71f23ecf675de9e78179cd0958c66b2a7e13d85c3fbbf24eaa592",
+          "stderr_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "B": {
+          "exit": 0,
+          "stdout_bytes": 639527,
+          "stdout_sha": "7b3463a114c71f23ecf675de9e78179cd0958c66b2a7e13d85c3fbbf24eaa592",
+          "stderr_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "18_WallJoins-empty-filter": {
+      "source_sha": "e1a415e779f3f7bad21ba6ac7be9e1716ea6d2df1d130bfbea2247f031fba686",
+      "actual": {
+        "A": {
+          "exit": 0,
+          "stdout_bytes": 117278,
+          "stdout_sha": "da3937d9f93f1397b05a523ecf79ac702416bfe968987ad8921aeaff0ccd9a4e",
+          "stderr_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "B": {
+          "exit": 0,
+          "stdout_bytes": 117278,
+          "stdout_sha": "da3937d9f93f1397b05a523ecf79ac702416bfe968987ad8921aeaff0ccd9a4e",
+          "stderr_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "18_WallJoins-bounded": {
+      "source_sha": "e1a415e779f3f7bad21ba6ac7be9e1716ea6d2df1d130bfbea2247f031fba686",
+      "actual": {
+        "A": {
+          "exit": 0,
+          "stdout_bytes": 55358,
+          "stdout_sha": "8791c00ded77cb3edd59fe67b0cf606216e347d27baa55e7dea024fd7e024f9d",
+          "stderr_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "B": {
+          "exit": 0,
+          "stdout_bytes": 55358,
+          "stdout_sha": "8791c00ded77cb3edd59fe67b0cf606216e347d27baa55e7dea024fd7e024f9d",
+          "stderr_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "12_Rooms_Door_Windows-full": {
+      "source_sha": "24a0eabd4e91a7433a9760ad975f3ca1131fa29a4e2d721287541fee1dc7e3c7",
+      "actual": {
+        "A": {
+          "exit": 0,
+          "stdout_bytes": 3805432,
+          "stdout_sha": "3da0b4d392f0d6bf95fc4e75a18f851c3113a22eede6e5f0b2742d656d825c1a",
+          "stderr_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "B": {
+          "exit": 0,
+          "stdout_bytes": 3805432,
+          "stdout_sha": "3da0b4d392f0d6bf95fc4e75a18f851c3113a22eede6e5f0b2742d656d825c1a",
+          "stderr_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "12_Rooms_Door_Windows-extras": {
+      "source_sha": "24a0eabd4e91a7433a9760ad975f3ca1131fa29a4e2d721287541fee1dc7e3c7",
+      "actual": {
+        "A": {
+          "exit": 0,
+          "stdout_bytes": 3814084,
+          "stdout_sha": "d12ba6a80b8e0f02de832316ecf22a8f2246bc05506fdec845f974892810c7fa",
+          "stderr_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "B": {
+          "exit": 0,
+          "stdout_bytes": 3814084,
+          "stdout_sha": "d12ba6a80b8e0f02de832316ecf22a8f2246bc05506fdec845f974892810c7fa",
+          "stderr_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "12_Rooms_Door_Windows-empty-filter": {
+      "source_sha": "24a0eabd4e91a7433a9760ad975f3ca1131fa29a4e2d721287541fee1dc7e3c7",
+      "actual": {
+        "A": {
+          "exit": 0,
+          "stdout_bytes": 187508,
+          "stdout_sha": "988b7406feb192f5dd37371912cd187c68ece4b0fd5a5ef90287ceb3c73531a0",
+          "stderr_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "B": {
+          "exit": 0,
+          "stdout_bytes": 187508,
+          "stdout_sha": "988b7406feb192f5dd37371912cd187c68ece4b0fd5a5ef90287ceb3c73531a0",
+          "stderr_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "12_Rooms_Door_Windows-bounded": {
+      "source_sha": "24a0eabd4e91a7433a9760ad975f3ca1131fa29a4e2d721287541fee1dc7e3c7",
+      "actual": {
+        "A": {
+          "exit": 0,
+          "stdout_bytes": 119871,
+          "stdout_sha": "32c7a3f890787d9f85720e2c2bf0e1fa93513a16f31ee5e2aafdd676338eb200",
+          "stderr_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "B": {
+          "exit": 0,
+          "stdout_bytes": 119871,
+          "stdout_sha": "32c7a3f890787d9f85720e2c2bf0e1fa93513a16f31ee5e2aafdd676338eb200",
+          "stderr_sha": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    }
+  }
+}

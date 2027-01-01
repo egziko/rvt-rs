@@ -615,6 +615,33 @@ pub fn extract(
     emit: impl FnMut(Record) -> Result<()>,
 ) -> Result<Summary> {
     let caller = std::panic::Location::caller();
+    let mut emit = emit;
+    extract_impl(file, options, caller, false, |record, _, _| emit(record))
+}
+
+/// Internal saved-parameter reader: exact metadata validation and ordered
+/// definition references, with no clone of the whole unused summary or each
+/// owner definition list. References cannot outlive this callback and no
+/// incomplete Record is returned to the public extraction API.
+#[track_caller]
+pub(crate) fn extract_parameter_records(
+    file: &mut RevitFile,
+    options: &Options,
+    emit: impl FnMut(Record, &crate::native_parameter_definitions::Registry, Option<&BTreeSet<i64>>) -> Result<()>,
+) -> Result<()> {
+    ensure!(
+        !options.record_extras && options.graph_fields.is_none(),
+        "internal parameter read requires unprojected graphs without record extras"
+    );
+    extract_impl(file, options, std::panic::Location::caller(), true, emit).map(|_| ())
+}
+fn extract_impl(
+    file: &mut RevitFile,
+    options: &Options,
+    caller: &'static std::panic::Location<'static>,
+    borrow_definitions: bool,
+    mut emit: impl FnMut(Record, &crate::native_parameter_definitions::Registry, Option<&BTreeSet<i64>>) -> Result<()>,
+) -> Result<Summary> {
     let pass = definition_pass(file, options, caller)?;
     // Started after the definitions, whose walk notes its own time when it
     // makes them: one walk is counted once.
@@ -659,8 +686,15 @@ pub fn extract(
                     ),
             )
         });
-    let mut summary = extract_records(file, &nothing, false, definitions, needles.as_ref(), emit)?;
+    let mut summary = extract_records(
+        file, &nothing, false, definitions, needles.as_ref(), borrow_definitions,
+        |record, ids| emit(record, definitions, ids),
+    )?;
     note_walk("extract", caller, &nothing, &summary, started);
+    if borrow_definitions {
+        // This path returns no Summary to its consumer.
+        return Ok(summary);
+    }
     summary.parameter_binding_context = serde_json::json!({
         "bindings": definitions.bindings,
         "family_categories": definitions.family_categories,
@@ -819,7 +853,8 @@ fn definition_pass(
             true,
             &crate::native_parameter_definitions::Registry::default(),
             None,
-            |record| {
+            false,
+            |record, _| {
                 let result =
                     match record.graph.as_ref() {
                         Some(graph)
@@ -1065,13 +1100,15 @@ pub fn extract_graphs(
 ) -> Result<Summary> {
     let caller = std::panic::Location::caller();
     let started = recording().then(std::time::Instant::now);
+    let mut emit = emit;
     let summary = extract_records(
         file,
         options,
         false,
         &crate::native_parameter_definitions::Registry::default(),
         None,
-        emit,
+        false,
+        |record, _| emit(record),
     )?;
     note_walk("extract_graphs", caller, options, &summary, started);
     Ok(summary)
@@ -1155,7 +1192,8 @@ fn extract_records(
     definitions_only: bool,
     definitions: &crate::native_parameter_definitions::Registry,
     needles: Option<&IdNeedles>,
-    mut emit: impl FnMut(Record) -> Result<()>,
+    borrow_definitions: bool,
+    mut emit: impl FnMut(Record, Option<&BTreeSet<i64>>) -> Result<()>,
 ) -> Result<Summary> {
     let version = file.layout_release()?;
     ensure!(
@@ -1514,7 +1552,7 @@ fn extract_records(
                                 metadata_diagnostic: None,
                                 base: base.ok(),
                                 body: options.keep_body.then(|| body.to_vec()),
-                            })?;
+                            }, None)?;
                             continue;
                         }
                     }
@@ -1593,13 +1631,21 @@ fn extract_records(
                             .entry(diagnostic.clone().unwrap_or_default())
                             .or_default() += 1;
                     }
-                    let (saved_metadata, metadata_diagnostic) =
+                    let (saved_metadata, metadata_diagnostic, definition_ids) =
                         match graph.as_ref().filter(|_| projected.is_none()).map(|graph| {
-                            crate::native_metadata::project_with_definitions(graph, definitions)
+                            if borrow_definitions {
+                                crate::native_metadata::project_parameter_ids(graph, definitions)
+                                    .map(|(metadata, builtin_ids, custom_ids)| {
+                                        (metadata, Some(custom_ids.unwrap_or(builtin_ids)))
+                                    })
+                            } else {
+                                crate::native_metadata::project_with_definitions(graph, definitions)
+                                    .map(|metadata| (metadata, None))
+                            }
                         }) {
-                            Some(Ok(value)) => (Some(value), None),
-                            Some(Err(error)) => (None, Some(error.to_string())),
-                            None => (None, None),
+                            Some(Ok((value, ids))) => (Some(value), None, ids),
+                            Some(Err(error)) => (None, Some(error.to_string()), None),
+                            None => (None, None, None),
                         };
                     summary.projected_metadata_records += usize::from(saved_metadata.is_some());
                     summary.unsupported_metadata_records +=
@@ -1659,7 +1705,7 @@ fn extract_records(
                         metadata_diagnostic,
                         base: None,
                         body: options.keep_body.then(|| body.to_vec()),
-                    })?;
+                    }, definition_ids.as_ref())?;
                 }
                 Ok(())
             },

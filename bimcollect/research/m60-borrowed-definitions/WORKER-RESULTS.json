@@ -1,0 +1,179 @@
+{
+  "candidate_sha": "5a5d3d4f3fcdda9f94586f74e2cddef9cd0ca7323b52ab0569300934ee352ad0",
+  "gate_sha": "eb822321062e832ae9f91323f784d5feadae1b1b17dfee50ceaf36584d49f604",
+  "policy_sha": "7755de0028aada41b2fa8aaea25cc0f7a3a195884088b4ce542b8a97f6fe134b",
+  "cases": {
+    "roof": {
+      "source_sha": "2b803582b82940ca51afc2f2a0321451a2b058c520bcfa4d9b3cb12cf927b334",
+      "exact_baseline_four_artifacts": {
+        "ifc": "9f87949de55961710ef43da828e34a403ab031fc2cbf58a455703385902c6ce2",
+        "diagnostics": "e8c1c64907d3885b363df78da4c22f45a8f79f3b3ea0c0149ff708b6ecd79c8a",
+        "takeoff": "0d45889509fb9d7e48722238ac93c4848794cdb85be297178fa04790183dc99f",
+        "colors": "65b89d598054ca6d6a8c80737b4b702ad1792d4c6decbb5a3f4e8a0a5ab628d4"
+      },
+      "reasons": [
+        "limit_diag_warnings",
+        "source_not_qualified",
+        "unapproved_unsupported_features"
+      ],
+      "audit": {
+        "error_count": 0,
+        "findings": {
+          "error": {},
+          "info": {},
+          "warning": {}
+        },
+        "occurrence_count": 8,
+        "status": "pass",
+        "warning_count": 0
+      },
+      "quantity_coverage": {
+        "by_class": {
+          "IFCROOF": {
+            "expected": 2,
+            "fraction": 1.0,
+            "positive": 2,
+            "reported": 2
+          },
+          "IFCWALL": {
+            "expected": 56,
+            "fraction": 1.0,
+            "positive": 56,
+            "reported": 56
+          }
+        },
+        "expected": 58,
+        "fraction": 1.0,
+        "physical_scope": {
+          "nonopening_ifc_element_occurrences": 8,
+          "nonopening_occurrences_by_class": {
+            "IFCROOF": 1,
+            "IFCWALL": 7
+          },
+          "profile_supported_nonopening_occurrence_fraction": 1.0,
+          "profile_supported_nonopening_occurrences": 8,
+          "unprofiled_nonopening_occurrences": 0,
+          "unprofiled_nonopening_occurrences_by_class": {}
+        },
+        "positive": 58,
+        "reported": 58
+      },
+      "shadow": {
+        "converter_exit": 0,
+        "gate_exit": 2,
+        "wrapper_exit": 2,
+        "unchanged_source_no_output_or_stage": true
+      }
+    },
+    "slab": {
+      "source_sha": "6f44f60f3997396f2058571fbabda766c8d71c7603c41710ad91f221a9280c7f",
+      "exact_baseline_four_artifacts": {
+        "ifc": "65549f50a355fc54bb6e9e05cb09a871f0beb7f58b4e190bad0980b4d6701cbf",
+        "diagnostics": "6ad74fc674f179301da93a3bb2ca2784c03d810f7e07a1e48ff8b6f2955c682d",
+        "takeoff": "f4fb23acdea77fb5a254b383359baf9b039aba6d6b445e0815fe6a6df22d2c7d",
+        "colors": "d714e692c5f4962b746b21f422443fb47cb0e566d562433762af04980ac0a0c9"
+      },
+      "reasons": [
+        "insufficient_class_quantity_coverage:IFCSLAB",
+        "insufficient_class_quantity_coverage:IFCWALL",
+        "insufficient_quantity_coverage",
+        "limit_diag_warnings",
+        "source_not_qualified",
+        "suppressed_provisional_quantities_unqualified",
+        "unapproved_unsupported_features",
+        "unprofiled_ifc_element_class:IFCFURNITURE"
+      ],
+      "audit": {
+        "error_count": 0,
+        "findings": {
+          "error": {},
+          "info": {},
+          "warning": {}
+        },
+        "occurrence_count": 77,
+        "status": "pass",
+        "warning_count": 0
+      },
+      "quantity_coverage": {
+        "by_class": {
+          "IFCBUILDINGELEMENTPROXY": {
+            "expected": 40,
+            "fraction": 1.0,
+            "positive": 40,
+            "reported": 40
+          },
+          "IFCDOOR": {
+            "expected": 12,
+            "fraction": 1.0,
+            "positive": 12,
+            "reported": 12
+          },
+          "IFCROOF": {
+            "expected": 2,
+            "fraction": 0.0,
+            "positive": 0,
+            "reported": 0
+          },
+          "IFCSLAB": {
+            "expected": 4,
+            "fraction": 0.0,
+            "positive": 0,
+            "reported": 0
+          },
+          "IFCSPACE": {
+            "expected": 20,
+            "fraction": 0.4,
+            "positive": 8,
+            "reported": 8
+          },
+          "IFCWALL": {
+            "expected": 72,
+            "fraction": 0.75,
+            "positive": 54,
+            "reported": 54
+          },
+          "IFCWINDOW": {
+            "expected": 30,
+            "fraction": 1.0,
+            "positive": 30,
+            "reported": 30
+          }
+        },
+        "expected": 180,
+        "fraction": 0.8,
+        "physical_scope": {
+          "nonopening_ifc_element_occurrences": 73,
+          "nonopening_occurrences_by_class": {
+            "IFCBUILDINGELEMENTPROXY": 40,
+            "IFCDOOR": 4,
+            "IFCFURNITURE": 8,
+            "IFCROOF": 1,
+            "IFCSLAB": 1,
+            "IFCWALL": 9,
+            "IFCWINDOW": 10
+          },
+          "profile_supported_nonopening_occurrence_fraction": 0.8904109589041096,
+          "profile_supported_nonopening_occurrences": 65,
+          "unprofiled_nonopening_occurrences": 8,
+          "unprofiled_nonopening_occurrences_by_class": {
+            "IFCFURNITURE": 8
+          }
+        },
+        "positive": 144,
+        "reported": 144
+      },
+      "shadow": {
+        "converter_exit": 0,
+        "gate_exit": 2,
+        "wrapper_exit": 2,
+        "unchanged_source_no_output_or_stage": true
+      }
+    }
+  },
+  "production_unit_tests": {
+    "passed": 66,
+    "failed": 0,
+    "actual_elapsed_s": 29.852,
+    "scope": "same combined M60 acceptance gate; no production deployment"
+  }
+}

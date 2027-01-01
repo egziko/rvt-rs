@@ -1,0 +1,49 @@
+{
+  "source_manifest_sha256": "e138baff76aeb8b4a7ad8166abdd68a8ce17827b8881b8ba8c890ea42db1ec33",
+  "baseline_normal_sha256": "bcda5e488190a957a97087d6428cef0e96cb82436246196b7c04d0e30325519a",
+  "candidate_normal_sha256": "5a5d3d4f3fcdda9f94586f74e2cddef9cd0ca7323b52ab0569300934ee352ad0",
+  "baseline_elements_sha256": "a6a3588745d3c613343bec3c85f7ed19007f8797617365d8f1258ea219dd2041",
+  "candidate_elements_sha256": "c319760013bd0463392b09d677a68e9aa5223ed90a3e58aca96f9778497f7033",
+  "rust_toolchain": "1.101.0",
+  "profile": "ci",
+  "normal_build": "cargo build -j4 --locked --offline --profile ci --bin rvt-ifc --bin rvt-elements",
+  "test_command": "cargo test -j4 --locked --offline --profile ci --lib --bin rvt-ifc",
+  "test_results": {
+    "lib_passed": 503,
+    "cli_passed": 15,
+    "total_passed": 518,
+    "failed": 0,
+    "new_test_groups": [
+      "duplicate_global_driver_is_not_silently_projected",
+      "bad_binding_and_pointer_refused_in_both_paths",
+      "custom_binding_union_and_builtin_lists_are_exact",
+      "duplicate_typed_and_family_slot_is_not_silently_projected",
+      "nonfamily_uses_original_keys_and_not_category_binding",
+      "no_definitions_and_empty_record_keep_existing_boundaries",
+      "inconsistent_registry_keys_preserve_order_and_collision"
+    ]
+  },
+  "normal_compile_warnings": [
+    "unnecessary qualification of BTreeSet (lint only, unchanged runtime semantics)"
+  ],
+  "production_python_tests": {
+    "passed": 66,
+    "failed": 0
+  },
+  "feature_build_command": "cargo build -j4 --locked --offline --profile ci --features unstable-research --bin rvt-ifc",
+  "baseline_feature_sha256": "334b497ea94e912ee04911d43f6406ff5d06e75e26f50c580a8132b78ae7330c",
+  "candidate_feature_sha256": "22caf535ff64db6bc0ded1c1ba59ce94e88a556ebcd507469865d9ca82e0e291",
+  "feature_actual_cli_cases": 11,
+  "feature_exact_four_artifact_comparisons": 44,
+  "public_native_extract_actual_pairs": 8,
+  "public_native_extract_actual_commands": 16,
+  "public_native_exact_stdout_and_stderr": true,
+  "public_probe_baseline_sha": "6607cb17776c057dcac53d2ecea74ae330efc8e53b6790676a0a8bd236e37c90",
+  "public_probe_candidate_sha": "3f75b5d484d0b0d90160861e5e1440e8d5beaba3329d0ec44a3a83cffd376261",
+  "normal_history_exact_conversions": 56,
+  "normal_history_artifact_comparisons": 224,
+  "fresh_pset_actual_pairs": 9,
+  "fresh_pset_artifact_comparisons": 36,
+  "actual_refusal_pairs": 4,
+  "actual_shadow_gate_and_wrapper_cases": 2
+}

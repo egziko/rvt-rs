@@ -1,0 +1,67 @@
+{
+  "baseline_sha": "a6a3588745d3c613343bec3c85f7ed19007f8797617365d8f1258ea219dd2041",
+  "candidate_sha": "c319760013bd0463392b09d677a68e9aa5223ed90a3e58aca96f9778497f7033",
+  "scope": "rvt-elements --no-typed actual full native parameter array output; only digests retained",
+  "cases": {
+    "Nordic_HVAC_2024": {
+      "source_sha": "7b8fec73381b87f4d44d6265ec0ac568deefd641ad93df796ca0f4eac47e24ba",
+      "exact_json_and_stderr": {
+        "A": {
+          "bytes": 244805745,
+          "sha256": "bf05215ac92e990207416734b4e9c9ed21d3e478fcb5a1dc5752faa934ec8f7a",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "B": {
+          "bytes": 244805745,
+          "sha256": "bf05215ac92e990207416734b4e9c9ed21d3e478fcb5a1dc5752faa934ec8f7a",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "Nordic_Office_2024": {
+      "source_sha": "12477111d81ffca78d87a22a64d5e1f69ff1f8d027148c749e7c2d570087ecad",
+      "exact_json_and_stderr": {
+        "A": {
+          "bytes": 2538394,
+          "sha256": "e35d56c280afd82549d65b47cd6df0d6a408b62d699f3f91f1b7701447ae7749",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "B": {
+          "bytes": 2538394,
+          "sha256": "e35d56c280afd82549d65b47cd6df0d6a408b62d699f3f91f1b7701447ae7749",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "Nordic_Housing_2024": {
+      "source_sha": "23675d6cb61dc917798ad346841fe897f7c66a8154c0397625aef86e8d48fe05",
+      "exact_json_and_stderr": {
+        "A": {
+          "bytes": 6078579,
+          "sha256": "3874727bb326455f6d145d462538fde6feab234767c5ac9db3ed660ae868795e",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "B": {
+          "bytes": 6078579,
+          "sha256": "3874727bb326455f6d145d462538fde6feab234767c5ac9db3ed660ae868795e",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "Modern_Office_2027": {
+      "source_sha": "c1266621e6044daf1d1d6ff49b395c398287f26fca4374350db13bf74eaa3b4a",
+      "exact_json_and_stderr": {
+        "A": {
+          "bytes": 1944685,
+          "sha256": "cfaa3bcf3862522a69e5e9f64c60b618eda437c88999e56ba5f4b638185aa5a1",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "B": {
+          "bytes": 1944685,
+          "sha256": "cfaa3bcf3862522a69e5e9f64c60b618eda437c88999e56ba5f4b638185aa5a1",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    }
+  }
+}
