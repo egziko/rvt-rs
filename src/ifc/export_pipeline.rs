@@ -1368,7 +1368,7 @@ fn run_export_steps(
         }
         let recovered = if options.recover_quantities {
             takeoff_evidence.as_ref().map(|e| {
-                super::bimcollect_quantity_recovery::recover(rf, &mut model, e, &native_dimensions)
+                super::bimcollect_quantity_recovery::recover(rf, &mut model, e, &native_dimensions, Vec::new())
             }).unwrap_or_default()
         } else { Vec::new() };
         let (copies, products) = super::m30_multistory_review::attach(&mut model, review)
@@ -1404,6 +1404,25 @@ fn run_export_steps(
             });
         }
     }
+
+    // Correct the specifically measured 2027 uncut provisional rectangle
+    // quantity defect before final diagnostics. New modern slab quantities
+    // remain opt-in and use the separate missing-only recovery apply path.
+    let modern_slab_review = if !options.no_base_quantities
+        && options.kind == ExportKind::Document
+        && !options.review_multistory
+        && options.review_faceted_ids.is_empty()
+        && matches!(model.global_ids.revit_version, Some(2026|2027))
+    {
+        control.check()?;
+        let result = super::m34_modern_slab_recovery::reconcile(rf, &mut model, options.recover_quantities, control);
+        control.check()?;
+        if result.corrected != 0 { recount_exported(&mut diagnostics, &model); }
+        result
+    } else { super::m34_modern_slab_recovery::Review::default() };
+    let super::m34_modern_slab_recovery::Review {
+        proposals: modern_slab_proposals, corrections: modern_slab_corrections, scope_refusal: modern_slab_scope_refusal, ..
+    } = modern_slab_review;
 
     if options.no_base_quantities {
         let left_out = leave_out_base_quantities(&mut model);
@@ -1452,7 +1471,7 @@ fn run_export_steps(
         let entries = takeoff_evidence
             .as_ref()
             .map(|e| {
-                super::bimcollect_quantity_recovery::recover(rf, &mut model, e, &native_dimensions)
+                super::bimcollect_quantity_recovery::recover(rf, &mut model, e, &native_dimensions, modern_slab_proposals)
             })
             .unwrap_or_default();
         if !entries.is_empty() {
@@ -1482,6 +1501,8 @@ fn run_export_steps(
     let takeoff_report = takeoff_evidence.as_ref().map(|e| {
         let mut report = super::bimcollect_takeoff::report(&model, e, &native_dimensions);
         report.recovered_quantities = recovered;
+        report.corrected_quantities = modern_slab_corrections;
+        report.modern_slab_quantity_scope_refusal = modern_slab_scope_refusal;
         if options.recover_quantities {
             report.supplemental_review_quantities =
                 super::bimcollect_quantity_recovery::supplemental(&model);

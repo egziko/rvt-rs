@@ -633,8 +633,12 @@ pub(crate) fn recover(
     model: &mut IfcModel,
     native: &NativeEvidence,
     dimensions: &NativeDimensionRead,
+    extra: Vec<Proposal>,
 ) -> Vec<RecoveryEntry> {
     let mut proposals = wall_length_proposals(model, native);
+    // Independently source-qualified modern slab proposals were planned
+    // before final diagnostics; preserve the same missing-only apply gate.
+    proposals.extend(extra);
     proposals.extend(
         super::saved_meshes::native_mullion_section_proposals(rf, model)
             .into_iter()
@@ -815,6 +819,9 @@ fn allowed(class: &str, p: &Proposal) -> bool {
             true
         }
         ("IFCSLAB", "Qto_SlabBaseQuantities", "GrossArea", "m2") => true,
+        ("IFCSLAB", "Qto_SlabBaseQuantities", "NetArea", "m2") => {
+            p.method == super::m34_modern_slab_recovery::METHOD
+        }
         ("IFCCOVERING", "Qto_CoveringBaseQuantities", "Width", "m")
         | ("IFCCOVERING", "Qto_CoveringBaseQuantities", "GrossArea", "m2")
         | ("IFCSPACE", "Qto_SpaceBaseQuantities", "NetVolume" | "GrossVolume", "m3")

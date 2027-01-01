@@ -1333,6 +1333,46 @@ pub fn slab_shape_unread_from_fields(fields: &[(String, InstanceField)]) -> Opti
     })
 }
 
+/// Measured Revit 2027 Floor records can carry a hosted sketch cut in the
+/// adjustment list rather than either of the older cut-step classes. Require
+/// the exact own Floor -> GeomStepList -> adjustment step, with matching nonzero element
+/// reference tokens and a positive native sketch identity. The token is
+/// an external unresolved reference, not a proved pointer back to object zero. It only invalidates
+/// the existing uncut-volume assumption; no replacement volume is inferred.
+fn m34_floor_cutout_sketch(graph: &crate::native_parameters::ObjectGraph, id: u64) -> bool {
+    use crate::native_saved_mesh::pointer;
+    let Some(root) = graph.objects.first() else { return false; };
+    if root.class_name != "Floor"
+        || root.fields["m_id"]["m_id"].get("m_id64").and_then(|v| v.as_u64()) != Some(id)
+    {
+        return false;
+    }
+    let Some(list) = pointer(graph, 0, &root.fields["m_geomSteps"]).ok().flatten() else { return false; };
+    let Some(steps) = graph.objects.get(list) else { return false; };
+    if steps.class_name != "GeomStepList" { return false; }
+    let Some(owner_token) = steps.fields["m_pElem"]["pointer_token"].as_u64()
+        .filter(|&n| n > 0 && n < u32::MAX as u64)
+    else { return false; };
+    let Some(adjustments) = steps.fields["m_bRepAdjustGList"].as_array() else { return false; };
+    let mut seen = BTreeSet::new();
+    let mut found = false;
+    for value in adjustments {
+        let Some(index) = pointer(graph, list, value).ok().flatten() else { return false; };
+        if !seen.insert(index) { return false; }
+        let Some(object) = graph.objects.get(index) else { return false; };
+        if object.class_name == "CutoutSketchGStep" {
+            if object.fields["m_pElem"]["pointer_token"].as_u64() != Some(owner_token)
+                || !object.fields["m_sketchId"]["m_id"].get("m_id64")
+                    .and_then(|v| v.as_u64()).is_some_and(|n| n > 0)
+            {
+                return false;
+            }
+            found = true;
+        }
+    }
+    found
+}
+
 /// Mark each floor, ceiling and roof of `lists` whose native record was read
 /// and holds no step that cuts its solid (RE-295): no `CutPairGStep`, the join
 /// that cuts one element with another, and no `WallCutoutGStep`, the cut a
@@ -1366,6 +1406,9 @@ pub(super) fn attach_slab_uncut(rf: &mut RevitFile, lists: &mut [&mut Vec<Decode
     let mut cut: BTreeMap<u64, bool> = BTreeMap::new();
     let mut shapes: BTreeMap<u64, SlabShape> = BTreeMap::new();
     let mut blind: BTreeSet<u64> = BTreeSet::new();
+    let cutout_2027 = rf.layout_release().ok() == Some(2027);
+    let mut cutout_counts = BTreeMap::<u64, usize>::new();
+    let mut cutout_sketches = BTreeSet::new();
     let read = crate::native_document::extract_graphs(rf, &options, |record| {
         let Some(graph) = record.graph.as_ref() else {
             blind.insert(record.identity.element_id);
@@ -1378,6 +1421,14 @@ pub(super) fn attach_slab_uncut(rf: &mut RevitFile, lists: &mut [&mut Vec<Decode
             )
         });
         *cut.entry(record.identity.element_id).or_default() |= steps;
+        if cutout_2027 {
+            *cutout_counts.entry(record.identity.element_id).or_default() += 1;
+            if record.channel == 102 && record.status == "complete_bounded_graph"
+                && m34_floor_cutout_sketch(graph, record.identity.element_id)
+            {
+                cutout_sketches.insert(record.identity.element_id);
+            }
+        }
         let shape = slab_shape(graph);
         let held = shapes
             .entry(record.identity.element_id)
@@ -1387,8 +1438,22 @@ pub(super) fn attach_slab_uncut(rf: &mut RevitFile, lists: &mut [&mut Vec<Decode
         }
         Ok(())
     });
-    if read.is_err() {
-        return;
+    let Ok(summary) = read else { return; };
+    // Do not trust a historical or ambiguous owner. A positive exact current
+    // adjustment step may only withhold, not manufacture a net measurement.
+    if cutout_2027 {
+        for id in cutout_sketches {
+            if cutout_counts.get(&id) == Some(&1)
+                && !blind.contains(&id)
+                && summary.current_records_outside_route == 0
+                && summary.unread_partitions.is_empty()
+                && !summary.routed_to_unread_partitions.contains(&id)
+                && !summary.selected_ids_without_records.contains(&id)
+                && !summary.refused_graph_ids.contains(&id)
+            {
+                cut.insert(id, true);
+            }
+        }
     }
     // A copy of a record that was not read beside one that was: the top is not
     // known.

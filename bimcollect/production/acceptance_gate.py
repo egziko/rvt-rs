@@ -208,6 +208,19 @@ def check_coverage(t, global_min, class_min):
         positive += pos
         by_class[k] = {"expected": e, "reported": r, "positive": pos, "fraction": pos / e}
     reasons = ["wrong_profile_quantity_dimension"] if wrong_dimension else []
+    # A bounded source census refusal is not an allowance-controlled warning:
+    # even exact artifact qualification cannot override incomplete evidence.
+    if "modern_slab_quantity_scope_refusal" in t:
+        refusal = t["modern_slab_quantity_scope_refusal"]
+        if type(refusal) is str and refusal in (
+            "modern_slab_candidate_budget",
+            "modern_slab_incomplete_or_bounded_native_owner_read",
+            "modern_slab_incomplete_or_bounded_graphics_read",
+        ):
+            reasons.append("modern_slab_quantity_scope_refusal:" + refusal)
+        else:
+            # Never echo untrusted, potentially sensitive sidecar contents.
+            reasons.append("malformed_modern_slab_quantity_scope_refusal")
     # No tracked estimating profile is not automatically sufficient.
     if total == 0 or positive / total < global_min:
         reasons.append("insufficient_quantity_coverage")

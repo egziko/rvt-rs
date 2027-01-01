@@ -99,6 +99,83 @@ class GateTest(unittest.TestCase):
         self.assertEqual(r["quantity_coverage"]["positive"], 1)
         self.assertEqual(r["quantity_coverage"]["physical_scope"]["unprofiled_nonopening_occurrences"], 0)
 
+    def test_modern_slab_scope_refusal_never_admitted_with_exact_qualification(self):
+        t = json.loads(self.paths["takeoff"].read_text())
+        key = "modern_slab_quantity_scope_refusal"
+        known = (
+            "modern_slab_candidate_budget",
+            "modern_slab_incomplete_or_bounded_native_owner_read",
+            "modern_slab_incomplete_or_bounded_graphics_read",
+        )
+        for value in (*known, None, False, True, 0, 3.5, [], {}, "", "unrecognized", [known[0]]):
+            with self.subTest(value=value):
+                t[key] = value
+                self.write("takeoff", t)
+                self.qualify()  # exact hashes include the mutated takeoff
+                reason = (key + ":" + value if type(value) is str and value in known
+                          else "malformed_" + key)
+                # Even allowlists cannot make this evidence refusal admissible.
+                self.p["allowed_audit_warning_counts"][reason] = 100
+                self.save_policy()
+                r = self.gate()
+                self.assertFalse(r["admitted"], r)
+                self.assertEqual(r["status"], "fallback")
+                self.assertEqual(r["reasons"], [reason], r)
+                self.assertEqual(r["quantity_coverage"]["positive"], 1)
+                self.assertEqual(r["bindings"]["artifact_sha256"],
+                                 {k: sha256(v) for k, v in self.paths.items()})
+        # CLI contract as invoked by the production worker: malformed marker.
+        report = self.root / "scope-refused.json"
+        self.assertEqual(self.cli(report).returncode, 2)
+        self.assertEqual(json.loads(report.read_text())["reasons"], ["malformed_" + key])
+        # The same otherwise-qualified model without the optional field passes.
+        del t[key]
+        self.write("takeoff", t)
+        self.qualify()
+        self.assertTrue(self.gate()["admitted"])
+
+    def test_qualified_slab_with_correction_provenance_not_a_scope_refusal(self):
+        import ifcopenshell
+        import ifcopenshell.util.schema
+        f = ifcopenshell.open(str(self.paths["ifc"]))
+        ifcopenshell.util.schema.reassign_class(f, f.by_type("IfcWall")[0], "IfcSlab")
+        group = f.by_type("IfcElementQuantity")[0]
+        group.Name = "Qto_SlabBaseQuantities"
+        group.Quantities = [f.create_entity("IfcQuantityArea", Name="GrossArea", AreaValue=2.5)]
+        f.write(str(self.paths["ifc"]))
+        t = json.loads(self.paths["takeoff"].read_text())
+        row = t["elements"][0]
+        row.update(ifc_class="IFCSLAB", quantities={"GrossArea": {"value": 2.5, "unit": "m2",
+                   "source": "exported_ifc_qto"}}, missing_fields=["NetArea", "GrossVolume", "NetVolume"])
+        cov = t["coverage_by_class"].pop("IFCWALL")
+        cov.update(expected_fields=4, missing_fields=3)
+        t["coverage_by_class"]["IFCSLAB"] = cov
+        del t["recovered_quantities"]
+        t["corrected_quantities"] = [{"ifc_global_id": GUID, "element_id": "17", "ifc_class": "IFCSLAB",
+            "qto_set": "Qto_SlabBaseQuantities", "field": "GrossArea", "prior_value": 3.5,
+            "value": 2.5, "unit": "m2", "method": "native_2027_uncut_floor_complete_profile_corrected_provisional_rectangle"}]
+        self.write("takeoff", t)
+        c = json.loads(self.paths["colors"].read_text())
+        c["elements"][0]["ifc_class"] = "IFCSLAB"
+        self.write("colors", c)
+        d = diagnostics()
+        d["input"]["revit_version"] = 2027
+        self.write("diagnostics", d)
+        self.p["minimum_qto_by_class"] = {"IFCSLAB": 0.25}
+        self.qualify()
+        self.p["qualified_sources"][sha256(self.input)]["revit_version"] = 2027
+        self.save_policy()
+        r = self.gate()
+        self.assertTrue(r["admitted"], r)
+        # Provenance is optional metadata, not independent source validation.
+        # It must not bypass a simultaneous scope refusal either.
+        t["modern_slab_quantity_scope_refusal"] = "modern_slab_candidate_budget"
+        self.write("takeoff", t)
+        self.qualify()
+        self.p["qualified_sources"][sha256(self.input)]["revit_version"] = 2027
+        self.save_policy()
+        self.assertEqual(self.gate()["reasons"], ["modern_slab_quantity_scope_refusal:modern_slab_candidate_budget"])
+
     def test_unprofiled_physical_element_refused_even_with_exact_qualification(self):
         import ifcopenshell
         import ifcopenshell.guid
