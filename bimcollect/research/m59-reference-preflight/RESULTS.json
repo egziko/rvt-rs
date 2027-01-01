@@ -1,0 +1,422 @@
+{
+  "public_controls": {
+    "01_Walls": {
+      "exit": 3,
+      "bounded_step_identity_checked": true,
+      "geometry_accuracy_verified": false,
+      "input_digests_verified": true,
+      "matching_saved_revision_witness": true,
+      "native_ifc4_reference_view": true,
+      "native_release": 2025,
+      "operator_record_consistent_not_authenticated": false,
+      "production_qualified": false,
+      "quantity_accuracy_verified": false,
+      "schema_version": 1,
+      "status": "needs_operator_export_record",
+      "typed_occurrence_profile": {
+        "classes": {
+          "IFCWALL": {
+            "expected_fields": 40,
+            "missing_fields": 0,
+            "occurrences": 5,
+            "positive_fields": 40,
+            "unusable_fields": 0,
+            "zero_fields": 0
+          }
+        },
+        "expected_fields": 40,
+        "missing_fields": 0,
+        "occurrences": 5,
+        "positive_fields": 40,
+        "reference_element_quantity_sets": 5,
+        "unusable_fields": 0,
+        "zero_fields": 0
+      }
+    },
+    "11_RoofByExtrusion": {
+      "exit": 3,
+      "bounded_step_identity_checked": true,
+      "geometry_accuracy_verified": false,
+      "input_digests_verified": true,
+      "matching_saved_revision_witness": true,
+      "native_ifc4_reference_view": true,
+      "native_release": 2025,
+      "operator_record_consistent_not_authenticated": false,
+      "production_qualified": false,
+      "quantity_accuracy_verified": false,
+      "schema_version": 1,
+      "status": "needs_operator_export_record",
+      "typed_occurrence_profile": {
+        "classes": {
+          "IFCROOF": {
+            "expected_fields": 2,
+            "missing_fields": 0,
+            "occurrences": 1,
+            "positive_fields": 2,
+            "unusable_fields": 0,
+            "zero_fields": 0
+          },
+          "IFCWALL": {
+            "expected_fields": 56,
+            "missing_fields": 0,
+            "occurrences": 7,
+            "positive_fields": 56,
+            "unusable_fields": 0,
+            "zero_fields": 0
+          }
+        },
+        "expected_fields": 58,
+        "missing_fields": 0,
+        "occurrences": 8,
+        "positive_fields": 58,
+        "reference_element_quantity_sets": 8,
+        "unusable_fields": 0,
+        "zero_fields": 0
+      }
+    },
+    "18_WallJoins": {
+      "exit": 3,
+      "bounded_step_identity_checked": true,
+      "geometry_accuracy_verified": false,
+      "input_digests_verified": true,
+      "matching_saved_revision_witness": true,
+      "native_ifc4_reference_view": true,
+      "native_release": 2025,
+      "operator_record_consistent_not_authenticated": false,
+      "production_qualified": false,
+      "quantity_accuracy_verified": false,
+      "schema_version": 1,
+      "status": "needs_operator_export_record",
+      "typed_occurrence_profile": {
+        "classes": {
+          "IFCWALL": {
+            "expected_fields": 72,
+            "missing_fields": 0,
+            "occurrences": 9,
+            "positive_fields": 72,
+            "unusable_fields": 0,
+            "zero_fields": 0
+          }
+        },
+        "expected_fields": 72,
+        "missing_fields": 0,
+        "occurrences": 9,
+        "positive_fields": 72,
+        "reference_element_quantity_sets": 9,
+        "unusable_fields": 0,
+        "zero_fields": 0
+      }
+    },
+    "02_1Slope": {
+      "exit": 2,
+      "production_qualified": false,
+      "reason": "saved_revision_mismatch",
+      "schema_version": 1,
+      "status": "refused"
+    },
+    "02_1Slope_Rafter2SquareCut": {
+      "exit": 2,
+      "production_qualified": false,
+      "reason": "saved_revision_mismatch",
+      "schema_version": 1,
+      "status": "refused"
+    },
+    "11_RoofByExtrusion_rvt": {
+      "exit": 3,
+      "bounded_step_identity_checked": true,
+      "geometry_accuracy_verified": false,
+      "input_digests_verified": true,
+      "matching_saved_revision_witness": true,
+      "native_ifc4_reference_view": true,
+      "native_release": 2025,
+      "operator_record_consistent_not_authenticated": false,
+      "production_qualified": false,
+      "quantity_accuracy_verified": false,
+      "schema_version": 1,
+      "status": "needs_operator_export_record",
+      "typed_occurrence_profile": {
+        "classes": {
+          "IFCROOF": {
+            "expected_fields": 2,
+            "missing_fields": 0,
+            "occurrences": 1,
+            "positive_fields": 2,
+            "unusable_fields": 0,
+            "zero_fields": 0
+          },
+          "IFCWALL": {
+            "expected_fields": 56,
+            "missing_fields": 0,
+            "occurrences": 7,
+            "positive_fields": 56,
+            "unusable_fields": 0,
+            "zero_fields": 0
+          }
+        },
+        "expected_fields": 58,
+        "missing_fields": 0,
+        "occurrences": 8,
+        "positive_fields": 58,
+        "reference_element_quantity_sets": 8,
+        "unusable_fields": 0,
+        "zero_fields": 0
+      }
+    },
+    "18_WallJoins_rvt": {
+      "exit": 3,
+      "bounded_step_identity_checked": true,
+      "geometry_accuracy_verified": false,
+      "input_digests_verified": true,
+      "matching_saved_revision_witness": true,
+      "native_ifc4_reference_view": true,
+      "native_release": 2025,
+      "operator_record_consistent_not_authenticated": false,
+      "production_qualified": false,
+      "quantity_accuracy_verified": false,
+      "schema_version": 1,
+      "status": "needs_operator_export_record",
+      "typed_occurrence_profile": {
+        "classes": {
+          "IFCWALL": {
+            "expected_fields": 72,
+            "missing_fields": 0,
+            "occurrences": 9,
+            "positive_fields": 72,
+            "unusable_fields": 0,
+            "zero_fields": 0
+          }
+        },
+        "expected_fields": 72,
+        "missing_fields": 0,
+        "occurrences": 9,
+        "positive_fields": 72,
+        "reference_element_quantity_sets": 9,
+        "unusable_fields": 0,
+        "zero_fields": 0
+      }
+    }
+  },
+  "adversarial_controls": {
+    "wrong_version_same_saves": {
+      "exit": 2,
+      "status": "refused",
+      "reason": "saved_revision_mismatch"
+    },
+    "wrong_saves_same_version": {
+      "exit": 2,
+      "status": "refused",
+      "reason": "saved_revision_mismatch"
+    },
+    "wrong_content_guid": {
+      "exit": 2,
+      "status": "refused",
+      "reason": "native_history_or_raw_revision_unproven"
+    },
+    "duplicate_identical_header_revision": {
+      "exit": 2,
+      "status": "refused",
+      "reason": "missing_or_duplicate_ifc_revision"
+    },
+    "comment_spoofed_revision": {
+      "exit": 2,
+      "status": "refused",
+      "reason": "missing_or_duplicate_ifc_revision"
+    },
+    "wrong_view": {
+      "exit": 2,
+      "status": "refused",
+      "reason": "not_ifc4_reference_view"
+    },
+    "wrong_export_release": {
+      "exit": 2,
+      "status": "refused",
+      "reason": "exporter_release_mismatch"
+    },
+    "wrong_producer": {
+      "exit": 2,
+      "status": "refused",
+      "reason": "unsupported_native_producer_header"
+    },
+    "malformed_step_schema": {
+      "exit": 2,
+      "status": "refused",
+      "reason": "unreadable_or_unqualified_pair"
+    },
+    "truncated_step": {
+      "exit": 2,
+      "status": "refused",
+      "reason": "unreadable_or_unqualified_pair"
+    },
+    "duplicate_step_id": {
+      "exit": 2,
+      "status": "refused",
+      "reason": "unreadable_or_unqualified_pair"
+    },
+    "wrong_source_pin": {
+      "exit": 2,
+      "status": "refused",
+      "reason": "file_digest_or_stability_mismatch"
+    },
+    "wrong_reference_pin": {
+      "exit": 2,
+      "status": "refused",
+      "reason": "file_digest_or_stability_mismatch"
+    },
+    "symlink_source": {
+      "exit": 2,
+      "status": "refused",
+      "reason": "not_regular_nonempty_bounded_file"
+    },
+    "duplicate_native_field": {
+      "exit": 2,
+      "status": "refused",
+      "reason": "missing_or_duplicate_native_field"
+    },
+    "history_crc_corruption": {
+      "exit": 2,
+      "status": "refused",
+      "reason": "native_history_or_raw_revision_unproven"
+    },
+    "declarations_without_profile_quantities": {
+      "exit": 2,
+      "status": "refused",
+      "reason": "no_positive_dimensional_profile_quantities"
+    },
+    "only_zero_quantities": {
+      "exit": 2,
+      "status": "refused",
+      "reason": "no_positive_dimensional_profile_quantities"
+    },
+    "wrong_quantity_type": {
+      "exit": 2,
+      "status": "refused",
+      "reason": "ambiguous_or_invalid_profile_quantities"
+    },
+    "duplicate_profile_name_wrong_type": {
+      "exit": 2,
+      "status": "refused",
+      "reason": "ambiguous_or_invalid_profile_quantities"
+    },
+    "duplicate_profile_name_same_value": {
+      "exit": 2,
+      "status": "refused",
+      "reason": "ambiguous_or_invalid_profile_quantities"
+    },
+    "wrong_quantity_dimension_unit": {
+      "exit": 2,
+      "status": "refused",
+      "reason": "ambiguous_or_invalid_profile_quantities"
+    },
+    "negative_quantity": {
+      "exit": 2,
+      "status": "refused",
+      "reason": "ambiguous_or_invalid_profile_quantities"
+    },
+    "duplicate_global_id": {
+      "exit": 2,
+      "status": "refused",
+      "reason": "invalid_or_duplicate_root_identity"
+    },
+    "synthetic_consistent_record_only": {
+      "exit": 0,
+      "status": "ready_for_privately_reviewed_reference_comparison",
+      "operator_record_consistent_not_authenticated": true
+    },
+    "wrong_record_binding": {
+      "exit": 2,
+      "status": "refused",
+      "reason": "operator_record_binding_mismatch"
+    },
+    "wrong_record_exporter_build": {
+      "exit": 2,
+      "status": "refused",
+      "reason": "operator_record_binding_mismatch"
+    },
+    "wrong_record_phase": {
+      "exit": 2,
+      "status": "refused",
+      "reason": "operator_record_phase_mismatch"
+    },
+    "bool_record_phase": {
+      "exit": 2,
+      "status": "refused",
+      "reason": "operator_record_phase_mismatch"
+    },
+    "unreviewed_scope": {
+      "exit": 2,
+      "status": "refused",
+      "reason": "operator_record_missing_attestations"
+    },
+    "modified_snapshot": {
+      "exit": 2,
+      "status": "refused",
+      "reason": "operator_record_missing_attestations"
+    },
+    "changed_saved_digest": {
+      "exit": 2,
+      "status": "refused",
+      "reason": "operator_record_missing_attestations"
+    },
+    "wrong_setting_ifc4_reference_view": {
+      "exit": 2,
+      "status": "refused",
+      "reason": "operator_record_settings_mismatch"
+    },
+    "wrong_setting_export_base_quantities": {
+      "exit": 2,
+      "status": "refused",
+      "reason": "operator_record_settings_mismatch"
+    },
+    "wrong_setting_export_only_visible_in_view": {
+      "exit": 2,
+      "status": "refused",
+      "reason": "operator_record_settings_mismatch"
+    },
+    "wrong_setting_split_by_level": {
+      "exit": 2,
+      "status": "refused",
+      "reason": "operator_record_settings_mismatch"
+    },
+    "wrong_setting_include_linked_models": {
+      "exit": 2,
+      "status": "refused",
+      "reason": "operator_record_settings_mismatch"
+    },
+    "wrong_setting_store_ifc_guids": {
+      "exit": 2,
+      "status": "refused",
+      "reason": "operator_record_settings_mismatch"
+    },
+    "unknown_record_setting": {
+      "exit": 2,
+      "status": "refused",
+      "reason": "operator_record_settings_mismatch"
+    },
+    "duplicate_operator_record_key": {
+      "exit": 2,
+      "status": "refused",
+      "reason": "unreadable_or_unqualified_pair"
+    }
+  },
+  "public_machine_passes": 5,
+  "public_revision_refusals": 2,
+  "synthetic_record_shape_passes_only": 1,
+  "adversarial_refusals": 39,
+  "private_or_user_model_files_read": 0,
+  "geometry_quantity_accuracy_or_production_admission_claims": 0,
+  "tested_baseline_commit": "b413cebbabcbd2d12ea176acd1c303ee177f3a9e",
+  "dependencies": {
+    "python": "3.12",
+    "ifcopenshell": "0.9.0.post1",
+    "olefile": "0.47"
+  },
+  "existing_helpers_verified_git_blobs": {
+    "bimcollect/research/m57-modern-reference-census/revision_census.py": "b49f459c2a27ee93ac93eb369a46c594dd6f2dcd",
+    "bimcollect/rvt_ifc_quality.py": "3c84192c2622c03700f475940aa2870b0fced5ae",
+    "bimcollect/quantity_oracle.py": "b6a27971275c893037c7ce482b8a1760244ff534",
+    "bimcollect/production/acceptance_gate.py": "459906f5e0a54b1ee00e32f1cfa5ff8dbe91c882"
+  },
+  "actual_cli_invocations": 47,
+  "all_fixture_bytes_verified_unchanged": true,
+  "all_cli_stdout_aggregate_only_stderr_empty": true
+}

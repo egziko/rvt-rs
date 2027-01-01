@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "primary_archive": {
+    "source": "https://github.com/user-attachments/files/33065191/R2025_Models.zip",
+    "sha256": "8673d803fb0b9b6aa20d08448eeed16eb34222566bfaf7a2dc761c064dc30d6a",
+    "bytes": 25563111
+  },
+  "supplementary_archive": {
+    "source": "https://github.com/user-attachments/files/34048316/R2025_Models_wRVTSets.zip",
+    "sha256": "ff9b3946eddcaff52ba42e28d77ea556aa5df905a13402d7f25692758bf59559",
+    "bytes": 1082655
+  },
+  "pairs": [
+    {
+      "name": "01_Walls",
+      "rvt": "01_Walls.rvt",
+      "ifc": "01_Walls.ifc",
+      "archive": "primary",
+      "rvt_bytes": 462848,
+      "rvt_sha256": "c2c8bfab7df21f36b775e0f91b462374583d84c0e23f87cf1a73d0edca5d175a",
+      "ifc_bytes": 16045,
+      "ifc_sha256": "ccc171c97b1dc82492e44e7bd0cbdf021fe15e0d2a84c46fdb07262f275f9572",
+      "matching_saved_revision": true
+    },
+    {
+      "name": "11_RoofByExtrusion",
+      "rvt": "11_RoofByExtrusion.rvt",
+      "ifc": "11_RoofByExtrusion.ifc",
+      "archive": "primary",
+      "rvt_bytes": 491520,
+      "rvt_sha256": "2b803582b82940ca51afc2f2a0321451a2b058c520bcfa4d9b3cb12cf927b334",
+      "ifc_bytes": 188153,
+      "ifc_sha256": "26af7b65e351a08dccd850f57ae1fdd02b595b355c8101f51f1984bdade02cae",
+      "matching_saved_revision": true
+    },
+    {
+      "name": "18_WallJoins",
+      "rvt": "18_WallJoins.rvt",
+      "ifc": "18_WallJoins.ifc",
+      "archive": "primary",
+      "rvt_bytes": 483328,
+      "rvt_sha256": "e1a415e779f3f7bad21ba6ac7be9e1716ea6d2df1d130bfbea2247f031fba686",
+      "ifc_bytes": 26734,
+      "ifc_sha256": "87f9564c593155206ff13cfcc71553e8243c6cdd6ee58e7446fb9c8f3f3f33a4",
+      "matching_saved_revision": true
+    },
+    {
+      "name": "02_1Slope",
+      "rvt": "02_1Slope.rvt",
+      "ifc": "02_1Slope.ifc",
+      "archive": "primary",
+      "rvt_bytes": 471040,
+      "rvt_sha256": "0409bedacd882aed1476b4d9306232fb976cb048b2e3682f65907703580236e3",
+      "ifc_bytes": 22702,
+      "ifc_sha256": "6addc0f5a25d61bd36acd2016b1d9c3901ba4fff0eedf85854c7b5d8cba7ea86",
+      "matching_saved_revision": false
+    },
+    {
+      "name": "02_1Slope_Rafter2SquareCut",
+      "rvt": "02_1Slope_Rafter2SquareCut.rvt",
+      "ifc": "02_1Slope_Rafter2SquareCut.ifc",
+      "archive": "primary",
+      "rvt_bytes": 471040,
+      "rvt_sha256": "532fcc329e7cab5f22b885e5d034a6f6680f5584ec959742512b3993659eafbf",
+      "ifc_bytes": 21079,
+      "ifc_sha256": "35de5e2724d19e9e326b2e2d22611d8c5b22caf59f2cd41b46e6bd4ce4b71ca6",
+      "matching_saved_revision": false
+    },
+    {
+      "name": "11_RoofByExtrusion_rvt",
+      "rvt": "11_RoofByExtrusion.rvt",
+      "ifc": "11_RoofByExtrusion_rvt.ifc",
+      "archive": "supplementary",
+      "rvt_bytes": 491520,
+      "rvt_sha256": "2b803582b82940ca51afc2f2a0321451a2b058c520bcfa4d9b3cb12cf927b334",
+      "ifc_bytes": 208014,
+      "ifc_sha256": "efc85e2b943ed84d4cc22dcd84712023710a182cb01b5d17b1fec5d57dc9031e",
+      "matching_saved_revision": true
+    },
+    {
+      "name": "18_WallJoins_rvt",
+      "rvt": "18_WallJoins.rvt",
+      "ifc": "18_WallJoins_rvt.ifc",
+      "archive": "supplementary",
+      "rvt_bytes": 483328,
+      "rvt_sha256": "e1a415e779f3f7bad21ba6ac7be9e1716ea6d2df1d130bfbea2247f031fba686",
+      "ifc_bytes": 45932,
+      "ifc_sha256": "dc58f47df4052f69886f8b955f1c9cca499f88a1f4bd797c114a0d2d2e309b81",
+      "matching_saved_revision": true
+    }
+  ],
+  "source_license": "Apache-2.0 by the model author in upstream issue #356",
+  "license_evidence": "https://github.com/DrunkOnJava/rvt-rs/issues/356"
+}
