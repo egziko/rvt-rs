@@ -1,0 +1,77 @@
+{
+  "new_standard_quantities": 1,
+  "exact_existing_step_entities": 17491,
+  "new_STEP_entities": 1,
+  "previous_recovery_entries_preserved": 6,
+  "all_unrelated_reports_and_color_exact": true,
+  "target_roof_coverage_before_after_expected": [
+    1,
+    2,
+    2
+  ],
+  "reference_net_area_m2": 76.61415299112984,
+  "reference_dimensions_area_exact": true,
+  "source_midpoint_m2": 76.61534733359325,
+  "serialized_net_area_m2": 76.615347,
+  "source_reference_delta_m2": 0.0011943424634068833,
+  "reference_relative_error_percent": 0.001558905785390802,
+  "source_serialized_delta_m2": 3.335932490244886e-07,
+  "native_reference_mesh": {
+    "top": {
+      "triangles": 912,
+      "area_m2": 76.60821773742457,
+      "projected_m2": 68.17406251667546
+    },
+    "bottom": {
+      "triangles": 916,
+      "area_m2": 76.502162047714,
+      "projected_m2": -68.17406251667548
+    },
+    "vertical": {
+      "triangles": 542,
+      "area_m2": 6.145986117704313,
+      "projected_m2": 1.5019510205173008e-14
+    }
+  },
+  "candidate_mesh": {
+    "top": {
+      "triangles": 1190,
+      "area_m2": 76.61522951331897,
+      "projected_m2": 68.17405969
+    },
+    "bottom": {
+      "triangles": 1188,
+      "area_m2": 76.50955544716044,
+      "projected_m2": -68.17405969
+    },
+    "vertical": {
+      "triangles": 2382,
+      "area_m2": 6.146574180003,
+      "projected_m2": 0.0
+    }
+  },
+  "geometry_before_after_exact": true,
+  "reference_geometry_repeat_exact": true,
+  "source_aggregate": {
+    "native_source_bounds_m2": [
+      76.61532643985987,
+      76.61536822732663
+    ],
+    "native_source_interval_width_m2": 4.1787466756204594e-05,
+    "native_source_midpoint_m2": 76.61534733359325,
+    "independent_exact_rational_native": {
+      "nominal_native_top_area_lower_m2": 76.6153469206153,
+      "nominal_native_top_area_upper_m2": 76.61534748790787,
+      "interval_width_m2": 5.6729257413303e-07,
+      "leaf_count": 12136,
+      "maximum_depth": 13,
+      "exact_binary64_rational_inputs": true,
+      "bottom_domain_not_evaluated": true
+    },
+    "canonical_exact_authored_span_not_bottom": true,
+    "old_source_refusals": 64,
+    "old_consumer_refusals": 19,
+    "net_specific_source_refusal_projected_retained": 4,
+    "net_specific_consumer_refusals": 6
+  }
+}

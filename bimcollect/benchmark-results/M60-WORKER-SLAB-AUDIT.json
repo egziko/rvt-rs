@@ -1,0 +1,46 @@
+{
+  "source_exact_rational": {
+    "area_m2": 151.99999999999997,
+    "envelope_area_m2": 223.99999999999994,
+    "volume_m3": 46.329599999999985,
+    "envelope_volume_m3": 68.27519999999998,
+    "depth_m": 0.3048,
+    "perimeter_m": 59.99999999999999
+  },
+  "independent_ifc_kernel": {
+    "area_m2": 152.0,
+    "volume_m3": 46.329600000000006,
+    "depth_m": 0.3048,
+    "unique_vertices": 12,
+    "triangles": 20
+  },
+  "prior_standard_envelope_values": {
+    "GrossArea": 223.99999999999994,
+    "GrossVolume": 68.27519999999998,
+    "NetVolume": 68.27519999999998
+  },
+  "removed_fields": [
+    "GrossArea",
+    "GrossVolume",
+    "NetVolume"
+  ],
+  "other_qto_fields_unchanged": 189,
+  "nonquantity_graph_count": 767,
+  "all_remaining_step_entities_exact": 6014,
+  "color_artifact_exact": true,
+  "review_only_closed_body_volume_m3": 46.329599999999985,
+  "slab_coverage_before": {
+    "elements": 1,
+    "expected_fields": 4,
+    "reported_fields": 3,
+    "missing_fields": 1,
+    "missing_fields_with_review_alternative": 0
+  },
+  "slab_coverage_after": {
+    "elements": 1,
+    "expected_fields": 4,
+    "reported_fields": 0,
+    "missing_fields": 4,
+    "missing_fields_with_review_alternative": 1
+  }
+}

@@ -5,6 +5,7 @@ use std::collections::{BTreeMap,BTreeSet};
 #[path="m57_roof_source.rs"] mod source;
 const QTO:&str="Qto_RoofBaseQuantities";
 pub(super) const METHOD:&str="native_2025_complete_extrusion_roof_projected_top";
+pub(super) const NET_METHOD:&str="native_2025_complete_extrusion_roof_outer_skin";
 fn stamp<'a>(s:&'a PropertySet,n:&str)->Option<&'a str>{if s.name!="RvtElementRecordGeometry"{return None;}let mut p=s.properties.iter().filter(|x|x.name==n);let PropertyValue::Text(v)=&p.next()?.value else{return None;};p.next().is_none().then_some(v)}
 fn positive(a:f64)->bool{a.is_finite()&&a>0.}
 fn agrees(a:f64,b:f64)->bool{positive(a)&&positive(b)&&(a-b).abs()<=1e-8*a.min(b).max(1.)}
@@ -23,4 +24,26 @@ fn geometry_matches(model:&IfcModel,element:usize,id:u64,w:&source::Witness)->bo
  if used.len()!=v.len()||edges.keys().any(|&(a,b)|!edges.contains_key(&(b,a)))||!agrees(areas[0],w.area_ft2)||!agrees(areas[1],w.area_ft2){return false;}
  // One connected closed triangulated body, not summed separate pieces.
  let mut seen=BTreeSet::new();let mut stack=vec![0usize];while let Some(i)=stack.pop(){if !seen.insert(i){continue;}let BrepTriangle(a,b,c)=t[i];for k in [(b,a),(c,b),(a,c)]{stack.push(edges[&k]);}}seen.len()==t.len()}
-pub(super) fn propose(rf:&mut RevitFile,model:&IfcModel)->Vec<Proposal>{let Some((id,element))=model_target(model)else{return Vec::new();};if !rf.unread_streams().is_empty()||!rf.budget_stops().is_empty(){return Vec::new();}let Ok(w)=source::collect(rf,id)else{return Vec::new();};let phase=rf.memoised_phase_filter();if phase.read_error.is_some()||phase.export_phase()!=Some(w.phase)||!phase.order.contains(&w.phase)||phase.excluded.contains_key(&id)||!rf.unread_streams().is_empty()||!rf.budget_stops().is_empty()||!geometry_matches(model,element,id,&w){return Vec::new();}vec![Proposal{element,qto_set:QTO,field:"ProjectedArea",value:w.area_ft2*0.3048_f64.powi(2),unit:"m2",method:METHOD}]}
+// This is corroboration only. Source interval, not mesh triangles, determines
+// the quantity. Caller already checked complete, closed, reciprocal,
+// connected mesh and owner/placement/phase. Vertical sides/underside do
+// not contribute to the roof skin. Refuse materially discrepant geometry.
+fn net_value(model:&IfcModel,element:usize,w:&source::Witness)->Option<f64>{
+ let [lo,hi]=w.net_bounds_ft2?;
+ if !positive(lo)||!positive(hi)||lo>hi||(hi-lo)>w.area_ft2*2e-6||lo<w.area_ft2*(1.-1e-8){return None;}
+ let Some(IfcEntity::BuildingElement{solid_shape:Some(SolidShape::FacetedBrep{vertices_feet:v,triangles:t}),..})=model.entities.get(element)else{return None;};
+ let mut area=0.;for &BrepTriangle(a,b,c) in t {
+   let (a,b,c)=(v.get(a as usize)?,v.get(b as usize)?,v.get(c as usize)?);
+   let x:[f64;3]=std::array::from_fn(|k|b[k]-a[k]);let y:[f64;3]=std::array::from_fn(|k|c[k]-a[k]);
+   let n=[x[1]*y[2]-x[2]*y[1],x[2]*y[0]-x[0]*y[2],x[0]*y[1]-x[1]*y[0]];
+   let l=n[0].hypot(n[1]).hypot(n[2]);if !positive(l){return None;}
+   if n[2]>l*1e-10 {area+=l*0.5;}
+ }
+ // 0.02% independent mesh agreement, narrower than the reference
+ // acceptance threshold. Refuse even a geometrically plausible
+ // projected-area-only surface when its skin area differs materially.
+ if !positive(area)||area<lo*(1.-2e-4)||area>hi*(1.+2e-4){return None;}
+ let v=(lo+hi)*0.5*0.3048_f64.powi(2);
+ positive(v).then_some(v)
+}
+pub(super) fn propose(rf:&mut RevitFile,model:&IfcModel)->Vec<Proposal>{let Some((id,element))=model_target(model)else{return Vec::new();};if !rf.unread_streams().is_empty()||!rf.budget_stops().is_empty(){return Vec::new();}let Ok(w)=source::collect(rf,id)else{return Vec::new();};let phase=rf.memoised_phase_filter();if phase.read_error.is_some()||phase.export_phase()!=Some(w.phase)||!phase.order.contains(&w.phase)||phase.excluded.contains_key(&id)||!rf.unread_streams().is_empty()||!rf.budget_stops().is_empty()||!geometry_matches(model,element,id,&w){return Vec::new();}let mut p=vec![Proposal{element,qto_set:QTO,field:"ProjectedArea",value:w.area_ft2*0.3048_f64.powi(2),unit:"m2",method:METHOD}];if let Some(value)=net_value(model,element,&w){p.push(Proposal{element,qto_set:QTO,field:"NetArea",value,unit:"m2",method:NET_METHOD});}p}

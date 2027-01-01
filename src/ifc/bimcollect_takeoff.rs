@@ -746,6 +746,9 @@ pub struct TakeoffReport {
     /// Source-qualified existing-field corrections, distinct from new Qto.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub corrected_quantities: Vec<super::m34_modern_slab_recovery::CorrectionEntry>,
+    /// Disproved existing provisional Qto; none replaced or promoted.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub suppressed_quantities: Vec<super::m34_modern_slab_recovery::SuppressionEntry>,
     /// A bounded modern-slab source census could not complete. No correction
     /// or new slab quantity from that pass was applied.
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -887,6 +890,7 @@ pub(crate) fn report(
         elements: Vec::new(),
         recovered_quantities: Vec::new(),
         corrected_quantities: Vec::new(),
+        suppressed_quantities: Vec::new(),
         modern_slab_quantity_scope_refusal: None,
         supplemental_review_quantities: Vec::new(),
         terrain_review: super::terrain_review_sidecars::for_model(model),

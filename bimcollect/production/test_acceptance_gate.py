@@ -391,6 +391,29 @@ class GateTest(unittest.TestCase):
         self.qualify()
         self.assertTrue(self.gate()["admitted"])
 
+    def test_suppressed_provisional_quantities_never_admitted(self):
+        t=json.loads(self.paths["takeoff"].read_text())
+        # Presence of even a malformed suppression field is independently
+        # disqualifying; exact hashes and a warning allowance do not help.
+        for marker in ([{"ifc_global_id":GUID,"element_id":"17","ifc_class":"IFCSLAB",
+                        "qto_set":"Qto_SlabBaseQuantities","field":"GrossArea",
+                        "prior_value":224.0,"unit":"m2",
+                        "method":"native_2024_uncut_floor_disproves_provisional_rectangle"}],
+                       [], {}, None, True, "not a report"):
+            with self.subTest(marker=marker):
+                t["suppressed_quantities"]=marker
+                self.write("takeoff",t)
+                self.qualify()
+                self.p["allowed_audit_warning_counts"]["suppressed_provisional_quantities_unqualified"]=100
+                self.save_policy()
+                r=self.gate()
+                self.assertFalse(r["admitted"],r)
+                self.assertEqual(r["reasons"],["suppressed_provisional_quantities_unqualified"],r)
+        del t["suppressed_quantities"]
+        self.write("takeoff",t)
+        self.qualify()
+        self.assertTrue(self.gate()["admitted"])
+
     def test_qualified_slab_with_correction_provenance_not_a_scope_refusal(self):
         import ifcopenshell
         import ifcopenshell.util.schema

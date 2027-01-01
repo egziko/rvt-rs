@@ -1,0 +1,23 @@
+{
+  "normal_binary_sha256": "bcda5e488190a957a97087d6428cef0e96cb82436246196b7c04d0e30325519a",
+  "rust_lib_tests": 496,
+  "rust_cli_tests": 15,
+  "rust_total_tests": 511,
+  "rust_failures": 0,
+  "production_worker_tests": 66,
+  "production_worker_failures": 0,
+  "normal_compile_command": "cargo build -j1 --locked --offline --profile ci --bin rvt-ifc",
+  "normal_test_command": "cargo test -j4 --locked --offline --profile ci --lib --bin rvt-ifc",
+  "normal_build_log_sha256": "077a1b286eae1205fe158169c23cf32bd33d88d1821d142c53ee811bf60e169e",
+  "normal_test_log_sha256": "02a128b4add091d0ee79208b0394c0eb2fed56b8058f61d1423c6218d5a7f50f",
+  "worker_test_log_sha256": "b07550a6fa7a706d3434222051c7b2c0c9796fc601063c068d6e7c8830bc7c15",
+  "feature_binary_sha256": "334b497ea94e912ee04911d43f6406ff5d06e75e26f50c580a8132b78ae7330c",
+  "feature_compile_command": "cargo build -j4 --locked --offline --profile ci --bin rvt-ifc --features unstable-research",
+  "feature_build_log_sha256": "09b1b9ff6f830d57c3054d24e5b357d8274d1f149ed70d3dec3c133df590b824",
+  "feature_actual_cases": 9,
+  "feature_exact_artifact_comparisons": 36,
+  "combined_feature_source_replay_positive_graphs": 4,
+  "combined_feature_source_replay_adverse_refused": 66,
+  "combined_feature_replay_sha256": "34f4c10e339074dc4d44d6ad5f6c9d702c1e616708d92bd9141b95ba965c483f",
+  "combined_feature_replay_output_sha256": "f2896be4a773d475c15d76d64be5a3d5ff7c3e92abcaa7a0febdcc8f68b872ee"
+}

@@ -1107,6 +1107,9 @@ fn allowed(class: &str, p: &Proposal) -> bool {
         ("IFCROOF", "Qto_RoofBaseQuantities", "ProjectedArea", "m2") => {
             p.method == super::m57_roof_projected::METHOD
         }
+        ("IFCROOF", "Qto_RoofBaseQuantities", "NetArea", "m2") => {
+            p.method == super::m57_roof_projected::NET_METHOD
+        }
         ("IFCSLAB", "Qto_SlabBaseQuantities", "NetArea", "m2") => {
             p.method == super::m34_modern_slab_recovery::METHOD
         }

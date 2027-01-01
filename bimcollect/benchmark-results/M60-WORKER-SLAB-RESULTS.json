@@ -1,0 +1,191 @@
+{
+  "old": {
+    "gate_reasons": [
+      "insufficient_class_quantity_coverage:IFCSLAB",
+      "insufficient_class_quantity_coverage:IFCWALL",
+      "insufficient_quantity_coverage",
+      "limit_diag_warnings",
+      "source_not_qualified",
+      "unapproved_unsupported_features",
+      "unprofiled_ifc_element_class:IFCFURNITURE"
+    ],
+    "audit": {
+      "error_count": 0,
+      "findings": {
+        "error": {},
+        "info": {},
+        "warning": {}
+      },
+      "occurrence_count": 77,
+      "status": "pass",
+      "warning_count": 0
+    },
+    "quantity_coverage": {
+      "by_class": {
+        "IFCBUILDINGELEMENTPROXY": {
+          "expected": 40,
+          "fraction": 1.0,
+          "positive": 40,
+          "reported": 40
+        },
+        "IFCDOOR": {
+          "expected": 12,
+          "fraction": 1.0,
+          "positive": 12,
+          "reported": 12
+        },
+        "IFCROOF": {
+          "expected": 2,
+          "fraction": 0.0,
+          "positive": 0,
+          "reported": 0
+        },
+        "IFCSLAB": {
+          "expected": 4,
+          "fraction": 0.75,
+          "positive": 3,
+          "reported": 3
+        },
+        "IFCSPACE": {
+          "expected": 20,
+          "fraction": 0.4,
+          "positive": 8,
+          "reported": 8
+        },
+        "IFCWALL": {
+          "expected": 72,
+          "fraction": 0.75,
+          "positive": 54,
+          "reported": 54
+        },
+        "IFCWINDOW": {
+          "expected": 30,
+          "fraction": 1.0,
+          "positive": 30,
+          "reported": 30
+        }
+      },
+      "expected": 180,
+      "fraction": 0.8166666666666667,
+      "physical_scope": {
+        "nonopening_ifc_element_occurrences": 73,
+        "nonopening_occurrences_by_class": {
+          "IFCBUILDINGELEMENTPROXY": 40,
+          "IFCDOOR": 4,
+          "IFCFURNITURE": 8,
+          "IFCROOF": 1,
+          "IFCSLAB": 1,
+          "IFCWALL": 9,
+          "IFCWINDOW": 10
+        },
+        "profile_supported_nonopening_occurrence_fraction": 0.8904109589041096,
+        "profile_supported_nonopening_occurrences": 65,
+        "unprofiled_nonopening_occurrences": 8,
+        "unprofiled_nonopening_occurrences_by_class": {
+          "IFCFURNITURE": 8
+        }
+      },
+      "positive": 147,
+      "reported": 147
+    },
+    "artifact_hashes_exact_gate_binding": true
+  },
+  "new": {
+    "gate_reasons": [
+      "insufficient_class_quantity_coverage:IFCSLAB",
+      "insufficient_class_quantity_coverage:IFCWALL",
+      "insufficient_quantity_coverage",
+      "limit_diag_warnings",
+      "source_not_qualified",
+      "suppressed_provisional_quantities_unqualified",
+      "unapproved_unsupported_features",
+      "unprofiled_ifc_element_class:IFCFURNITURE"
+    ],
+    "audit": {
+      "error_count": 0,
+      "findings": {
+        "error": {},
+        "info": {},
+        "warning": {}
+      },
+      "occurrence_count": 77,
+      "status": "pass",
+      "warning_count": 0
+    },
+    "quantity_coverage": {
+      "by_class": {
+        "IFCBUILDINGELEMENTPROXY": {
+          "expected": 40,
+          "fraction": 1.0,
+          "positive": 40,
+          "reported": 40
+        },
+        "IFCDOOR": {
+          "expected": 12,
+          "fraction": 1.0,
+          "positive": 12,
+          "reported": 12
+        },
+        "IFCROOF": {
+          "expected": 2,
+          "fraction": 0.0,
+          "positive": 0,
+          "reported": 0
+        },
+        "IFCSLAB": {
+          "expected": 4,
+          "fraction": 0.0,
+          "positive": 0,
+          "reported": 0
+        },
+        "IFCSPACE": {
+          "expected": 20,
+          "fraction": 0.4,
+          "positive": 8,
+          "reported": 8
+        },
+        "IFCWALL": {
+          "expected": 72,
+          "fraction": 0.75,
+          "positive": 54,
+          "reported": 54
+        },
+        "IFCWINDOW": {
+          "expected": 30,
+          "fraction": 1.0,
+          "positive": 30,
+          "reported": 30
+        }
+      },
+      "expected": 180,
+      "fraction": 0.8,
+      "physical_scope": {
+        "nonopening_ifc_element_occurrences": 73,
+        "nonopening_occurrences_by_class": {
+          "IFCBUILDINGELEMENTPROXY": 40,
+          "IFCDOOR": 4,
+          "IFCFURNITURE": 8,
+          "IFCROOF": 1,
+          "IFCSLAB": 1,
+          "IFCWALL": 9,
+          "IFCWINDOW": 10
+        },
+        "profile_supported_nonopening_occurrence_fraction": 0.8904109589041096,
+        "profile_supported_nonopening_occurrences": 65,
+        "unprofiled_nonopening_occurrences": 8,
+        "unprofiled_nonopening_occurrences_by_class": {
+          "IFCFURNITURE": 8
+        }
+      },
+      "positive": 144,
+      "reported": 144
+    },
+    "artifact_hashes_exact_gate_binding": true
+  },
+  "shadow": {
+    "converter_exit": 0,
+    "gate_exit": 2,
+    "wrapper_exit": 2,
+    "unchanged_source_no_output_or_stage": true
+  }
+}

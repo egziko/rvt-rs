@@ -248,6 +248,10 @@ def check_coverage(t, global_min, class_min):
         else:
             # Never echo untrusted, potentially sensitive sidecar contents.
             reasons.append("malformed_modern_slab_quantity_scope_refusal")
+    # An explicitly suppressed provisional quantity has no replacement native
+    # reference qualification. Exact artifact allowlisting cannot admit it.
+    if "suppressed_quantities" in t:
+        reasons.append("suppressed_provisional_quantities_unqualified")
     # No tracked estimating profile is not automatically sufficient.
     if total == 0 or positive / total < global_min:
         reasons.append("insufficient_quantity_coverage")

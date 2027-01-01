@@ -537,6 +537,377 @@ pub(super) fn reconcile(rf:&mut RevitFile,model:&mut IfcModel,recover:bool,contr
     review
 }
 
+/// Explicit review-only suppression: existing provisional envelope values were
+/// disproved by a complete uncut native extrusion. No replacement Qto value is
+/// asserted from a different saved revision. Default output is not touched.
+#[derive(Debug, Clone, serde::Serialize)]
+pub struct SuppressionEntry {
+    pub element_id: String,
+    pub ifc_global_id: String,
+    pub ifc_class: &'static str,
+    pub qto_set: &'static str,
+    pub field: &'static str,
+    pub prior_value: f64,
+    pub unit: &'static str,
+    pub method: &'static str,
+}
+const SUPPRESSION_METHOD: &str = "native_2024_uncut_floor_disproves_provisional_rectangle";
+const MAX_SUPPRESSION_CANDIDATES: usize = 4;
+const PROFILE_EDGES: usize = 6;
+type ExactPoint = [u64; 2];
+type ExactEdge = (ExactPoint, ExactPoint);
+#[derive(Clone)]
+struct NativeLProfile {
+    segments: BTreeSet<ExactEdge>,
+    area: f64,
+    perimeter: f64,
+    bottom: f64,
+    top: f64,
+    sketch: u64,
+    ty: u64,
+    history: UncutHistory,
+}
+fn exact_xy(p: [f64; 3]) -> ExactPoint {
+    let b = bit(p);
+    [b[0], b[1]]
+}
+fn unordered_edge(a: ExactPoint, b: ExactPoint) -> ExactEdge {
+    (a.min(b), a.max(b))
+}
+fn native_id(f: &crate::graph_value::Fv) -> Option<i64> { f["m_id"]["m_id64"].as_i64() }
+fn null_field(f: &crate::graph_value::Fv) -> bool {
+    f["pointer_token"].as_u64() == Some(0) && f["class_tag"].is_null()
+}
+fn owned_metadata(g: &ObjectGraph, id: u64, class: &str) -> bool {
+    g.objects.first().is_some_and(|o| o.class_name == class &&
+        native_id(&o.fields["m_id"]) == i64::try_from(id).ok()
+        && o.fields["m_dummy"].as_bool() == Some(false)
+        && o.fields["m_moribund"].as_bool() == Some(false)
+        && native_id(&o.fields["m_ownerDBViewId"]) == Some(-1)
+        && native_id(&o.fields["m_unplacedOwnerId"]) == Some(-1)
+        && native_id(&o.fields["m_designOptionId"]) == Some(if class=="VarSketch"{-4}else{-1})
+        && native_id(&o.fields["m_demolishedPhaseId"]) == Some(-1)
+        && o.fields["m_constrInfo"].as_array().is_some_and(|a| a.is_empty())
+        && o.fields["m_docAccess"]["m_pDoc"]["pointer_token"].as_u64()==Some(1))
+}
+fn forward_object(g: &ObjectGraph, i: usize, f: &crate::graph_value::Fv, class: &str) -> Option<usize> {
+    let j = native_saved_mesh::pointer(g, i, f).ok().flatten()?;
+    if g.objects.get(j)?.class_name != class { return None; }
+    let off: usize = f["offset"].as_u64()?.try_into().ok()?;
+    (g.edges.iter().filter(|e| e.source_object_index == i && e.pointer_offset == off
+        && e.target_object_index == j).count() == 1).then_some(j)
+}
+fn unique_objects(g: &ObjectGraph, i: usize, field: &str, class: &str, n: usize) -> Option<Vec<usize>> {
+    let pointers = g.objects.get(i)?.fields[field].as_array()?;
+    if pointers.len() != n {return None;}
+    let js = pointers.iter().map(|v|forward_object(g,i,v,class)).collect::<Option<Vec<_>>>()?;
+    (js.iter().copied().collect::<BTreeSet<_>>().len()==n).then_some(js)
+}
+fn point<const N: usize>(v: &crate::graph_value::Fv) -> Option<[f64;N]> {
+    let a=v.as_array()?;
+    if a.len()!=N{return None;}
+    let mut p=[0.0;N];
+    for (i,x) in a.iter().enumerate() {p[i]=x.as_f64()?; if !p[i].is_finite()||p[i].abs()>100_000.0{return None;}}
+    Some(p)
+}
+fn line_segment(g: &ObjectGraph, j: usize, z: f64) -> Option<[[f64;3];2]> {
+    let o=g.objects.get(j)?;
+    if o.class_name!="GLine"{return None;}
+    let f=&o.fields;
+    let p=point::<3>(&f["m_origin"])?;
+    let d=point::<3>(&f["m_dirVec"])?;
+    let [t0,t1]=point::<2>(&f["m_endParams"])?;
+    if p[2]!=z || d[2]!=0.0 || !((d[0].abs()==1.0&&d[1]==0.0)||(d[1].abs()==1.0&&d[0]==0.0))
+        || t1-t0<1e-3 {return None;}
+    Some([t0,t1].map(|t|std::array::from_fn(|k|p[k]+t*d[k])))
+}
+/// A complete closed six-edge orthogonal L ring. Native segments are retained
+/// exactly; the existing integer boundary check independently rejects loops
+/// with crossing/retrace/degeneracy. No curved/edited or inferred bbox profile.
+fn l_measure(lines: &[[[f64;3];2]]) -> Option<(BTreeSet<ExactEdge>,BoundaryMeasure)> {
+    if lines.len()!=PROFILE_EDGES{return None;}
+    let mut edges=BTreeSet::new();
+    let mut directed=BTreeSet::new();
+    let z=lines[0][0][2];
+    let origin=lines[0][0];
+    for (i,&[a,b]) in lines.iter().enumerate() {
+        if a.iter().chain(&b).any(|v|!v.is_finite()||v.abs()>100_000.0) || a[2]!=z || b[2]!=z
+            || (a[0]==b[0])==(a[1]==b[1]) || b!=lines[(i+1)%lines.len()][0] {return None;}
+        if !edges.insert(unordered_edge(exact_xy(a),exact_xy(b))){return None;}
+        let xy=|v:[f64;3]|->XY {std::array::from_fn(|i|((v[i]-origin[i])/GRID).round() as i64)};
+        if !directed.insert((xy(a),xy(b))){return None;}
+    }
+    let measure=boundary_measure(&directed)?;
+    if measure.holes!=0||measure.outer_edges!=PROFILE_EDGES{return None;}
+    Some((edges,measure))
+}
+fn native_l_profile(g:&ObjectGraph,id:u64)->Option<NativeLProfile>{
+    if !owned_metadata(g,id,"Floor"){return None;}
+    let root=&g.objects[0].fields;
+    let ty=owner_id(g,id)?;
+    let bottom=root["m_bottom"].as_f64()?;
+    let top=root["m_top"].as_f64()?;
+    if !bottom.is_finite()||!top.is_finite()||top<=bottom||native_id(&root["m_createdPhaseId"])?<=0
+      || ["m_hostObjMiscData","m_oGeomToElemMap","m_oDefiningFaceRefs","m_oUserData"].iter().any(|k|!null_field(&root[*k])){return None;}
+    let history=uncut_2027_history(g,id)?;
+    if history.tags.len()!=PROFILE_EDGES+2{return None;}
+    let cell=forward_object(g,0,&root["m_cellList"],"CellList")?;
+    let rows=g.objects[cell].fields["m_cells"].as_array()?;
+    let known=["FloorExtrusionHelper","AnalyticalElementParametersCell","AnalyticalSpaceBoundingCell","LineSystemCell","CeilingAndFloorPatternHelper"];
+    if rows.len()!=known.len(){return None;}
+    let cells=rows.iter().zip(known).map(|(r,c)|forward_object(g,cell,r,c)).collect::<Option<Vec<_>>>()?;
+    let h=&g.objects[cells[0]].fields;
+    if h["m_complete"].as_bool()!=Some(true){return None;}
+    let pattern=&g.objects[cells[4]].fields;
+    if ["m_PatternPositionMap","m_substituteFaceMap"].iter().any(|k|!pattern[*k].as_array().is_some_and(|a|a.is_empty())){return None;}
+    let sketch=u64::try_from(native_id(&h["m_sketchId"])?).ok().filter(|n|*n>0)?;
+    let [loop_idx]=unique_objects(g,cells[0],"m_pCurveLoops","CurveLoop",1)?.try_into().ok()?;
+    if g.objects[loop_idx].fields["m_open"].as_bool()!=Some(false){return None;}
+    let curves=unique_objects(g,loop_idx,"m_curves","GLine",PROFILE_EDGES)?;
+    let lines=curves.iter().map(|&j|line_segment(g,j,top)).collect::<Option<Vec<_>>>()?;
+    let (segments,outline)=l_measure(&lines)?;
+    Some(NativeLProfile{segments,area:outline.area,perimeter:outline.outer,bottom,top,sketch,ty,history})
+}
+/// Corroborate the exact authored source outline on the separately saved own
+/// VarSketch. Six typed FloorCurveData boundary objects and one separately
+/// typed JoistSystemDirSpanData line (not a boundary) must match the helper.
+fn corroborate_sketch(g:&ObjectGraph,id:u64,p:&NativeLProfile)->Option<()>{
+    if !owned_metadata(g,p.sketch,"VarSketch"){return None;}
+    let r=&g.objects[0].fields;
+    if native_id(&r["m_userId"])?!=i64::try_from(id).ok()?||r["m_isEdited"].as_i64()!=Some(0)
+      || native_id(&r["m_createdPhaseId"])!=Some(-1)
+      || ["m_isSuspendedNew","m_flipXY","m_flipZ"].iter().any(|k|r[*k].as_bool()!=Some(false)){return None;}
+    let plane=forward_object(g,0,&r["m_pPlane"],"Plane")?;
+    let f=&g.objects[plane].fields;
+    if point::<3>(&f["m_origin"])?!=[0.,0.,p.top]||point::<3>(&f["m_xVec"])?!=[1.,0.,0.]||point::<3>(&f["m_yVec"])?!=[0.,1.,0.]{return None;}
+    let curves=unique_objects(g,0,"m_absorbedCurves","GLine",PROFILE_EDGES+1)?;
+    let data=unique_objects(g,0,"m_absorbedCurvesData","CurveElemData",PROFILE_EDGES+1)?;
+    let recs=unique_objects(g,0,"m_elemRecs","VarSketchLineSegObj",PROFILE_EDGES+1)?;
+    let map=r["m_curveObjIdxMap"].as_array()?;
+    if map.len()!=PROFILE_EDGES+1{return None;}
+    let mut owner_ids=BTreeSet::new();
+    let mut boundary=BTreeSet::new();
+    let mut span_count=0;
+    for i in 0..curves.len(){
+        let f=&g.objects[recs[i]].fields;
+        let cid=native_id(&f["m_objId"])?;
+        if cid<=0||!owner_ids.insert(cid)||f["m_unbounded"].as_bool()!=Some(false)
+           || map[i]["second"].as_i64()!=Some(i as i64)||native_id(&map[i]["first"])?!=cid{return None;}
+        let row=&g.objects[data[i]].fields;
+        let target=native_saved_mesh::pointer(g,data[i],&row["m_oUserData"]).ok().flatten()?;
+        let kind=g.objects.get(target)?.class_name.as_str();
+        let target=forward_object(g,data[i],&row["m_oUserData"],kind)?;
+        let u=&g.objects[target].fields;
+        let [a,b]=line_segment(g,curves[i],p.top)?;
+        let edge=unordered_edge(exact_xy(a),exact_xy(b));
+        match kind{
+          "FloorCurveData" if u["m_bDirectionEdge"].as_bool()==Some(false)&&u["m_definesHeight"].as_bool()==Some(false)
+              && u["m_offset"].as_f64()==Some(0.)&&u["m_concreteCantilever"].as_f64()==Some(0.)
+              && u["m_steelCantilever"].as_f64()==Some(0.)=>{if !boundary.insert(edge){return None;}},
+          "JoistSystemDirSpanData" if u["m_bDirectionEdge"].as_bool()==Some(true)&&!p.segments.contains(&edge)=>{span_count+=1;},
+          _=>return None,
+        }
+    }
+    (span_count==1&&boundary==p.segments).then_some(())
+}
+fn corroborate_floor_type(g:&ObjectGraph,p:&NativeLProfile)->Option<f64>{
+    let root=g.objects.first()?;
+    if !owned_metadata(g,p.ty,"FloorAttributes")||native_id(&root.fields["m_createdPhaseId"])!=Some(-1){return None;}
+    let structure=forward_object(g,0,&root.fields["m_pCompoundStructure"],"CompoundStructure")?;
+    let f=&g.objects[structure].fields;
+    if !null_field(&f["m_oVertRegStructure"])||f["m_variableLayerIdx"].as_i64()!=Some(-1)
+        || f["m_openingWrapping"].as_i64()!=Some(0)||f["m_endCap"].as_i64()!=Some(3){return None;}
+    let [layer]=f["m_layers"].as_array()? else{return None;};
+    let thick=layer["m_layerWidth"].as_f64()?;
+    (native_id(&layer["m_profileId"])?==-1&&agrees(thick,p.top-p.bottom)).then_some(thick)
+}
+/// Require exactly the authored L boundary on both opposite caps, with no
+/// new/missing vertices. Pairing by exact native binary64 coordinates (not a
+/// spatial weld) and the full prism topology proof is independent of Qto.
+fn exact_caps_match_profile(m:&[Primitive], profile:&NativeLProfile)->bool {
+    let cap=|z:f64|->Option<BTreeSet<ExactEdge>>{
+        let mut prim=m.iter().filter(|p|p.vertices.iter().all(|v|v[2]==z));
+        let p=prim.next()?;
+        if prim.next().is_some()||p.vertices.len()!=PROFILE_EDGES||p.triangles.len()!=PROFILE_EDGES-2{return None;}
+        let expected_vertices=profile.segments.iter().flat_map(|&(a,b)|[a,b]).collect::<BTreeSet<_>>();
+        if p.vertices.iter().map(|&v|exact_xy(v)).collect::<BTreeSet<_>>()!=expected_vertices{return None;}
+        let mut directed=BTreeSet::new();
+        for tri in &p.triangles {
+            let [a,b,c]=tri.map(|i|p.vertices.get(i as usize).copied()).into_iter().collect::<Option<Vec<_>>>()?.try_into().ok()?;
+            for (u,v) in [(a,b),(b,c),(c,a)] {if !directed.insert((exact_xy(u),exact_xy(v))){return None;}}
+        }
+        Some(directed.iter().filter(|&&(a,b)|!directed.contains(&(b,a))).map(|&(a,b)|unordered_edge(a,b)).collect())
+    };
+    [profile.bottom,profile.top].into_iter().all(|z|cap(z).as_ref()==Some(&profile.segments))
+}
+fn direct_owned_graphics(g:&ObjectGraph,id:u64,carrier:usize)->bool{
+    let Some(root)=g.objects.first()else{return false;};
+    root.class_name=="GElement"&&root.fields["m_elementId"].as_u64()==Some(id)
+       &&root.fields["m_gElemType"].as_i64()==Some(3)&&root.fields["m_flags"].as_i64()==Some(0)
+       &&root.fields["m_GInfo"]["m_tag"].as_u64()==Some(id)
+       &&unique_objects(g,0,"m_subNodes","Geometry",1)==Some(vec![carrier])
+       &&g.objects[carrier].fields["m_flags"].as_i64()==Some(7)
+       &&g.objects[carrier].fields["m_geometryTag"].as_i64()==Some(-1)
+       &&g.objects[carrier].fields["m_sharedSurfInfo"].as_array().is_some_and(|a|a.is_empty())
+}
+#[derive(Clone,Copy)]
+struct ProvisionalRectangle {area:f64, gross_volume:f64, net_volume:f64, depth:f64, width_x:f64,width_y:f64}
+fn unresolved_rectangle(s:&PropertySet, e:&super::entities::Extrusion,q:&PropertySet,p:Prism)->Option<ProvisionalRectangle>{
+    if s.name!="RvtElementRecordGeometry"||e.profile_override.is_some()||!positive(e.width_feet)||!positive(e.depth_feet)
+       ||p.holes!=0||p.outer_edges!=PROFILE_EDGES||p.face_count!=PROFILE_EDGES+2{return None;}
+    let profile_flags=s.properties.iter().filter(|p|p.name=="ProfileResolved").collect::<Vec<_>>();
+    if !matches!(profile_flags.as_slice(),[p] if matches!(p.value,PropertyValue::Boolean(false))){return None;}
+    let rectangle=e.width_feet*e.depth_feet;
+    let volume=rectangle*e.height_feet;
+    // Suppression requires a material, not roundoff-sized, contradiction.
+    if !agrees(e.height_feet,p.depth)||rectangle<=p.area*1.01||volume<=p.volume*1.01{return None;}
+    let depth=held(Some(q),"Depth",1)??;
+    let area=held(Some(q),"GrossArea",2)??;
+    let gross=held(Some(q),"GrossVolume",3)??;
+    let net=held(Some(q),"NetVolume",3)??;
+    if !agrees(depth,p.depth)||!agrees(area,rectangle)||!agrees(net,volume)||!agrees(gross,volume)
+        || held(Some(q),"NetArea",2)?.is_some(){return None;}
+    Some(ProvisionalRectangle{area,gross_volume:gross,net_volume:net,depth,width_x:e.width_feet,width_y:e.depth_feet})
+}
+fn exact_source_graphics(
+    g:&ObjectGraph,id:u64,p:&NativeLProfile,origin:[f64;3],rotation:Option<f64>,
+    vertices:&[[f64;3]],triangles:&[BrepTriangle],prior:ProvisionalRectangle,
+    budget:&mut AggregateBudget
+)->Option<()>{
+    let (carrier,expected)=direct_planar_carrier(g)?;
+    if !direct_owned_graphics(g,id,carrier){return None;}
+    let m=native_saved_mesh::graphics(g);
+    if m.has_collapsed_ruled_profile||m.unbounded_faces!=0||m.empty_trim_faces!=0||!m.diagnostics.is_empty()
+        ||m.rejected_filters!=0||m.excluded_visibility_branches!=0||m.excluded_non_surface_branches!=0||m.excluded_rendered_assets!=0{return None;}
+    budget.mesh(m.primitives.iter().map(|p|p.vertices.len()).sum(),m.primitives.iter().map(|p|p.triangles.len()).sum()).ok()?;
+    let census=complete_own_planes(carrier,&expected,&m.primitives,id,p.bottom,p.top)?;
+    if !history_matches_faces(&p.history,&census)||!exact_caps_match_profile(&m.primitives,p){return None;}
+    let(v,t)=super::saved_meshes::local_mesh(&m.primitives,[0.;3],None);
+    let measured=prism_measure(&v,&t)?;
+    if !agrees(measured.area,p.area)||!agrees(measured.perimeter,p.perimeter)||!agrees(measured.depth,p.top-p.bottom)
+       ||!agrees(measured.depth,prior.depth)||measured.holes!=0||measured.outer_edges!=PROFILE_EDGES
+       || measured.face_count!=expected.len()||prior.area<=measured.area*1.01
+       ||prior.gross_volume<=measured.volume*1.01||prior.net_volume<=measured.volume*1.01{return None;}
+    let bounds=|axis:usize|v.iter().map(|p|p[axis]).fold(f64::NEG_INFINITY,f64::max)
+        -v.iter().map(|p|p[axis]).fold(f64::INFINITY,f64::min);
+    if !agrees(bounds(0),prior.width_x)||!agrees(bounds(1),prior.width_y){return None;}
+    let(v,t)=super::saved_meshes::local_mesh(&m.primitives,origin,rotation);
+    (v==vertices&&t==triangles).then_some(())
+}
+/// Bounded current source read that retains only the selected small graphs.
+fn read_suppression_graphs(
+    rf:&mut RevitFile,ids:BTreeSet<u64>,channel:u64,control:&WalkerControl,budget:&mut AggregateBudget
+)->Option<BTreeMap<u64,ObjectGraph>>{
+    if ids.is_empty()||ids.len()>2*MAX_SUPPRESSION_CANDIDATES{return None;}
+    let mut rows=BTreeMap::new();
+    let options=Options{selected_ids:ids.clone(),channels:[channel].into(),releases:2024..=2024,record_extras:true,
+        max_graph_objects:MAX_RECORD_GRAPH_OBJECTS,max_graph_values:MAX_RECORD_GRAPH_VALUES,..Default::default()};
+    let s=native_document::extract_graphs(rf,&options,|r|{
+        control.check()?;
+        anyhow::ensure!(r.channel==channel&&r.status=="complete_bounded_graph"&&ids.contains(&r.identity.element_id),"current complete 2024 source record");
+        let Some(g)=r.graph else{return Err(anyhow::anyhow!("missing current graph"));};
+        budget.graph(r.source.body_bytes,&g)?;
+        anyhow::ensure!(rows.insert(r.identity.element_id,g).is_none(),"duplicate current graph");
+        Ok(())
+    }).ok()?;
+    (complete_summary(&s,ids.len())&&rows.len()==ids.len()&&control.check().is_ok()&&rf.unread_streams().is_empty()).then_some(rows)
+}
+/// Post-recovery, opt-in only. The ordinary exporter and all new-quantity
+/// proposal paths finish first, so suppressed leaves cannot be repopulated.
+pub(super) fn suppress_2024_unresolved_rectangles(rf:&mut RevitFile,model:&mut IfcModel,recovered:&[super::bimcollect_quantity_recovery::RecoveryEntry],control:&WalkerControl)->Vec<SuppressionEntry>{
+    if model.global_ids.revit_version!=Some(2024)||rf.layout_release().ok()!=Some(2024){return Vec::new();}
+    // Most models (notably large MEP models) contain no exact small L
+    // candidate. Avoid owner/Qto maps, placements and native reads entirely.
+    let potential=|e:&IfcEntity|matches!(e,
+        IfcEntity::BuildingElement{ifc_type,extrusion:Some(ex),solid_shape:Some(SolidShape::TriangulatedFaceSet{vertices_feet,triangles}),property_set:Some(s),..}
+        if ifc_type=="IFCSLAB"&&ex.profile_override.is_none()&&vertices_feet.len()==36&&triangles.len()==20
+        &&stamp(Some(s),"RevitClass")==Some("Floor")&&stamp(Some(s),"BodySource")==Some(super::saved_meshes::SAVED_MESH_BODY_SOURCE)
+        &&s.properties.iter().any(|p|p.name=="ProfileResolved"&&matches!(p.value,PropertyValue::Boolean(false))));
+    if !model.entities.iter().any(potential){return Vec::new();}
+    let recently_recovered=recovered.iter().filter(|r|r.qto_set==QTO&&matches!(r.field,"GrossArea"|"GrossVolume"|"NetVolume")).map(|r|r.element_id.as_str()).collect::<BTreeSet<_>>();
+    let placements=step_writer::placements(model);
+    let mut tags=BTreeMap::<u32,usize>::new();
+    let mut qtos=BTreeMap::<usize,Vec<usize>>::new();
+    let mut void_hosts=BTreeSet::new();
+    let mut aggregated=BTreeSet::new();
+    for (i,e) in model.entities.iter().enumerate(){
+        if let IfcEntity::VoidOpening{host,..}|IfcEntity::HostedCutOpening{host,..}|IfcEntity::WallProfileOpening{host,..}
+          |IfcEntity::WallCutOpening{host,..}|IfcEntity::WallProfilePocket{host,..}
+          |IfcEntity::BuildingElement{host_element_index:Some(host),..}=e{void_hosts.insert(*host);}
+        if let IfcEntity::Aggregate{whole,parts}=e {aggregated.insert(*whole);aggregated.extend(parts.iter().copied());}
+        match e{
+            IfcEntity::BuildingElement{type_guid:Some(t),..}=>if let Ok(id)=t.parse::<u32>(){*tags.entry(id).or_default()+=1;},
+            IfcEntity::ElementPropertySet{element,set} if set.name==QTO=>qtos.entry(*element).or_default().push(i),
+            _=>{}
+        }
+    }
+    let mut targets=BTreeMap::<u64,(usize,usize,ProvisionalRectangle)>::new();
+    for (i,e) in model.entities.iter().enumerate(){
+        let IfcEntity::BuildingElement{ifc_type,type_guid:Some(tag),property_set:Some(s),location_feet:Some(_),
+           rotation_radians,extrusion:Some(ex),solid_shape:Some(SolidShape::TriangulatedFaceSet{vertices_feet,triangles}),
+           representation_map_index:None,host_element_index:None,..}=e else{continue;};
+        if ifc_type!="IFCSLAB"||stamp(Some(s),"RevitClass")!=Some("Floor")
+          ||stamp(Some(s),"BodySource")!=Some(super::saved_meshes::SAVED_MESH_BODY_SOURCE)
+          ||rotation_radians.is_some_and(|v|v!=0.0)||vertices_feet.len()!=36||triangles.len()!=20
+          ||!matches!(placements.get(i),Some(Some(Placement::OnStorey(_)|Placement::InBuilding)))
+          ||void_hosts.contains(&i)||aggregated.contains(&i)||model.body_pieces.contains_key(&i)||model.opening_cuts.contains_key(&i)||model.opening_solids.contains_key(&i){continue;}
+        let Ok(id)=tag.parse::<u32>()else{continue;};
+        if tags.get(&id)!=Some(&1)||recently_recovered.contains(tag.as_str()){continue;}
+        let Some([pos])=qtos.get(&i).map(Vec::as_slice)else{continue;};
+        let IfcEntity::ElementPropertySet{set:q,..}=&model.entities[*pos]else{continue;};
+        let Some(p)=prism_measure(vertices_feet,triangles)else{continue;};
+        let Some(prior)=unresolved_rectangle(s,ex,q,p)else{continue;};
+        let Some(layers)=model.element_layers.get(&id)else{continue;};
+        if !layers.stacked||layers.layers.len()!=1||!agrees(layers.layers[0].width_feet,p.depth){continue;}
+        let Some(Some(thickness))=held(Some(s),"Thickness",1)else{continue;};
+        if !agrees(thickness,p.depth){continue;}
+        targets.insert(u64::from(id),(i,*pos,prior));
+        if targets.len()>MAX_SUPPRESSION_CANDIDATES{return Vec::new();}
+    }
+    if targets.is_empty(){return Vec::new();}
+    let mut budget=AggregateBudget::default();
+    let ids=targets.keys().copied().collect::<BTreeSet<_>>();
+    let Some(meta)=read_suppression_graphs(rf,ids.clone(),102,control,&mut budget)else{return Vec::new();};
+    let mut profiles=BTreeMap::new();
+    let mut linked=BTreeSet::new();
+    for (id,g) in meta{
+        let Some(p)=native_l_profile(&g,id)else{continue;};
+        if model.element_type_ids.get(&(id as u32)).map(|&v|u64::from(v))!=Some(p.ty)
+           || p.sketch==p.ty||ids.contains(&p.sketch)||ids.contains(&p.ty){continue;}
+        linked.insert(p.sketch);linked.insert(p.ty);
+        profiles.insert(id,p);
+    }
+    if profiles.is_empty(){return Vec::new();}
+    let Some(owners)=read_suppression_graphs(rf,linked,102,control,&mut budget)else{return Vec::new();};
+    profiles.retain(|id,p|owners.get(&p.sketch).and_then(|g|corroborate_sketch(g,*id,p)).is_some()
+        &&owners.get(&p.ty).and_then(|g|corroborate_floor_type(g,p)).is_some());
+    if profiles.is_empty(){return Vec::new();}
+    let Some(graphics)=read_suppression_graphs(rf,profiles.keys().copied().collect(),103,control,&mut budget)else{return Vec::new();};
+    let mut proven=Vec::new();
+    for (id,p) in profiles{
+        let (element,pos,prior)=targets[&id];
+        let IfcEntity::BuildingElement{location_feet:Some(origin),rotation_radians,solid_shape:Some(SolidShape::TriangulatedFaceSet{vertices_feet,triangles}),..}=&model.entities[element]else{continue;};
+        if exact_source_graphics(&graphics[&id],id,&p,*origin,*rotation_radians,vertices_feet,triangles,prior,&mut budget).is_some() {
+            proven.push((id,element,pos,prior));
+        }
+    }
+    if control.check().is_err(){return Vec::new();}
+    let guids=step_writer::element_global_ids(model);
+    let mut entries=Vec::new();
+    for (id,element,pos,prior) in proven{
+        let Some(guid)=guids.get(element).and_then(|g|g.clone())else{continue;};
+        let IfcEntity::ElementPropertySet{set,..}=&mut model.entities[pos]else{continue;};
+        // Never remove an independently recovered alternative: all three
+        // prior quantities remain present and typed exactly as the fallback.
+        for (field,value,unit) in [("GrossArea",prior.area*FT*FT,"m2"),("GrossVolume",prior.gross_volume*FT*FT*FT,"m3"),("NetVolume",prior.net_volume*FT*FT*FT,"m3")] {
+            entries.push(SuppressionEntry{element_id:id.to_string(),ifc_global_id:guid.clone(),ifc_class:"IFCSLAB",
+             qto_set:QTO,field,prior_value:value,unit,method:SUPPRESSION_METHOD});
+        }
+        set.properties.retain(|p|!matches!(p.name.as_str(),"GrossArea"|"GrossVolume"|"NetVolume"));
+    }
+    entries
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -590,6 +961,32 @@ mod tests {
         let mut copy=t.clone();copy.push(t[0]);assert!(prism_measure(&v,&copy).is_none());
         let mut copy=t.clone();let BrepTriangle(a,b,c)=copy[0];copy[0]=BrepTriangle(a,c,b);assert!(prism_measure(&v,&copy).is_none());
         let(v,t)=cells(&[(0,0),(2,0)]);assert!(prism_measure(&v,&t).is_none());
+    }
+    #[test] fn suppression_closed_six_native_edges_only(){
+        let points=[[0.,0.,0.],[16.,0.,0.],[16.,6.,0.],[7.,6.,0.],[7.,14.,0.],[0.,14.,0.]];
+        let ring=(0..6).map(|i|[points[i],points[(i+1)%6]]).collect::<Vec<_>>();
+        let (_,m)=l_measure(&ring).unwrap();assert!(agrees(m.area,152.)&&agrees(m.outer,60.));
+        let mut bad=ring.clone();bad[1][1][0]+=0.01;assert!(l_measure(&bad).is_none());
+        let mut bad=ring.clone();bad[2][1][2]=0.1;assert!(l_measure(&bad).is_none());
+        let mut bad=ring.clone();bad[3]=bad[0];assert!(l_measure(&bad).is_none());
+        assert!(l_measure(&ring[..5]).is_none());
+    }
+    #[test] fn suppression_requires_exact_provisional_quantity_bundle(){
+        use super::super::entities::{Extrusion,Property};
+        let s=PropertySet{name:"RvtElementRecordGeometry".into(),properties:vec![
+            Property{name:"ProfileResolved".into(),value:PropertyValue::Boolean(false)}]};
+        let ex=Extrusion::rectangle(16.,14.,1.);
+        let p=Prism{area:152.,depth:1.,volume:152.,perimeter:60.,holes:0,outer_edges:6,face_count:8};
+        let mut q=PropertySet{name:QTO.into(),properties:vec![
+            Property{name:"GrossArea".into(),value:PropertyValue::AreaSquareFeet(224.)},
+            Property{name:"GrossVolume".into(),value:PropertyValue::VolumeCubicFeet(224.)},
+            Property{name:"NetVolume".into(),value:PropertyValue::VolumeCubicFeet(224.)},
+            Property{name:"Depth".into(),value:PropertyValue::PositiveLengthFeet(1.)}]};
+        assert!(unresolved_rectangle(&s,&ex,&q,p).is_some());
+        q.properties[0].value=PropertyValue::AreaSquareFeet(152.);assert!(unresolved_rectangle(&s,&ex,&q,p).is_none());
+        q.properties[0].value=PropertyValue::AreaSquareFeet(224.);
+        q.properties.push(q.properties[0].clone());assert!(unresolved_rectangle(&s,&ex,&q,p).is_none());q.properties.pop();
+        q.properties[1].value=PropertyValue::VolumeCubicFeet(152.);assert!(unresolved_rectangle(&s,&ex,&q,p).is_none());
     }
     #[test] fn wrong_thickness_sloped_or_diagonal_refuse(){
         let(mut v,t)=cells(&[(0,0)]);for p in &mut v { if p[0]==1.0&&p[2]==1.0{p[2]=1.2;} }

@@ -1,0 +1,109 @@
+{
+  "old": {
+    "gate_reasons": [
+      "insufficient_quantity_coverage",
+      "limit_diag_warnings",
+      "source_not_qualified",
+      "unapproved_unsupported_features"
+    ],
+    "audit": {
+      "error_count": 0,
+      "findings": {
+        "error": {},
+        "info": {},
+        "warning": {}
+      },
+      "occurrence_count": 8,
+      "status": "pass",
+      "warning_count": 0
+    },
+    "quantity_coverage": {
+      "by_class": {
+        "IFCROOF": {
+          "expected": 2,
+          "fraction": 0.5,
+          "positive": 1,
+          "reported": 1
+        },
+        "IFCWALL": {
+          "expected": 56,
+          "fraction": 1.0,
+          "positive": 56,
+          "reported": 56
+        }
+      },
+      "expected": 58,
+      "fraction": 0.9827586206896551,
+      "physical_scope": {
+        "nonopening_ifc_element_occurrences": 8,
+        "nonopening_occurrences_by_class": {
+          "IFCROOF": 1,
+          "IFCWALL": 7
+        },
+        "profile_supported_nonopening_occurrence_fraction": 1.0,
+        "profile_supported_nonopening_occurrences": 8,
+        "unprofiled_nonopening_occurrences": 0,
+        "unprofiled_nonopening_occurrences_by_class": {}
+      },
+      "positive": 57,
+      "reported": 57
+    },
+    "artifact_hashes_exact_gate_binding": true
+  },
+  "new": {
+    "gate_reasons": [
+      "limit_diag_warnings",
+      "source_not_qualified",
+      "unapproved_unsupported_features"
+    ],
+    "audit": {
+      "error_count": 0,
+      "findings": {
+        "error": {},
+        "info": {},
+        "warning": {}
+      },
+      "occurrence_count": 8,
+      "status": "pass",
+      "warning_count": 0
+    },
+    "quantity_coverage": {
+      "by_class": {
+        "IFCROOF": {
+          "expected": 2,
+          "fraction": 1.0,
+          "positive": 2,
+          "reported": 2
+        },
+        "IFCWALL": {
+          "expected": 56,
+          "fraction": 1.0,
+          "positive": 56,
+          "reported": 56
+        }
+      },
+      "expected": 58,
+      "fraction": 1.0,
+      "physical_scope": {
+        "nonopening_ifc_element_occurrences": 8,
+        "nonopening_occurrences_by_class": {
+          "IFCROOF": 1,
+          "IFCWALL": 7
+        },
+        "profile_supported_nonopening_occurrence_fraction": 1.0,
+        "profile_supported_nonopening_occurrences": 8,
+        "unprofiled_nonopening_occurrences": 0,
+        "unprofiled_nonopening_occurrences_by_class": {}
+      },
+      "positive": 58,
+      "reported": 58
+    },
+    "artifact_hashes_exact_gate_binding": true
+  },
+  "shadow": {
+    "converter_exit": 0,
+    "gate_exit": 2,
+    "wrapper_exit": 2,
+    "unchanged_source_no_output_or_stage": true
+  }
+}

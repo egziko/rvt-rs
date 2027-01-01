@@ -1,0 +1,61 @@
+{
+  "baseline_commit": "b413cebbabcbd2d12ea176acd1c303ee177f3a9e",
+  "baseline_files": 3045,
+  "changed_or_added_files": 9,
+  "changes": {
+    "src/ifc/m59_roof_area.rs": {
+      "bytes": 14646,
+      "base_sha256": null,
+      "sha256": "ff628e2d4f4997902f827b6a9a6af12c1519e8e7d544685bb511bcda18a7a8c5",
+      "git_blob_sha1": "20e7cc53b1d12ffcada9c26e90e5ca2ecc7a13f3"
+    },
+    "src/ifc/m57_roof_source.rs": {
+      "bytes": 32687,
+      "base_sha256": "d9a23350d57c1864a380ab2ef756fafa56b6e2e824fe0b9125ca94ead3f42b09",
+      "sha256": "c4b6615fafd99f6469c4dddbc764ab369151939472862077e910055aa70487b8",
+      "git_blob_sha1": "1d233f6a98b54013c081287c65e08f8b39c52c39"
+    },
+    "src/ifc/m57_roof_projected.rs": {
+      "bytes": 7294,
+      "base_sha256": "480ac7a7cc7c59b5915764bb20c03dd89c172ac47d235057da2b052bebd6e5ca",
+      "sha256": "133ad6ff3ceae2dabff5e1338ae1fe4331ab263bad7bd32e01d7f4c9aa5c5b31",
+      "git_blob_sha1": "08e6743ecc2bf9df916cbe22c9fa0227fb630da8"
+    },
+    "src/ifc/bimcollect_quantity_recovery.rs": {
+      "bytes": 59233,
+      "base_sha256": "9001b003c01e17f09e835bda1d63d4580598166b779bc53bf4a71d571fcc3434",
+      "sha256": "eedb28265499239bf3c70756ba4e526325a0a3a644357725f71c52d911f712f6",
+      "git_blob_sha1": "57f9962a8c6c208674e2d84a0504b9428e1768e0"
+    },
+    "src/ifc/m34_modern_slab_recovery.rs": {
+      "bytes": 61117,
+      "base_sha256": "3d7cbfc4dc7da405de165161febc6eafc1a08d9a6d5fb7551c242a5272a5dbe6",
+      "sha256": "7df791e8cf796ae54e75e8de28510eab8a5445794a281051b0747516bb3568a6",
+      "git_blob_sha1": "31cf0139e282ab89bb1d09c2f9a97b499a84c76d"
+    },
+    "src/ifc/export_pipeline.rs": {
+      "bytes": 83974,
+      "base_sha256": "35fd56542e2a6983cc32a66c943c2926b2a85183a8896ac1ed6f98178fbd2676",
+      "sha256": "57b6acaa7d2692f4a9e1fae04b01118d1208574758773f0a6908dee3c48ce803",
+      "git_blob_sha1": "45ab56cfed43d54acbabc30f880a7879ffbd8de9"
+    },
+    "src/ifc/bimcollect_takeoff.rs": {
+      "bytes": 47266,
+      "base_sha256": "28ca416517ec09cde72fabc2e7f7e7f90fe3c3bf6d0e3e399b9b0ec652bcadee",
+      "sha256": "708217fe20b28b1329d23804a5c4d8bed65c46ad0a2eb576c454135fb35bf999",
+      "git_blob_sha1": "0b40f07d936f8005123764075ef469c00446b540"
+    },
+    "bimcollect/production/acceptance_gate.py": {
+      "bytes": 28828,
+      "base_sha256": "a7c099ab1775cd9274351a9943677afaa1015b95e8b972edf942da974624ae9a",
+      "sha256": "eb822321062e832ae9f91323f784d5feadae1b1b17dfee50ceaf36584d49f604",
+      "git_blob_sha1": "6cc43f8079990641cd996285ef9cee1d8bf86564"
+    },
+    "bimcollect/production/test_acceptance_gate.py": {
+      "bytes": 40364,
+      "base_sha256": "a5d0ba273c1afdb63cd68c46767fac9143437340c8f27755fc66ac50cd6f1fe6",
+      "sha256": "bc149f64671979161acb55aa5e05db2dc77dcc111c7e7c8910d878f86370ffe1",
+      "git_blob_sha1": "bad508fc9e34b0b56750b7da77d0799aefdd80cc"
+    }
+  }
+}

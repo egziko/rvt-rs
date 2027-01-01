@@ -1,0 +1,97 @@
+{
+  "feature_binary_sha256": "f450f0301f3f9eb41e88672bf4e9732192f83e433a901ebbf5354808049b1b67",
+  "normal_binary_sha256": "0abce939c2faa4589f88f50de3b556b53ca08720a5a77006f650212a1b24dfdd",
+  "actual_feature_cases": 7,
+  "exact_artifact_matches": 28,
+  "cases": {
+    "11_RoofByExtrusion-off": {
+      "source_sha256": "2b803582b82940ca51afc2f2a0321451a2b058c520bcfa4d9b3cb12cf927b334",
+      "four_artifact_sha256": {
+        "model.ifc": "60fec67d9e6ad5cfd3377318e183f223bfc2412ae08ef5f9c8dc503ac89693b0",
+        "diagnostics.json": "7100a763f907785c71042a36dabbf9e90d5dd8f605dc601cf9cf11710ec04f38",
+        "takeoff.json": "c6e5e592e9bbe72ba782ca150e8320a45c568e9fa6bbffc45555bc63acbb9abb",
+        "color.json": "65b89d598054ca6d6a8c80737b4b702ad1792d4c6decbb5a3f4e8a0a5ab628d4"
+      }
+    },
+    "11_RoofByExtrusion-on": {
+      "source_sha256": "2b803582b82940ca51afc2f2a0321451a2b058c520bcfa4d9b3cb12cf927b334",
+      "four_artifact_sha256": {
+        "model.ifc": "3b34049cb0caf41031b41182a735a33a785f38ef4ac083e7691bc2f1e1f7d402",
+        "diagnostics.json": "1907f3f961e671bef55b3387398ae3d1aebe65fb8f6e1acd299fecee9d708c0e",
+        "takeoff.json": "0d45889509fb9d7e48722238ac93c4848794cdb85be297178fa04790183dc99f",
+        "color.json": "65b89d598054ca6d6a8c80737b4b702ad1792d4c6decbb5a3f4e8a0a5ab628d4"
+      }
+    },
+    "18_WallJoins-on": {
+      "source_sha256": "e1a415e779f3f7bad21ba6ac7be9e1716ea6d2df1d130bfbea2247f031fba686",
+      "four_artifact_sha256": {
+        "model.ifc": "642500609cf884fad2421c74134986707182beaebe96bada8bc80a1cdcc4e46e",
+        "diagnostics.json": "eb86b95f733f4e0222d01d8a6e5990f182822e2c39d209dfa8aa49ce508db807",
+        "takeoff.json": "d18dfd981aa7ba2a4aac26c05785d451582b216a184a53c499178588bf49e3f3",
+        "color.json": "1cd281cdd77a41134352d76eb34e9afc61d6aee9cca334c04e81149f89fbbdbf"
+      }
+    },
+    "12_Rooms_Door_Windows-on": {
+      "source_sha256": "24a0eabd4e91a7433a9760ad975f3ca1131fa29a4e2d721287541fee1dc7e3c7",
+      "four_artifact_sha256": {
+        "model.ifc": "c99d42be246adb9abda23e995c75f1665abeb59a034a8c08ed1aa1614bbf603d",
+        "diagnostics.json": "4d0bdb30a8a22174d8839f754851490a14822e6d84b68247537bd15e0f71a217",
+        "takeoff.json": "55a559d03bc556db904f0c081a6c69aa948def98fd5abe487e705a402dd7194b",
+        "color.json": "ad274b97b441c8a3e6eaa049caca616e18322a40e6d3a2dd105dc2bca72dcaba"
+      }
+    },
+    "ARK_NordicLCA_Office_Terrain_Concrete_BuildingPermit-on": {
+      "source_sha256": "12477111d81ffca78d87a22a64d5e1f69ff1f8d027148c749e7c2d570087ecad",
+      "four_artifact_sha256": {
+        "model.ifc": "227ac661c80875e85aa93bee586f2f7951060ab9ed5749dd7698cdafe41d9b49",
+        "diagnostics.json": "74599a5ff4f0206fac2c7ec94aa9bb80e16ad1912b0c3b9e80248c3fb90591d0",
+        "takeoff.json": "c61813f0d0edacf99fe854414639b928ff78f05ded26b9f5cbbb22a3aace2a4c",
+        "color.json": "0bbb1613a0450256d95cb2ee69dddd71903ab16cc62aabbfa6211669d2c510bf"
+      }
+    },
+    "ARK_NordicLCA_Housing_Terrain-Concrete_BuildingPermit-on": {
+      "source_sha256": "23675d6cb61dc917798ad346841fe897f7c66a8154c0397625aef86e8d48fe05",
+      "four_artifact_sha256": {
+        "model.ifc": "99f5a095b058ca7ba90b2c474a70b677d5cb9c31abd785951ef5becae7c32de6",
+        "diagnostics.json": "4920829a7e21c9ad14d7f1f5b2650c7baede4d92003723ad3f13addf78312e21",
+        "takeoff.json": "318b0fe1b59c59639b3ae7f1bb09a45103d2b38347d5fa2ed4c95466f0354043",
+        "color.json": "d3cc160fadd0b6cecf460690043654419404b7b9e7c4ee0b0a31e4a8496b66e9"
+      }
+    },
+    "VillaSavoye-on": {
+      "source_sha256": "a7c15b99cf075087f0a3540d0603473b85c2f0a05a285765166d5489fea3e078",
+      "four_artifact_sha256": {
+        "model.ifc": "53c30afa66cb562225f91658a882f907de8fe30bfca937b5ba87d9bba76c3a96",
+        "diagnostics.json": "7fce58924a11e9b256d16521b775ab2bb1290b8b89dde298b8e216a82061136f",
+        "takeoff.json": "2700b48c8b5e1288f9f442c84111658ccf62f54f26037d0d2a39c5fb3454871a",
+        "color.json": "4acdead0e4c82c8aaadec55b3cf33b6f3410e4051f5700f1aca59906d945fd99"
+      }
+    }
+  },
+  "toolchain": "rustc 1.101.0 locked offline profile ci, GNU x86-64",
+  "normal_release_build": "passed",
+  "feature_release_build": "passed",
+  "isolated_full_rust_suite": "not completed: dev-unified feature library rustc SIGKILL under shared memory pressure, cargo exit101, no test harness claimed",
+  "combined_full_suite": "separate combined validation required",
+  "standalone_actual_feature_linked_source_replay": {
+    "new_positive": 1,
+    "prior_refusals": 64,
+    "new_net_specific_refusals_projected_retained": 4,
+    "identical_aggregate_to_first_replay": true
+  },
+  "standalone_actual_feature_linked_consumer_replay": {
+    "new_positive": 1,
+    "prior_refusals": 19,
+    "new_net_specific_refusals": 6,
+    "identical_aggregate_to_first_replay": true
+  },
+  "standalone_candidate_source_math_unit_tests": {
+    "passed": 3,
+    "failed": 0,
+    "groups": [
+      "straight_and_weighted_exact",
+      "cubic_refined_against_known_smooth_arc",
+      "refusals"
+    ]
+  }
+}

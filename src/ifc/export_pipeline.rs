@@ -1490,6 +1490,16 @@ fn run_export_steps(
     } else {
         Vec::new()
     };
+    let suppressed = if options.recover_quantities && !options.no_base_quantities
+        && options.kind == ExportKind::Document && !options.review_multistory
+        && options.review_faceted_ids.is_empty() && model.global_ids.revit_version==Some(2024)
+    {
+        control.check()?;
+        let result=super::m34_modern_slab_recovery::suppress_2024_unresolved_rectangles(rf,&mut model,&recovered,control);
+        control.check()?;
+        if !result.is_empty(){recount_exported(&mut diagnostics,&model);}
+        result
+    }else{Vec::new()};
     #[cfg(feature = "unstable-research")]
     if options.review_multistory {
         super::m30_multistory_review::verify_no_copied_qto(&model).map_err(|error| {
@@ -1511,6 +1521,7 @@ fn run_export_steps(
         let mut report = super::bimcollect_takeoff::report(&model, e, &native_dimensions);
         report.recovered_quantities = recovered;
         report.corrected_quantities = modern_slab_corrections;
+        report.suppressed_quantities = suppressed;
         report.modern_slab_quantity_scope_refusal = modern_slab_scope_refusal;
         if options.recover_quantities {
             report.supplemental_review_quantities =
