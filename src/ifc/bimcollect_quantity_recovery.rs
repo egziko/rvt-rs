@@ -382,6 +382,280 @@ fn native_wall_rectangle_proposals(model: &IfcModel) -> Vec<Proposal> {
     out
 }
 
+// A bounded convex one-layer 45-degree mitre: a pair of parallel wall
+// sides, one square end and one end whose axial reach is its thickness.
+// Return its exact plan area and longer face's length in native feet.
+fn one_layer_mitre_plan(points: &[(f64, f64)], width: f64) -> Option<(f64, f64)> {
+    if points.len() != 4 || !width.is_finite() || width <= 0.0
+        || points.iter().any(|&(x,y)| !x.is_finite() || !y.is_finite() || x.abs() > 1.0e5 || y.abs() > 1.0e5)
+    {
+        return None;
+    }
+    let eq = |a: f64, b: f64| (a-b).abs() <= 1e-8 * width.max(a.abs()).max(b.abs()).max(1.0);
+    let mut signs = [false; 4];
+    for i in 0..4 {
+        let (a,b,c) = (points[i],points[(i+1)%4],points[(i+2)%4]);
+        let cross = (b.0-a.0)*(c.1-b.1)-(b.1-a.1)*(c.0-b.0);
+        if !cross.is_finite() || cross.abs() <= 1e-10 { return None; }
+        signs[i] = cross > 0.0;
+    }
+    if signs.iter().any(|&s| s != signs[0]) { return None; }
+    let mut result = None;
+    for axis in [false,true] {
+        let mut p: Vec<_> = points.iter().map(|&(x,y)| if axis {(y,x)} else {(x,y)}).collect();
+        // Sort across the thickness, then along. Two points per side;
+        // strict convexity above rules out a crossed wire.
+        p.sort_by(|a,b| a.1.total_cmp(&b.1).then(a.0.total_cmp(&b.0)));
+        if !(eq(p[0].1,p[1].1) && eq(p[2].1,p[3].1)
+            && eq(p[2].1-p[0].1,width)) { continue; }
+        if p[0].0 > p[1].0 {p.swap(0,1);}
+        if p[2].0 > p[3].0 {p.swap(2,3);}
+        let (l0,l1) = (p[1].0-p[0].0,p[3].0-p[2].0);
+        if l0.min(l1) <= 1e-8 { continue; }
+        let (d0,d1) = ((p[0].0-p[2].0).abs(),(p[1].0-p[3].0).abs());
+        if !((eq(d0,0.0) && eq(d1,width)) || (eq(d1,0.0) && eq(d0,width))) {continue;}
+        let area = width *(l0+l1)/2.0;
+        if !area.is_finite() || area <= 0.0 || result.is_some() {return None;}
+        result = Some((area,l0.max(l1)));
+    }
+    result
+}
+
+#[cfg(test)]
+mod m54_one_layer_mitre_tests {
+    use super::one_layer_mitre_plan;
+    #[test]
+    fn true_mitre_only() {
+        let p = [(0.0,0.0),(5.0,0.0),(4.0,1.0),(0.0,1.0)];
+        assert_eq!(one_layer_mitre_plan(&p,1.0),Some((4.5,5.0)));
+        assert_eq!(one_layer_mitre_plan(&p.map(|(x,y)| (y,-x)),1.0),Some((4.5,5.0)));
+        assert_eq!(one_layer_mitre_plan(&[p[3],p[2],p[1],p[0]],1.0),Some((4.5,5.0)));
+        assert!(one_layer_mitre_plan(&[p[0],p[2],p[1],p[3]],1.0).is_none());
+        assert!(one_layer_mitre_plan(&[(0.,0.),(5.,0.),(5.,1.),(0.,1.)],1.0).is_none());
+        assert!(one_layer_mitre_plan(&[(0.,0.),(5.,0.),(3.,1.),(0.,1.)],1.0).is_none());
+        assert!(one_layer_mitre_plan(&[(0.,0.),(5.,0.),(4.,1.),(1.,1.)],1.0).is_none());
+        assert!(one_layer_mitre_plan(&p,2.0).is_none());
+        assert!(one_layer_mitre_plan(&p,0.0).is_none());
+        assert!(one_layer_mitre_plan(&[(0.,0.),(5.,0.),(f64::NAN,1.),(0.,1.)],1.0).is_none());
+        assert!(one_layer_mitre_plan(&p[..3],1.0).is_none());
+    }
+}
+
+pub(crate) type Native2025Mitres = BTreeMap<u32, [f64; 4]>;
+
+/// Independent witness from the same decoded production wall owner's axis,
+/// native type, miter reach and unmodified-body flags. A defaulted reach on
+/// the square end is never trusted without explicit native axis endpoint and
+/// exact record envelope agreement.
+fn native_mitre_witness(w: &crate::walker::DecodedElement) -> Option<[f64; 4]> {
+    use crate::{partition_schema_mvp as mvp, walker::InstanceField as F};
+    if w.class != "Wall"
+        || w.provenance.record_kind.as_deref() != Some("partition_element_record")
+        || w.provenance.decoder.as_deref() != Some("partition_schema_mvp::element_category_record")
+        || !w.meets_confidence(0.8)
+        || !w.provenance.missing_required_fields.is_empty()
+        || w.provenance.warnings.iter().any(|v| v != "level_binding_unresolved")
+        || w.fields.len() > 512
+    {
+        return None;
+    }
+    let mut fields = BTreeMap::new();
+    for (name, value) in &w.fields {
+        if fields.insert(name.as_str(), value).is_some() {
+            return None;
+        }
+    }
+    let value = |name: &str| fields.get(name).copied();
+    let float = |name: &str| match value(name)? {
+        F::Float { value, size: 8 } if value.is_finite() => Some(*value),
+        _ => None,
+    };
+    let text = |name: &str, expected: &str| matches!(value(name), Some(F::String(x)) if x == expected);
+    let yes = |name: &str| matches!(value(name), Some(F::Bool(true)));
+    let no = |name: &str| matches!(value(name), Some(F::Bool(false)));
+    let Some(stream) = w.provenance.source_stream.as_deref() else {return None;};
+    if !stream.starts_with("Partitions/")
+        || !text("m_source_stream", stream)
+        || !matches!(value("m_source_offset"), Some(F::Integer{value, ..}) if usize::try_from(*value).ok() == w.provenance.source_offset && w.provenance.source_offset.is_some())
+        || !text("m_source", "partition_element_record")
+        || !text("m_revit_class", "SWall")
+        || !text("m_wall_body_source", "partition_element_record_join_trimmed")
+        || !yes(mvp::WALL_UNCUT_FIELD)
+        || !yes(mvp::WALL_WHOLE_FIELD)
+        || !yes(mvp::WALL_TYPE_CONFIRMED_FIELD)
+        || !no(mvp::WALL_TOP_JOINED_FIELD)
+        || !no("m_wall_native_flipped")
+        || !matches!(value(mvp::WALL_BOUNDED_FIELD),Some(F::Vector(v)) if v.is_empty())
+    {
+        return None;
+    }
+    // The measured source cohort has no competing joins, taper, arc,
+    // profile/height modification, cut lists or partly read miter input.
+    if ["m_wall_layer_heights","m_wall_exterior_face_angle","m_wall_axis_box_must_close",
+          "m_wall_top_cutters","m_wall_top_pair_only","m_wall_base_cutters","m_wall_cut_by",
+          "m_wall_end_joins_start","m_wall_end_joins_end"]
+          .iter().any(|k|value(k).is_some())
+        || fields.keys().any(|k| k.starts_with("m_wall_arc_") || k.starts_with("m_profile_")
+            || k.starts_with("m_plan_profile_") || (k.starts_with("m_wall_join_")
+                && *k != mvp::WALL_JOIN_LAYER_EDGE_REACH_FIELDS[0]))
+    {
+        return None;
+    }
+    // Both measured owners have exactly one explicit, symmetric start
+    // miter with lengthwise side reach ±half thickness.
+    let Some(F::Vector(reach))=value(mvp::WALL_JOIN_LAYER_EDGE_REACH_FIELDS[0]) else {return None;};
+    let [F::Float{value:a,size:8},F::Float{value:b,size:8}]=reach.as_slice() else{return None;};
+    let axis=mvp::wall_axis_from_fields(&w.fields)?;
+    let ends=mvp::wall_layer_ends_from_fields(&w.fields)?;
+    let box6=mvp::element_record_bbox(w)?;
+    if ends.widths.len()!=1
+        || axis.join_reach_feet.iter().any(Option::is_some)
+        || ends.reach_feet[0].as_deref()!=Some(&[[*a,*b]][..])
+        || ends.reach_feet[1].is_some()
+    {
+        return None;
+    }
+    let width=ends.widths[0];
+    if !(width.is_finite() && width>0.0) {return None;}
+    let eq=|x:f64,y:f64| x.is_finite() && y.is_finite() && (x-y).abs()<=1e-8*width.max(1.0);
+    if !eq(width,axis.thickness_feet)
+        || !eq(width,float("m_wall_thickness")?)
+        || !eq(float("m_wall_trim_start")?,0.0) || !eq(float("m_wall_trim_end")?,0.0)
+        || !eq(*a+*b,0.0) || !eq((*a-*b).abs(),width)
+    {return None;}
+    for k in mvp::WALL_AXIS_START_FIELDS.into_iter().chain(mvp::WALL_AXIS_END_FIELDS)
+        .chain(mvp::WALL_EXTERIOR_FIELDS)
+        .chain([mvp::WALL_TYPE_THICKNESS_FIELD,"m_locationX","m_locationY","m_locationZ","m_bboxWidth","m_bboxDepth","m_bboxHeight"])
+    { float(k)?; }
+    let d=[axis.end[0]-axis.start[0],axis.end[1]-axis.start[1]];
+    let length=d[0].hypot(d[1]);
+    if !length.is_finite() || length<=0.0 || !eq(length,float(mvp::WALL_CURVE_LENGTH_FIELD)?) {return None;}
+    let along=[d[0]/length,d[1]/length];
+    if !(eq(ends.exterior[0].hypot(ends.exterior[1]),1.0)
+        && eq(along[0]*ends.exterior[0]+along[1]*ends.exterior[1],0.0)
+        && (eq(along[0].abs(),1.0)||eq(along[1].abs(),1.0))
+        && eq(along[0],float("m_wall_native_direction_x")?)
+        && eq(along[1],float("m_wall_native_direction_y")?))
+    {return None;}
+    let start=[*a,*b]; let lengths=[length+*a,length+*b];
+    if lengths.iter().any(|x|!x.is_finite()||*x<=0.0) {return None;}
+    let mut low=[f64::INFINITY;2]; let mut high=[f64::NEG_INFINITY;2];
+    for (j,reach) in start.into_iter().enumerate() {
+        let sign=if j==0{1.0}else{-1.0};
+        for t in [-reach,length] {
+            for k in 0..2 {
+                let p=axis.start[k]+along[k]*t+sign*ends.exterior[k]*width/2.0;
+                low[k]=low[k].min(p); high[k]=high[k].max(p);
+            }
+        }
+    }
+    if !(eq(low[0],box6[0])&&eq(low[1],box6[1])&&eq(high[0],box6[3])&&eq(high[1],box6[4]))
+    {return None;}
+    let height=box6[5]-box6[2];
+    if !height.is_finite()||height<=0.0 || !eq(height,float("m_bboxHeight")?) {return None;}
+    Some([width*(lengths[0]+lengths[1])/2.0,lengths[0].max(lengths[1]),width,height])
+}
+
+/// Retain only unique exact native wall owners from the cached production
+/// walk. A large/incomplete/unread input gets no new witness (existing
+/// conversion and all unrelated recoveries remain unchanged).
+pub(crate) fn collect_native_2025_mitres(
+    elements: &[crate::walker::DecodedElement],
+) -> Native2025Mitres {
+    use std::collections::BTreeSet;
+    if elements.len()>200_000 {return BTreeMap::new();}
+    let mut seen=BTreeSet::new();
+    let mut ambiguous=BTreeSet::new();
+    let mut out=BTreeMap::new();
+    for w in elements {
+        let Some(id)=w.id.filter(|id|*id>0) else {continue;};
+        if !seen.insert(id) {ambiguous.insert(id);}
+        if let Some(witness)=native_mitre_witness(w) {
+            out.insert(id,witness);
+            if out.len()>1024 {return BTreeMap::new();}
+        }
+    }
+    out.retain(|id,_|!ambiguous.contains(id));
+    out
+}
+
+const MITRE_2025_METHOD: &str = "native_2025_one_layer_mitre_plan_full_qto_consensus";
+
+// Measured Revit 2025 only: the source element's layer-join plan was
+// reconstructed directly from its native axis and layer-end reaches.
+// The reported gross footprint equals that plan, unlike the uncut
+// longest-side-length times width used by GrossVolume. Do not admit an
+// arbitrary polygon, a layer staircase, any opened/stacked/piece body,
+// or a wall with a modified-height source. Do not replace existing Qto.
+fn native_2025_mitre_footprint_proposals(model: &IfcModel, prior: &[Proposal], native: &Native2025Mitres) -> Vec<Proposal> {
+    use super::entities::ProfileDef;
+    use super::export_content::{ELEMENT_RECORD_PROPERTY_SET, WALL_LAYER_JOIN_BODY_SOURCE, WALL_LAYER_JOIN_HEIGHT_SOURCE_PROPERTY};
+    const QTO: &str = "Qto_WallBaseQuantities";
+    if model.global_ids.revit_version != Some(2025) || native.is_empty() {
+        return Vec::new();
+    }
+    let opened = super::saved_meshes::opened_hosts(&model.entities);
+    let mut sets = BTreeMap::<usize,Vec<&PropertySet>>::new();
+    for e in &model.entities {
+        if let IfcEntity::ElementPropertySet { element, set } = e && set.name == QTO {
+            sets.entry(*element).or_default().push(set);
+        }
+    }
+    let positive = |v: f64| v.is_finite() && v > 0.0;
+    let agrees = |a: f64,b: f64| positive(a) && positive(b) && (a-b).abs() <= 1e-8 * a.min(b).max(1.0);
+    let mut out = Vec::new();
+    for (element,e) in model.entities.iter().enumerate() {
+        let IfcEntity::BuildingElement { ifc_type, type_guid: Some(tag), property_set: Some(source),
+            extrusion: Some(body), solid_shape: None, representation_map_index: None, host_element_index: None, .. } = e else {continue;};
+        if ifc_type != "IFCWALL" || source.name != ELEMENT_RECORD_PROPERTY_SET ||
+            opened.contains(&element) || model.body_pieces.contains_key(&element) {continue;}
+        let Ok(id) = tag.parse::<u32>() else {continue;};
+        let Some(&[native_area,native_length,native_width,native_height]) = native.get(&id) else {continue;};
+        let Some(&[mesh_height,mesh_net,mesh_net_side,mesh_gross_side,mesh_x,mesh_y,mesh_plan,_,_]) = model.native_wall_quantity_evidence.as_ref().and_then(|x|x.get(&id)) else {continue;};
+        let Some(layers) = model.element_layers.get(&id) else {continue;};
+        if layers.stacked || layers.layers.len() != 1 || !positive(layers.layers[0].width_feet) {continue;}
+        let unique_source = |name: &str| {let mut p=source.properties.iter().filter(|p|p.name==name);
+            let v=&p.next()?.value; p.next().is_none().then_some(v)};
+        let is_text = |name: &str, wanted: &str| matches!(unique_source(name),Some(PropertyValue::Text(v)) if v==wanted);
+        if !is_text("BodySource", WALL_LAYER_JOIN_BODY_SOURCE) ||
+            !is_text("RevitClass", "SWall") || !is_text("ThicknessSource","wall_type_compound_structure") ||
+            !matches!(unique_source("ProfileResolved"),Some(PropertyValue::Boolean(true))) ||
+            !matches!(unique_source("ThicknessResolved"),Some(PropertyValue::Boolean(true))) ||
+            source.properties.iter().any(|p| matches!(p.name.as_str(),"BodyHeightSource" | WALL_LAYER_JOIN_HEIGHT_SOURCE_PROPERTY))
+        {continue;}
+        let Some(ProfileDef::ArbitraryClosed{points}) = &body.profile_override else {continue;};
+        let Some([set]) = sets.get(&element).map(Vec::as_slice) else {continue;};
+        if set.properties.iter().any(|p|p.name=="GrossFootprintArea") {continue;}
+        let one = |name: &str| {let mut p=set.properties.iter().filter(|p|p.name==name);
+            let v=&p.next()?.value; p.next().is_none().then_some(v)};
+        let len = |name: &str| match one(name) {Some(PropertyValue::LengthFeet(v)|PropertyValue::PositiveLengthFeet(v)) => Some(*v),_=>None};
+        let area = |name: &str| match one(name) {Some(PropertyValue::AreaSquareFeet(v))=>Some(*v),_=>None};
+        let volume = |name: &str| match one(name) {Some(PropertyValue::VolumeCubicFeet(v))=>Some(*v),_=>None};
+        let (Some(w),Some(h),Some(ns),Some(gs),Some(nv),Some(gv)) =
+            (len("Width"),len("Height"),area("NetSideArea"),area("GrossSideArea"),volume("NetVolume"),volume("GrossVolume")) else {continue;};
+        // The two measured owners have no held Length. The prior native
+        // plan/mesh consensus proves their longest face before apply() writes
+        // it; require that exact independent proposal, not a guessed length
+        // or any other recovery method.
+        if set.properties.iter().any(|p| p.name=="Length") {continue;}
+        let mut lengths = prior.iter().filter(|p| p.element==element && p.qto_set==QTO && p.field=="Length");
+        let Some(length) = lengths.next() else {continue;};
+        if lengths.next().is_some() || length.unit!="m" || length.method!="native_one_layer_plan_mesh_confirmed_length" {continue;}
+        let l=length.value/FT;
+        let Some((footprint,longest)) = one_layer_mitre_plan(points, w) else {continue;};
+        let Some(PropertyValue::PositiveLengthFeet(thickness) | PropertyValue::LengthFeet(thickness)) = unique_source("Thickness") else {continue;};
+        if !(agrees(footprint,native_area) && agrees(l,native_length) && agrees(w,native_width) && agrees(h,native_height)
+            && agrees(mesh_height,h) && agrees(mesh_net,nv) && agrees(mesh_net_side,ns) && agrees(mesh_gross_side,gs)
+            && agrees(mesh_plan,footprint) && agrees(mesh_x.min(mesh_y),w) && agrees(mesh_x.max(mesh_y),l)
+            && agrees(w,layers.layers[0].width_feet) && agrees(w,*thickness)
+            && agrees(h,body.height_feet) && agrees(l,longest)
+            && agrees(ns,l*h) && agrees(gs,l*h) && agrees(nv,footprint*h) && agrees(gv,l*w*h)
+            && footprint < l*w) {continue;}
+        out.push(Proposal {element,qto_set: QTO,field:"GrossFootprintArea",value:footprint*FT*FT,unit:"m2",method:MITRE_2025_METHOD});
+    }
+    out
+}
+
 /// M6: recover a one-layer wall's plan length only with a measured
 /// complete native solid and a held Height or GrossFootprintArea (RE-601).
 /// For a complete native planar wall with a bounded tiny mesh gap, admit
@@ -634,6 +908,7 @@ pub(crate) fn recover(
     native: &NativeEvidence,
     dimensions: &NativeDimensionRead,
     extra: Vec<Proposal>,
+    native_mitres: &Native2025Mitres,
 ) -> Vec<RecoveryEntry> {
     let mut proposals = wall_length_proposals(model, native);
     // Independently source-qualified modern slab proposals were planned
@@ -729,6 +1004,11 @@ pub(crate) fn recover(
             .into_iter()
             .filter(|p| !existing.contains(&(p.element, p.field))),
     );
+    let existing: std::collections::BTreeSet<_> = proposals.iter().map(|p| (p.element, p.field)).collect();
+    let mitre_footprints = if rf.unread_streams().is_empty() && rf.budget_stops().is_empty() {
+        native_2025_mitre_footprint_proposals(model, &proposals, native_mitres)
+    } else { Vec::new() };
+    proposals.extend(mitre_footprints.into_iter().filter(|p| !existing.contains(&(p.element,p.field))));
     // Additional proposal producers are independent and do not write IFC.
     proposals.extend(super::bimcollect_opening_slab_recovery::propose(
         rf,
@@ -787,8 +1067,12 @@ fn allowed(class: &str, p: &Proposal) -> bool {
             "Qto_WallBaseQuantities",
             "GrossFootprintArea",
             "m2",
-        )
-        | ("IFCWALL" | "IFCWALLSTANDARDCASE", "Qto_WallBaseQuantities", "GrossVolume", "m3") => {
+        ) => {
+            p.method == "legacy_wall_native_closed_rectangle_plan_confirmed"
+                || p.method == super::bimcollect_legacy_wall_recovery::MITRE_METHOD
+                || p.method == MITRE_2025_METHOD
+        }
+        ("IFCWALL" | "IFCWALLSTANDARDCASE", "Qto_WallBaseQuantities", "GrossVolume", "m3") => {
             p.method == "legacy_wall_native_closed_rectangle_plan_confirmed"
                 || p.method == super::bimcollect_legacy_wall_recovery::MITRE_METHOD
         }

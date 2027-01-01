@@ -1,0 +1,108 @@
+{
+  "feature_binary_sha256": "029ea07f0db44c63ce1bd0e7c41cf01b322a0959647364f64e37caf3abc62778",
+  "normal_binary_sha256": "ebbcdd8b68f2e88d247514c56597c5a376d88a452da679e13da5fad474d4d1cb",
+  "actual_cases": 7,
+  "exact_artifact_matches": 28,
+  "cases": {
+    "18_WallJoins-off": {
+      "source_sha256": "e1a415e779f3f7bad21ba6ac7be9e1716ea6d2df1d130bfbea2247f031fba686",
+      "four_artifact_sha256": {
+        "model.ifc": "9528085240bd159949b425f193adb0c46eb93a87f271cb4d1ec85a3e28b7d03b",
+        "diagnostics.json": "eb86b95f733f4e0222d01d8a6e5990f182822e2c39d209dfa8aa49ce508db807",
+        "takeoff.json": "bf7fc5e7f3b6b6c5f10680dddb12305d9c3216640e699f2e7bbf2baf6f2e7582",
+        "color.json": "1cd281cdd77a41134352d76eb34e9afc61d6aee9cca334c04e81149f89fbbdbf"
+      }
+    },
+    "18_WallJoins-on": {
+      "source_sha256": "e1a415e779f3f7bad21ba6ac7be9e1716ea6d2df1d130bfbea2247f031fba686",
+      "four_artifact_sha256": {
+        "model.ifc": "642500609cf884fad2421c74134986707182beaebe96bada8bc80a1cdcc4e46e",
+        "diagnostics.json": "eb86b95f733f4e0222d01d8a6e5990f182822e2c39d209dfa8aa49ce508db807",
+        "takeoff.json": "d18dfd981aa7ba2a4aac26c05785d451582b216a184a53c499178588bf49e3f3",
+        "color.json": "1cd281cdd77a41134352d76eb34e9afc61d6aee9cca334c04e81149f89fbbdbf"
+      }
+    },
+    "01_Walls-on": {
+      "source_sha256": "c2c8bfab7df21f36b775e0f91b462374583d84c0e23f87cf1a73d0edca5d175a",
+      "four_artifact_sha256": {
+        "model.ifc": "985cacd8e66295765074aaf3f8f1475660b92c8e3fa7656f1a02b44338fb9937",
+        "diagnostics.json": "43df0de825d99033f73ce42ee9e1f64f12a4041e90377d4bfbb146ffd68fce88",
+        "takeoff.json": "dfe2da93a2fb89798935926c7cdad5808ed4423c1c79b7ddd86ada00c228a919",
+        "color.json": "76585dae0c41f6ce9b382ae141da0a6ac7baa0e9b294b13d17b8da2be662ccc6"
+      }
+    },
+    "11_RoofByExtrusion-on": {
+      "source_sha256": "2b803582b82940ca51afc2f2a0321451a2b058c520bcfa4d9b3cb12cf927b334",
+      "four_artifact_sha256": {
+        "model.ifc": "6eff7c043477a631fc980be95242015c8ee81fed0413d32e2869ab1c4e7e735f",
+        "diagnostics.json": "7100a763f907785c71042a36dabbf9e90d5dd8f605dc601cf9cf11710ec04f38",
+        "takeoff.json": "fc3e0697afb1946504430da0db676b0160c8cac57c6ea5a33bd355410d82023f",
+        "color.json": "65b89d598054ca6d6a8c80737b4b702ad1792d4c6decbb5a3f4e8a0a5ab628d4"
+      }
+    },
+    "12_Rooms_Door_Windows-on": {
+      "source_sha256": "24a0eabd4e91a7433a9760ad975f3ca1131fa29a4e2d721287541fee1dc7e3c7",
+      "four_artifact_sha256": {
+        "model.ifc": "c99d42be246adb9abda23e995c75f1665abeb59a034a8c08ed1aa1614bbf603d",
+        "diagnostics.json": "4d0bdb30a8a22174d8839f754851490a14822e6d84b68247537bd15e0f71a217",
+        "takeoff.json": "55a559d03bc556db904f0c081a6c69aa948def98fd5abe487e705a402dd7194b",
+        "color.json": "ad274b97b441c8a3e6eaa049caca616e18322a40e6d3a2dd105dc2bca72dcaba"
+      }
+    },
+    "ARK_NordicLCA_Office_Terrain_Concrete_BuildingPermit-on": {
+      "source_sha256": "12477111d81ffca78d87a22a64d5e1f69ff1f8d027148c749e7c2d570087ecad",
+      "four_artifact_sha256": {
+        "model.ifc": "227ac661c80875e85aa93bee586f2f7951060ab9ed5749dd7698cdafe41d9b49",
+        "diagnostics.json": "74599a5ff4f0206fac2c7ec94aa9bb80e16ad1912b0c3b9e80248c3fb90591d0",
+        "takeoff.json": "c61813f0d0edacf99fe854414639b928ff78f05ded26b9f5cbbb22a3aace2a4c",
+        "color.json": "0bbb1613a0450256d95cb2ee69dddd71903ab16cc62aabbfa6211669d2c510bf"
+      }
+    },
+    "VillaSavoye-on": {
+      "source_sha256": "a7c15b99cf075087f0a3540d0603473b85c2f0a05a285765166d5489fea3e078",
+      "four_artifact_sha256": {
+        "model.ifc": "53c30afa66cb562225f91658a882f907de8fe30bfca937b5ba87d9bba76c3a96",
+        "diagnostics.json": "7fce58924a11e9b256d16521b775ab2bb1290b8b89dde298b8e216a82061136f",
+        "takeoff.json": "2700b48c8b5e1288f9f442c84111658ccf62f54f26037d0d2a39c5fb3454871a",
+        "color.json": "4acdead0e4c82c8aaadec55b3cf33b6f3410e4051f5700f1aca59906d945fd99"
+      }
+    }
+  },
+  "normal_build_command": "cargo build --locked --offline --profile ci --bin rvt-ifc -j2",
+  "normal_unit_tests_command": "cargo test --locked --offline --profile ci --lib --bin rvt-ifc -j2",
+  "normal_tests": {
+    "library": {
+      "passed": 491,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered": 0
+    },
+    "cli": {
+      "passed": 15,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered": 0
+    },
+    "new_m54_shape_guard_test": "passed",
+    "log_sha256": "8bf13dac23e3998009195e5f7f5cf216d3cd9e68403dc0f09b41dd41e3bab6af"
+  },
+  "feature_check": {
+    "command": "cargo check --locked --offline --profile ci --features unstable-research --lib --bin rvt-ifc -j1",
+    "status": "passed",
+    "log_sha256": "b0ae53a0d74d0dde3a5b600b9a587dbe277c70dbb157a7c87418a3a202b99c49"
+  },
+  "feature_build": {
+    "command": "cargo build --locked --offline --profile ci --features unstable-research --bin rvt-ifc -j2",
+    "status": "passed",
+    "log_sha256": "e370273179dfd8b281b76dc882f13eca58e96eae886bb6221a7acb6619006f2c"
+  },
+  "toolchain": "Rust 1.101.0, pinned cargo lock and offline official dependency checksums; CI profile inherits release, LTO off, 16 codegen units, no incremental",
+  "profiles_and_modes": "feature repeat tests use the same ordinary CLI modes and fixed SOURCE_DATE_EPOCH=0, diagnostics with provenance/export decisions, takeoff and color reports. Recovery off and on for target, on for additional controls. No feature-only geometry review flags requested; synthetic CLI review preflight unit tests passed. Actual hardware viewer, VPS deployment, malformed broad integration suite and explicit feature-only review geometries were not rerun in M54. No production admission claim.",
+  "source_file_sha256": {
+    "src/ifc/bimcollect_quantity_recovery.rs": "ef95ca17b04769df0b26b1c76d13cfafab9b275f97bce9948a33924d48fc15f2",
+    "src/ifc/export_pipeline.rs": "35fd56542e2a6983cc32a66c943c2926b2a85183a8896ac1ed6f98178fbd2676"
+  },
+  "normal_regression_results_sha256": "d3e27eaec9e0f365208bdeb62e28e9d156f950ee2475c6c458c24425995df556"
+}

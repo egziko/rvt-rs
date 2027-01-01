@@ -1006,6 +1006,7 @@ fn run_export_steps(
 
     finish_stage("element_provenance");
     // Collect native alternatives while the production walk is still cached.
+    let mut native_2025_mitres = super::bimcollect_quantity_recovery::Native2025Mitres::new();
     let mut takeoff_evidence = if options.bimcollect_takeoff && options.kind == ExportKind::Document
     {
         let elements = crate::walker::walk_shared(
@@ -1015,6 +1016,11 @@ fn run_export_steps(
             control,
         )?;
         let mut evidence = super::bimcollect_takeoff::collect(&elements);
+        if options.recover_quantities && model.global_ids.revit_version == Some(2025)
+            && rf.layout_release().ok() == Some(2025) && rf.unread_streams().is_empty() && rf.budget_stops().is_empty()
+        {
+            native_2025_mitres = super::bimcollect_quantity_recovery::collect_native_2025_mitres(&elements);
+        }
         if options.recover_quantities && model.global_ids.revit_version == Some(2023) {
             super::bimcollect_takeoff::collect_2023_wall_location_review(
                 rf,
@@ -1371,7 +1377,7 @@ fn run_export_steps(
         }
         let recovered = if options.recover_quantities {
             takeoff_evidence.as_ref().map(|e| {
-                super::bimcollect_quantity_recovery::recover(rf, &mut model, e, &native_dimensions, Vec::new())
+                super::bimcollect_quantity_recovery::recover(rf, &mut model, e, &native_dimensions, Vec::new(), &native_2025_mitres)
             }).unwrap_or_default()
         } else { Vec::new() };
         let (copies, products) = super::m30_multistory_review::attach(&mut model, review)
@@ -1474,7 +1480,7 @@ fn run_export_steps(
         let entries = takeoff_evidence
             .as_ref()
             .map(|e| {
-                super::bimcollect_quantity_recovery::recover(rf, &mut model, e, &native_dimensions, modern_slab_proposals)
+                super::bimcollect_quantity_recovery::recover(rf, &mut model, e, &native_dimensions, modern_slab_proposals, &native_2025_mitres)
             })
             .unwrap_or_default();
         if !entries.is_empty() {
