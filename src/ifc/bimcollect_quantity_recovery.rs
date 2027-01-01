@@ -1036,6 +1036,7 @@ pub(crate) fn recover(
         rf, model, dimensions,
     ));
     proposals.extend(super::bimcollect_proxy_recovery::propose(model));
+    proposals.extend(super::m57_roof_projected::propose(rf, model));
     apply(model, proposals)
 }
 
@@ -1103,6 +1104,9 @@ fn allowed(class: &str, p: &Proposal) -> bool {
             true
         }
         ("IFCSLAB", "Qto_SlabBaseQuantities", "GrossArea", "m2") => true,
+        ("IFCROOF", "Qto_RoofBaseQuantities", "ProjectedArea", "m2") => {
+            p.method == super::m57_roof_projected::METHOD
+        }
         ("IFCSLAB", "Qto_SlabBaseQuantities", "NetArea", "m2") => {
             p.method == super::m34_modern_slab_recovery::METHOD
         }
