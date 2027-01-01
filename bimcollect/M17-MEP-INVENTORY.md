@@ -13,7 +13,7 @@ python bimcollect/audit_m17_mep_inventory.py model.ifc \
 
 Use the same fixed-clock source inputs and conversion flags as M15/M16. The
 diagnostics option expects `--export-decisions` to have been enabled. The
-takeoff option expects schema 3. Both are optional for an IFC-only inventory.
+takeoff option accepts schema 3 or 4. Both are optional for an IFC-only inventory.
 A nonzero CLI error means the sidecar identity or provenance cross-check
 failed; do not treat that report as an acceptance gate.
 
@@ -87,7 +87,7 @@ to this denominator.
 
 ## Identity and privacy
 
-Where the schema-3 takeoff contains a row, match by unique IFC GUID and
+Where the versioned takeoff contains a row, match by unique IFC GUID and
 require class, Tag (where present), BodySource and record-box flag parity.
 A missing takeoff row is not an error because the estimating-profile
 classes are narrower than all MEP. The takeoff box flag measures the source

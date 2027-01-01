@@ -16,7 +16,7 @@ from pathlib import Path
 import re
 import sys
 
-from quantity_oracle import DIMENSIONS, LEGACY_PROFILES, PROFILES, dimensional_qtos
+from quantity_oracle import DIMENSIONS, PROFILES, dimensional_qtos, profiles_for_takeoff
 from quantity_oracle import finite_number, project_units, scale
 
 GUID = re.compile(r"^[0-3][0-9A-Za-z_$]{21}$")
@@ -601,11 +601,12 @@ def close(a,b):
 
 def check_takeoff(report, occurrences, normalized, findings):
     stats = Counter()
-    if not isinstance(report,dict) or report.get("schema_version") not in (1,2,3):
+    if (not isinstance(report,dict) or type(report.get("schema_version")) is not int
+            or report["schema_version"] not in (1,2,3,4)):
         findings.add("error","unsupported_takeoff_schema")
         return dict(stats)
     version = report["schema_version"]
-    profiles = PROFILES if version >= 3 else LEGACY_PROFILES
+    profiles = profiles_for_takeoff(version)
     rows = report.get("elements")
     if not isinstance(rows,list):
         findings.add("error","malformed_takeoff_elements")

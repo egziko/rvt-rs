@@ -16,6 +16,14 @@ def sample():
 
 
 class TestExplicitBasis(unittest.TestCase):
+    def test_v4_preserves_wall_review_and_wrong_version_refused(self):
+        old=sample();new=copy.deepcopy(old);new["schema_version"]=4
+        self.assertEqual(select(old,"location"),select(new,"location"))
+        for invalid in (True,4.0,5,None):
+            new["schema_version"]=invalid
+            with self.assertRaises(ValueError):
+                select(new,"location")
+
     def test_different_bases_preserved_and_input_immutable(self):
         d = sample(); prior = copy.deepcopy(d)
         for basis, value in [('location', 5.), ('trimmed', 4.8)]:

@@ -89,6 +89,84 @@ class GateTest(unittest.TestCase):
             args += ["--" + key, str(path)]
         return subprocess.run(args, capture_output=True, text=True)
 
+    def test_synthetic_current_space_floor_profile_full_gate_and_legacy_refusal(self):
+        # Exact-file synthetic positive only; this never qualifies a real RVT.
+        import ifcopenshell
+        import ifcopenshell.guid
+        f=ifcopenshell.open(str(self.paths["ifc"]))
+        context=f.by_type("IfcGeometricRepresentationContext")[0]
+        guid=ifcopenshell.guid.new()
+        space=f.create_entity("IfcSpace", GlobalId=guid, CompositionType="ELEMENT")
+        mesh=write_mesh(f, POINTS, TETRA, closed=True)
+        rep=f.create_entity("IfcShapeRepresentation", ContextOfItems=context,
+                            RepresentationIdentifier="Body", RepresentationType="Tessellation", Items=[mesh])
+        space.Representation=f.create_entity("IfcProductDefinitionShape", Representations=[rep])
+        prop=f.create_entity("IfcPropertySingleValue", Name="BodySource",
+                             NominalValue=f.create_entity("IfcLabel","saved_graphics_mesh"))
+        pset=f.create_entity("IfcPropertySet", GlobalId=ifcopenshell.guid.new(),
+                             Name="RvtBodyEvidence", HasProperties=[prop])
+        f.create_entity("IfcRelDefinesByProperties", GlobalId=ifcopenshell.guid.new(),
+                        RelatedObjects=[space], RelatingPropertyDefinition=pset)
+        fields={"Height":("IfcQuantityLength","LengthValue",3.,"m"),
+                "GrossFloorArea":("IfcQuantityArea","AreaValue",10.,"m2"),
+                "NetFloorArea":("IfcQuantityArea","AreaValue",9.,"m2"),
+                "GrossVolume":("IfcQuantityVolume","VolumeValue",30.,"m3"),
+                "NetVolume":("IfcQuantityVolume","VolumeValue",27.,"m3")}
+        qset=f.create_entity("IfcElementQuantity", GlobalId=ifcopenshell.guid.new(),
+                            Name="Qto_SpaceBaseQuantities",
+                            Quantities=[f.create_entity(kind,Name=name,**{attr:value})
+                                        for name,(kind,attr,value,unit) in fields.items()])
+        f.create_entity("IfcRelDefinesByProperties", GlobalId=ifcopenshell.guid.new(),
+                        RelatedObjects=[space], RelatingPropertyDefinition=qset)
+        f.write(str(self.paths["ifc"]))
+        d=diagnostics()
+        d["exported"]["building_elements"]=2
+        d["exported"]["building_elements_with_geometry"]=2
+        d["exported"]["body_sources"]["saved_graphics_mesh"]=2
+        self.write("diagnostics",d)
+        t=json.loads(self.paths["takeoff"].read_text())
+        t["schema_version"]=4
+        t["coverage_by_class"]["IFCSPACE"]={"elements":1,"expected_fields":5,"reported_fields":5,
+                                            "missing_fields":0,"missing_fields_with_review_alternative":0}
+        t["elements"].append({"ifc_global_id":guid,"ifc_global_id_source":"revit_or_revit_derived_guid",
+                     "ifc_class":"IFCSPACE","element_id":"18","geometry_source":"saved_graphics_mesh",
+                     "bounding_box_approximation":False,"missing_fields":[],"review_alternatives":[],
+                     "conflicting_fields":[],"diagnostics":{},
+                     "quantities":{name:{"value":value,"unit":unit,"source":"exported_ifc_qto"}
+                                   for name,(_,_,value,unit) in fields.items()}})
+        self.write("takeoff",t)
+        c=json.loads(self.paths["colors"].read_text())
+        row=copy.deepcopy(c["elements"][0])
+        row.update(entity_index=4, element_id="18",ifc_global_id=guid,ifc_class="IFCSPACE")
+        c["elements"].append(row)
+        for k in ("elements","elements_with_color","elements_with_native_match",
+                  "elements_with_saved_mesh_parts","saved_mesh_parts","saved_mesh_parts_with_color"):
+            c["coverage"][k]+=1
+        self.write("colors",c)
+        self.p["minimum_qto_by_class"]["IFCSPACE"]=1.
+        self.qualify()
+        result=self.gate()
+        self.assertTrue(result["admitted"],result)
+        self.assertEqual(result["quantity_coverage"]["by_class"]["IFCSPACE"]["positive"],5)
+        # Change the exact report to legacy V3, retaining the same actual IFC.
+        legacy=copy.deepcopy(t)
+        legacy["schema_version"]=3
+        legacy["elements"][-1]["missing_fields"]=["GrossArea","NetArea"]
+        legacy["coverage_by_class"]["IFCSPACE"].update(reported_fields=3,missing_fields=2)
+        self.write("takeoff",legacy)
+        self.p["minimum_qto_by_class"]["IFCSPACE"]=0.
+        self.qualify()
+        result=self.gate()
+        self.assertFalse(result["admitted"],result)
+        self.assertIn("legacy_space_quantity_profile_unqualified",result["reasons"])
+        # Even an exact synthetic policy update cannot authorize mismatched data.
+        t["elements"][-1]["quantities"]["GrossFloorArea"]["value"]=999.
+        self.write("takeoff",t)
+        self.qualify()
+        result=self.gate()
+        self.assertFalse(result["admitted"])
+        self.assertIn("ifc_self_consistency_failed",result["reasons"])
+
     def test_synthetic_qualified_positive_real_ifc(self):
         self.qualify()
         r = self.gate()

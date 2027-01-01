@@ -22,8 +22,8 @@ TAG = re.compile(r'^[1-9][0-9]*$')
 def select(data, basis):
     """Return separate review choices and refusal reasons, with SI provenance."""
     name, source = BASES[basis]
-    if data.get('schema_version') != 3 or not isinstance(data.get('elements'), list):
-        raise ValueError('Expected takeoff schema version 3 with an elements list')
+    if type(data.get('schema_version')) is not int or data['schema_version'] not in (3, 4) or not isinstance(data.get('elements'), list):
+        raise ValueError('Expected takeoff schema version 3 or 4 with an elements list')
     rows = data['elements']
     tags = Counter(row.get('element_id') for row in rows)
     guids = Counter(row.get('ifc_global_id') for row in rows)

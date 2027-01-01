@@ -6,7 +6,7 @@ import ifcopenshell.guid
 
 from audit_m17_mep_inventory import (
     audit_model, representation_observation, descendants, RECORD_SET, OTHER_SET,
-    ASSEMBLY_REFUSAL,
+    ASSEMBLY_REFUSAL, report_maps,
 )
 
 BOX = "partition_element_record_bbox"
@@ -62,6 +62,14 @@ def aggregate(f, whole, parts):
         RelatingObject=whole, RelatedObjects=parts)
 
 class InventoryTests(unittest.TestCase):
+    def test_current_takeoff_schema_backward_compatible(self):
+        row={"ifc_global_id":"test-guid"}
+        self.assertEqual(report_maps({"schema_version":3,"elements":[row]},None),
+                         report_maps({"schema_version":4,"elements":[row]},None))
+        for invalid in (True,4.0,5,None):
+            with self.assertRaises(ValueError):
+                report_maps({"schema_version":invalid,"elements":[row]},None)
+
     def test_bounded_record_box_and_true_source_body(self):
         f=model()
         a,b=occurrence(f),occurrence(f,tag="12")

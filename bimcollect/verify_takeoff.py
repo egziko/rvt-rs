@@ -8,7 +8,7 @@ import argparse
 import collections
 import json
 import math
-from quantity_oracle import PROFILES, LEGACY_PROFILES, dimensional_qtos, finite_number, project_units, quantity_relation
+from quantity_oracle import profiles_for_takeoff, dimensional_qtos, finite_number, project_units, quantity_relation
 
 
 def elements(model):
@@ -196,10 +196,10 @@ def main():
             identities['candidate_only_elements'] += 1
             authority[entity.is_a().upper()]['unmatched_candidate_values'] += len(cand_q[guid][0])
             authority[entity.is_a().upper()]['unmatched_candidate_unresolved'] += len(cand_q[guid][2])
-    assert report['schema_version'] in (1, 2, 3)
+    assert type(report['schema_version']) is int and report['schema_version'] in (1, 2, 3, 4)
     if report['schema_version'] >= 3:
         assert report['native_dimension_parameter_read'] in ('read_attempted','read_failed','not_applicable')
-    profiles = PROFILES if report['schema_version'] >= 3 else LEGACY_PROFILES
+    profiles = profiles_for_takeoff(report['schema_version'])
     native_dimensions = collections.defaultdict(collections.Counter)
     summaries = collections.defaultdict(collections.Counter)
     union = collections.defaultdict(collections.Counter)

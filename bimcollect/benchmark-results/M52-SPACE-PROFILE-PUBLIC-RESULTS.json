@@ -1,0 +1,529 @@
+{
+  "case_count": 16,
+  "cases": {
+    "12_Rooms_Door_Windows-off": {
+      "all_other_report_values_exact": true,
+      "exact_unchanged_artifact_digests": {
+        "colors": "ad274b97b441c8a3e6eaa049caca616e18322a40e6d3a2dd105dc2bca72dcaba",
+        "diagnostics": "4d0bdb30a8a22174d8839f754851490a14822e6d84b68247537bd15e0f71a217",
+        "ifc": "6020c42b0de1266309a8b5b2467cf009ebd85a87a05a58cc460180e4ed039a0c"
+      },
+      "matched_reference_floor_fields": 0,
+      "max_serialized_area_discrepancy_m2": 0,
+      "new_takeoff_sha256": "75a0cc857c56c21c68d0ab9f2ab0cc823916ddc656bb376262e1f853d018a3bb",
+      "old_takeoff_sha256": "012da1a32cac1d944ba2391653de7e30435df2409a87a2cfcff0da4f267ed0f7",
+      "reference_omitted_floor_fields": 0,
+      "reference_positive_floor_fields_withheld": 4,
+      "report_rows": 21,
+      "space_profile_after": {
+        "elements": 2,
+        "expected_fields": 10,
+        "missing_fields": 6,
+        "missing_fields_with_review_alternative": 0,
+        "reported_fields": 4
+      },
+      "space_profile_before": {
+        "elements": 2,
+        "expected_fields": 10,
+        "missing_fields": 6,
+        "missing_fields_with_review_alternative": 0,
+        "reported_fields": 4
+      },
+      "spaces": 2,
+      "standard_floor_fields_missing": 4,
+      "standard_floor_fields_reported": 0
+    },
+    "12_Rooms_Door_Windows-on": {
+      "all_other_report_values_exact": true,
+      "exact_unchanged_artifact_digests": {
+        "colors": "ad274b97b441c8a3e6eaa049caca616e18322a40e6d3a2dd105dc2bca72dcaba",
+        "diagnostics": "4d0bdb30a8a22174d8839f754851490a14822e6d84b68247537bd15e0f71a217",
+        "ifc": "c99d42be246adb9abda23e995c75f1665abeb59a034a8c08ed1aa1614bbf603d"
+      },
+      "matched_reference_floor_fields": 4,
+      "max_serialized_area_discrepancy_m2": 4.999999774213393e-07,
+      "new_takeoff_sha256": "55a559d03bc556db904f0c081a6c69aa948def98fd5abe487e705a402dd7194b",
+      "old_takeoff_sha256": "d581160d83a5b9f5d7f7e25b2dd39d75a8dfaf0b79fc1455c48165dafe61cbe5",
+      "reference_omitted_floor_fields": 0,
+      "reference_positive_floor_fields_withheld": 0,
+      "report_rows": 21,
+      "space_profile_after": {
+        "elements": 2,
+        "expected_fields": 10,
+        "missing_fields": 2,
+        "missing_fields_with_review_alternative": 0,
+        "reported_fields": 8
+      },
+      "space_profile_before": {
+        "elements": 2,
+        "expected_fields": 10,
+        "missing_fields": 6,
+        "missing_fields_with_review_alternative": 0,
+        "reported_fields": 4
+      },
+      "spaces": 2,
+      "standard_floor_fields_missing": 0,
+      "standard_floor_fields_reported": 4
+    },
+    "13_Rooms_Stairs-off": {
+      "all_other_report_values_exact": true,
+      "exact_unchanged_artifact_digests": {
+        "colors": "7ce4fa736dcd1cad3cb2be13e0e0169925044e71efbce0af275cd89e75bb3c64",
+        "diagnostics": "384a0ed2fbd51279f46c9f7c613b9a1f7fede5bdbd59a5ec0fabbe17b68c3192",
+        "ifc": "0498611935e596153c3551d1f1418c376c8590e3bbb554b7bdb683955d9c28a1"
+      },
+      "matched_reference_floor_fields": 0,
+      "max_serialized_area_discrepancy_m2": 0,
+      "new_takeoff_sha256": "66d7d595452eed7f6a1252faea3b0fdcbbb68235fdda4fd1ffc47ba8d5e9a177",
+      "old_takeoff_sha256": "c43339c76b5b38fdea12288a9a2f4806502eea6a606cc870ffb2aedd5e46da4c",
+      "reference_omitted_floor_fields": 0,
+      "reference_positive_floor_fields_withheld": 4,
+      "report_rows": 26,
+      "space_profile_after": {
+        "elements": 2,
+        "expected_fields": 10,
+        "missing_fields": 6,
+        "missing_fields_with_review_alternative": 0,
+        "reported_fields": 4
+      },
+      "space_profile_before": {
+        "elements": 2,
+        "expected_fields": 10,
+        "missing_fields": 6,
+        "missing_fields_with_review_alternative": 0,
+        "reported_fields": 4
+      },
+      "spaces": 2,
+      "standard_floor_fields_missing": 4,
+      "standard_floor_fields_reported": 0
+    },
+    "13_Rooms_Stairs-on": {
+      "all_other_report_values_exact": true,
+      "exact_unchanged_artifact_digests": {
+        "colors": "7ce4fa736dcd1cad3cb2be13e0e0169925044e71efbce0af275cd89e75bb3c64",
+        "diagnostics": "384a0ed2fbd51279f46c9f7c613b9a1f7fede5bdbd59a5ec0fabbe17b68c3192",
+        "ifc": "2fd4aacae42e72ffc11be160e723b9de6869063ebab50a0bd5efac7bba787d7d"
+      },
+      "matched_reference_floor_fields": 4,
+      "max_serialized_area_discrepancy_m2": 4.999999774213393e-07,
+      "new_takeoff_sha256": "0d3be66dcdc4a843a60180946591b400468412b4f475908f98e5147d00c3e7b6",
+      "old_takeoff_sha256": "b8cd392323af4d41110a65fc84ef4f14239aecc0125ead82ad2e2d325d59e443",
+      "reference_omitted_floor_fields": 0,
+      "reference_positive_floor_fields_withheld": 0,
+      "report_rows": 26,
+      "space_profile_after": {
+        "elements": 2,
+        "expected_fields": 10,
+        "missing_fields": 2,
+        "missing_fields_with_review_alternative": 0,
+        "reported_fields": 8
+      },
+      "space_profile_before": {
+        "elements": 2,
+        "expected_fields": 10,
+        "missing_fields": 6,
+        "missing_fields_with_review_alternative": 0,
+        "reported_fields": 4
+      },
+      "spaces": 2,
+      "standard_floor_fields_missing": 0,
+      "standard_floor_fields_reported": 4
+    },
+    "14_Rooms_Stairs_endwithriserOFF-off": {
+      "all_other_report_values_exact": true,
+      "exact_unchanged_artifact_digests": {
+        "colors": "7ce4fa736dcd1cad3cb2be13e0e0169925044e71efbce0af275cd89e75bb3c64",
+        "diagnostics": "8e04ddec17fc68db7106642fdd01eadda81af065719975244a5f6098e1c91690",
+        "ifc": "b5ae90f66044102e38fbd3a959119fdb03af0472e06c1d486d23a27285e550c7"
+      },
+      "matched_reference_floor_fields": 0,
+      "max_serialized_area_discrepancy_m2": 0,
+      "new_takeoff_sha256": "311e4a20f7b7a320c96afeeb7d1cd18e262d4654ff9889c3e4f873e4df4b789d",
+      "old_takeoff_sha256": "cdc13520ad355b62297ee4c16dfe319b22a468eba54f35ac436282779216f9fc",
+      "reference_omitted_floor_fields": 0,
+      "reference_positive_floor_fields_withheld": 4,
+      "report_rows": 26,
+      "space_profile_after": {
+        "elements": 2,
+        "expected_fields": 10,
+        "missing_fields": 6,
+        "missing_fields_with_review_alternative": 0,
+        "reported_fields": 4
+      },
+      "space_profile_before": {
+        "elements": 2,
+        "expected_fields": 10,
+        "missing_fields": 6,
+        "missing_fields_with_review_alternative": 0,
+        "reported_fields": 4
+      },
+      "spaces": 2,
+      "standard_floor_fields_missing": 4,
+      "standard_floor_fields_reported": 0
+    },
+    "14_Rooms_Stairs_endwithriserOFF-on": {
+      "all_other_report_values_exact": true,
+      "exact_unchanged_artifact_digests": {
+        "colors": "7ce4fa736dcd1cad3cb2be13e0e0169925044e71efbce0af275cd89e75bb3c64",
+        "diagnostics": "8e04ddec17fc68db7106642fdd01eadda81af065719975244a5f6098e1c91690",
+        "ifc": "6ad600cc62c57e837fd77585aff34f9afe9d106455f93139508b1a115730514f"
+      },
+      "matched_reference_floor_fields": 4,
+      "max_serialized_area_discrepancy_m2": 4.999999774213393e-07,
+      "new_takeoff_sha256": "c42d1b385ba432b2bc52e4825bbd291632e7978449764bcd46c6fc1e553bac5f",
+      "old_takeoff_sha256": "e3fd8900ec6ed1422a04747d96788d9cf9f0daa1c144c3190b1cc958f3594c7a",
+      "reference_omitted_floor_fields": 0,
+      "reference_positive_floor_fields_withheld": 0,
+      "report_rows": 26,
+      "space_profile_after": {
+        "elements": 2,
+        "expected_fields": 10,
+        "missing_fields": 2,
+        "missing_fields_with_review_alternative": 0,
+        "reported_fields": 8
+      },
+      "space_profile_before": {
+        "elements": 2,
+        "expected_fields": 10,
+        "missing_fields": 6,
+        "missing_fields_with_review_alternative": 0,
+        "reported_fields": 4
+      },
+      "spaces": 2,
+      "standard_floor_fields_missing": 0,
+      "standard_floor_fields_reported": 4
+    },
+    "15_Rooms_Stairs_NoRisers-off": {
+      "all_other_report_values_exact": true,
+      "exact_unchanged_artifact_digests": {
+        "colors": "2ef927a4ce19d7fe45482b6e3aed6c54816e97291ce4500c877709c499c7defc",
+        "diagnostics": "a4dcffe20b0d5024730f81f47890c73da16f99a6198905e10460b99c18836132",
+        "ifc": "885cf9dff75eea39c81ee19a62d72d6760f68d9f2fa77070e21593525ee41a93"
+      },
+      "matched_reference_floor_fields": 0,
+      "max_serialized_area_discrepancy_m2": 0,
+      "new_takeoff_sha256": "30618b91a96c3b0c77536253268215c81f533e8620ac3515595201cb39251747",
+      "old_takeoff_sha256": "6d8a1439b42e9c43a7563b07696a35e4631ef78b9272ee330494cdda354be9f3",
+      "reference_omitted_floor_fields": 0,
+      "reference_positive_floor_fields_withheld": 4,
+      "report_rows": 26,
+      "space_profile_after": {
+        "elements": 2,
+        "expected_fields": 10,
+        "missing_fields": 6,
+        "missing_fields_with_review_alternative": 0,
+        "reported_fields": 4
+      },
+      "space_profile_before": {
+        "elements": 2,
+        "expected_fields": 10,
+        "missing_fields": 6,
+        "missing_fields_with_review_alternative": 0,
+        "reported_fields": 4
+      },
+      "spaces": 2,
+      "standard_floor_fields_missing": 4,
+      "standard_floor_fields_reported": 0
+    },
+    "15_Rooms_Stairs_NoRisers-on": {
+      "all_other_report_values_exact": true,
+      "exact_unchanged_artifact_digests": {
+        "colors": "2ef927a4ce19d7fe45482b6e3aed6c54816e97291ce4500c877709c499c7defc",
+        "diagnostics": "a4dcffe20b0d5024730f81f47890c73da16f99a6198905e10460b99c18836132",
+        "ifc": "e7da57def6eac513422d7d5f9db348e82fc3cb62db9390fd706da31e6f9e3f57"
+      },
+      "matched_reference_floor_fields": 4,
+      "max_serialized_area_discrepancy_m2": 4.999999774213393e-07,
+      "new_takeoff_sha256": "15ac7c8c5ce1efc67255d8e0e46b337e348d2f129157e718182ec0f198fd2873",
+      "old_takeoff_sha256": "2f58f37f261a4166f709898fe66b50a8eb2b44820dece49d78ddcadc9a323b36",
+      "reference_omitted_floor_fields": 0,
+      "reference_positive_floor_fields_withheld": 0,
+      "report_rows": 26,
+      "space_profile_after": {
+        "elements": 2,
+        "expected_fields": 10,
+        "missing_fields": 2,
+        "missing_fields_with_review_alternative": 0,
+        "reported_fields": 8
+      },
+      "space_profile_before": {
+        "elements": 2,
+        "expected_fields": 10,
+        "missing_fields": 6,
+        "missing_fields_with_review_alternative": 0,
+        "reported_fields": 4
+      },
+      "spaces": 2,
+      "standard_floor_fields_missing": 0,
+      "standard_floor_fields_reported": 4
+    },
+    "16_Rooms_Stairs_Monolithic-off": {
+      "all_other_report_values_exact": true,
+      "exact_unchanged_artifact_digests": {
+        "colors": "c87f5244e66617d5a41bf021879e3a35bb0cf1f485693aca8cf5d98ef8ec7cd9",
+        "diagnostics": "e34296ad08d6bb34a0d1afad2cca7a29303d0da6f3315b3b0e5be7eb28cd680f",
+        "ifc": "32f1f36da284cc546d7fd3f2c2ee7a307686035f8a94c46766b82029cb619256"
+      },
+      "matched_reference_floor_fields": 0,
+      "max_serialized_area_discrepancy_m2": 0,
+      "new_takeoff_sha256": "6067bbaeaf846ee31a6f908e85f07ddcc33898b782fde4233a011371f37db4a0",
+      "old_takeoff_sha256": "cc131098e558cba9a88b90b22499d4a573f5324e9a47344685a49603f8cd934f",
+      "reference_omitted_floor_fields": 0,
+      "reference_positive_floor_fields_withheld": 4,
+      "report_rows": 24,
+      "space_profile_after": {
+        "elements": 2,
+        "expected_fields": 10,
+        "missing_fields": 6,
+        "missing_fields_with_review_alternative": 0,
+        "reported_fields": 4
+      },
+      "space_profile_before": {
+        "elements": 2,
+        "expected_fields": 10,
+        "missing_fields": 6,
+        "missing_fields_with_review_alternative": 0,
+        "reported_fields": 4
+      },
+      "spaces": 2,
+      "standard_floor_fields_missing": 4,
+      "standard_floor_fields_reported": 0
+    },
+    "16_Rooms_Stairs_Monolithic-on": {
+      "all_other_report_values_exact": true,
+      "exact_unchanged_artifact_digests": {
+        "colors": "c87f5244e66617d5a41bf021879e3a35bb0cf1f485693aca8cf5d98ef8ec7cd9",
+        "diagnostics": "e34296ad08d6bb34a0d1afad2cca7a29303d0da6f3315b3b0e5be7eb28cd680f",
+        "ifc": "0f7bad1238555a9ff55b12fba7f335887ef344c44998293c5aad5c9b2b1a8d53"
+      },
+      "matched_reference_floor_fields": 4,
+      "max_serialized_area_discrepancy_m2": 4.999999774213393e-07,
+      "new_takeoff_sha256": "3f36d78967b0c7b306116323e66cd7ba62f7e2c8ad7dab9143a45687a8638b7e",
+      "old_takeoff_sha256": "bdae4e5591e29fe9475c4cc748e85a9f31ada2172c1c3df3957f4dcf323922bb",
+      "reference_omitted_floor_fields": 0,
+      "reference_positive_floor_fields_withheld": 0,
+      "report_rows": 24,
+      "space_profile_after": {
+        "elements": 2,
+        "expected_fields": 10,
+        "missing_fields": 2,
+        "missing_fields_with_review_alternative": 0,
+        "reported_fields": 8
+      },
+      "space_profile_before": {
+        "elements": 2,
+        "expected_fields": 10,
+        "missing_fields": 6,
+        "missing_fields_with_review_alternative": 0,
+        "reported_fields": 4
+      },
+      "spaces": 2,
+      "standard_floor_fields_missing": 0,
+      "standard_floor_fields_reported": 4
+    },
+    "17_Rooms_Stairs_Spiral-off": {
+      "all_other_report_values_exact": true,
+      "exact_unchanged_artifact_digests": {
+        "colors": "8d8419dfd4aa362e19061c61c111b6c64b48c004baaf182becacb1cff9a819cd",
+        "diagnostics": "ab4ff65d6380d21fd4edfa9fdc6e186318375fbcdbd309b2ba4774376400963f",
+        "ifc": "03038f7887be67264ed6a29f5544ad5d0a435fd626664f878bab159b2b289e03"
+      },
+      "matched_reference_floor_fields": 0,
+      "max_serialized_area_discrepancy_m2": 0,
+      "new_takeoff_sha256": "0cf4c9d9f3394b4401d26baf24b290e87d0179721386adb744504f3b2f437a53",
+      "old_takeoff_sha256": "317029a1079789d869ad1a30beb091b19fdf4d2bfbeb0ad46007cb59e7cc7af2",
+      "reference_omitted_floor_fields": 0,
+      "reference_positive_floor_fields_withheld": 4,
+      "report_rows": 24,
+      "space_profile_after": {
+        "elements": 2,
+        "expected_fields": 10,
+        "missing_fields": 6,
+        "missing_fields_with_review_alternative": 0,
+        "reported_fields": 4
+      },
+      "space_profile_before": {
+        "elements": 2,
+        "expected_fields": 10,
+        "missing_fields": 6,
+        "missing_fields_with_review_alternative": 0,
+        "reported_fields": 4
+      },
+      "spaces": 2,
+      "standard_floor_fields_missing": 4,
+      "standard_floor_fields_reported": 0
+    },
+    "17_Rooms_Stairs_Spiral-on": {
+      "all_other_report_values_exact": true,
+      "exact_unchanged_artifact_digests": {
+        "colors": "8d8419dfd4aa362e19061c61c111b6c64b48c004baaf182becacb1cff9a819cd",
+        "diagnostics": "ab4ff65d6380d21fd4edfa9fdc6e186318375fbcdbd309b2ba4774376400963f",
+        "ifc": "6f9792cd9d59dffe34c19dfd213437e2f5a530a555eb2a492b4cc290aa089439"
+      },
+      "matched_reference_floor_fields": 4,
+      "max_serialized_area_discrepancy_m2": 4.999999774213393e-07,
+      "new_takeoff_sha256": "50f0e932cf8d9dfeda350e1b720116f93e4c952e2d16af9b34dc29276c05ccfb",
+      "old_takeoff_sha256": "6c0e93c7050d59f67500757bd23fe5fcbc1031a5f7a7edc83fb575ee2c776d73",
+      "reference_omitted_floor_fields": 0,
+      "reference_positive_floor_fields_withheld": 0,
+      "report_rows": 24,
+      "space_profile_after": {
+        "elements": 2,
+        "expected_fields": 10,
+        "missing_fields": 2,
+        "missing_fields_with_review_alternative": 0,
+        "reported_fields": 8
+      },
+      "space_profile_before": {
+        "elements": 2,
+        "expected_fields": 10,
+        "missing_fields": 6,
+        "missing_fields_with_review_alternative": 0,
+        "reported_fields": 4
+      },
+      "spaces": 2,
+      "standard_floor_fields_missing": 0,
+      "standard_floor_fields_reported": 4
+    },
+    "housing-2024-off": {
+      "all_other_report_values_exact": true,
+      "exact_unchanged_artifact_digests": {
+        "colors": "d3cc160fadd0b6cecf460690043654419404b7b9e7c4ee0b0a31e4a8496b66e9",
+        "diagnostics": "4920829a7e21c9ad14d7f1f5b2650c7baede4d92003723ad3f13addf78312e21",
+        "ifc": "96355e137114f2412997e27700c1ce54e560a743c9040051ea1d2fbde17a3fe8"
+      },
+      "matched_reference_floor_fields": 0,
+      "max_serialized_area_discrepancy_m2": 0,
+      "new_takeoff_sha256": "02e21a8cfe6e7af6fb622c939387e588d565acd3e6beb04a37f1d41f5742ed6a",
+      "old_takeoff_sha256": "0b09fc3aa701506725c6b51f139fa48182a13461cd83704dd62a6ba7759176df",
+      "reference_omitted_floor_fields": 16,
+      "reference_positive_floor_fields_withheld": 0,
+      "report_rows": 463,
+      "space_profile_after": {
+        "elements": 8,
+        "expected_fields": 40,
+        "missing_fields": 25,
+        "missing_fields_with_review_alternative": 0,
+        "reported_fields": 15
+      },
+      "space_profile_before": {
+        "elements": 8,
+        "expected_fields": 40,
+        "missing_fields": 25,
+        "missing_fields_with_review_alternative": 0,
+        "reported_fields": 15
+      },
+      "spaces": 8,
+      "standard_floor_fields_missing": 16,
+      "standard_floor_fields_reported": 0
+    },
+    "housing-2024-on": {
+      "all_other_report_values_exact": true,
+      "exact_unchanged_artifact_digests": {
+        "colors": "d3cc160fadd0b6cecf460690043654419404b7b9e7c4ee0b0a31e4a8496b66e9",
+        "diagnostics": "4920829a7e21c9ad14d7f1f5b2650c7baede4d92003723ad3f13addf78312e21",
+        "ifc": "99f5a095b058ca7ba90b2c474a70b677d5cb9c31abd785951ef5becae7c32de6"
+      },
+      "matched_reference_floor_fields": 0,
+      "max_serialized_area_discrepancy_m2": 0,
+      "new_takeoff_sha256": "318b0fe1b59c59639b3ae7f1bb09a45103d2b38347d5fa2ed4c95466f0354043",
+      "old_takeoff_sha256": "f33261005322ae1f1df58d048a0efe9b00a348f928f7ace3437a1b4b508d95bd",
+      "reference_omitted_floor_fields": 16,
+      "reference_positive_floor_fields_withheld": 0,
+      "report_rows": 463,
+      "space_profile_after": {
+        "elements": 8,
+        "expected_fields": 40,
+        "missing_fields": 25,
+        "missing_fields_with_review_alternative": 0,
+        "reported_fields": 15
+      },
+      "space_profile_before": {
+        "elements": 8,
+        "expected_fields": 40,
+        "missing_fields": 25,
+        "missing_fields_with_review_alternative": 0,
+        "reported_fields": 15
+      },
+      "spaces": 8,
+      "standard_floor_fields_missing": 16,
+      "standard_floor_fields_reported": 0
+    },
+    "office-2024-off": {
+      "all_other_report_values_exact": true,
+      "exact_unchanged_artifact_digests": {
+        "colors": "0bbb1613a0450256d95cb2ee69dddd71903ab16cc62aabbfa6211669d2c510bf",
+        "diagnostics": "74599a5ff4f0206fac2c7ec94aa9bb80e16ad1912b0c3b9e80248c3fb90591d0",
+        "ifc": "ee5a5c8f3fe5391f486dff1a5704d6f9572c6b6e0d0d6a549cb4fa675576ea81"
+      },
+      "matched_reference_floor_fields": 0,
+      "max_serialized_area_discrepancy_m2": 0,
+      "new_takeoff_sha256": "2c85ac0dc34bf977769aac2a6d5562f551c8cf60c2c0fc305bb036827e66ce09",
+      "old_takeoff_sha256": "5de2635de95d5ec44784633ef48a12ec4eda4d24b0de66d622dab536e421adc3",
+      "reference_omitted_floor_fields": 18,
+      "reference_positive_floor_fields_withheld": 0,
+      "report_rows": 18,
+      "space_profile_after": {
+        "elements": 9,
+        "expected_fields": 45,
+        "missing_fields": 30,
+        "missing_fields_with_review_alternative": 0,
+        "reported_fields": 15
+      },
+      "space_profile_before": {
+        "elements": 9,
+        "expected_fields": 45,
+        "missing_fields": 30,
+        "missing_fields_with_review_alternative": 0,
+        "reported_fields": 15
+      },
+      "spaces": 9,
+      "standard_floor_fields_missing": 18,
+      "standard_floor_fields_reported": 0
+    },
+    "office-2024-on": {
+      "all_other_report_values_exact": true,
+      "exact_unchanged_artifact_digests": {
+        "colors": "0bbb1613a0450256d95cb2ee69dddd71903ab16cc62aabbfa6211669d2c510bf",
+        "diagnostics": "74599a5ff4f0206fac2c7ec94aa9bb80e16ad1912b0c3b9e80248c3fb90591d0",
+        "ifc": "227ac661c80875e85aa93bee586f2f7951060ab9ed5749dd7698cdafe41d9b49"
+      },
+      "matched_reference_floor_fields": 0,
+      "max_serialized_area_discrepancy_m2": 0,
+      "new_takeoff_sha256": "c61813f0d0edacf99fe854414639b928ff78f05ded26b9f5cbbb22a3aace2a4c",
+      "old_takeoff_sha256": "d68190ce8a71f111631e1ed692917eddea13d3e6b256e98572aef6968f1152f2",
+      "reference_omitted_floor_fields": 18,
+      "reference_positive_floor_fields_withheld": 0,
+      "report_rows": 18,
+      "space_profile_after": {
+        "elements": 9,
+        "expected_fields": 45,
+        "missing_fields": 30,
+        "missing_fields_with_review_alternative": 0,
+        "reported_fields": 15
+      },
+      "space_profile_before": {
+        "elements": 9,
+        "expected_fields": 45,
+        "missing_fields": 30,
+        "missing_fields_with_review_alternative": 0,
+        "reported_fields": 15
+      },
+      "spaces": 9,
+      "standard_floor_fields_missing": 18,
+      "standard_floor_fields_reported": 0
+    }
+  },
+  "exact_non_takeoff_artifacts": 48,
+  "schema_version": 1,
+  "scope": "takeoff checklist only; no new IFC quantity",
+  "totals": {
+    "matched_reference_floor_fields": 24,
+    "reference_omitted_floor_fields": 68,
+    "reference_positive_floor_fields_withheld": 24,
+    "report_rows": 1256,
+    "spaces": 58,
+    "standard_floor_fields_missing": 92,
+    "standard_floor_fields_reported": 24
+  }
+}

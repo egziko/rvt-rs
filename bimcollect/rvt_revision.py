@@ -185,8 +185,8 @@ class Index:
                     self.counts[(side, "supplemental_review_excluded")] += 1
                 elif key == "recovered_quantities":
                     self.counts[(side, "recovered_provenance_not_double_counted")] += 1
-            if version != 3:
-                raise ValueError("unsupported or missing takeoff schema_version; expected 3")
+            if type(version) is not int or version not in (3, 4):
+                raise ValueError("unsupported or missing takeoff schema_version; expected 3 or 4")
         self.db.commit()
 
     def count(self, table, column, side, value):

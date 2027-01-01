@@ -9,7 +9,7 @@ from pathlib import Path
 import ifcopenshell
 import ifcopenshell.geom
 import numpy as np
-from quantity_oracle import PROFILES, dimensional_qtos, project_units, quantity_relation
+from quantity_oracle import V3_PROFILES as PROFILES, dimensional_qtos, project_units, quantity_relation
 from member_section_oracle import SECTION_KEY, reference_member_profile_area
 from tessellated_member_oracle import reference_member_polygon_area
 C=collections.Counter

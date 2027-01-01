@@ -240,8 +240,8 @@ def descendants(start, children, budget=100000):
 def report_maps(takeoff, diagnostics):
     rows, decisions = defaultdict(list), defaultdict(list)
     if takeoff is not None:
-        if takeoff.get("schema_version") != 3 or not isinstance(takeoff.get("elements"), list):
-            raise ValueError("expected takeoff schema 3")
+        if type(takeoff.get("schema_version")) is not int or takeoff["schema_version"] not in (3, 4) or not isinstance(takeoff.get("elements"), list):
+            raise ValueError("expected takeoff schema 3 or 4")
         for row in takeoff["elements"]:
             if not isinstance(row, dict):
                 raise ValueError("malformed takeoff row")

@@ -36,6 +36,19 @@ PROFILES.update({
     'IFCDUCTSEGMENT': ('Qto_DuctSegmentBaseQuantities', ('Length',)),
     'IFCBUILDINGELEMENTPROXY': ('Qto_BuildingElementProxyQuantities', ('NetVolume',)),
 })
+# Schema 3 used two nonstandard IfcSpace field names. Preserve the original
+# profile for auditing historical reports; never alias quantities by name.
+V3_PROFILES = PROFILES.copy()
+PROFILES["IFCSPACE"] = ("Qto_SpaceBaseQuantities",
+                        ("Height", "GrossFloorArea", "NetFloorArea", "GrossVolume", "NetVolume"))
+
+
+def profiles_for_takeoff(version):
+    if type(version) is not int or version not in (1, 2, 3, 4):
+        raise ValueError("unsupported takeoff schema")
+    return PROFILES if version == 4 else V3_PROFILES if version == 3 else LEGACY_PROFILES
+
+
 PREFIXES = dict(zip(('EXA','PETA','TERA','GIGA','MEGA','KILO','HECTO','DECA',None,'DECI','CENTI','MILLI','MICRO','NANO','PICO','FEMTO','ATTO'),
                     (1e18,1e15,1e12,1e9,1e6,1e3,1e2,1e1,1,1e-1,1e-2,1e-3,1e-6,1e-9,1e-12,1e-15,1e-18)))
 

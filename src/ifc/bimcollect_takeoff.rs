@@ -795,7 +795,7 @@ fn profile(class: &str) -> Option<(&'static str, &'static [&'static str])> {
         "IFCCOVERING" => ("Qto_CoveringBaseQuantities", &["GrossArea"]),
         "IFCSPACE" => (
             "Qto_SpaceBaseQuantities",
-            &["Height", "GrossArea", "NetArea", "GrossVolume", "NetVolume"],
+            &["Height", "GrossFloorArea", "NetFloorArea", "GrossVolume", "NetVolume"],
         ),
         "IFCSTAIRFLIGHT" => ("Qto_StairFlightBaseQuantities", &["Length", "NetVolume"]),
         "IFCRAMPFLIGHT" => ("Qto_RampFlightBaseQuantities", &["Width", "NetVolume"]),
@@ -879,7 +879,7 @@ pub(crate) fn report(
         }
     }
     let mut out = TakeoffReport {
-        schema_version: 3,
+        schema_version: 4,
         native_dimension_parameter_read: native_dimensions.status,
         basis: "BIMCollect estimating profile; expected fields are review targets, not IFC requirements",
         quantity_source: "exported IFC Qto; alternatives are separate and never automatically substituted",

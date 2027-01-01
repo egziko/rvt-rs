@@ -44,6 +44,7 @@ PROFILE_DIMENSIONS = {
     "Area": "m2", "GrossArea": "m2", "NetArea": "m2", "ProjectedArea": "m2",
     "CrossSectionArea": "m2", "NetSurfaceArea": "m2",
     "GrossCrossSectionArea": "m2", "OuterSurfaceArea": "m2",
+    "GrossFloorArea": "m2", "NetFloorArea": "m2",
     "GrossVolume": "m3", "NetVolume": "m3",
 }
 LIMITS_TEXT = [
@@ -195,8 +196,9 @@ def check_diagnostics(d, limits, allowed):
     return inp["revit_version"], counts, reasons
 
 def check_coverage(t, global_min, class_min):
-    require(type(t) is dict and type(t.get("schema_version")) is int and t["schema_version"] == 3,
+    require(type(t) is dict and type(t.get("schema_version")) is int and t["schema_version"] in (3, 4),
             "takeoff_schema")
+    profiles = quality.profiles_for_takeoff(t["schema_version"])
     cov = t["coverage_by_class"]
     require(type(cov) is dict, "takeoff_coverage")
     total = present = positive = 0
@@ -206,9 +208,9 @@ def check_coverage(t, global_min, class_min):
     rows = t["elements"]
     require(type(rows) is list, "takeoff_elements")
     for row in rows:
-        require(type(row) is dict and row["ifc_class"] in quality.PROFILES and type(row["quantities"]) is dict, "takeoff_row")
+        require(type(row) is dict and row["ifc_class"] in profiles and type(row["quantities"]) is dict, "takeoff_row")
         klass = row["ifc_class"]
-        expected = quality.PROFILES[klass][1]
+        expected = profiles[klass][1]
         require(all(field in PROFILE_DIMENSIONS for field in expected), "unknown_profile_quantity_dimension")
         for field, value in row["quantities"].items():
             if field in PROFILE_DIMENSIONS and (type(value) is not dict or value.get("unit") != PROFILE_DIMENSIONS[field]):
@@ -218,7 +220,7 @@ def check_coverage(t, global_min, class_min):
             and row["quantities"][field]["unit"] == PROFILE_DIMENSIONS[field]
             for field in expected)
     for k, row in cov.items():
-        require(k in quality.PROFILES and type(row) is dict, "takeoff_coverage_class")
+        require(k in profiles and type(row) is dict, "takeoff_coverage_class")
         e, r, m = (row[x] for x in ("expected_fields", "reported_fields", "missing_fields"))
         require(all(integer(x) for x in (e, r, m)) and r + m == e, "takeoff_coverage_count")
         require(e > 0, "takeoff_empty_class")
@@ -229,6 +231,10 @@ def check_coverage(t, global_min, class_min):
         positive += pos
         by_class[k] = {"expected": e, "reported": r, "positive": pos, "fraction": pos / e}
     reasons = ["wrong_profile_quantity_dimension"] if wrong_dimension else []
+    # Historical reports remain readable using their exact original checklist,
+    # but the legacy space checklist cannot establish standard floor coverage.
+    if t["schema_version"] == 3 and "IFCSPACE" in by_class:
+        reasons.append("legacy_space_quantity_profile_unqualified")
     # A bounded source census refusal is not an allowance-controlled warning:
     # even exact artifact qualification cannot override incomplete evidence.
     if "modern_slab_quantity_scope_refusal" in t:

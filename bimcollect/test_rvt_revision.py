@@ -75,13 +75,13 @@ class RevisionFixture(unittest.TestCase):
         self.db.close()
         self.tmp.cleanup()
 
-    def load(self, side, n, d, qrows, complete=True):
+    def load(self, side, n, d, qrows, complete=True, schema_version=3):
         native_file = self.root / f"{side}-native.json"
         decoded_file = self.root / f"{side}-decoded.json"
         qto_file = self.root / f"{side}-qto.json"
         native_file.write_text(json.dumps(n))
         decoded_file.write_text(json.dumps(d))
-        qto_file.write_text(json.dumps({"schema_version": 3, "elements": qrows,
+        qto_file.write_text(json.dumps({"schema_version": schema_version, "elements": qrows,
                                         "recovered_quantities": [], "supplemental_review_quantities": []}))
         self.index.load(side, native_file, decoded_file, qto_file, complete)
 
@@ -91,6 +91,21 @@ class RevisionFixture(unittest.TestCase):
         status, qty, params = compare(self.index, wb)
         wb.close()
         return status, qty, params, openpyxl.load_workbook(output, read_only=True, data_only=False)
+
+    def test_v4_room_floor_qto_comparison_only_exact_names(self):
+        for side, qty, schema in [(0,20.,3),(1,22.,4)]:
+            self.load(side,[native(17,1,"Room")],[decoded(17)],[
+                takeoff_row(17,1,{"GrossFloorArea":q(qty,"m2")},
+                            missing=["NetArea" if schema==3 else "NetFloorArea"],
+                            cls="IFCSPACE")], schema_version=schema)
+        _,_,_,wb=self.readback()
+        try:
+            qtos={r["quantity"]:r for r in sheet_rows(wb,"IFC quantity comparison")}
+            self.assertEqual(qtos["GrossFloorArea"]["delta_si"],2.)
+            self.assertIsNone(qtos["NetFloorArea"]["delta_si"])
+            self.assertIsNone(qtos["NetArea"]["delta_si"])
+        finally:
+            wb.close()
 
     def test_exact_uid_not_local_id_and_missing_quantities(self):
         big_before, big_after = 9_007_199_254_740_993, 9_007_199_254_740_999

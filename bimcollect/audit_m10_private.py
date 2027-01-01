@@ -14,7 +14,7 @@ import math
 from pathlib import Path
 import sys
 
-from quantity_oracle import DIMENSIONS, PROFILES, dimensional_qtos, finite_number, project_units, scale
+from quantity_oracle import DIMENSIONS, dimensional_qtos, finite_number, project_units, scale, profiles_for_takeoff
 from run_m10_regression import coverage, require
 from verify_takeoff import elements
 
@@ -36,15 +36,16 @@ def audit(directory):
     require(all(v == 1 for v in unit_scales.values()), "Expected unchanged SI units")
 
     report = json.loads((d / "takeoff.json").read_text())
-    require(report["schema_version"] == 3, "Unexpected takeoff schema")
+    require(type(report.get("schema_version")) is int and report["schema_version"] in (3, 4), "Unexpected takeoff schema")
+    profiles = profiles_for_takeoff(report["schema_version"])
     diagnostics = json.loads((d / "diagnostics.json").read_text())
     exported = diagnostics["exported"]
     candidates = elements(model)
     by_guid = {r["ifc_global_id"]: r for r in report["elements"]}
     require(len(by_guid) == len(report["elements"]) and None not in by_guid, "Duplicate takeoff GUID")
-    expected_guids = {g for g,e in candidates.items() if e.is_a().upper() in PROFILES}
+    expected_guids = {g for g,e in candidates.items() if e.is_a().upper() in profiles}
     require(by_guid.keys() == expected_guids, "Takeoff profile identity mismatch")
-    require(coverage(report["elements"]) == report["coverage_by_class"], "Takeoff coverage mismatch")
+    require(coverage(report["elements"], profiles) == report["coverage_by_class"], "Takeoff coverage mismatch")
     missing, alternatives, missing_by_class, missing_with_alt_by_class = Counter(), Counter(), Counter(), Counter()
     checked = 0
     max_abs_diff = 0.0
@@ -53,7 +54,7 @@ def audit(directory):
         e = candidates[guid]
         klass = e.is_a().upper()
         require(klass == row["ifc_class"], "Takeoff class mismatch")
-        qto, _ = PROFILES[klass]
+        qto, _ = profiles[klass]
         q, u, bad = dimensional_qtos(e, units)
         cq[guid] = (q,u,bad)
         listed = row["quantities"]

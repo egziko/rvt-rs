@@ -19,7 +19,7 @@ import subprocess
 import sys
 
 import run_m9_regression as m9
-from quantity_oracle import PROFILES
+from quantity_oracle import V3_PROFILES as PROFILES  # M10 pinned historical schema 3
 
 M9_SHA = "8f1c8c84ad05709555a45fd96cb5043c01db391f0822cd77f571bce2711fb3db"
 M9_REPORT_SHA = "8c9ed3d14d4c7877a02531beb0c0d9aee03ad65042993171b5d83bf9a936d903"
@@ -60,13 +60,13 @@ def read_approved(path, names):
     return approved
 
 
-def coverage(rows):
+def coverage(rows, profiles=PROFILES):
     out = {}
     for row in rows:
         c = out.setdefault(row["ifc_class"], Counter())
         missing = row["missing_fields"]
         require(len(missing) == len(set(missing)), "Duplicate missing field")
-        expected = set(PROFILES[row["ifc_class"]][1])
+        expected = set(profiles[row["ifc_class"]][1])
         require(set(missing) == expected - row["quantities"].keys(), "Incorrect tracked missing fields")
         targets = {a["candidate_for"] for a in row["review_alternatives"]}
         require(targets <= set(missing), "Review target is not missing")

@@ -557,8 +557,8 @@ def takeoff_rows(wb, path, summary):
     for key, item in report_rows(path, {"elements", "recovered_quantities", "supplemental_review_quantities"}):
         if key == "schema_version":
             version = item
-            if version != 3:
-                raise ValueError(f"unsupported takeoff report schema {version!r}; expected 3")
+            if type(version) is not int or version not in (3, 4):
+                raise ValueError(f"unsupported takeoff report schema {version!r}; expected 3 or 4")
         elif key == "elements":
             ident = [id_text(item.get("element_id")), item.get("ifc_global_id"), item["ifc_class"]]
             qto_set = QTO_SETS.get(item["ifc_class"])
@@ -587,8 +587,8 @@ def takeoff_rows(wb, path, summary):
             ])
         elif key in {"basis", "quantity_source", "coverage_by_class", "native_dimension_parameter_read"}:
             summary.append([f"takeoff.{key}", item])
-    if version != 3:
-        raise ValueError("missing takeoff schema_version")
+    if type(version) is not int or version not in (3, 4):
+        raise ValueError("missing or unsupported takeoff schema_version")
 
 
 

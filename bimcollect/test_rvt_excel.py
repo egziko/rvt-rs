@@ -66,6 +66,28 @@ def dump(path, data):
 
 
 class JsonStreamTests(unittest.TestCase):
+    def test_takeoff_v4_room_actual_and_missing_names(self):
+        with tempfile.TemporaryDirectory() as folder:
+            p = Path(folder)
+            wb = Workbook(p/"room.xlsx",p)
+            summary = wb.table("Read me", ["item", "detail"])
+            report = dump(p/"qto.json", {
+                "schema_version":4, "elements":[{
+                    "ifc_class":"IFCSPACE", "element_id":"17", "ifc_global_id":"room-guid",
+                    "quantities":{"GrossFloorArea":{"value":20.,"unit":"m2","source":"exported_ifc_qto"}},
+                    "missing_fields":["NetFloorArea"], "review_alternatives":[],
+                    "conflicting_fields":[], "diagnostics":{},
+                }]})
+            takeoff_rows(wb,report,summary)
+            wb.close()
+            book = openpyxl.load_workbook(p/"room.xlsx",read_only=True)
+            try:
+                actual=rows(book,"IFC quantities")
+                self.assertEqual([(r["quantity_name"],r["value"],r["status"]) for r in actual],
+                                 [("GrossFloorArea",20.,"exported"),("NetFloorArea",None,"missing")])
+            finally:
+                book.close()
+
     def test_chunk_boundaries(self):
         sample = [{"integer": HUGE_ID, "number": -1.2e-20, "text": "🧱" * 1000},
                   12345, -2.45e100, True, None, "text"]
