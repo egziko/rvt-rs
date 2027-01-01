@@ -1,0 +1,130 @@
+--- a/src/reader.rs
++++ b/src/reader.rs
+@@ -1102,6 +1102,47 @@
+         self.limits
+     }
+ 
++    /// An identity witness for the exact currently held inflated bytes of every
++    /// partition. Weak references keep allocation identity, not the bytes, so
++    /// they do not hold an inflated copy alive across an eviction.
++    /// A partial/unread stream or any missing cached copy forbids reuse.
++    pub(crate) fn complete_partition_copies(
++        &self,
++    ) -> Option<Vec<(String, std::sync::Weak<compression::InflatedStream>)>> {
++        if !self.unread_streams.is_empty() {
++            return None;
++        }
++        self.partition_stream_names()
++            .into_iter()
++            .map(|name| {
++                let copy = std::sync::Arc::downgrade(self.inflated.get(&name)?);
++                Some((name, copy))
++            })
++            .collect()
++    }
++
++    /// Check that every witnessed copy is still the *same allocation*. The
++    /// weak reference prevents allocation address reuse, even when the strong
++    /// references are gone. On eviction/re-inflation, a changed copy set or
++    /// any unread stream, the caller must run its original read.
++    pub(crate) fn holds_partition_copies(
++        &self,
++        copies: &[(String, std::sync::Weak<compression::InflatedStream>)],
++    ) -> bool {
++        if !self.unread_streams.is_empty() {
++            return false;
++        }
++        let names = self.partition_stream_names();
++        names.len() == copies.len()
++            && names.iter().zip(copies).all(|(name, (witnessed, copy))| {
++                name == witnessed
++                    && self
++                        .inflated
++                        .get(name)
++                        .is_some_and(|held| std::sync::Arc::as_ptr(held) == copy.as_ptr())
++            })
++    }
++
+     /// Drop every inflated partition the handle holds. A later
+     /// [`Self::inflated_partition`] inflates its stream again; a reader that
+     /// holds the `Arc` it was given keeps it. The saved-graphics pass calls this
+--- a/src/research/partition_type_materials.rs
++++ b/src/research/partition_type_materials.rs
+@@ -337,6 +337,21 @@
+     if with_materials.is_empty() {
+         return BTreeSet::new();
+     }
++    unset_material_types_excluding(rf, revit_version, |owner| {
++        with_materials.get(&owner).is_some_and(|names| !names.is_empty())
++    })
++}
++
++/// The second (all-unset) scan when a caller has already established the same
++/// first, unrefined type-material scan and can prove all its partition copies
++/// are still held unchanged. The supplied predicate must be true exactly for
++/// owners with nonempty names in that original scan, not after native-map
++/// refinement. Callers without that witness use `unset_material_types`.
++pub(crate) fn unset_material_types_excluding(
++    rf: &mut RevitFile,
++    revit_version: u32,
++    has_names: impl Fn(u32) -> bool,
++) -> BTreeSet<u32> {
+     let Ok(declared) = crate::elem_table::cached_declared_ids(rf) else {
+         return BTreeSet::new();
+     };
+@@ -359,10 +374,7 @@
+             })
+             .collect();
+         for (index, &(start, owner)) in blocks.iter().enumerate() {
+-            if with_materials
+-                .get(&owner)
+-                .is_some_and(|names| !names.is_empty())
+-            {
++            if has_names(owner) {
+                 continue;
+             }
+             let end = blocks
+--- a/src/research/partition_schema_mvp.rs
++++ b/src/research/partition_schema_mvp.rs
+@@ -1075,6 +1075,21 @@
+     // --- The materials each family type's geometry uses (RE-82, #355) ---
+     let mut type_materials =
+         crate::partition_type_materials::type_material_names(rf, revit_version);
++    // The later all-unset scan needs only whether this *original* raw map
++    // was nonempty and which owners had names. It must not see the changes
++    // native-map refinement makes below. Reuse is local to this recovery
++    // and only possible when all partition copies can be witnessed.
++    let raw_materials = if type_materials.is_empty() {
++        None
++    } else {
++        rf.complete_partition_copies().map(|copies| {
++            let named = type_materials
++                .iter()
++                .filter_map(|(&owner, names)| (!names.is_empty()).then_some(owner))
++                .collect::<BTreeSet<_>>();
++            (copies, named)
++        })
++    };
+     // The map read by name, where the scan also takes a nested component's
+     // materials (RE-203).
+     let RefinedTypes {
+@@ -1146,7 +1161,18 @@
+     // --- Family instances whose type draws with no material (RE-149, #355) ---
+     // An instance whose own material parameters name its materials takes
+     // them instead (RE-200).
+-    let mut unset_types = crate::partition_type_materials::unset_material_types(rf, revit_version);
++    let mut unset_types = match raw_materials {
++        Some((copies, named)) if rf.holds_partition_copies(&copies) => {
++            crate::partition_type_materials::unset_material_types_excluding(
++                rf,
++                revit_version,
++                |owner| named.contains(&owner),
++            )
++        }
++        // Do not turn an unavailable or changed cache into evidence that a
++        // type draws no material: perform the original pair of scans.
++        _ => crate::partition_type_materials::unset_material_types(rf, revit_version),
++    };
+     unset_types.extend(refined_unset);
+     if !unset_types.is_empty() {
+         let instance_materials =

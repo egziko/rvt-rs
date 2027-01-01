@@ -1,0 +1,252 @@
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -263,3 +263,5 @@
+ pub use element_id::ElementId;
+ pub use error::{Error, Result};
+ pub use reader::RevitFile;
++
++mod m54_probe;
+--- /dev/null
++++ b/src/m54_probe.rs
+@@ -0,0 +1,42 @@
++// Temporary aggregate-only instrument for standalone native profiling.
++// Enabled solely within decode_and_build by the existing --profile-timings flag.
++use std::{cell::{Cell, RefCell}, time::Instant};
++
++const NAMES: [&str; 13] = [
++    "document_export", "walker", "walker_candidate_scan",
++    "partition_schema_recovery", "diagnostics", "native_extract_records",
++    "native_group_frame", "native_graph_decode", "native_graph_cursor",
++    "native_metadata_projection", "native_scalar_parameter_decode",
++    "native_record_index", "native_record_group_walk",
++];
++#[derive(Clone, Copy, Debug, Default)]
++struct Totals { ns:u128, calls:u64 }
++thread_local! {
++    static ENABLED: Cell<bool> = const { Cell::new(false) };
++    static TOTALS: RefCell<[Totals; 13]> = const { RefCell::new([Totals { ns:0,calls:0};13]) };
++}
++pub(crate) struct Scope(usize, Option<Instant>);
++impl Drop for Scope {
++    fn drop(&mut self) {
++        if let Some(t)=self.1 {
++            let ns=t.elapsed().as_nanos();
++            TOTALS.with(|s| { let mut s=s.borrow_mut(); s[self.0].ns+=ns; s[self.0].calls+=1; });
++        }
++    }
++}
++#[inline]
++pub(crate) fn scope(i:usize) -> Scope {
++    Scope(i, ENABLED.with(|e|e.get()).then(Instant::now))
++}
++pub(crate) fn start() {
++    TOTALS.with(|t| t.borrow_mut().fill(Totals::default()));
++    ENABLED.with(|e|e.set(true));
++}
++pub(crate) fn finish() {
++    ENABLED.with(|e|e.set(false));
++    let value = TOTALS.with(|s| {
++        let totals=s.borrow();
++        NAMES.iter().enumerate().map(|(i,n)| (n,serde_json::json!({"ms":totals[i].ns as f64/1e6,"calls":totals[i].calls}))).collect::<std::collections::BTreeMap<_,_>>()
++    });
++    eprintln!("m54-native-probe: {}",serde_json::to_string(&value).expect("serializable counts"));
++}
+--- a/src/ifc/mod.rs
++++ b/src/ifc/mod.rs
+@@ -1610,12 +1610,12 @@
+         control: &crate::control::WalkerControl,
+     ) -> Result<ExportResult> {
+         let model = self.export_with_mode_limits_and_control(rf, quality_mode, limits, control)?;
+-        let (diagnostics, decisions) = build_export_diagnostics_and_decisions(
++        let (diagnostics, decisions) = { let _scope=crate::m54_probe::scope(4); build_export_diagnostics_and_decisions(
+             rf,
+             &model,
+             ExportDiagnosticsMode::Default,
+             limits,
+-        );
++        ) };
+         Ok(ExportResult {
+             model,
+             diagnostics,
+@@ -1719,7 +1719,7 @@
+     // A reader that stops at its work budget while the model is built is
+     // kept with the file, where the diagnostics read it (#1833).
+     let stops = crate::budget::Notes::open();
+-    let result = export_rvt_doc_reporting(rf, mode, quality_mode, walker_limits, control);
++    let result = { let _scope=crate::m54_probe::scope(0); export_rvt_doc_reporting(rf, mode, quality_mode, walker_limits, control) };
+     rf.keep_budget_stops(stops.close());
+     rf.stop_reporting_partition_inflates();
+     result
+--- a/src/ifc/export_pipeline.rs
++++ b/src/ifc/export_pipeline.rs
+@@ -957,6 +957,7 @@
+     // for the log of decisions; their counts are kept either way.
+     rf.record_frame_decisions(options.export_decisions);
+     finish_stage("options_setup");
++    if options.profile_timings && !cfg!(target_arch="wasm32") { crate::m54_probe::start(); }
+     let result = match options.kind {
+         ExportKind::Document => RvtDocExporter.export_with_diagnostics_mode_limits_and_control(
+             rf,
+@@ -969,6 +970,7 @@
+         }
+         ExportKind::Placeholder => PlaceholderExporter.export_with_diagnostics(rf)?,
+     };
++    if options.profile_timings && !cfg!(target_arch="wasm32") { crate::m54_probe::finish(); }
+     finish_stage("decode_and_build");
+     let mut model = result.model;
+     if options.recover_quantities {
+--- a/src/walker.rs
++++ b/src/walker.rs
+@@ -1498,7 +1498,7 @@
+     // kept with the file beside the elements, so an export that reads the
+     // walk back still reports the stop (#1833).
+     let stops = crate::budget::Notes::open();
+-    let walked = walk_uncached(rf, min_score, limits, control);
++    let walked = {let _scope=crate::m54_probe::scope(1); walk_uncached(rf, min_score, limits, control)};
+     rf.keep_budget_stops(stops.close());
+     walked
+ }
+@@ -1537,8 +1537,7 @@
+         .map(|c| (c.name.as_str(), c))
+         .collect();
+ 
+-    let candidates =
+-        scan_candidates_with_control(&schema, &d, min_score, limits, control)?.candidates;
++    let candidates = {let _scope=crate::m54_probe::scope(2); scan_candidates_with_control(&schema, &d, min_score, limits, control)?.candidates};
+     let candidate_total = candidates.len() as u64;
+     let mut out = Vec::with_capacity(candidates.len());
+     let mut seen_ids = std::collections::HashSet::<u32>::new();
+@@ -1596,6 +1595,7 @@
+     // export phase, starts from none.
+     rf.reset_export_notes();
+ 
++    let _recover_scope = crate::m54_probe::scope(3);
+     // Partition ArcWall merge (version-gated). Fail closed: only
+     // records that pass the standard envelope decoder are emitted.
+     if let Ok(version) = rf.layout_release() {
+--- a/src/research/native_document.rs
++++ b/src/research/native_document.rs
+@@ -1102,6 +1102,7 @@
+     bytes: &[u8],
+     version: u32,
+ ) -> Result<Vec<(u64, usize, usize, usize)>> {
++    let _scope=crate::m54_probe::scope(6);
+     let id_bytes = if version <= 2023 { 4 } else { 8 };
+     let header = match source.channel {
+         101 => id_bytes + 4,
+@@ -1157,6 +1158,7 @@
+     needles: Option<&IdNeedles>,
+     mut emit: impl FnMut(Record) -> Result<()>,
+ ) -> Result<Summary> {
++    let _scope=crate::m54_probe::scope(5);
+     let version = file.layout_release()?;
+     ensure!(
+         FRAMED_RELEASES.contains(&version),
+@@ -1296,6 +1298,7 @@
+         wanted_groups = options.uncached_partitions.then_some(groups);
+         holders.values().flatten().copied().collect()
+     });
++    let index_scope=crate::m54_probe::scope(11);
+     for name in names.iter().filter(|_| walked.is_none()) {
+         let partition: u32 = name[11..].parse()?;
+         let inflated = shared_inflated(file, name, options);
+@@ -1333,6 +1336,7 @@
+         )?;
+         count_walk(inflated.as_deref(), &stats);
+     }
++    drop(index_scope);
+     if let (Some((records, group_starts)), Some(channel)) = (indexed, channel) {
+         file.remember_native_record_index(
+             channel,
+@@ -1351,6 +1355,7 @@
+     // on the handle once the walk is over.
+     let record_sources = options.value_source.is_some() && file.recording_value_sources();
+     let mut native_notes: Vec<(u32, ValueSource)> = Vec::new();
++    let walk_scope=crate::m54_probe::scope(12);
+     for name in names {
+         let partition: u32 = name[11..].parse()?;
+         if walked
+@@ -1668,6 +1673,7 @@
+         count_walk(inflated.as_deref(), &stats);
+         summary.partitions.insert(name, stats);
+     }
++    drop(walk_scope);
+     for (element_id, source) in native_notes {
+         file.note_value_source(element_id, source);
+     }
+--- a/src/research/native_parameters.rs
++++ b/src/research/native_parameters.rs
+@@ -325,6 +325,7 @@
+     keep: Option<&[&str]>,
+     plans: &mut PlanCache,
+ ) -> Result<(ObjectGraph, GraphUsage)> {
++    let _scope=crate::m54_probe::scope(7);
+     ensure!(
+         limits.max_values > 0 && limits.max_objects > 0 && limits.max_depth > 0,
+         "native graph resource budgets must be positive"
+@@ -352,6 +353,7 @@
+         );
+         let start = cursor.pos;
+         let pending_start = cursor.pending.len();
++        let field_scope=crate::m54_probe::scope(8);
+         let (name, fields) = if let Some(guid) = &schema_guid {
+             (
+                 "ExtensibleStorageEntity".to_string(),
+@@ -368,6 +370,7 @@
+                 .map_err(|e| anyhow::anyhow!("graph {name} starts{start}: {e}"))?;
+             (name, fields)
+         };
++        drop(field_scope);
+         let source_object_index = objects.len();
+         objects.push(GraphObject {
+             class_tag: tag,
+@@ -1345,6 +1348,7 @@
+ /// This is not complete record decoding: subsequent geometry and graph objects
+ /// remain unconsumed. Callers must separately establish current record ownership.
+ pub fn decode(body: &[u8], registry: &Registry) -> Result<Parameters> {
++    let _scope=crate::m54_probe::scope(10);
+     let base = crate::native_element::decode_base(body, registry)?;
+     let mut plans = PlanCache::default();
+     let mut cursor = Cursor::new(
+--- a/src/research/native_metadata.rs
++++ b/src/research/native_metadata.rs
+@@ -511,6 +511,7 @@
+ /// Enrich local saved values using definitions from the same document namespace.
+ /// Missing definitions remain unresolved, including negative built-in IDs.
+ pub fn project_with_definitions(graph: &ObjectGraph, registry: &Registry) -> Result<SavedMetadata> {
++    let _scope=crate::m54_probe::scope(9);
+     let mut result = project(graph)?;
+     let root = &graph.objects[0];
+     result.global_parameter_associations = project_global_associations(graph)?;
+--- a/src/bin/rvt_ifc.rs
++++ b/src/bin/rvt_ifc.rs
+@@ -482,11 +482,24 @@
+     let open_ms = profile_start.map(|t| t.elapsed().as_secs_f64() * 1000.0);
+     let export_start = args.profile_timings.then(std::time::Instant::now);
+     let quality_mode = ExportQualityMode::from(args.mode);
+-    let run = run_export_with_limits(
+-        &mut rf,
+-        &export_options(&args),
+-        walker_limits_from_args(&args),
+-    )?;
++    let progress = std::sync::Arc::new(std::sync::Mutex::new(Vec::<(u64,u64)>::new()));
++    let events = progress.clone();
++    let started = std::time::Instant::now();
++    let control = rvt::control::WalkerControl::new().with_progress(move |event| {
++        if event.stage == rvt::control::Stage::PartitionRecovery {
++            events.lock().unwrap().push((event.done,started.elapsed().as_micros() as u64));
++        }
++    });
++    let run = if args.profile_timings {
++        rvt::ifc::run_export_with_limits_and_control(
++            &mut rf, &export_options(&args), walker_limits_from_args(&args), &control
++        )?
++    } else {
++        run_export_with_limits(&mut rf, &export_options(&args), walker_limits_from_args(&args))?
++    };
++    if args.profile_timings {
++        eprintln!("m54-section-probe: {}",serde_json::to_string(&*progress.lock().unwrap())?);
++    }
+     let export_ms = export_start.map(|t| t.elapsed().as_secs_f64() * 1000.0);
+     let mut profile = run.timings_ms;
+     let model = run.model;

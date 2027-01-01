@@ -1,0 +1,173 @@
+{
+  "archive_sha256": "8673d803fb0b9b6aa20d08448eeed16eb34222566bfaf7a2dc761c064dc30d6a",
+  "cases": {
+    "12_Rooms_Door_Windows": {
+      "current_source_rooms": 2,
+      "exact_replay_artifact_digests": {
+        "color.json": "ad274b97b441c8a3e6eaa049caca616e18322a40e6d3a2dd105dc2bca72dcaba",
+        "diag.json": "4d0bdb30a8a22174d8839f754851490a14822e6d84b68247537bd15e0f71a217",
+        "model.ifc": "c99d42be246adb9abda23e995c75f1665abeb59a034a8c08ed1aa1614bbf603d",
+        "takeoff.json": "55a559d03bc556db904f0c081a6c69aa948def98fd5abe487e705a402dd7194b"
+      },
+      "existing_review_gross_volume_matches": 2,
+      "maximum_reciprocal_endpoint_error_ft": 0,
+      "new_ifc_gross_volume_fields": 0,
+      "reciprocal_endpoint_pairs": 48,
+      "reference_gross_volume_matches": 2,
+      "revision": {
+        "native_build_matches_pinned": true,
+        "native_history_first_member_valid": true,
+        "native_release": 2025,
+        "native_version_in_checked_history": true,
+        "number_of_saves": 7,
+        "reference_and_both_native_save_counters_match": true,
+        "reference_has_content_guid": false,
+        "reference_version_guid_matches_native": false,
+        "reference_version_in_checked_history": false
+      }
+    },
+    "13_Rooms_Stairs": {
+      "current_source_rooms": 2,
+      "exact_replay_artifact_digests": {
+        "color.json": "7ce4fa736dcd1cad3cb2be13e0e0169925044e71efbce0af275cd89e75bb3c64",
+        "diag.json": "384a0ed2fbd51279f46c9f7c613b9a1f7fede5bdbd59a5ec0fabbe17b68c3192",
+        "model.ifc": "2fd4aacae42e72ffc11be160e723b9de6869063ebab50a0bd5efac7bba787d7d",
+        "takeoff.json": "0d3be66dcdc4a843a60180946591b400468412b4f475908f98e5147d00c3e7b6"
+      },
+      "existing_review_gross_volume_matches": 2,
+      "maximum_reciprocal_endpoint_error_ft": 0,
+      "new_ifc_gross_volume_fields": 0,
+      "reciprocal_endpoint_pairs": 48,
+      "reference_gross_volume_matches": 2,
+      "revision": {
+        "native_build_matches_pinned": true,
+        "native_history_first_member_valid": true,
+        "native_release": 2025,
+        "native_version_in_checked_history": true,
+        "number_of_saves": 8,
+        "reference_and_both_native_save_counters_match": true,
+        "reference_has_content_guid": false,
+        "reference_version_guid_matches_native": false,
+        "reference_version_in_checked_history": false
+      }
+    },
+    "14_Rooms_Stairs_endwithriserOFF": {
+      "current_source_rooms": 2,
+      "exact_replay_artifact_digests": {
+        "color.json": "7ce4fa736dcd1cad3cb2be13e0e0169925044e71efbce0af275cd89e75bb3c64",
+        "diag.json": "8e04ddec17fc68db7106642fdd01eadda81af065719975244a5f6098e1c91690",
+        "model.ifc": "6ad600cc62c57e837fd77585aff34f9afe9d106455f93139508b1a115730514f",
+        "takeoff.json": "c42d1b385ba432b2bc52e4825bbd291632e7978449764bcd46c6fc1e553bac5f"
+      },
+      "existing_review_gross_volume_matches": 2,
+      "maximum_reciprocal_endpoint_error_ft": 0,
+      "new_ifc_gross_volume_fields": 0,
+      "reciprocal_endpoint_pairs": 48,
+      "reference_gross_volume_matches": 2,
+      "revision": {
+        "native_build_matches_pinned": true,
+        "native_history_first_member_valid": true,
+        "native_release": 2025,
+        "native_version_in_checked_history": true,
+        "number_of_saves": 9,
+        "reference_and_both_native_save_counters_match": true,
+        "reference_has_content_guid": false,
+        "reference_version_guid_matches_native": false,
+        "reference_version_in_checked_history": false
+      }
+    },
+    "15_Rooms_Stairs_NoRisers": {
+      "current_source_rooms": 2,
+      "exact_replay_artifact_digests": {
+        "color.json": "2ef927a4ce19d7fe45482b6e3aed6c54816e97291ce4500c877709c499c7defc",
+        "diag.json": "a4dcffe20b0d5024730f81f47890c73da16f99a6198905e10460b99c18836132",
+        "model.ifc": "e7da57def6eac513422d7d5f9db348e82fc3cb62db9390fd706da31e6f9e3f57",
+        "takeoff.json": "15ac7c8c5ce1efc67255d8e0e46b337e348d2f129157e718182ec0f198fd2873"
+      },
+      "existing_review_gross_volume_matches": 2,
+      "maximum_reciprocal_endpoint_error_ft": 0,
+      "new_ifc_gross_volume_fields": 0,
+      "reciprocal_endpoint_pairs": 48,
+      "reference_gross_volume_matches": 2,
+      "revision": {
+        "native_build_matches_pinned": true,
+        "native_history_first_member_valid": true,
+        "native_release": 2025,
+        "native_version_in_checked_history": true,
+        "number_of_saves": 10,
+        "reference_and_both_native_save_counters_match": true,
+        "reference_has_content_guid": false,
+        "reference_version_guid_matches_native": false,
+        "reference_version_in_checked_history": false
+      }
+    },
+    "16_Rooms_Stairs_Monolithic": {
+      "current_source_rooms": 2,
+      "exact_replay_artifact_digests": {
+        "color.json": "c87f5244e66617d5a41bf021879e3a35bb0cf1f485693aca8cf5d98ef8ec7cd9",
+        "diag.json": "e34296ad08d6bb34a0d1afad2cca7a29303d0da6f3315b3b0e5be7eb28cd680f",
+        "model.ifc": "0f7bad1238555a9ff55b12fba7f335887ef344c44998293c5aad5c9b2b1a8d53",
+        "takeoff.json": "3f36d78967b0c7b306116323e66cd7ba62f7e2c8ad7dab9143a45687a8638b7e"
+      },
+      "existing_review_gross_volume_matches": 2,
+      "maximum_reciprocal_endpoint_error_ft": 0,
+      "new_ifc_gross_volume_fields": 0,
+      "reciprocal_endpoint_pairs": 48,
+      "reference_gross_volume_matches": 2,
+      "revision": {
+        "native_build_matches_pinned": true,
+        "native_history_first_member_valid": true,
+        "native_release": 2025,
+        "native_version_in_checked_history": true,
+        "number_of_saves": 11,
+        "reference_and_both_native_save_counters_match": true,
+        "reference_has_content_guid": false,
+        "reference_version_guid_matches_native": false,
+        "reference_version_in_checked_history": false
+      }
+    },
+    "17_Rooms_Stairs_Spiral": {
+      "current_source_rooms": 2,
+      "exact_replay_artifact_digests": {
+        "color.json": "8d8419dfd4aa362e19061c61c111b6c64b48c004baaf182becacb1cff9a819cd",
+        "diag.json": "ab4ff65d6380d21fd4edfa9fdc6e186318375fbcdbd309b2ba4774376400963f",
+        "model.ifc": "6f9792cd9d59dffe34c19dfd213437e2f5a530a555eb2a492b4cc290aa089439",
+        "takeoff.json": "50f0e932cf8d9dfeda350e1b720116f93e4c952e2d16af9b34dc29276c05ccfb"
+      },
+      "existing_review_gross_volume_matches": 2,
+      "maximum_reciprocal_endpoint_error_ft": 0,
+      "new_ifc_gross_volume_fields": 0,
+      "reciprocal_endpoint_pairs": 48,
+      "reference_gross_volume_matches": 2,
+      "revision": {
+        "native_build_matches_pinned": true,
+        "native_history_first_member_valid": true,
+        "native_release": 2025,
+        "native_version_in_checked_history": true,
+        "number_of_saves": 12,
+        "reference_and_both_native_save_counters_match": true,
+        "reference_has_content_guid": false,
+        "reference_version_guid_matches_native": false,
+        "reference_version_in_checked_history": false
+      }
+    }
+  },
+  "review_only": true,
+  "standard_promotion": false,
+  "total": {
+    "distinct_exact_native_solids": 2,
+    "distinct_native_guid_count": 2,
+    "exact_replay_artifact_hash_matches": 24,
+    "existing_review_gross_volume_matches": 12,
+    "fixture_pairs": 6,
+    "full_prism_reference_body_matches": 12,
+    "maximum_held_standard_value_delta_si": 4.999999951849077e-07,
+    "maximum_native_existing_review_delta_m3": 4.263256414560601e-14,
+    "maximum_native_reference_body_delta_m3": 5.684341886080802e-14,
+    "maximum_native_reference_gross_delta_m3": 5.684341886080802e-14,
+    "maximum_reference_net_gross_delta_m3": 1.4210854715202004e-14,
+    "native_room_uses": 12,
+    "new_ifc_gross_volume_fields": 0,
+    "reference_gross_volume_matches": 12
+  }
+}
