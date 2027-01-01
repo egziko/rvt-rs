@@ -351,6 +351,19 @@ fn run(args: Args) -> anyhow::Result<()> {
             "--review-terrain requires the default scaffold content mode; ordinary geometry is independently validated");
     }
     let timestamp = source_date_epoch()?;
+    if !args.review_terrain {
+        // A missing input's default output has the same missing parent.
+        // Name the source before ArtifactPaths canonicalizes that parent;
+        // keep the reader's I/O error format and follow ordinary input
+        // symlinks as the reader does. The full read remains after the
+        // output alias/scratch preflight and still checks the source itself.
+        std::fs::metadata(&args.input).map_err(|e| {
+            rvt::Error::Io(std::io::Error::new(
+                e.kind(),
+                format!("{}: {e}", args.input.display()),
+            ))
+        })?;
+    }
     let out_path = args.output.clone().unwrap_or_else(|| {
         let mut p = args.input.clone();
         p.set_extension("ifc");

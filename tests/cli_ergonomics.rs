@@ -356,6 +356,83 @@ fn a_missing_input_is_named_with_one_error_prefix() {
     }
 }
 
+#[test]
+fn ifc_missing_source_is_named_before_output_preflight_and_writes_nothing() {
+    let dir = scratch("ifc-missing-source");
+    let input = dir.join("no").join("such").join("source.rvt");
+    let input_name = input.to_string_lossy();
+    let existing = dir.join("existing.ifc");
+    let diagnostic = dir.join("existing.json");
+    let fresh = dir.join("fresh.ifc");
+    let missing_parent = dir.join("absent-output-parent").join("fresh.ifc");
+    std::fs::write(&existing, b"existing IFC").unwrap();
+    std::fs::write(&diagnostic, b"existing diagnostic").unwrap();
+    let bin = env!("CARGO_BIN_EXE_rvt-ifc");
+
+    // Default output has a missing parent, explicit output may exist or
+    // have an independent missing parent. None should mask the source error
+    // or install artifacts, including when pre-existing outputs were supplied.
+    for output in [None, Some(&existing), Some(&fresh), Some(&missing_parent)] {
+        let mut args = vec![input.as_os_str(), "--diagnostics".as_ref(), diagnostic.as_os_str()];
+        if let Some(output) = output {
+            args.extend(["-o".as_ref(), output.as_os_str()]);
+        }
+        let out = run(bin, &args);
+        let err = stderr(&out);
+        assert_eq!(out.status.code(), Some(1), "{err}");
+        assert!(err.starts_with("error: I/O error: "), "{err}");
+        assert_eq!(err.matches("error: I/O error: ").count(), 1, "{err}");
+        assert_eq!(err.matches(input_name.as_ref()).count(), 1, "{err}");
+        assert!(!err.contains("panicked"), "{err}");
+        assert_eq!(std::fs::read(&existing).unwrap(), b"existing IFC");
+        assert_eq!(std::fs::read(&diagnostic).unwrap(), b"existing diagnostic");
+        let mut names: Vec<_> = std::fs::read_dir(&dir)
+            .unwrap()
+            .map(|entry| entry.unwrap().file_name())
+            .collect();
+        names.sort();
+        assert_eq!(names, ["existing.ifc", "existing.json"].map(std::ffi::OsString::from));
+    }
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
+#[cfg(unix)]
+#[test]
+fn ifc_ordinary_source_symlink_is_followed_but_not_replaced() {
+    let Some(source) = fixture() else { return };
+    let dir = scratch("ifc-source-symlink");
+    let before = std::fs::read(&source).unwrap();
+    let input = dir.join("link.rvt");
+    std::os::unix::fs::symlink(&source, &input).unwrap();
+    let bin = env!("CARGO_BIN_EXE_rvt-ifc");
+
+    // An ordinary source link remains valid, unlike a terrain review source.
+    let out = run(bin, &[input.as_os_str()]);
+    assert!(out.status.success(), "{}", stderr(&out));
+    let ifc = dir.join("link.ifc");
+    let converted = std::fs::read(&ifc).unwrap();
+    assert!(converted.starts_with(b"ISO-10303-21;"));
+    let out = run(bin, &[input.as_os_str(), "-o".as_ref(), source.as_os_str()]);
+    assert_eq!(out.status.code(), Some(1), "{}", stderr(&out));
+    assert!(stderr(&out).contains("refusing to overwrite"), "{}", stderr(&out));
+    assert_eq!(std::fs::read(&source).unwrap(), before);
+    assert_eq!(std::fs::read(&ifc).unwrap(), converted);
+    assert!(std::fs::symlink_metadata(&input).unwrap().file_type().is_symlink());
+
+    // A dangling source link should name its own supplied path exactly once
+    // and not replace the successful output next to it.
+    std::fs::remove_file(&input).unwrap();
+    std::os::unix::fs::symlink(dir.join("nonexistent.rvt"), &input).unwrap();
+    let out = run(bin, &[input.as_os_str()]);
+    let err = stderr(&out);
+    assert_eq!(out.status.code(), Some(1), "{err}");
+    assert_eq!(err.matches(input.to_string_lossy().as_ref()).count(), 1, "{err}");
+    assert!(err.starts_with("error: I/O error: "), "{err}");
+    assert_eq!(std::fs::read(&ifc).unwrap(), converted);
+    assert!(std::fs::symlink_metadata(&input).unwrap().file_type().is_symlink());
+    let _ = std::fs::remove_dir_all(&dir);
+}
+
 /// An error opening a file echoes the path it was given, home folder and all
 /// (the test above), so `--redact` has to scrub the error text as well as the
 /// path a successful run prints (#1919).
