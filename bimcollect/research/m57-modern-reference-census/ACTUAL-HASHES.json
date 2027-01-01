@@ -1,0 +1,82 @@
+{
+  "rvt-holdout-2026-off": {
+    "source_sha256": "401eb1c3445f1bbbded0fc305a5751058f688df8d6407507808ff47461fcbfae",
+    "binary_sha256": "ebbcdd8b68f2e88d247514c56597c5a376d88a452da679e13da5fad474d4d1cb",
+    "artifact_sha256": {
+      "model.ifc": "9e3433f6eae37092c378aa92107bd2014cdb12760adfc299c6cb8d8be45b68a2",
+      "diagnostics.json": "bd5403fe385178ded513ec93f5ef76cecfcfdd2ca0af9ef0c615f20601d9270d",
+      "takeoff.json": "211c77944b9a118b635e6f936833ba1cf1e6b585097de255bd9e4ebe6e0cac6a",
+      "color.json": "4e656a99bec9225e4fc77a5545a9e10c6aa4b7d57172f915b0f0f6984e21e969"
+    }
+  },
+  "rvt-holdout-2026-on": {
+    "source_sha256": "401eb1c3445f1bbbded0fc305a5751058f688df8d6407507808ff47461fcbfae",
+    "binary_sha256": "ebbcdd8b68f2e88d247514c56597c5a376d88a452da679e13da5fad474d4d1cb",
+    "artifact_sha256": {
+      "model.ifc": "d1721d3041aefd490479bab0c09534f927a0d2b1597f510255aa3c0d835e858c",
+      "diagnostics.json": "bd5403fe385178ded513ec93f5ef76cecfcfdd2ca0af9ef0c615f20601d9270d",
+      "takeoff.json": "0fe9126c5bdbf99676f2acce7a4932c61810b230de96a15d2ec6945138314259",
+      "color.json": "4e656a99bec9225e4fc77a5545a9e10c6aa4b7d57172f915b0f0f6984e21e969"
+    }
+  },
+  "rvt-holdout-2027-off": {
+    "source_sha256": "7d1301e1a924996ad56ace01ec30246cb8e26d355a38b2f70db526a01321ccca",
+    "binary_sha256": "ebbcdd8b68f2e88d247514c56597c5a376d88a452da679e13da5fad474d4d1cb",
+    "artifact_sha256": {
+      "model.ifc": "43b523ee16c55fc62c9f9741d47317f60fac031a8afb89ba17dd37de8a75587a",
+      "diagnostics.json": "60762d083f6b11cdb3e2828c24ece758fdeb772f2369e629d868e29ce1cc719d",
+      "takeoff.json": "1e9866dae2e2d87cf5e48de261d62e6235b9cd3d5374c992bec70438f9fa447b",
+      "color.json": "e4478057b296186a43af63b09212350a1eced2c9e3ad80a4625d9ef295c2cfb0"
+    }
+  },
+  "rvt-holdout-2027-on": {
+    "source_sha256": "7d1301e1a924996ad56ace01ec30246cb8e26d355a38b2f70db526a01321ccca",
+    "binary_sha256": "ebbcdd8b68f2e88d247514c56597c5a376d88a452da679e13da5fad474d4d1cb",
+    "artifact_sha256": {
+      "model.ifc": "20dbfd39d58bf81bcd9bec473aa68bf2a52cf46c0003018af6b3f3cd0471e626",
+      "diagnostics.json": "60762d083f6b11cdb3e2828c24ece758fdeb772f2369e629d868e29ce1cc719d",
+      "takeoff.json": "aa0815ce1f7784c84b4d026a795f370e4bb6f45dd708b9079ee2e4d1f6edaf4e",
+      "color.json": "e4478057b296186a43af63b09212350a1eced2c9e3ad80a4625d9ef295c2cfb0"
+    }
+  },
+  "rvt-holdout-office-2024-off": {
+    "source_sha256": "6f44f60f3997396f2058571fbabda766c8d71c7603c41710ad91f221a9280c7f",
+    "binary_sha256": "ebbcdd8b68f2e88d247514c56597c5a376d88a452da679e13da5fad474d4d1cb",
+    "artifact_sha256": {
+      "model.ifc": "ed0f166fef5a50e6de48cda753cd9b52ca0fcac8023e37387442895c4fb0c982",
+      "diagnostics.json": "3efbd4c10f2c6bb26614a7507a643965d0d25a8c2910d60ab6b791735cf813ef",
+      "takeoff.json": "9ecd140880b35852b7761a2d91004c018feeb599d146737f839769d23e49c5f2",
+      "color.json": "d714e692c5f4962b746b21f422443fb47cb0e566d562433762af04980ac0a0c9"
+    }
+  },
+  "rvt-holdout-office-2024-on": {
+    "source_sha256": "6f44f60f3997396f2058571fbabda766c8d71c7603c41710ad91f221a9280c7f",
+    "binary_sha256": "ebbcdd8b68f2e88d247514c56597c5a376d88a452da679e13da5fad474d4d1cb",
+    "artifact_sha256": {
+      "model.ifc": "39b80dbe7523802bdb2a06e7f68501101706e4c8c243fb91c7ec0aaa19fbceda",
+      "diagnostics.json": "3efbd4c10f2c6bb26614a7507a643965d0d25a8c2910d60ab6b791735cf813ef",
+      "takeoff.json": "726aaf70a7c3576faa3c06e8f334356e6b666be4ff9bb3e31da02877c7cc97c2",
+      "color.json": "d714e692c5f4962b746b21f422443fb47cb0e566d562433762af04980ac0a0c9"
+    }
+  },
+  "rvt-holdout-office-2027-off": {
+    "source_sha256": "c1266621e6044daf1d1d6ff49b395c398287f26fca4374350db13bf74eaa3b4a",
+    "binary_sha256": "ebbcdd8b68f2e88d247514c56597c5a376d88a452da679e13da5fad474d4d1cb",
+    "artifact_sha256": {
+      "model.ifc": "04cf16e07d922fb187d97fd40fc98c638f11988b6e87ab63800e42de6ba106da",
+      "diagnostics.json": "465744e283f4ae24afac8093c1faa88c8e0065d3e1b2d6dcfc2a8a5fcd928fa4",
+      "takeoff.json": "21351061dab74d4a367897d12198491135b1d70c9d015f91430da6243098d80e",
+      "color.json": "276bdd28511aa8206cb28d7443139f2899f67c2e112471d36461a39dd1e1d7f0"
+    }
+  },
+  "rvt-holdout-office-2027-on": {
+    "source_sha256": "c1266621e6044daf1d1d6ff49b395c398287f26fca4374350db13bf74eaa3b4a",
+    "binary_sha256": "ebbcdd8b68f2e88d247514c56597c5a376d88a452da679e13da5fad474d4d1cb",
+    "artifact_sha256": {
+      "model.ifc": "98e051eeb3d53ed6d49d359c74333494784a171c996ff29d10ea5c0c0964567c",
+      "diagnostics.json": "465744e283f4ae24afac8093c1faa88c8e0065d3e1b2d6dcfc2a8a5fcd928fa4",
+      "takeoff.json": "2e81ee53af2b3a70254224a21bba76c2b6701ede43a00b6142588a9d2c5bec93",
+      "color.json": "276bdd28511aa8206cb28d7443139f2899f67c2e112471d36461a39dd1e1d7f0"
+    }
+  }
+}

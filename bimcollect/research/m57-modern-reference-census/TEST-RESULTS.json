@@ -1,0 +1,8 @@
+{
+  "exact_prior_m54_positive_revision": true,
+  "wrong_version_count_content_refusals": 3,
+  "duplicate_header_version_refusal": 1,
+  "pin_mutation_refusal": 1,
+  "synthetic_clean_poison_unit_cases": 4,
+  "typed_missing_negative_positive_controls": 2
+}

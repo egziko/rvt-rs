@@ -1,0 +1,950 @@
+{
+  "ifcopenshell_version": "0.9.0.post1",
+  "cases": {
+    "rvt-holdout-2026": {
+      "typed_quantity_census": {
+        "candidate_products": 90,
+        "reference_products": 92,
+        "classes": {
+          "IFCBUILDINGELEMENTPROXY": {
+            "candidate_occurrences": 48,
+            "matched_class_guid_tag": 48,
+            "expected_matched_fields": 48,
+            "candidate_positive_fields": 48,
+            "reference_positive_fields": 48,
+            "both_positive_fields": 48,
+            "numeric_match_within_1pct_or_1e_minus5_SI": 48
+          },
+          "IFCDOOR": {
+            "candidate_occurrences": 3,
+            "matched_class_guid_tag": 3,
+            "expected_matched_fields": 9,
+            "candidate_positive_fields": 9,
+            "reference_positive_fields": 9,
+            "both_positive_fields": 9,
+            "numeric_match_within_1pct_or_1e_minus5_SI": 9
+          },
+          "IFCMEMBER": {
+            "candidate_occurrences": 2,
+            "matched_class_guid_tag": 2,
+            "expected_matched_fields": 8,
+            "candidate_positive_fields": 6,
+            "reference_positive_fields": 6,
+            "both_positive_fields": 6,
+            "numeric_match_within_1pct_or_1e_minus5_SI": 6
+          },
+          "IFCRAILING": {
+            "candidate_occurrences": 2,
+            "matched_class_guid_tag": 2,
+            "expected_matched_fields": 2,
+            "candidate_positive_fields": 2,
+            "reference_positive_fields": 2,
+            "both_positive_fields": 2,
+            "numeric_match_within_1pct_or_1e_minus5_SI": 2
+          },
+          "IFCROOF": {
+            "candidate_occurrences": 1,
+            "matched_class_guid_tag": 1,
+            "expected_matched_fields": 2,
+            "candidate_positive_fields": 0,
+            "reference_positive_fields": 2,
+            "typed_reference_positive_candidate_missing": 2
+          },
+          "IFCSLAB": {
+            "candidate_occurrences": 2,
+            "matched_class_guid_tag": 2,
+            "expected_matched_fields": 8,
+            "candidate_positive_fields": 6,
+            "reference_positive_fields": 8,
+            "both_positive_fields": 6,
+            "numeric_match_within_1pct_or_1e_minus5_SI": 5,
+            "typed_reference_positive_candidate_missing": 2
+          },
+          "IFCSPACE": {
+            "candidate_occurrences": 4,
+            "matched_class_guid_tag": 4,
+            "tag_absent_both": 4,
+            "expected_matched_fields": 20,
+            "candidate_positive_fields": 8,
+            "reference_positive_fields": 20,
+            "both_positive_fields": 8,
+            "numeric_match_within_1pct_or_1e_minus5_SI": 8,
+            "typed_reference_positive_candidate_missing": 12
+          },
+          "IFCSTAIRFLIGHT": {
+            "candidate_occurrences": 1,
+            "matched_class_guid_tag": 1,
+            "expected_matched_fields": 2,
+            "candidate_positive_fields": 2,
+            "reference_positive_fields": 2,
+            "both_positive_fields": 2,
+            "numeric_match_within_1pct_or_1e_minus5_SI": 2
+          },
+          "IFCWALL": {
+            "candidate_occurrences": 10,
+            "matched_class_guid_tag": 10,
+            "expected_matched_fields": 80,
+            "candidate_positive_fields": 60,
+            "reference_positive_fields": 70,
+            "typed_reference_positive_candidate_missing": 10,
+            "both_positive_fields": 60,
+            "numeric_match_within_1pct_or_1e_minus5_SI": 60
+          },
+          "IFCWINDOW": {
+            "candidate_occurrences": 12,
+            "matched_class_guid_tag": 12,
+            "expected_matched_fields": 36,
+            "candidate_positive_fields": 36,
+            "reference_positive_fields": 36,
+            "both_positive_fields": 36,
+            "numeric_match_within_1pct_or_1e_minus5_SI": 36
+          }
+        },
+        "missing_positive_typed_reference_fields": {
+          "IFCROOF": {
+            "NetArea": 1,
+            "ProjectedArea": 1
+          },
+          "IFCSLAB": {
+            "NetArea": 2
+          },
+          "IFCSPACE": {
+            "GrossFloorArea": 4,
+            "NetFloorArea": 4,
+            "GrossVolume": 4
+          },
+          "IFCWALL": {
+            "Length": 10
+          }
+        }
+      },
+      "reference_element_quantity_sets": 103,
+      "reference_opening_wall_diagnostics": {
+        "counts": {
+          "wall_instances": 10,
+          "with_declared_opening_relationships": 10,
+          "positive_gross_and_net_volume": 10,
+          "authored_gross_equals_net_volume": 10,
+          "positive_gross_and_net_side_area": 10,
+          "authored_gross_equals_net_side_area": 10,
+          "kernel_volume_unqualified": 9,
+          "kernel_refused:mesh not oppositely edge-paired": 9,
+          "both_kernel_closed_volumes_measured": 1,
+          "kernel_subtraction_absent_or_negligible": 1,
+          "authored_net_differs_from_kernel": 1
+        },
+        "max_net_volume_abs_difference_m3": 0.043245881249999396,
+        "max_kernel_subtraction_volume_m3": 0.0,
+        "scope": "diagnostic only: IFC bodies can already be cut, joined walls lack independent unjoined gross source proof; kernel before-opening geometry is not automatically standard GrossVolume"
+      },
+      "existing_review_census": {
+        "decoded_location_curve:Length": {
+          "matched_positive_reference_missing_standard_with_review": 10,
+          "numeric_match_within_1pct_or_1e_minus5_SI": 10,
+          "exact_numeric_match": 10,
+          "maximum_absolute_si_difference": 0.0
+        },
+        "source_room_prism_review:GrossFloorArea": {
+          "matched_positive_reference_missing_standard_with_review": 4,
+          "numeric_match_within_1pct_or_1e_minus5_SI": 4,
+          "exact_numeric_match": 2,
+          "maximum_absolute_si_difference": 7.105427357601002e-15
+        },
+        "source_room_prism_review:GrossVolume": {
+          "matched_positive_reference_missing_standard_with_review": 4,
+          "numeric_match_within_1pct_or_1e_minus5_SI": 4,
+          "exact_numeric_match": 1,
+          "maximum_absolute_si_difference": 1.4210854715202004e-14
+        },
+        "source_room_prism_review:NetFloorArea": {
+          "matched_positive_reference_missing_standard_with_review": 4,
+          "numeric_match_within_1pct_or_1e_minus5_SI": 4,
+          "exact_numeric_match": 2,
+          "maximum_absolute_si_difference": 7.105427357601002e-15
+        }
+      }
+    },
+    "rvt-holdout-2027": {
+      "typed_quantity_census": {
+        "candidate_products": 90,
+        "reference_products": 92,
+        "classes": {
+          "IFCBUILDINGELEMENTPROXY": {
+            "candidate_occurrences": 48,
+            "matched_class_guid_tag": 48,
+            "expected_matched_fields": 48,
+            "candidate_positive_fields": 48,
+            "reference_positive_fields": 48,
+            "both_positive_fields": 48,
+            "numeric_match_within_1pct_or_1e_minus5_SI": 48
+          },
+          "IFCDOOR": {
+            "candidate_occurrences": 3,
+            "matched_class_guid_tag": 3,
+            "expected_matched_fields": 9,
+            "candidate_positive_fields": 6,
+            "reference_positive_fields": 9,
+            "both_positive_fields": 6,
+            "numeric_match_within_1pct_or_1e_minus5_SI": 6,
+            "typed_reference_positive_candidate_missing": 3
+          },
+          "IFCMEMBER": {
+            "candidate_occurrences": 2,
+            "matched_class_guid_tag": 2,
+            "expected_matched_fields": 8,
+            "candidate_positive_fields": 6,
+            "reference_positive_fields": 6,
+            "both_positive_fields": 6,
+            "numeric_match_within_1pct_or_1e_minus5_SI": 6
+          },
+          "IFCRAILING": {
+            "candidate_occurrences": 2,
+            "matched_class_guid_tag": 2,
+            "expected_matched_fields": 2,
+            "candidate_positive_fields": 2,
+            "reference_positive_fields": 2,
+            "both_positive_fields": 2,
+            "numeric_match_within_1pct_or_1e_minus5_SI": 2
+          },
+          "IFCROOF": {
+            "candidate_occurrences": 1,
+            "matched_class_guid_tag": 1,
+            "expected_matched_fields": 2,
+            "candidate_positive_fields": 0,
+            "reference_positive_fields": 2,
+            "typed_reference_positive_candidate_missing": 2
+          },
+          "IFCSLAB": {
+            "candidate_occurrences": 2,
+            "matched_class_guid_tag": 2,
+            "expected_matched_fields": 8,
+            "candidate_positive_fields": 6,
+            "reference_positive_fields": 8,
+            "both_positive_fields": 6,
+            "numeric_match_within_1pct_or_1e_minus5_SI": 6,
+            "typed_reference_positive_candidate_missing": 2
+          },
+          "IFCSPACE": {
+            "candidate_occurrences": 4,
+            "matched_class_guid_tag": 4,
+            "tag_absent_both": 4,
+            "expected_matched_fields": 20,
+            "candidate_positive_fields": 8,
+            "reference_positive_fields": 20,
+            "both_positive_fields": 8,
+            "numeric_match_within_1pct_or_1e_minus5_SI": 8,
+            "typed_reference_positive_candidate_missing": 12
+          },
+          "IFCSTAIRFLIGHT": {
+            "candidate_occurrences": 1,
+            "matched_class_guid_tag": 1,
+            "expected_matched_fields": 2,
+            "candidate_positive_fields": 2,
+            "reference_positive_fields": 2,
+            "both_positive_fields": 2,
+            "numeric_match_within_1pct_or_1e_minus5_SI": 2
+          },
+          "IFCWALL": {
+            "candidate_occurrences": 10,
+            "matched_class_guid_tag": 10,
+            "expected_matched_fields": 80,
+            "candidate_positive_fields": 60,
+            "reference_positive_fields": 80,
+            "typed_reference_positive_candidate_missing": 20,
+            "both_positive_fields": 60,
+            "numeric_match_within_1pct_or_1e_minus5_SI": 60
+          },
+          "IFCWINDOW": {
+            "candidate_occurrences": 12,
+            "matched_class_guid_tag": 12,
+            "expected_matched_fields": 36,
+            "candidate_positive_fields": 24,
+            "reference_positive_fields": 36,
+            "both_positive_fields": 24,
+            "numeric_match_within_1pct_or_1e_minus5_SI": 24,
+            "typed_reference_positive_candidate_missing": 12
+          }
+        },
+        "missing_positive_typed_reference_fields": {
+          "IFCDOOR": {
+            "Area": 3
+          },
+          "IFCROOF": {
+            "NetArea": 1,
+            "ProjectedArea": 1
+          },
+          "IFCSLAB": {
+            "NetArea": 1,
+            "NetVolume": 1
+          },
+          "IFCSPACE": {
+            "GrossFloorArea": 4,
+            "NetFloorArea": 4,
+            "GrossVolume": 4
+          },
+          "IFCWALL": {
+            "Length": 10,
+            "GrossFootprintArea": 10
+          },
+          "IFCWINDOW": {
+            "Area": 12
+          }
+        }
+      },
+      "reference_element_quantity_sets": 113,
+      "reference_opening_wall_diagnostics": {
+        "counts": {
+          "wall_instances": 10,
+          "with_declared_opening_relationships": 10,
+          "positive_gross_and_net_volume": 10,
+          "authored_gross_equals_net_volume": 10,
+          "positive_gross_and_net_side_area": 10,
+          "authored_gross_equals_net_side_area": 10,
+          "kernel_volume_unqualified": 9,
+          "kernel_refused:mesh not oppositely edge-paired": 9,
+          "both_kernel_closed_volumes_measured": 1,
+          "kernel_subtraction_absent_or_negligible": 1,
+          "authored_net_differs_from_kernel": 1
+        },
+        "max_net_volume_abs_difference_m3": 0.043245881249999396,
+        "max_kernel_subtraction_volume_m3": 0.0,
+        "scope": "diagnostic only: IFC bodies can already be cut, joined walls lack independent unjoined gross source proof; kernel before-opening geometry is not automatically standard GrossVolume"
+      },
+      "existing_review_census": {
+        "decoded_location_curve:Length": {
+          "matched_positive_reference_missing_standard_with_review": 10,
+          "numeric_match_within_1pct_or_1e_minus5_SI": 10,
+          "exact_numeric_match": 10,
+          "maximum_absolute_si_difference": 0.0
+        },
+        "source_room_prism_review:GrossFloorArea": {
+          "matched_positive_reference_missing_standard_with_review": 4,
+          "numeric_match_within_1pct_or_1e_minus5_SI": 4,
+          "exact_numeric_match": 2,
+          "maximum_absolute_si_difference": 7.105427357601002e-15
+        },
+        "source_room_prism_review:GrossVolume": {
+          "matched_positive_reference_missing_standard_with_review": 4,
+          "numeric_match_within_1pct_or_1e_minus5_SI": 4,
+          "exact_numeric_match": 1,
+          "maximum_absolute_si_difference": 1.4210854715202004e-14
+        },
+        "source_room_prism_review:NetFloorArea": {
+          "matched_positive_reference_missing_standard_with_review": 4,
+          "numeric_match_within_1pct_or_1e_minus5_SI": 4,
+          "exact_numeric_match": 2,
+          "maximum_absolute_si_difference": 7.105427357601002e-15
+        }
+      }
+    },
+    "rvt-holdout-office-2024": {
+      "typed_quantity_census": {
+        "candidate_products": 77,
+        "reference_products": 78,
+        "classes": {
+          "IFCBUILDINGELEMENTPROXY": {
+            "candidate_occurrences": 40,
+            "matched_class_guid_tag": 40,
+            "expected_matched_fields": 40,
+            "candidate_positive_fields": 40,
+            "reference_positive_fields": 40,
+            "both_positive_fields": 40,
+            "numeric_match_within_1pct_or_1e_minus5_SI": 40
+          },
+          "IFCDOOR": {
+            "candidate_occurrences": 4,
+            "matched_class_guid_tag": 4,
+            "expected_matched_fields": 12,
+            "candidate_positive_fields": 12,
+            "reference_positive_fields": 12,
+            "both_positive_fields": 12,
+            "numeric_match_within_1pct_or_1e_minus5_SI": 12
+          },
+          "IFCROOF": {
+            "candidate_occurrences": 1,
+            "matched_class_guid_tag": 1,
+            "expected_matched_fields": 2,
+            "candidate_positive_fields": 0,
+            "reference_positive_fields": 2,
+            "typed_reference_positive_candidate_missing": 2
+          },
+          "IFCSLAB": {
+            "candidate_occurrences": 1,
+            "matched_class_guid_tag": 1,
+            "expected_matched_fields": 4,
+            "candidate_positive_fields": 3,
+            "reference_positive_fields": 4,
+            "both_positive_fields": 3,
+            "numeric_match_within_1pct_or_1e_minus5_SI": 0,
+            "typed_reference_positive_candidate_missing": 1
+          },
+          "IFCSPACE": {
+            "candidate_occurrences": 4,
+            "matched_class_guid_tag": 4,
+            "tag_absent_both": 4,
+            "expected_matched_fields": 20,
+            "candidate_positive_fields": 8,
+            "reference_positive_fields": 20,
+            "both_positive_fields": 8,
+            "numeric_match_within_1pct_or_1e_minus5_SI": 8,
+            "typed_reference_positive_candidate_missing": 12
+          },
+          "IFCWALL": {
+            "candidate_occurrences": 9,
+            "matched_class_guid_tag": 9,
+            "expected_matched_fields": 72,
+            "candidate_positive_fields": 54,
+            "reference_positive_fields": 63,
+            "typed_reference_positive_candidate_missing": 9,
+            "both_positive_fields": 54,
+            "numeric_match_within_1pct_or_1e_minus5_SI": 54
+          },
+          "IFCWINDOW": {
+            "candidate_occurrences": 10,
+            "matched_class_guid_tag": 10,
+            "expected_matched_fields": 30,
+            "candidate_positive_fields": 30,
+            "reference_positive_fields": 30,
+            "both_positive_fields": 30,
+            "numeric_match_within_1pct_or_1e_minus5_SI": 30
+          }
+        },
+        "missing_positive_typed_reference_fields": {
+          "IFCROOF": {
+            "NetArea": 1,
+            "ProjectedArea": 1
+          },
+          "IFCSLAB": {
+            "NetArea": 1
+          },
+          "IFCSPACE": {
+            "GrossFloorArea": 4,
+            "NetFloorArea": 4,
+            "GrossVolume": 4
+          },
+          "IFCWALL": {
+            "Length": 9
+          }
+        }
+      },
+      "reference_element_quantity_sets": 84,
+      "reference_opening_wall_diagnostics": {
+        "counts": {
+          "wall_instances": 9,
+          "with_declared_opening_relationships": 9,
+          "positive_gross_and_net_volume": 9,
+          "authored_gross_equals_net_volume": 9,
+          "positive_gross_and_net_side_area": 9,
+          "authored_gross_equals_net_side_area": 9,
+          "kernel_volume_unqualified": 8,
+          "kernel_refused:mesh not oppositely edge-paired": 8,
+          "both_kernel_closed_volumes_measured": 1,
+          "kernel_subtraction_absent_or_negligible": 1,
+          "authored_net_differs_from_kernel": 1
+        },
+        "max_net_volume_abs_difference_m3": 0.04163298125000647,
+        "max_kernel_subtraction_volume_m3": 0.0,
+        "scope": "diagnostic only: IFC bodies can already be cut, joined walls lack independent unjoined gross source proof; kernel before-opening geometry is not automatically standard GrossVolume"
+      },
+      "existing_review_census": {
+        "decoded_location_curve:Length": {
+          "matched_positive_reference_missing_standard_with_review": 9,
+          "numeric_match_within_1pct_or_1e_minus5_SI": 9,
+          "exact_numeric_match": 9,
+          "maximum_absolute_si_difference": 0.0
+        },
+        "source_room_prism_review:GrossFloorArea": {
+          "matched_positive_reference_missing_standard_with_review": 4,
+          "numeric_match_within_1pct_or_1e_minus5_SI": 4,
+          "exact_numeric_match": 3,
+          "maximum_absolute_si_difference": 3.552713678800501e-15
+        },
+        "source_room_prism_review:GrossVolume": {
+          "matched_positive_reference_missing_standard_with_review": 4,
+          "numeric_match_within_1pct_or_1e_minus5_SI": 4,
+          "exact_numeric_match": 4,
+          "maximum_absolute_si_difference": 0.0
+        },
+        "source_room_prism_review:NetFloorArea": {
+          "matched_positive_reference_missing_standard_with_review": 4,
+          "numeric_match_within_1pct_or_1e_minus5_SI": 4,
+          "exact_numeric_match": 3,
+          "maximum_absolute_si_difference": 3.552713678800501e-15
+        }
+      }
+    },
+    "rvt-holdout-office-2027": {
+      "typed_quantity_census": {
+        "candidate_products": 77,
+        "reference_products": 78,
+        "classes": {
+          "IFCBUILDINGELEMENTPROXY": {
+            "candidate_occurrences": 40,
+            "matched_class_guid_tag": 40,
+            "expected_matched_fields": 40,
+            "candidate_positive_fields": 40,
+            "reference_positive_fields": 40,
+            "both_positive_fields": 40,
+            "numeric_match_within_1pct_or_1e_minus5_SI": 40
+          },
+          "IFCDOOR": {
+            "candidate_occurrences": 4,
+            "matched_class_guid_tag": 4,
+            "expected_matched_fields": 12,
+            "candidate_positive_fields": 8,
+            "reference_positive_fields": 12,
+            "both_positive_fields": 8,
+            "numeric_match_within_1pct_or_1e_minus5_SI": 8,
+            "typed_reference_positive_candidate_missing": 4
+          },
+          "IFCROOF": {
+            "candidate_occurrences": 1,
+            "matched_class_guid_tag": 1,
+            "expected_matched_fields": 2,
+            "candidate_positive_fields": 0,
+            "reference_positive_fields": 2,
+            "typed_reference_positive_candidate_missing": 2
+          },
+          "IFCSLAB": {
+            "candidate_occurrences": 1,
+            "matched_class_guid_tag": 1,
+            "expected_matched_fields": 4,
+            "candidate_positive_fields": 3,
+            "reference_positive_fields": 4,
+            "both_positive_fields": 3,
+            "numeric_match_within_1pct_or_1e_minus5_SI": 3,
+            "typed_reference_positive_candidate_missing": 1
+          },
+          "IFCSPACE": {
+            "candidate_occurrences": 4,
+            "matched_class_guid_tag": 4,
+            "tag_absent_both": 4,
+            "expected_matched_fields": 20,
+            "candidate_positive_fields": 8,
+            "reference_positive_fields": 20,
+            "both_positive_fields": 8,
+            "numeric_match_within_1pct_or_1e_minus5_SI": 8,
+            "typed_reference_positive_candidate_missing": 12
+          },
+          "IFCWALL": {
+            "candidate_occurrences": 9,
+            "matched_class_guid_tag": 9,
+            "expected_matched_fields": 72,
+            "candidate_positive_fields": 54,
+            "reference_positive_fields": 72,
+            "typed_reference_positive_candidate_missing": 18,
+            "both_positive_fields": 54,
+            "numeric_match_within_1pct_or_1e_minus5_SI": 54
+          },
+          "IFCWINDOW": {
+            "candidate_occurrences": 10,
+            "matched_class_guid_tag": 10,
+            "expected_matched_fields": 30,
+            "candidate_positive_fields": 20,
+            "reference_positive_fields": 30,
+            "both_positive_fields": 20,
+            "numeric_match_within_1pct_or_1e_minus5_SI": 20,
+            "typed_reference_positive_candidate_missing": 10
+          }
+        },
+        "missing_positive_typed_reference_fields": {
+          "IFCDOOR": {
+            "Area": 4
+          },
+          "IFCROOF": {
+            "NetArea": 1,
+            "ProjectedArea": 1
+          },
+          "IFCSLAB": {
+            "NetArea": 1
+          },
+          "IFCSPACE": {
+            "GrossFloorArea": 4,
+            "NetFloorArea": 4,
+            "GrossVolume": 4
+          },
+          "IFCWALL": {
+            "Length": 9,
+            "GrossFootprintArea": 9
+          },
+          "IFCWINDOW": {
+            "Area": 10
+          }
+        }
+      },
+      "reference_element_quantity_sets": 93,
+      "reference_opening_wall_diagnostics": {
+        "counts": {
+          "wall_instances": 9,
+          "with_declared_opening_relationships": 9,
+          "positive_gross_and_net_volume": 9,
+          "authored_gross_equals_net_volume": 9,
+          "positive_gross_and_net_side_area": 9,
+          "authored_gross_equals_net_side_area": 9,
+          "kernel_volume_unqualified": 8,
+          "kernel_refused:mesh not oppositely edge-paired": 8,
+          "both_kernel_closed_volumes_measured": 1,
+          "kernel_subtraction_absent_or_negligible": 1,
+          "authored_net_differs_from_kernel": 1
+        },
+        "max_net_volume_abs_difference_m3": 0.04163298125000647,
+        "max_kernel_subtraction_volume_m3": 0.0,
+        "scope": "diagnostic only: IFC bodies can already be cut, joined walls lack independent unjoined gross source proof; kernel before-opening geometry is not automatically standard GrossVolume"
+      },
+      "existing_review_census": {
+        "decoded_location_curve:Length": {
+          "matched_positive_reference_missing_standard_with_review": 9,
+          "numeric_match_within_1pct_or_1e_minus5_SI": 9,
+          "exact_numeric_match": 9,
+          "maximum_absolute_si_difference": 0.0
+        },
+        "source_room_prism_review:GrossFloorArea": {
+          "matched_positive_reference_missing_standard_with_review": 4,
+          "numeric_match_within_1pct_or_1e_minus5_SI": 4,
+          "exact_numeric_match": 3,
+          "maximum_absolute_si_difference": 3.552713678800501e-15
+        },
+        "source_room_prism_review:GrossVolume": {
+          "matched_positive_reference_missing_standard_with_review": 4,
+          "numeric_match_within_1pct_or_1e_minus5_SI": 4,
+          "exact_numeric_match": 4,
+          "maximum_absolute_si_difference": 0.0
+        },
+        "source_room_prism_review:NetFloorArea": {
+          "matched_positive_reference_missing_standard_with_review": 4,
+          "numeric_match_within_1pct_or_1e_minus5_SI": 4,
+          "exact_numeric_match": 3,
+          "maximum_absolute_si_difference": 3.552713678800501e-15
+        }
+      }
+    },
+    "ARK_NordicLCA_Office_Terrain_Concrete_BuildingPermit": {
+      "typed_quantity_census": {
+        "candidate_products": 146,
+        "reference_products": 146,
+        "classes": {
+          "IFCBUILDINGELEMENTPROXY": {
+            "candidate_occurrences": 1,
+            "matched_class_guid_tag": 1,
+            "expected_matched_fields": 1,
+            "candidate_positive_fields": 1,
+            "reference_positive_fields": 1,
+            "both_positive_fields": 1,
+            "numeric_match_within_1pct_or_1e_minus5_SI": 1
+          },
+          "IFCRAILING": {
+            "candidate_occurrences": 1,
+            "matched_class_guid_tag": 1,
+            "expected_matched_fields": 1,
+            "candidate_positive_fields": 0,
+            "reference_positive_fields": 1,
+            "typed_reference_positive_candidate_missing": 1
+          },
+          "IFCRAMPFLIGHT": {
+            "candidate_occurrences": 5,
+            "matched_class_guid_tag": 5,
+            "expected_matched_fields": 10,
+            "candidate_positive_fields": 10,
+            "reference_positive_fields": 10,
+            "both_positive_fields": 10,
+            "numeric_match_within_1pct_or_1e_minus5_SI": 10
+          },
+          "IFCSPACE": {
+            "candidate_occurrences": 9,
+            "matched_class_guid_tag": 9,
+            "tag_absent_both": 9,
+            "expected_matched_fields": 45,
+            "candidate_positive_fields": 15,
+            "reference_positive_fields": 25,
+            "both_positive_fields": 15,
+            "numeric_match_within_1pct_or_1e_minus5_SI": 15,
+            "typed_reference_positive_candidate_missing": 10
+          },
+          "IFCWALL": {
+            "candidate_occurrences": 2,
+            "matched_class_guid_tag": 2,
+            "expected_matched_fields": 16,
+            "candidate_positive_fields": 16,
+            "reference_positive_fields": 16,
+            "both_positive_fields": 16,
+            "numeric_match_within_1pct_or_1e_minus5_SI": 16
+          }
+        },
+        "missing_positive_typed_reference_fields": {
+          "IFCRAILING": {
+            "Length": 1
+          },
+          "IFCSPACE": {
+            "GrossVolume": 7,
+            "NetVolume": 1,
+            "Height": 2
+          }
+        }
+      },
+      "reference_element_quantity_sets": 19,
+      "reference_opening_wall_diagnostics": {
+        "counts": {
+          "wall_instances": 2,
+          "with_declared_opening_relationships": 1,
+          "positive_gross_and_net_volume": 1,
+          "authored_gross_equals_net_volume": 1,
+          "positive_gross_and_net_side_area": 1,
+          "authored_gross_equals_net_side_area": 1,
+          "both_kernel_closed_volumes_measured": 1,
+          "kernel_subtraction_absent_or_negligible": 1,
+          "authored_net_matches_kernel_1pct_or_1e_minus5_SI": 1
+        },
+        "max_net_volume_abs_difference_m3": 4.973799150320701e-13,
+        "max_kernel_subtraction_volume_m3": 0.0,
+        "scope": "diagnostic only: IFC bodies can already be cut, joined walls lack independent unjoined gross source proof; kernel before-opening geometry is not automatically standard GrossVolume"
+      }
+    },
+    "ARK_NordicLCA_Housing_Terrain-Concrete_BuildingPermit": {
+      "typed_quantity_census": {
+        "candidate_products": 558,
+        "reference_products": 560,
+        "classes": {
+          "IFCBEAM": {
+            "candidate_occurrences": 8,
+            "matched_class_guid_tag": 8,
+            "expected_matched_fields": 32,
+            "candidate_positive_fields": 32,
+            "reference_positive_fields": 32,
+            "both_positive_fields": 32,
+            "numeric_match_within_1pct_or_1e_minus5_SI": 32
+          },
+          "IFCBUILDINGELEMENTPROXY": {
+            "candidate_occurrences": 4,
+            "class_mismatch": 3,
+            "matched_class_guid_tag": 1,
+            "expected_matched_fields": 1,
+            "candidate_positive_fields": 1,
+            "reference_positive_fields": 1,
+            "both_positive_fields": 1,
+            "numeric_match_within_1pct_or_1e_minus5_SI": 1
+          },
+          "IFCCOLUMN": {
+            "candidate_occurrences": 5,
+            "matched_class_guid_tag": 5,
+            "expected_matched_fields": 20,
+            "candidate_positive_fields": 20,
+            "reference_positive_fields": 20,
+            "both_positive_fields": 20,
+            "numeric_match_within_1pct_or_1e_minus5_SI": 20
+          },
+          "IFCCURTAINWALL": {
+            "candidate_occurrences": 4,
+            "matched_class_guid_tag": 4,
+            "expected_matched_fields": 4,
+            "candidate_positive_fields": 4,
+            "reference_positive_fields": 4,
+            "both_positive_fields": 4,
+            "numeric_match_within_1pct_or_1e_minus5_SI": 4
+          },
+          "IFCMEMBER": {
+            "candidate_occurrences": 414,
+            "matched_class_guid_tag": 414,
+            "expected_matched_fields": 1656,
+            "candidate_positive_fields": 1656,
+            "reference_positive_fields": 1656,
+            "both_positive_fields": 1656,
+            "numeric_match_within_1pct_or_1e_minus5_SI": 1242
+          },
+          "IFCRAILING": {
+            "candidate_occurrences": 2,
+            "matched_class_guid_tag": 2,
+            "expected_matched_fields": 2,
+            "candidate_positive_fields": 0,
+            "reference_positive_fields": 2,
+            "typed_reference_positive_candidate_missing": 2
+          },
+          "IFCRAMPFLIGHT": {
+            "candidate_occurrences": 1,
+            "matched_class_guid_tag": 1,
+            "expected_matched_fields": 2,
+            "candidate_positive_fields": 2,
+            "reference_positive_fields": 2,
+            "both_positive_fields": 2,
+            "numeric_match_within_1pct_or_1e_minus5_SI": 2
+          },
+          "IFCSLAB": {
+            "candidate_occurrences": 2,
+            "matched_class_guid_tag": 2,
+            "expected_matched_fields": 8,
+            "candidate_positive_fields": 5,
+            "reference_positive_fields": 4,
+            "both_positive_fields": 4,
+            "numeric_match_within_1pct_or_1e_minus5_SI": 4
+          },
+          "IFCSPACE": {
+            "candidate_occurrences": 8,
+            "matched_class_guid_tag": 8,
+            "tag_absent_both": 8,
+            "expected_matched_fields": 40,
+            "candidate_positive_fields": 15,
+            "reference_positive_fields": 21,
+            "both_positive_fields": 15,
+            "numeric_match_within_1pct_or_1e_minus5_SI": 15,
+            "typed_reference_positive_candidate_missing": 6
+          },
+          "IFCSTAIRFLIGHT": {
+            "candidate_occurrences": 1,
+            "matched_class_guid_tag": 1,
+            "expected_matched_fields": 2,
+            "candidate_positive_fields": 2,
+            "reference_positive_fields": 2,
+            "both_positive_fields": 2,
+            "numeric_match_within_1pct_or_1e_minus5_SI": 2
+          },
+          "IFCWALL": {
+            "candidate_occurrences": 14,
+            "matched_class_guid_tag": 14,
+            "expected_matched_fields": 112,
+            "candidate_positive_fields": 112,
+            "reference_positive_fields": 112,
+            "both_positive_fields": 112,
+            "numeric_match_within_1pct_or_1e_minus5_SI": 112
+          }
+        },
+        "missing_positive_typed_reference_fields": {
+          "IFCRAILING": {
+            "Length": 2
+          },
+          "IFCSPACE": {
+            "NetVolume": 1,
+            "GrossVolume": 5
+          }
+        }
+      },
+      "reference_element_quantity_sets": 462,
+      "reference_opening_wall_diagnostics": {
+        "counts": {
+          "wall_instances": 14
+        },
+        "max_net_volume_abs_difference_m3": 0.0,
+        "max_kernel_subtraction_volume_m3": 0.0,
+        "scope": "diagnostic only: IFC bodies can already be cut, joined walls lack independent unjoined gross source proof; kernel before-opening geometry is not automatically standard GrossVolume"
+      }
+    },
+    "rvt-holdout-2024": {
+      "reference_only": true,
+      "reference_element_quantity_sets": 103,
+      "reference_opening_wall_diagnostics": {
+        "counts": {
+          "wall_instances": 10,
+          "with_declared_opening_relationships": 10,
+          "positive_gross_and_net_volume": 10,
+          "authored_gross_equals_net_volume": 10,
+          "positive_gross_and_net_side_area": 10,
+          "authored_gross_equals_net_side_area": 10,
+          "kernel_volume_unqualified": 9,
+          "kernel_refused:mesh not oppositely edge-paired": 9,
+          "both_kernel_closed_volumes_measured": 1,
+          "kernel_subtraction_absent_or_negligible": 1,
+          "authored_net_differs_from_kernel": 1
+        },
+        "max_net_volume_abs_difference_m3": 0.043245881249999396,
+        "max_kernel_subtraction_volume_m3": 0.0,
+        "scope": "diagnostic only: IFC bodies can already be cut, joined walls lack independent unjoined gross source proof; kernel before-opening geometry is not automatically standard GrossVolume"
+      }
+    },
+    "rvt-holdout-2025": {
+      "reference_only": true,
+      "reference_element_quantity_sets": 103,
+      "reference_opening_wall_diagnostics": {
+        "counts": {
+          "wall_instances": 10,
+          "with_declared_opening_relationships": 10,
+          "positive_gross_and_net_volume": 10,
+          "authored_gross_equals_net_volume": 10,
+          "positive_gross_and_net_side_area": 10,
+          "authored_gross_equals_net_side_area": 10,
+          "kernel_volume_unqualified": 9,
+          "kernel_refused:mesh not oppositely edge-paired": 9,
+          "both_kernel_closed_volumes_measured": 1,
+          "kernel_subtraction_absent_or_negligible": 1,
+          "authored_net_differs_from_kernel": 1
+        },
+        "max_net_volume_abs_difference_m3": 0.043245881249999396,
+        "max_kernel_subtraction_volume_m3": 0.0,
+        "scope": "diagnostic only: IFC bodies can already be cut, joined walls lack independent unjoined gross source proof; kernel before-opening geometry is not automatically standard GrossVolume"
+      }
+    },
+    "rvt-holdout-office-2025": {
+      "reference_only": true,
+      "reference_element_quantity_sets": 84,
+      "reference_opening_wall_diagnostics": {
+        "counts": {
+          "wall_instances": 9,
+          "with_declared_opening_relationships": 9,
+          "positive_gross_and_net_volume": 9,
+          "authored_gross_equals_net_volume": 9,
+          "positive_gross_and_net_side_area": 9,
+          "authored_gross_equals_net_side_area": 9,
+          "kernel_volume_unqualified": 8,
+          "kernel_refused:mesh not oppositely edge-paired": 8,
+          "both_kernel_closed_volumes_measured": 1,
+          "kernel_subtraction_absent_or_negligible": 1,
+          "authored_net_differs_from_kernel": 1
+        },
+        "max_net_volume_abs_difference_m3": 0.04163298125000647,
+        "max_kernel_subtraction_volume_m3": 0.0,
+        "scope": "diagnostic only: IFC bodies can already be cut, joined walls lack independent unjoined gross source proof; kernel before-opening geometry is not automatically standard GrossVolume"
+      }
+    },
+    "rvt-holdout-office-2026": {
+      "reference_only": true,
+      "reference_element_quantity_sets": 84,
+      "reference_opening_wall_diagnostics": {
+        "counts": {
+          "wall_instances": 9,
+          "with_declared_opening_relationships": 9,
+          "positive_gross_and_net_volume": 9,
+          "authored_gross_equals_net_volume": 9,
+          "positive_gross_and_net_side_area": 9,
+          "authored_gross_equals_net_side_area": 9,
+          "kernel_volume_unqualified": 8,
+          "kernel_refused:mesh not oppositely edge-paired": 8,
+          "both_kernel_closed_volumes_measured": 1,
+          "kernel_subtraction_absent_or_negligible": 1,
+          "authored_net_differs_from_kernel": 1
+        },
+        "max_net_volume_abs_difference_m3": 0.04163298125000647,
+        "max_kernel_subtraction_volume_m3": 0.0,
+        "scope": "diagnostic only: IFC bodies can already be cut, joined walls lack independent unjoined gross source proof; kernel before-opening geometry is not automatically standard GrossVolume"
+      }
+    },
+    "ARK_NordicLCA_Housing_Terrain-Timber_BuildingPermit": {
+      "reference_only": true,
+      "reference_element_quantity_sets": 467,
+      "reference_opening_wall_diagnostics": {
+        "counts": {
+          "wall_instances": 14
+        },
+        "max_net_volume_abs_difference_m3": 0.0,
+        "max_kernel_subtraction_volume_m3": 0.0,
+        "scope": "diagnostic only: IFC bodies can already be cut, joined walls lack independent unjoined gross source proof; kernel before-opening geometry is not automatically standard GrossVolume"
+      }
+    },
+    "ARK_NordicLCA_Office_Terrain_Timber_BuildingPermit": {
+      "reference_only": true,
+      "reference_element_quantity_sets": 19,
+      "reference_opening_wall_diagnostics": {
+        "counts": {
+          "wall_instances": 2,
+          "with_declared_opening_relationships": 1,
+          "positive_gross_and_net_volume": 1,
+          "authored_gross_equals_net_volume": 1,
+          "positive_gross_and_net_side_area": 1,
+          "authored_gross_equals_net_side_area": 1,
+          "both_kernel_closed_volumes_measured": 1,
+          "kernel_subtraction_absent_or_negligible": 1,
+          "authored_net_matches_kernel_1pct_or_1e_minus5_SI": 1
+        },
+        "max_net_volume_abs_difference_m3": 4.973799150320701e-13,
+        "max_kernel_subtraction_volume_m3": 0.0,
+        "scope": "diagnostic only: IFC bodies can already be cut, joined walls lack independent unjoined gross source proof; kernel before-opening geometry is not automatically standard GrossVolume"
+      }
+    }
+  }
+}

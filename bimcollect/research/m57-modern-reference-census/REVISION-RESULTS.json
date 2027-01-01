@@ -1,0 +1,282 @@
+{
+  "pair_count": 12,
+  "exact_revision_count": 0,
+  "pairs": {
+    "rvt-holdout-2024": {
+      "rvt": {
+        "bytes": 38764544,
+        "sha256": "062d0931ace66553ee8a16c9e1abeeb27ccc80a37c35a3a2abf994fd647fd7bf"
+      },
+      "ifc": {
+        "bytes": 1076863,
+        "sha256": "8ffad1234a5ee7d57f6022d08c6a5d464f2367f2f04618b9a26ff42ab8f481ed"
+      },
+      "native_release": 2024,
+      "native_save_count": 1,
+      "native_central_save_count": 1,
+      "ifc_save_count": 1,
+      "ifc_content_guid_present": true,
+      "ifc_content_matches_history_at_22": true,
+      "ifc_version_equals_native": false,
+      "ifc_version_in_validated_history": false,
+      "native_version_in_validated_history": true,
+      "history_gzip_member_validated": true,
+      "ifc4_reference_view_v1_2": true,
+      "ifc_revit_build": "24.3.60.12",
+      "matching_saved_revision": false
+    },
+    "rvt-holdout-2025": {
+      "rvt": {
+        "bytes": 38830080,
+        "sha256": "f6b5dc1229ba363e8dff7fd8754bd1e5515afdea3e4b9ea103a639f2f2990e5b"
+      },
+      "ifc": {
+        "bytes": 1078679,
+        "sha256": "79bb951ec9cc4477c6b401f923d955d306ca1ba20065e59d6053f97db6f52b6c"
+      },
+      "native_release": 2025,
+      "native_save_count": 1,
+      "native_central_save_count": 1,
+      "ifc_save_count": 1,
+      "ifc_content_guid_present": true,
+      "ifc_content_matches_history_at_22": true,
+      "ifc_version_equals_native": false,
+      "ifc_version_in_validated_history": false,
+      "native_version_in_validated_history": true,
+      "history_gzip_member_validated": true,
+      "ifc4_reference_view_v1_2": true,
+      "ifc_revit_build": "25.5.10.17",
+      "matching_saved_revision": false
+    },
+    "rvt-holdout-2026": {
+      "rvt": {
+        "bytes": 38711296,
+        "sha256": "401eb1c3445f1bbbded0fc305a5751058f688df8d6407507808ff47461fcbfae"
+      },
+      "ifc": {
+        "bytes": 1077704,
+        "sha256": "445d6fa453b86e1d0822f1c60765250f2d0c89a26f26ec405e5264a718086c02"
+      },
+      "native_release": 2026,
+      "native_save_count": 1,
+      "native_central_save_count": 1,
+      "ifc_save_count": 1,
+      "ifc_content_guid_present": true,
+      "ifc_content_matches_history_at_22": true,
+      "ifc_version_equals_native": false,
+      "ifc_version_in_validated_history": false,
+      "native_version_in_validated_history": true,
+      "history_gzip_member_validated": true,
+      "ifc4_reference_view_v1_2": true,
+      "ifc_revit_build": "26.5.10.38",
+      "matching_saved_revision": false
+    },
+    "rvt-holdout-2027": {
+      "rvt": {
+        "bytes": 38891520,
+        "sha256": "7d1301e1a924996ad56ace01ec30246cb8e26d355a38b2f70db526a01321ccca"
+      },
+      "ifc": {
+        "bytes": 1083555,
+        "sha256": "63d65f7382e223a0c3f327461668a906be3b8fb772ab5e516521b479ba76f9c9"
+      },
+      "native_release": 2027,
+      "native_save_count": 1,
+      "native_central_save_count": 1,
+      "ifc_save_count": 1,
+      "ifc_content_guid_present": true,
+      "ifc_content_matches_history_at_22": true,
+      "ifc_version_equals_native": false,
+      "ifc_version_in_validated_history": false,
+      "native_version_in_validated_history": true,
+      "history_gzip_member_validated": true,
+      "ifc4_reference_view_v1_2": true,
+      "ifc_revit_build": "27.3.0.28",
+      "matching_saved_revision": false
+    },
+    "rvt-holdout-office-2024": {
+      "rvt": {
+        "bytes": 38592512,
+        "sha256": "6f44f60f3997396f2058571fbabda766c8d71c7603c41710ad91f221a9280c7f"
+      },
+      "ifc": {
+        "bytes": 435199,
+        "sha256": "c022547c8803835c84dd1a033251771b2ddf09332b8ac9d8d598173ea13fe692"
+      },
+      "native_release": 2024,
+      "native_save_count": 1,
+      "native_central_save_count": 1,
+      "ifc_save_count": 1,
+      "ifc_content_guid_present": true,
+      "ifc_content_matches_history_at_22": true,
+      "ifc_version_equals_native": false,
+      "ifc_version_in_validated_history": false,
+      "native_version_in_validated_history": true,
+      "history_gzip_member_validated": true,
+      "ifc4_reference_view_v1_2": true,
+      "ifc_revit_build": "24.3.60.12",
+      "matching_saved_revision": false
+    },
+    "rvt-holdout-office-2025": {
+      "rvt": {
+        "bytes": 38658048,
+        "sha256": "b95f2e0046ab592199c920c4c66b67487dbbe97c468c75183e82c9938296fd16"
+      },
+      "ifc": {
+        "bytes": 437014,
+        "sha256": "f83a29149f9c502aa1240b0326f86116453236c09b4cde05d05d637482cf573f"
+      },
+      "native_release": 2025,
+      "native_save_count": 1,
+      "native_central_save_count": 1,
+      "ifc_save_count": 1,
+      "ifc_content_guid_present": true,
+      "ifc_content_matches_history_at_22": true,
+      "ifc_version_equals_native": false,
+      "ifc_version_in_validated_history": false,
+      "native_version_in_validated_history": true,
+      "history_gzip_member_validated": true,
+      "ifc4_reference_view_v1_2": true,
+      "ifc_revit_build": "25.5.10.17",
+      "matching_saved_revision": false
+    },
+    "rvt-holdout-office-2026": {
+      "rvt": {
+        "bytes": 38535168,
+        "sha256": "4291439232de8219a4b8b05ca8b4cfd16115cb1111776ff4045f0174277447dd"
+      },
+      "ifc": {
+        "bytes": 437595,
+        "sha256": "245403d03c9b8467a0219ad6a29c9f865fb3b27e589b5e1ff90eb5c2ce569711"
+      },
+      "native_release": 2026,
+      "native_save_count": 1,
+      "native_central_save_count": 1,
+      "ifc_save_count": 1,
+      "ifc_content_guid_present": true,
+      "ifc_content_matches_history_at_22": true,
+      "ifc_version_equals_native": false,
+      "ifc_version_in_validated_history": false,
+      "native_version_in_validated_history": true,
+      "history_gzip_member_validated": true,
+      "ifc4_reference_view_v1_2": true,
+      "ifc_revit_build": "26.5.10.38",
+      "matching_saved_revision": false
+    },
+    "rvt-holdout-office-2027": {
+      "rvt": {
+        "bytes": 38719488,
+        "sha256": "c1266621e6044daf1d1d6ff49b395c398287f26fca4374350db13bf74eaa3b4a"
+      },
+      "ifc": {
+        "bytes": 442910,
+        "sha256": "79a8128eff2915d6c72faba02a2ec43f3e8f242e7ec9cda74bf67960ae464897"
+      },
+      "native_release": 2027,
+      "native_save_count": 1,
+      "native_central_save_count": 1,
+      "ifc_save_count": 1,
+      "ifc_content_guid_present": true,
+      "ifc_content_matches_history_at_22": true,
+      "ifc_version_equals_native": false,
+      "ifc_version_in_validated_history": false,
+      "native_version_in_validated_history": true,
+      "history_gzip_member_validated": true,
+      "ifc4_reference_view_v1_2": true,
+      "ifc_revit_build": "27.3.0.28",
+      "matching_saved_revision": false
+    },
+    "ARK_NordicLCA_Office_Terrain_Concrete_BuildingPermit": {
+      "rvt": {
+        "bytes": 7634944,
+        "sha256": "12477111d81ffca78d87a22a64d5e1f69ff1f8d027148c749e7c2d570087ecad"
+      },
+      "ifc": {
+        "bytes": 2841182,
+        "sha256": "efe164b29316e5b8959152bb883cfbb70555ee9a787114b4a22d7c43ea72ea63"
+      },
+      "native_release": 2024,
+      "native_save_count": 90,
+      "native_central_save_count": 90,
+      "ifc_save_count": 89,
+      "ifc_content_guid_present": false,
+      "ifc_content_matches_history_at_22": null,
+      "ifc_version_equals_native": true,
+      "ifc_version_in_validated_history": true,
+      "native_version_in_validated_history": true,
+      "history_gzip_member_validated": true,
+      "ifc4_reference_view_v1_2": true,
+      "ifc_revit_build": "24.0.5.432",
+      "matching_saved_revision": false
+    },
+    "ARK_NordicLCA_Housing_Terrain-Concrete_BuildingPermit": {
+      "rvt": {
+        "bytes": 17612800,
+        "sha256": "23675d6cb61dc917798ad346841fe897f7c66a8154c0397625aef86e8d48fe05"
+      },
+      "ifc": {
+        "bytes": 10929484,
+        "sha256": "c3946ee408ae0d598c44581f2b3e3c9d963d9611fb10dd141a411c1138073be6"
+      },
+      "native_release": 2024,
+      "native_save_count": 174,
+      "native_central_save_count": 174,
+      "ifc_save_count": 173,
+      "ifc_content_guid_present": false,
+      "ifc_content_matches_history_at_22": null,
+      "ifc_version_equals_native": true,
+      "ifc_version_in_validated_history": true,
+      "native_version_in_validated_history": true,
+      "history_gzip_member_validated": true,
+      "ifc4_reference_view_v1_2": true,
+      "ifc_revit_build": "24.0.5.432",
+      "matching_saved_revision": false
+    },
+    "ARK_NordicLCA_Housing_Terrain-Timber_BuildingPermit": {
+      "rvt": {
+        "bytes": 19521536,
+        "sha256": "d185f5bfa332ad07a1e13116b8bcc2a31d8fe134bee607ae2542d39e831bebb0"
+      },
+      "ifc": {
+        "bytes": 10964381,
+        "sha256": "813a4d2a2aefcf927c47b1ccb09fe206e93982f0652ae398fc0d2a17fa5c6b4e"
+      },
+      "native_release": 2024,
+      "native_save_count": 185,
+      "native_central_save_count": 185,
+      "ifc_save_count": 184,
+      "ifc_content_guid_present": false,
+      "ifc_content_matches_history_at_22": null,
+      "ifc_version_equals_native": true,
+      "ifc_version_in_validated_history": true,
+      "native_version_in_validated_history": true,
+      "history_gzip_member_validated": true,
+      "ifc4_reference_view_v1_2": true,
+      "ifc_revit_build": "24.0.5.432",
+      "matching_saved_revision": false
+    },
+    "ARK_NordicLCA_Office_Terrain_Timber_BuildingPermit": {
+      "rvt": {
+        "bytes": 7749632,
+        "sha256": "838118fd85da2451e47448dd4dae1b1dac9b3a74dbaedfbae4afce9ca915c57c"
+      },
+      "ifc": {
+        "bytes": 2033808,
+        "sha256": "4defb5d158fcbd6dc3098c423c153e6fc2778796bda1cf5c4fe33c86199ff39b"
+      },
+      "native_release": 2024,
+      "native_save_count": 94,
+      "native_central_save_count": 94,
+      "ifc_save_count": 93,
+      "ifc_content_guid_present": false,
+      "ifc_content_matches_history_at_22": null,
+      "ifc_version_equals_native": true,
+      "ifc_version_in_validated_history": true,
+      "native_version_in_validated_history": true,
+      "history_gzip_member_validated": true,
+      "ifc4_reference_view_v1_2": true,
+      "ifc_revit_build": "24.0.5.432",
+      "matching_saved_revision": false
+    }
+  }
+}

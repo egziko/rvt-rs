@@ -1,0 +1,1900 @@
+{
+  "scope": "Pinned public fixtures; aggregate section4 instrumentation only, no production or speedup claim",
+  "exact_artifact_comparisons": 48,
+  "baseline_instrumented_pairs": 12,
+  "cli_invocations": 24,
+  "binary_sha256": {
+    "A": "ebbcdd8b68f2e88d247514c56597c5a376d88a452da679e13da5fad474d4d1cb",
+    "B": "2737067efc9b7ac35a2f6a02f4bac3ee1600cabd87a8af25f7234fbd052644d5"
+  },
+  "source_sha256": {
+    "office": "12477111d81ffca78d87a22a64d5e1f69ff1f8d027148c749e7c2d570087ecad",
+    "housing": "23675d6cb61dc917798ad346841fe897f7c66a8154c0397625aef86e8d48fe05",
+    "villa": "a7c15b99cf075087f0a3540d0603473b85c2f0a05a285765166d5489fea3e078",
+    "rooms-2025": "24a0eabd4e91a7433a9760ad975f3ca1131fa29a4e2d721287541fee1dc7e3c7"
+  },
+  "cases": {
+    "office": {
+      "artifact_sha256": {
+        "model.ifc": "227ac661c80875e85aa93bee586f2f7951060ab9ed5749dd7698cdafe41d9b49",
+        "diagnostics.json": "74599a5ff4f0206fac2c7ec94aa9bb80e16ad1912b0c3b9e80248c3fb90591d0",
+        "takeoff.json": "c61813f0d0edacf99fe854414639b928ff78f05ded26b9f5cbbb22a3aace2a4c",
+        "color.json": "0bbb1613a0450256d95cb2ee69dddd71903ab16cc62aabbfa6211669d2c510bf"
+      },
+      "profiled_median_wall_ms": 2115.7500050000003,
+      "profiled_median_export_ms": 2098.1654660000004,
+      "profiled_median_decode_build_ms": 1671.330854,
+      "scope_median_ms": {
+        "bounded_links": 0.000246,
+        "category_assigned_cache": 0.000519,
+        "category_scan": 9.941838,
+        "cold_adler_prefix": 27.50102,
+        "cold_data_objects": 42.834264,
+        "cold_object_walk": 16.00795,
+        "design_phase_filter": 0.002295,
+        "floor_finish": 46.268834,
+        "heights": 1.491444,
+        "instance_join": 0.036631,
+        "number_name_entries": 8.059008,
+        "outlines": 0.230907,
+        "room_category": 5.589955,
+        "rooms": 101.991749,
+        "scalar_block_scan": 37.354502,
+        "section4": 104.198837,
+        "space_category": 4.308367
+      },
+      "runs": [
+        {
+          "order": "AB",
+          "A": {
+            "wall_s": 1.931635427,
+            "cpu_s": 2.143195,
+            "rss_kib": 147640,
+            "stages": {
+              "build_takeoff_report": 5.231678,
+              "collect_takeoff": 0.201577,
+              "color_report": 0.323953,
+              "decode_and_build": 1576.2175240000001,
+              "element_provenance": 1.3049089999999999,
+              "export_total": 1852.851691,
+              "finalize_model": 11.261211,
+              "initialize_export": 0.0020940000000000004,
+              "open": 7.994193,
+              "options_setup": 0.005233,
+              "post_mesh_geometry": 1.268247,
+              "pre_mesh_geometry": 0.016992,
+              "revit_parameter_sets": 0.0008320000000000001,
+              "saved_meshes": 257.320834,
+              "sidecars_and_summary": 7.06648,
+              "step_writer": 52.804660000000005,
+              "total": 1921.103948
+            }
+          },
+          "B": {
+            "wall_s": 2.144895682,
+            "cpu_s": 2.3491,
+            "rss_kib": 145728,
+            "stages": {
+              "build_takeoff_report": 6.987786,
+              "collect_takeoff": 0.13700400000000001,
+              "color_report": 0.299372,
+              "decode_and_build": 1727.7935810000001,
+              "element_provenance": 0.9202400000000001,
+              "export_total": 2048.910656,
+              "finalize_model": 15.025936999999999,
+              "initialize_export": 0.002536,
+              "open": 9.976075,
+              "options_setup": 0.005783,
+              "post_mesh_geometry": 0.30298800000000004,
+              "pre_mesh_geometry": 0.013656999999999999,
+              "revit_parameter_sets": 0.00046199999999999995,
+              "saved_meshes": 297.69579400000003,
+              "sidecars_and_summary": 9.212181999999999,
+              "step_writer": 62.546225,
+              "total": 2131.010819
+            },
+            "probe": {
+              "bounded_links": {
+                "calls": 1,
+                "ms": 0.000254
+              },
+              "category_assigned_cache": {
+                "calls": 2,
+                "ms": 0.0005
+              },
+              "category_scan": {
+                "calls": 2,
+                "ms": 9.289028
+              },
+              "cold_adler_prefix": {
+                "calls": 19,
+                "ms": 27.50102
+              },
+              "cold_data_objects": {
+                "calls": 19,
+                "ms": 42.834264
+              },
+              "cold_object_walk": {
+                "calls": 19,
+                "ms": 15.3076
+              },
+              "design_phase_filter": {
+                "calls": 2,
+                "ms": 0.002295
+              },
+              "floor_finish": {
+                "calls": 1,
+                "ms": 46.268834
+              },
+              "heights": {
+                "calls": 1,
+                "ms": 1.243393
+              },
+              "instance_join": {
+                "calls": 1,
+                "ms": 0.025403
+              },
+              "number_name_entries": {
+                "calls": 1,
+                "ms": 7.396379
+              },
+              "outlines": {
+                "calls": 1,
+                "ms": 0.230907
+              },
+              "room_category": {
+                "calls": 1,
+                "ms": 5.589955
+              },
+              "rooms": {
+                "calls": 1,
+                "ms": 97.919578
+              },
+              "scalar_block_scan": {
+                "calls": 1,
+                "ms": 34.90953
+              },
+              "section4": {
+                "calls": 1,
+                "ms": 99.397378
+              },
+              "space_category": {
+                "calls": 1,
+                "ms": 3.719078
+              }
+            }
+          }
+        },
+        {
+          "order": "BA",
+          "A": {
+            "wall_s": 1.987200398,
+            "cpu_s": 2.225996,
+            "rss_kib": 147524,
+            "stages": {
+              "build_takeoff_report": 7.088915,
+              "collect_takeoff": 0.122164,
+              "color_report": 0.394619,
+              "decode_and_build": 1407.297899,
+              "element_provenance": 0.860596,
+              "export_total": 1891.269841,
+              "finalize_model": 20.857056,
+              "initialize_export": 0.001757,
+              "open": 5.781783000000001,
+              "options_setup": 0.002191,
+              "post_mesh_geometry": 0.323315,
+              "pre_mesh_geometry": 0.011179,
+              "revit_parameter_sets": 0.00049,
+              "saved_meshes": 454.688206,
+              "sidecars_and_summary": 5.93252,
+              "step_writer": 63.548545999999995,
+              "total": 1968.359235
+            }
+          },
+          "B": {
+            "wall_s": 1.931950279,
+            "cpu_s": 2.168756,
+            "rss_kib": 147124,
+            "stages": {
+              "build_takeoff_report": 5.672641,
+              "collect_takeoff": 0.173917,
+              "color_report": 0.27812699999999996,
+              "decode_and_build": 1590.5913630000002,
+              "element_provenance": 1.078587,
+              "export_total": 1864.648052,
+              "finalize_model": 10.942209,
+              "initialize_export": 0.001642,
+              "open": 5.15732,
+              "options_setup": 0.004836,
+              "post_mesh_geometry": 0.850506,
+              "pre_mesh_geometry": 0.013725,
+              "revit_parameter_sets": 0.0009069999999999999,
+              "saved_meshes": 255.291461,
+              "sidecars_and_summary": 5.603348,
+              "step_writer": 37.372456,
+              "total": 1913.226707
+            },
+            "probe": {
+              "bounded_links": {
+                "calls": 1,
+                "ms": 0.000246
+              },
+              "category_assigned_cache": {
+                "calls": 2,
+                "ms": 0.00057
+              },
+              "category_scan": {
+                "calls": 2,
+                "ms": 9.941838
+              },
+              "cold_adler_prefix": {
+                "calls": 19,
+                "ms": 48.089682
+              },
+              "cold_data_objects": {
+                "calls": 19,
+                "ms": 73.754999
+              },
+              "cold_object_walk": {
+                "calls": 19,
+                "ms": 25.636017
+              },
+              "design_phase_filter": {
+                "calls": 2,
+                "ms": 0.002218
+              },
+              "floor_finish": {
+                "calls": 1,
+                "ms": 79.515221
+              },
+              "heights": {
+                "calls": 1,
+                "ms": 1.491444
+              },
+              "instance_join": {
+                "calls": 1,
+                "ms": 0.059781
+              },
+              "number_name_entries": {
+                "calls": 1,
+                "ms": 8.679516
+              },
+              "outlines": {
+                "calls": 1,
+                "ms": 0.208958
+              },
+              "room_category": {
+                "calls": 1,
+                "ms": 5.653654
+              },
+              "rooms": {
+                "calls": 1,
+                "ms": 146.468016
+              },
+              "scalar_block_scan": {
+                "calls": 1,
+                "ms": 48.238928
+              },
+              "section4": {
+                "calls": 1,
+                "ms": 148.172677
+              },
+              "space_category": {
+                "calls": 1,
+                "ms": 4.308367
+              }
+            }
+          }
+        },
+        {
+          "order": "AB",
+          "A": {
+            "wall_s": 1.793669479,
+            "cpu_s": 1.994066,
+            "rss_kib": 146276,
+            "stages": {
+              "build_takeoff_report": 6.868857,
+              "collect_takeoff": 0.197641,
+              "color_report": 0.47497,
+              "decode_and_build": 1246.1647710000002,
+              "element_provenance": 1.42978,
+              "export_total": 1708.636699,
+              "finalize_model": 14.614212,
+              "initialize_export": 0.001884,
+              "open": 10.380293,
+              "options_setup": 0.0046879999999999995,
+              "post_mesh_geometry": 0.544454,
+              "pre_mesh_geometry": 0.0118,
+              "revit_parameter_sets": 0.025320000000000002,
+              "saved_meshes": 438.699619,
+              "sidecars_and_summary": 11.020351,
+              "step_writer": 48.699168,
+              "total": 1779.9393619999998
+            }
+          },
+          "B": {
+            "wall_s": 2.115750005,
+            "cpu_s": 2.35676,
+            "rss_kib": 147244,
+            "stages": {
+              "build_takeoff_report": 12.964387,
+              "collect_takeoff": 0.15400599999999998,
+              "color_report": 0.690829,
+              "decode_and_build": 1671.330854,
+              "element_provenance": 1.397424,
+              "export_total": 1996.6672569999998,
+              "finalize_model": 19.023627,
+              "initialize_export": 0.00263,
+              "open": 28.20307,
+              "options_setup": 0.005834000000000001,
+              "post_mesh_geometry": 1.3289,
+              "pre_mesh_geometry": 0.016269,
+              "revit_parameter_sets": 0.001186,
+              "saved_meshes": 290.335742,
+              "sidecars_and_summary": 7.303451,
+              "step_writer": 64.770798,
+              "total": 2098.1654660000004
+            },
+            "probe": {
+              "bounded_links": {
+                "calls": 1,
+                "ms": 0.000202
+              },
+              "category_assigned_cache": {
+                "calls": 2,
+                "ms": 0.000519
+              },
+              "category_scan": {
+                "calls": 2,
+                "ms": 10.618529
+              },
+              "cold_adler_prefix": {
+                "calls": 19,
+                "ms": 25.186736
+              },
+              "cold_data_objects": {
+                "calls": 19,
+                "ms": 41.2264
+              },
+              "cold_object_walk": {
+                "calls": 19,
+                "ms": 16.00795
+              },
+              "design_phase_filter": {
+                "calls": 2,
+                "ms": 0.003287
+              },
+              "floor_finish": {
+                "calls": 1,
+                "ms": 45.87876
+              },
+              "heights": {
+                "calls": 1,
+                "ms": 1.820092
+              },
+              "instance_join": {
+                "calls": 1,
+                "ms": 0.036631
+              },
+              "number_name_entries": {
+                "calls": 1,
+                "ms": 8.059008
+              },
+              "outlines": {
+                "calls": 1,
+                "ms": 0.382558
+              },
+              "room_category": {
+                "calls": 1,
+                "ms": 5.455282
+              },
+              "rooms": {
+                "calls": 1,
+                "ms": 101.991749
+              },
+              "scalar_block_scan": {
+                "calls": 1,
+                "ms": 37.354502
+              },
+              "section4": {
+                "calls": 1,
+                "ms": 104.198837
+              },
+              "space_category": {
+                "calls": 1,
+                "ms": 5.193004
+              }
+            }
+          }
+        }
+      ]
+    },
+    "housing": {
+      "artifact_sha256": {
+        "model.ifc": "99f5a095b058ca7ba90b2c474a70b677d5cb9c31abd785951ef5becae7c32de6",
+        "diagnostics.json": "4920829a7e21c9ad14d7f1f5b2650c7baede4d92003723ad3f13addf78312e21",
+        "takeoff.json": "318b0fe1b59c59639b3ae7f1bb09a45103d2b38347d5fa2ed4c95466f0354043",
+        "color.json": "d3cc160fadd0b6cecf460690043654419404b7b9e7c4ee0b0a31e4a8496b66e9"
+      },
+      "profiled_median_wall_ms": 4053.199318,
+      "profiled_median_export_ms": 4029.0974229999997,
+      "profiled_median_decode_build_ms": 3319.273913,
+      "scope_median_ms": {
+        "bounded_links": 0.000404,
+        "category_assigned_cache": 0.000663,
+        "category_scan": 23.598028,
+        "cold_adler_prefix": 47.449168,
+        "cold_data_objects": 91.788911,
+        "cold_object_walk": 44.307913,
+        "design_phase_filter": 0.003621,
+        "floor_finish": 105.894318,
+        "heights": 3.401222,
+        "instance_join": 0.048349,
+        "number_name_entries": 24.370589,
+        "outlines": 0.200397,
+        "room_category": 13.081491,
+        "rooms": 231.755336,
+        "scalar_block_scan": 79.462762,
+        "section4": 235.360668,
+        "space_category": 11.91294
+      },
+      "runs": [
+        {
+          "order": "AB",
+          "A": {
+            "wall_s": 4.013791989,
+            "cpu_s": 4.320966,
+            "rss_kib": 257788,
+            "stages": {
+              "build_takeoff_report": 36.10146,
+              "collect_takeoff": 0.398887,
+              "color_report": 0.9898159999999999,
+              "decode_and_build": 3393.2428990000003,
+              "element_provenance": 2.4172719999999996,
+              "export_total": 3806.332604,
+              "finalize_model": 5.1450819999999995,
+              "initialize_export": 0.00244,
+              "open": 24.507066000000002,
+              "options_setup": 0.0054670000000000005,
+              "post_mesh_geometry": 3.267463,
+              "pre_mesh_geometry": 5.703651,
+              "revit_parameter_sets": 0.0015170000000000001,
+              "saved_meshes": 360.015543,
+              "sidecars_and_summary": 15.264126,
+              "step_writer": 142.251339,
+              "total": 3989.755993
+            }
+          },
+          "B": {
+            "wall_s": 4.00440893,
+            "cpu_s": 4.363155,
+            "rss_kib": 258152,
+            "stages": {
+              "build_takeoff_report": 38.751382,
+              "collect_takeoff": 0.488927,
+              "color_report": 1.7725119999999999,
+              "decode_and_build": 3281.5976400000004,
+              "element_provenance": 2.4884500000000003,
+              "export_total": 3743.2956160000003,
+              "finalize_model": 4.855194999999999,
+              "initialize_export": 0.002371,
+              "open": 36.573703,
+              "options_setup": 0.00493,
+              "post_mesh_geometry": 4.428751,
+              "pre_mesh_geometry": 5.602254,
+              "revit_parameter_sets": 0.001778,
+              "saved_meshes": 404.980846,
+              "sidecars_and_summary": 21.00415,
+              "step_writer": 179.143359,
+              "total": 3981.832714
+            },
+            "probe": {
+              "bounded_links": {
+                "calls": 1,
+                "ms": 0.000271
+              },
+              "category_assigned_cache": {
+                "calls": 2,
+                "ms": 0.000515
+              },
+              "category_scan": {
+                "calls": 2,
+                "ms": 21.927161
+              },
+              "cold_adler_prefix": {
+                "calls": 14,
+                "ms": 47.449168
+              },
+              "cold_data_objects": {
+                "calls": 14,
+                "ms": 91.788911
+              },
+              "cold_object_walk": {
+                "calls": 14,
+                "ms": 44.307913
+              },
+              "design_phase_filter": {
+                "calls": 2,
+                "ms": 0.003621
+              },
+              "floor_finish": {
+                "calls": 1,
+                "ms": 105.894318
+              },
+              "heights": {
+                "calls": 1,
+                "ms": 3.401222
+              },
+              "instance_join": {
+                "calls": 1,
+                "ms": 0.048349
+              },
+              "number_name_entries": {
+                "calls": 1,
+                "ms": 24.370589
+              },
+              "outlines": {
+                "calls": 1,
+                "ms": 0.191
+              },
+              "room_category": {
+                "calls": 1,
+                "ms": 10.049175
+              },
+              "rooms": {
+                "calls": 1,
+                "ms": 231.755336
+              },
+              "scalar_block_scan": {
+                "calls": 1,
+                "ms": 79.462762
+              },
+              "section4": {
+                "calls": 1,
+                "ms": 235.360668
+              },
+              "space_category": {
+                "calls": 1,
+                "ms": 11.91294
+              }
+            }
+          }
+        },
+        {
+          "order": "BA",
+          "A": {
+            "wall_s": 4.682729106,
+            "cpu_s": 4.976304,
+            "rss_kib": 257200,
+            "stages": {
+              "build_takeoff_report": 51.838673,
+              "collect_takeoff": 0.70193,
+              "color_report": 0.830586,
+              "decode_and_build": 3743.684362,
+              "element_provenance": 3.947872,
+              "export_total": 4307.232259,
+              "finalize_model": 7.28438,
+              "initialize_export": 0.002866,
+              "open": 10.350726,
+              "options_setup": 0.000596,
+              "post_mesh_geometry": 4.31604,
+              "pre_mesh_geometry": 7.008216,
+              "revit_parameter_sets": 0.00195,
+              "saved_meshes": 488.356003,
+              "sidecars_and_summary": 25.329525,
+              "step_writer": 306.756454,
+              "total": 4650.567627
+            }
+          },
+          "B": {
+            "wall_s": 4.053199318,
+            "cpu_s": 4.477333,
+            "rss_kib": 256780,
+            "stages": {
+              "build_takeoff_report": 50.908167,
+              "collect_takeoff": 0.481097,
+              "color_report": 0.807168,
+              "decode_and_build": 3319.273913,
+              "element_provenance": 1.916673,
+              "export_total": 3859.986509,
+              "finalize_model": 7.061458,
+              "initialize_export": 0.00229,
+              "open": 17.37574,
+              "options_setup": 0.005971,
+              "post_mesh_geometry": 2.215623,
+              "pre_mesh_geometry": 5.869242,
+              "revit_parameter_sets": 0.0012100000000000001,
+              "saved_meshes": 472.22080500000004,
+              "sidecars_and_summary": 13.722411000000001,
+              "step_writer": 137.163188,
+              "total": 4029.0974229999997
+            },
+            "probe": {
+              "bounded_links": {
+                "calls": 1,
+                "ms": 0.000404
+              },
+              "category_assigned_cache": {
+                "calls": 2,
+                "ms": 0.000853
+              },
+              "category_scan": {
+                "calls": 2,
+                "ms": 27.86483
+              },
+              "cold_adler_prefix": {
+                "calls": 14,
+                "ms": 39.520975
+              },
+              "cold_data_objects": {
+                "calls": 14,
+                "ms": 82.079495
+              },
+              "cold_object_walk": {
+                "calls": 14,
+                "ms": 42.530252
+              },
+              "design_phase_filter": {
+                "calls": 2,
+                "ms": 0.004202
+              },
+              "floor_finish": {
+                "calls": 1,
+                "ms": 93.70432
+              },
+              "heights": {
+                "calls": 1,
+                "ms": 3.144585
+              },
+              "instance_join": {
+                "calls": 1,
+                "ms": 0.047336
+              },
+              "number_name_entries": {
+                "calls": 1,
+                "ms": 21.638872
+              },
+              "outlines": {
+                "calls": 1,
+                "ms": 0.220474
+              },
+              "room_category": {
+                "calls": 1,
+                "ms": 13.081491
+              },
+              "rooms": {
+                "calls": 1,
+                "ms": 216.67275
+              },
+              "scalar_block_scan": {
+                "calls": 1,
+                "ms": 73.352462
+              },
+              "section4": {
+                "calls": 1,
+                "ms": 220.042273
+              },
+              "space_category": {
+                "calls": 1,
+                "ms": 14.82723
+              }
+            }
+          }
+        },
+        {
+          "order": "AB",
+          "A": {
+            "wall_s": 4.387329891,
+            "cpu_s": 4.823586,
+            "rss_kib": 259272,
+            "stages": {
+              "build_takeoff_report": 75.449983,
+              "collect_takeoff": 0.387543,
+              "color_report": 0.816232,
+              "decode_and_build": 3530.5216800000003,
+              "element_provenance": 2.046773,
+              "export_total": 4176.576308,
+              "finalize_model": 6.282244,
+              "initialize_export": 0.0024600000000000004,
+              "open": 27.742464000000002,
+              "options_setup": 0.002136,
+              "post_mesh_geometry": 4.400101,
+              "pre_mesh_geometry": 4.986865,
+              "revit_parameter_sets": 0.00153,
+              "saved_meshes": 552.467288,
+              "sidecars_and_summary": 21.810603,
+              "step_writer": 139.032871,
+              "total": 4366.47019
+            }
+          },
+          "B": {
+            "wall_s": 4.257070688,
+            "cpu_s": 4.635499,
+            "rss_kib": 256808,
+            "stages": {
+              "build_takeoff_report": 41.657979999999995,
+              "collect_takeoff": 0.604727,
+              "color_report": 0.79418,
+              "decode_and_build": 3454.369159,
+              "element_provenance": 2.455105,
+              "export_total": 4024.947351,
+              "finalize_model": 6.215358,
+              "initialize_export": 0.002633,
+              "open": 21.578910999999998,
+              "options_setup": 0.005522,
+              "post_mesh_geometry": 4.36041,
+              "pre_mesh_geometry": 5.4632559999999994,
+              "revit_parameter_sets": 0.001243,
+              "saved_meshes": 509.78412,
+              "sidecars_and_summary": 53.322781,
+              "step_writer": 137.661557,
+              "total": 4238.693188
+            },
+            "probe": {
+              "bounded_links": {
+                "calls": 1,
+                "ms": 0.000823
+              },
+              "category_assigned_cache": {
+                "calls": 2,
+                "ms": 0.000663
+              },
+              "category_scan": {
+                "calls": 2,
+                "ms": 23.598028
+              },
+              "cold_adler_prefix": {
+                "calls": 14,
+                "ms": 50.185036
+              },
+              "cold_data_objects": {
+                "calls": 14,
+                "ms": 104.296738
+              },
+              "cold_object_walk": {
+                "calls": 14,
+                "ms": 53.985142
+              },
+              "design_phase_filter": {
+                "calls": 2,
+                "ms": 0.00327
+              },
+              "floor_finish": {
+                "calls": 1,
+                "ms": 120.738013
+              },
+              "heights": {
+                "calls": 1,
+                "ms": 5.606116
+              },
+              "instance_join": {
+                "calls": 1,
+                "ms": 0.078668
+              },
+              "number_name_entries": {
+                "calls": 1,
+                "ms": 27.469589
+              },
+              "outlines": {
+                "calls": 1,
+                "ms": 0.200397
+              },
+              "room_category": {
+                "calls": 1,
+                "ms": 13.279169
+              },
+              "rooms": {
+                "calls": 1,
+                "ms": 252.358754
+              },
+              "scalar_block_scan": {
+                "calls": 1,
+                "ms": 80.424174
+              },
+              "section4": {
+                "calls": 1,
+                "ms": 258.170317
+              },
+              "space_category": {
+                "calls": 1,
+                "ms": 10.351932
+              }
+            }
+          }
+        }
+      ]
+    },
+    "villa": {
+      "artifact_sha256": {
+        "model.ifc": "53c30afa66cb562225f91658a882f907de8fe30bfca937b5ba87d9bba76c3a96",
+        "diagnostics.json": "7fce58924a11e9b256d16521b775ab2bb1290b8b89dde298b8e216a82061136f",
+        "takeoff.json": "2700b48c8b5e1288f9f442c84111658ccf62f54f26037d0d2a39c5fb3454871a",
+        "color.json": "4acdead0e4c82c8aaadec55b3cf33b6f3410e4051f5700f1aca59906d945fd99"
+      },
+      "profiled_median_wall_ms": 1701.310093,
+      "profiled_median_export_ms": 1689.807347,
+      "profiled_median_decode_build_ms": 1306.145552,
+      "scope_median_ms": {
+        "bounded_links": 0.000234,
+        "category_assigned_cache": 0.00056,
+        "category_scan": 7.831884,
+        "cold_adler_prefix": 18.23088,
+        "cold_data_objects": 46.565372,
+        "cold_object_walk": 28.144196,
+        "design_phase_filter": 0.002249,
+        "floor_finish": 49.38544,
+        "heights": 1.486687,
+        "instance_join": 0.024802,
+        "number_name_entries": 9.558929,
+        "outlines": 2.34639,
+        "room_category": 4.907727,
+        "rooms": 69.419681,
+        "scalar_block_scan": 0.000458,
+        "section4": 73.859507,
+        "space_category": 3.556526
+      },
+      "runs": [
+        {
+          "order": "AB",
+          "A": {
+            "wall_s": 2.067821607,
+            "cpu_s": 2.235163,
+            "rss_kib": 138072,
+            "stages": {
+              "build_takeoff_report": 164.216283,
+              "collect_takeoff": 0.240667,
+              "color_report": 0.5273829999999999,
+              "decode_and_build": 1467.578655,
+              "element_provenance": 1.014249,
+              "export_total": 1948.889502,
+              "finalize_model": 34.546755999999995,
+              "initialize_export": 0.001932,
+              "open": 10.378022000000001,
+              "options_setup": 0.017276,
+              "post_mesh_geometry": 2.033249,
+              "pre_mesh_geometry": 0.02388,
+              "revit_parameter_sets": 0.0011200000000000001,
+              "saved_meshes": 279.166102,
+              "sidecars_and_summary": 13.301741,
+              "step_writer": 78.17528899999999,
+              "total": 2051.329456
+            }
+          },
+          "B": {
+            "wall_s": 1.818967495,
+            "cpu_s": 1.9533399999999999,
+            "rss_kib": 137612,
+            "stages": {
+              "build_takeoff_report": 172.835659,
+              "collect_takeoff": 0.214765,
+              "color_report": 0.528317,
+              "decode_and_build": 1389.0048630000001,
+              "element_provenance": 1.068503,
+              "export_total": 1714.853236,
+              "finalize_model": 23.160718,
+              "initialize_export": 0.002497,
+              "open": 6.044804,
+              "options_setup": 0.017870999999999998,
+              "post_mesh_geometry": 0.273053,
+              "pre_mesh_geometry": 0.020037000000000003,
+              "revit_parameter_sets": 0.000993,
+              "saved_meshes": 128.197741,
+              "sidecars_and_summary": 14.069002000000001,
+              "step_writer": 67.044489,
+              "total": 1802.616715
+            },
+            "probe": {
+              "bounded_links": {
+                "calls": 1,
+                "ms": 0.000234
+              },
+              "category_assigned_cache": {
+                "calls": 2,
+                "ms": 0.00056
+              },
+              "category_scan": {
+                "calls": 2,
+                "ms": 7.645604
+              },
+              "cold_adler_prefix": {
+                "calls": 4,
+                "ms": 18.406798
+              },
+              "cold_data_objects": {
+                "calls": 4,
+                "ms": 46.565372
+              },
+              "cold_object_walk": {
+                "calls": 4,
+                "ms": 28.144196
+              },
+              "design_phase_filter": {
+                "calls": 2,
+                "ms": 0.002704
+              },
+              "floor_finish": {
+                "calls": 1,
+                "ms": 52.161032
+              },
+              "heights": {
+                "calls": 1,
+                "ms": 2.291707
+              },
+              "instance_join": {
+                "calls": 1,
+                "ms": 0.025046
+              },
+              "number_name_entries": {
+                "calls": 1,
+                "ms": 9.558929
+              },
+              "outlines": {
+                "calls": 1,
+                "ms": 2.143086
+              },
+              "room_category": {
+                "calls": 1,
+                "ms": 3.226948
+              },
+              "rooms": {
+                "calls": 1,
+                "ms": 69.419681
+              },
+              "scalar_block_scan": {
+                "calls": 1,
+                "ms": 0.000458
+              },
+              "section4": {
+                "calls": 1,
+                "ms": 73.859507
+              },
+              "space_category": {
+                "calls": 1,
+                "ms": 4.438473
+              }
+            }
+          }
+        },
+        {
+          "order": "BA",
+          "A": {
+            "wall_s": 2.048435096,
+            "cpu_s": 2.1835709999999997,
+            "rss_kib": 138428,
+            "stages": {
+              "build_takeoff_report": 163.994744,
+              "collect_takeoff": 0.31248099999999995,
+              "color_report": 0.6670069999999999,
+              "decode_and_build": 1618.0189970000001,
+              "element_provenance": 4.166619,
+              "export_total": 1937.2724890000002,
+              "finalize_model": 13.710840000000001,
+              "initialize_export": 0.003,
+              "open": 9.052764,
+              "options_setup": 0.004997,
+              "post_mesh_geometry": 0.5640839999999999,
+              "pre_mesh_geometry": 0.030131,
+              "revit_parameter_sets": 0.0007080000000000001,
+              "saved_meshes": 136.43012199999998,
+              "sidecars_and_summary": 13.1381,
+              "step_writer": 56.72681,
+              "total": 2017.265831
+            }
+          },
+          "B": {
+            "wall_s": 1.691918277,
+            "cpu_s": 1.853181,
+            "rss_kib": 136936,
+            "stages": {
+              "build_takeoff_report": 119.248402,
+              "collect_takeoff": 0.261124,
+              "color_report": 0.358207,
+              "decode_and_build": 1284.230703,
+              "element_provenance": 1.076612,
+              "export_total": 1584.5780889999999,
+              "finalize_model": 23.823198,
+              "initialize_export": 0.0022180000000000004,
+              "open": 6.395628,
+              "options_setup": 0.0061990000000000005,
+              "post_mesh_geometry": 0.317677,
+              "pre_mesh_geometry": 0.026119,
+              "revit_parameter_sets": 0.000548,
+              "saved_meshes": 155.53575,
+              "sidecars_and_summary": 15.893260999999999,
+              "step_writer": 61.719758999999996,
+              "total": 1668.983125
+            },
+            "probe": {
+              "bounded_links": {
+                "calls": 1,
+                "ms": 0.000219
+              },
+              "category_assigned_cache": {
+                "calls": 2,
+                "ms": 0.000348
+              },
+              "category_scan": {
+                "calls": 2,
+                "ms": 7.831884
+              },
+              "cold_adler_prefix": {
+                "calls": 4,
+                "ms": 18.23088
+              },
+              "cold_data_objects": {
+                "calls": 4,
+                "ms": 44.084527
+              },
+              "cold_object_walk": {
+                "calls": 4,
+                "ms": 25.83745
+              },
+              "design_phase_filter": {
+                "calls": 2,
+                "ms": 0.002127
+              },
+              "floor_finish": {
+                "calls": 1,
+                "ms": 47.082225
+              },
+              "heights": {
+                "calls": 1,
+                "ms": 1.486687
+              },
+              "instance_join": {
+                "calls": 1,
+                "ms": 0.024802
+              },
+              "number_name_entries": {
+                "calls": 1,
+                "ms": 7.909145
+              },
+              "outlines": {
+                "calls": 1,
+                "ms": 2.34639
+              },
+              "room_category": {
+                "calls": 1,
+                "ms": 4.907727
+              },
+              "rooms": {
+                "calls": 1,
+                "ms": 62.876925
+              },
+              "scalar_block_scan": {
+                "calls": 1,
+                "ms": 0.000447
+              },
+              "section4": {
+                "calls": 1,
+                "ms": 66.715311
+              },
+              "space_category": {
+                "calls": 1,
+                "ms": 2.942796
+              }
+            }
+          }
+        },
+        {
+          "order": "AB",
+          "A": {
+            "wall_s": 1.55369066,
+            "cpu_s": 1.6878389999999999,
+            "rss_kib": 138248,
+            "stages": {
+              "build_takeoff_report": 116.552847,
+              "collect_takeoff": 0.246017,
+              "color_report": 0.432589,
+              "decode_and_build": 1242.9567989999998,
+              "element_provenance": 1.057679,
+              "export_total": 1472.32273,
+              "finalize_model": 9.598222999999999,
+              "initialize_export": 0.002016,
+              "open": 7.696022,
+              "options_setup": 0.001964,
+              "post_mesh_geometry": 0.5260199999999999,
+              "pre_mesh_geometry": 0.021242,
+              "revit_parameter_sets": 0.000616,
+              "saved_meshes": 101.330334,
+              "sidecars_and_summary": 12.578256,
+              "step_writer": 48.205448,
+              "total": 1541.286187
+            }
+          },
+          "B": {
+            "wall_s": 1.701310093,
+            "cpu_s": 1.84592,
+            "rss_kib": 137192,
+            "stages": {
+              "build_takeoff_report": 150.685825,
+              "collect_takeoff": 0.46900400000000003,
+              "color_report": 0.421658,
+              "decode_and_build": 1306.145552,
+              "element_provenance": 1.019839,
+              "export_total": 1592.4162800000001,
+              "finalize_model": 10.351981,
+              "initialize_export": 0.001998,
+              "open": 9.129209,
+              "options_setup": 0.008107,
+              "post_mesh_geometry": 0.256025,
+              "pre_mesh_geometry": 0.018468,
+              "revit_parameter_sets": 0.000838,
+              "saved_meshes": 123.423299,
+              "sidecars_and_summary": 25.425709,
+              "step_writer": 62.370987,
+              "total": 1689.807347
+            },
+            "probe": {
+              "bounded_links": {
+                "calls": 1,
+                "ms": 0.000311
+              },
+              "category_assigned_cache": {
+                "calls": 2,
+                "ms": 0.000759
+              },
+              "category_scan": {
+                "calls": 2,
+                "ms": 10.109655
+              },
+              "cold_adler_prefix": {
+                "calls": 4,
+                "ms": 17.13489
+              },
+              "cold_data_objects": {
+                "calls": 4,
+                "ms": 46.708904
+              },
+              "cold_object_walk": {
+                "calls": 4,
+                "ms": 29.560237
+              },
+              "design_phase_filter": {
+                "calls": 2,
+                "ms": 0.002249
+              },
+              "floor_finish": {
+                "calls": 1,
+                "ms": 49.38544
+              },
+              "heights": {
+                "calls": 1,
+                "ms": 1.417733
+              },
+              "instance_join": {
+                "calls": 1,
+                "ms": 0.024499
+              },
+              "number_name_entries": {
+                "calls": 1,
+                "ms": 10.18652
+              },
+              "outlines": {
+                "calls": 1,
+                "ms": 3.794089
+              },
+              "room_category": {
+                "calls": 1,
+                "ms": 6.571471
+              },
+              "rooms": {
+                "calls": 1,
+                "ms": 69.733737
+              },
+              "scalar_block_scan": {
+                "calls": 1,
+                "ms": 0.000529
+              },
+              "section4": {
+                "calls": 1,
+                "ms": 74.950266
+              },
+              "space_category": {
+                "calls": 1,
+                "ms": 3.556526
+              }
+            }
+          }
+        }
+      ]
+    },
+    "rooms-2025": {
+      "artifact_sha256": {
+        "model.ifc": "c99d42be246adb9abda23e995c75f1665abeb59a034a8c08ed1aa1614bbf603d",
+        "diagnostics.json": "4d0bdb30a8a22174d8839f754851490a14822e6d84b68247537bd15e0f71a217",
+        "takeoff.json": "55a559d03bc556db904f0c081a6c69aa948def98fd5abe487e705a402dd7194b",
+        "color.json": "ad274b97b441c8a3e6eaa049caca616e18322a40e6d3a2dd105dc2bca72dcaba"
+      },
+      "profiled_median_wall_ms": 610.863166,
+      "profiled_median_export_ms": 600.867374,
+      "profiled_median_decode_build_ms": 479.22572,
+      "scope_median_ms": {
+        "bounded_links": 5.6e-05,
+        "category_assigned_cache": 0.00048,
+        "category_scan": 1.85445,
+        "cold_adler_prefix": 4.241156,
+        "cold_data_objects": 11.632679,
+        "cold_object_walk": 6.687083,
+        "design_phase_filter": 0.001664,
+        "floor_finish": 12.712611,
+        "heights": 0.533053,
+        "instance_join": 0.00941,
+        "number_name_entries": 2.795134,
+        "outlines": 0.881096,
+        "room_category": 0.931024,
+        "rooms": 17.066693,
+        "scalar_block_scan": 0.000512,
+        "section4": 18.510377,
+        "space_category": 0.998795
+      },
+      "runs": [
+        {
+          "order": "AB",
+          "A": {
+            "wall_s": 0.618316371,
+            "cpu_s": 0.620674,
+            "rss_kib": 60716,
+            "stages": {
+              "build_takeoff_report": 36.234072,
+              "collect_takeoff": 0.06502400000000001,
+              "color_report": 0.068062,
+              "decode_and_build": 516.333531,
+              "element_provenance": 0.651099,
+              "export_total": 575.472835,
+              "finalize_model": 0.196592,
+              "initialize_export": 0.001575,
+              "open": 16.204297999999998,
+              "options_setup": 0.000707,
+              "post_mesh_geometry": 0.040681,
+              "pre_mesh_geometry": 0.003405,
+              "revit_parameter_sets": 0.00028900000000000003,
+              "saved_meshes": 21.92825,
+              "sidecars_and_summary": 5.988414,
+              "step_writer": 11.429382,
+              "total": 609.206546
+            }
+          },
+          "B": {
+            "wall_s": 0.610863166,
+            "cpu_s": 0.6213679999999999,
+            "rss_kib": 59552,
+            "stages": {
+              "build_takeoff_report": 64.772925,
+              "collect_takeoff": 0.072531,
+              "color_report": 0.182674,
+              "decode_and_build": 478.211654,
+              "element_provenance": 0.856711,
+              "export_total": 566.766913,
+              "finalize_model": 0.602996,
+              "initialize_export": 0.001308,
+              "open": 2.08041,
+              "options_setup": 0.006520000000000001,
+              "post_mesh_geometry": 0.044348000000000005,
+              "pre_mesh_geometry": 0.003959,
+              "revit_parameter_sets": 0.000495,
+              "saved_meshes": 22.096953,
+              "sidecars_and_summary": 7.136217,
+              "step_writer": 24.280153,
+              "total": 600.867374
+            },
+            "probe": {
+              "bounded_links": {
+                "calls": 1,
+                "ms": 8.8e-05
+              },
+              "category_assigned_cache": {
+                "calls": 2,
+                "ms": 0.00048
+              },
+              "category_scan": {
+                "calls": 2,
+                "ms": 1.911194
+              },
+              "cold_adler_prefix": {
+                "calls": 1,
+                "ms": 4.938546
+              },
+              "cold_data_objects": {
+                "calls": 1,
+                "ms": 11.632679
+              },
+              "cold_object_walk": {
+                "calls": 1,
+                "ms": 6.687083
+              },
+              "design_phase_filter": {
+                "calls": 2,
+                "ms": 0.002409
+              },
+              "floor_finish": {
+                "calls": 1,
+                "ms": 15.594118
+              },
+              "heights": {
+                "calls": 1,
+                "ms": 0.49947
+              },
+              "instance_join": {
+                "calls": 1,
+                "ms": 0.009803
+              },
+              "number_name_entries": {
+                "calls": 1,
+                "ms": 2.911824
+              },
+              "outlines": {
+                "calls": 1,
+                "ms": 0.881096
+              },
+              "room_category": {
+                "calls": 1,
+                "ms": 0.931024
+              },
+              "rooms": {
+                "calls": 1,
+                "ms": 20.454443
+              },
+              "scalar_block_scan": {
+                "calls": 1,
+                "ms": 0.000534
+              },
+              "section4": {
+                "calls": 1,
+                "ms": 21.838883
+              },
+              "space_category": {
+                "calls": 1,
+                "ms": 0.998795
+              }
+            }
+          }
+        },
+        {
+          "order": "BA",
+          "A": {
+            "wall_s": 0.760747674,
+            "cpu_s": 0.793055,
+            "rss_kib": 60352,
+            "stages": {
+              "build_takeoff_report": 51.257061,
+              "collect_takeoff": 0.067619,
+              "color_report": 0.07260899999999999,
+              "decode_and_build": 613.104589,
+              "element_provenance": 0.581949,
+              "export_total": 724.632434,
+              "finalize_model": 0.396019,
+              "initialize_export": 0.002069,
+              "open": 2.773372,
+              "options_setup": 0.047580000000000004,
+              "post_mesh_geometry": 0.118941,
+              "pre_mesh_geometry": 0.003317,
+              "revit_parameter_sets": 0.000538,
+              "saved_meshes": 59.012473,
+              "sidecars_and_summary": 8.015064,
+              "step_writer": 18.292859,
+              "total": 754.249776
+            }
+          },
+          "B": {
+            "wall_s": 0.56764746,
+            "cpu_s": 0.575458,
+            "rss_kib": 59356,
+            "stages": {
+              "build_takeoff_report": 31.963022000000002,
+              "collect_takeoff": 0.082593,
+              "color_report": 0.062092,
+              "decode_and_build": 479.22572,
+              "element_provenance": 1.191871,
+              "export_total": 537.19511,
+              "finalize_model": 0.11359,
+              "initialize_export": 0.001647,
+              "open": 4.741548,
+              "options_setup": 0.005711,
+              "post_mesh_geometry": 0.038911,
+              "pre_mesh_geometry": 0.005143,
+              "revit_parameter_sets": 0.000571,
+              "saved_meshes": 24.538946999999997,
+              "sidecars_and_summary": 6.4523,
+              "step_writer": 12.450383,
+              "total": 560.9341989999999
+            },
+            "probe": {
+              "bounded_links": {
+                "calls": 1,
+                "ms": 5.6e-05
+              },
+              "category_assigned_cache": {
+                "calls": 2,
+                "ms": 0.000327
+              },
+              "category_scan": {
+                "calls": 2,
+                "ms": 1.85445
+              },
+              "cold_adler_prefix": {
+                "calls": 1,
+                "ms": 3.874584
+              },
+              "cold_data_objects": {
+                "calls": 1,
+                "ms": 9.147538
+              },
+              "cold_object_walk": {
+                "calls": 1,
+                "ms": 5.266146
+              },
+              "design_phase_filter": {
+                "calls": 2,
+                "ms": 0.001664
+              },
+              "floor_finish": {
+                "calls": 1,
+                "ms": 9.863975
+              },
+              "heights": {
+                "calls": 1,
+                "ms": 0.740676
+              },
+              "instance_join": {
+                "calls": 1,
+                "ms": 0.009388
+              },
+              "number_name_entries": {
+                "calls": 1,
+                "ms": 2.795134
+              },
+              "outlines": {
+                "calls": 1,
+                "ms": 0.853357
+              },
+              "room_category": {
+                "calls": 1,
+                "ms": 0.99788
+              },
+              "rooms": {
+                "calls": 1,
+                "ms": 14.54878
+              },
+              "scalar_block_scan": {
+                "calls": 1,
+                "ms": 0.000512
+              },
+              "section4": {
+                "calls": 1,
+                "ms": 16.150675
+              },
+              "space_category": {
+                "calls": 1,
+                "ms": 0.874191
+              }
+            }
+          }
+        },
+        {
+          "order": "AB",
+          "A": {
+            "wall_s": 0.605948758,
+            "cpu_s": 0.606596,
+            "rss_kib": 60712,
+            "stages": {
+              "build_takeoff_report": 40.539574,
+              "collect_takeoff": 0.067331,
+              "color_report": 0.063065,
+              "decode_and_build": 510.458053,
+              "element_provenance": 2.498447,
+              "export_total": 573.161126,
+              "finalize_model": 0.20191299999999998,
+              "initialize_export": 0.0016309999999999999,
+              "open": 6.140620999999999,
+              "options_setup": 0.0005390000000000001,
+              "post_mesh_geometry": 0.048265,
+              "pre_mesh_geometry": 0.004014,
+              "revit_parameter_sets": 0.000483,
+              "saved_meshes": 19.323634,
+              "sidecars_and_summary": 5.654567,
+              "step_writer": 12.266656000000001,
+              "total": 597.33521
+            }
+          },
+          "B": {
+            "wall_s": 0.611701534,
+            "cpu_s": 0.608226,
+            "rss_kib": 59352,
+            "stages": {
+              "build_takeoff_report": 33.048679,
+              "collect_takeoff": 0.07988899999999999,
+              "color_report": 0.06714400000000001,
+              "decode_and_build": 523.849625,
+              "element_provenance": 0.580732,
+              "export_total": 578.685341,
+              "finalize_model": 0.104515,
+              "initialize_export": 0.001697,
+              "open": 3.247795,
+              "options_setup": 0.007477,
+              "post_mesh_geometry": 0.038625,
+              "pre_mesh_geometry": 0.004024,
+              "revit_parameter_sets": 0.00046499999999999997,
+              "saved_meshes": 20.94258,
+              "sidecars_and_summary": 9.353784000000001,
+              "step_writer": 12.176734999999999,
+              "total": 603.563058
+            },
+            "probe": {
+              "bounded_links": {
+                "calls": 1,
+                "ms": 5.4e-05
+              },
+              "category_assigned_cache": {
+                "calls": 2,
+                "ms": 0.000506
+              },
+              "category_scan": {
+                "calls": 2,
+                "ms": 1.700735
+              },
+              "cold_adler_prefix": {
+                "calls": 1,
+                "ms": 4.241156
+              },
+              "cold_data_objects": {
+                "calls": 1,
+                "ms": 11.990935
+              },
+              "cold_object_walk": {
+                "calls": 1,
+                "ms": 7.743595
+              },
+              "design_phase_filter": {
+                "calls": 2,
+                "ms": 0.001656
+              },
+              "floor_finish": {
+                "calls": 1,
+                "ms": 12.712611
+              },
+              "heights": {
+                "calls": 1,
+                "ms": 0.533053
+              },
+              "instance_join": {
+                "calls": 1,
+                "ms": 0.00941
+              },
+              "number_name_entries": {
+                "calls": 1,
+                "ms": 2.221906
+              },
+              "outlines": {
+                "calls": 1,
+                "ms": 0.90253
+              },
+              "room_category": {
+                "calls": 1,
+                "ms": 0.884773
+              },
+              "rooms": {
+                "calls": 1,
+                "ms": 17.066693
+              },
+              "scalar_block_scan": {
+                "calls": 1,
+                "ms": 0.000494
+              },
+              "section4": {
+                "calls": 1,
+                "ms": 18.510377
+              },
+              "space_category": {
+                "calls": 1,
+                "ms": 1.230337
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "checksum_candidate_count": {
+    "office": {
+      "bytes": 49666423,
+      "sum_checksum": 99786541,
+      "valid_checksum": 44738992,
+      "false_candidates": 469,
+      "true_candidates": 25221,
+      "max_candidate_size": 8323072,
+      "max_partition_ratio": 3.33502057333288
+    },
+    "housing": {
+      "bytes": 103287324,
+      "sum_checksum": 1369480597,
+      "valid_checksum": 90897555,
+      "false_candidates": 1095,
+      "true_candidates": 65250,
+      "max_candidate_size": 16777216,
+      "max_partition_ratio": 14.570169117121885
+    },
+    "villa": {
+      "bytes": 43275520,
+      "sum_checksum": 431124737,
+      "valid_checksum": 33606864,
+      "false_candidates": 1894,
+      "true_candidates": 48264,
+      "max_candidate_size": 16777216,
+      "max_partition_ratio": 11.335781468017183
+    },
+    "rooms-2025": {
+      "bytes": 12088927,
+      "sum_checksum": 12076992,
+      "valid_checksum": 9631729,
+      "false_candidates": 60,
+      "true_candidates": 12301,
+      "max_candidate_size": 378624,
+      "max_partition_ratio": 0.9990127328918439
+    }
+  },
+  "simd_prefix_microprobe": {
+    "office": {
+      "partitions": 19,
+      "bytes": 49666423,
+      "objects": 25221,
+      "paired_ms": [
+        [
+          52.823083,
+          35.996531
+        ],
+        [
+          43.798108,
+          36.780895
+        ],
+        [
+          74.209068,
+          33.484629000000005
+        ],
+        [
+          48.545636,
+          28.42648
+        ],
+        [
+          48.238403,
+          29.681151999999997
+        ],
+        [
+          50.167097,
+          35.530412999999996
+        ]
+      ],
+      "paired_median_percent": -35.162206873766216
+    },
+    "housing": {
+      "partitions": 14,
+      "bytes": 103287324,
+      "objects": 65250,
+      "paired_ms": [
+        [
+          163.84672799999998,
+          120.202458
+        ],
+        [
+          161.757298,
+          130.92554
+        ],
+        [
+          152.604391,
+          106.794975
+        ],
+        [
+          143.578308,
+          99.718981
+        ],
+        [
+          130.20917100000003,
+          104.370801
+        ],
+        [
+          140.270151,
+          102.263864
+        ]
+      ],
+      "paired_median_percent": -26.86615920576643
+    },
+    "villa": {
+      "partitions": 4,
+      "bytes": 43275520,
+      "objects": 48264,
+      "paired_ms": [
+        [
+          74.016376,
+          48.494628
+        ],
+        [
+          72.936582,
+          49.997461
+        ],
+        [
+          65.277984,
+          68.400344
+        ],
+        [
+          44.60281,
+          52.804702
+        ],
+        [
+          41.556479,
+          31.450515999999997
+        ],
+        [
+          41.174901999999996,
+          32.929298
+        ]
+      ],
+      "paired_median_percent": -22.17221152358765
+    },
+    "rooms-2025": {
+      "partitions": 1,
+      "bytes": 12088927,
+      "objects": 12301,
+      "paired_ms": [
+        [
+          14.104628,
+          10.877295
+        ],
+        [
+          11.954878,
+          8.274097
+        ],
+        [
+          12.061757,
+          10.027898
+        ],
+        [
+          12.455684,
+          7.354329
+        ],
+        [
+          11.600123,
+          9.645916
+        ],
+        [
+          16.970848,
+          9.525022
+        ]
+      ],
+      "paired_median_percent": -26.835161405537956
+    }
+  },
+  "zero_search_microprobe": {
+    "office": {
+      "partitions": 19,
+      "bytes": 49666423,
+      "objects": 25221,
+      "paired_ms": [
+        [
+          142.380448,
+          296.23060200000003
+        ],
+        [
+          91.19187199999999,
+          277.495428
+        ],
+        [
+          81.862167,
+          93.668655
+        ],
+        [
+          71.484665,
+          65.617857
+        ],
+        [
+          75.89876600000001,
+          76.44887
+        ],
+        [
+          102.161431,
+          81.635025
+        ]
+      ],
+      "paired_median_percent": 7.573592526955619
+    },
+    "housing": {
+      "partitions": 14,
+      "bytes": 103287324,
+      "objects": 65250,
+      "paired_ms": [
+        [
+          171.059338,
+          289.999576
+        ],
+        [
+          175.438576,
+          141.56638999999998
+        ],
+        [
+          186.550393,
+          189.87759100000002
+        ],
+        [
+          174.829728,
+          159.858732
+        ],
+        [
+          179.153803,
+          177.683254
+        ],
+        [
+          159.805184,
+          163.352689
+        ]
+      ],
+      "paired_median_percent": 0.481353994164635
+    },
+    "villa": {
+      "partitions": 4,
+      "bytes": 43275520,
+      "objects": 48264,
+      "paired_ms": [
+        [
+          100.928646,
+          83.116581
+        ],
+        [
+          100.40069,
+          87.31985300000001
+        ],
+        [
+          99.20473,
+          118.072149
+        ],
+        [
+          89.629932,
+          99.67496100000001
+        ],
+        [
+          102.673142,
+          77.51177700000001
+        ],
+        [
+          106.326479,
+          71.862176
+        ]
+      ],
+      "paired_median_percent": -15.33840424619518
+    },
+    "rooms-2025": {
+      "partitions": 1,
+      "bytes": 12088927,
+      "objects": 12301,
+      "paired_ms": [
+        [
+          27.606931000000003,
+          25.369566
+        ],
+        [
+          26.783762,
+          23.913436
+        ],
+        [
+          37.091207000000004,
+          15.465669
+        ],
+        [
+          16.951369,
+          18.875607
+        ],
+        [
+          24.778359,
+          17.338119
+        ],
+        [
+          26.040931,
+          24.534951
+        ]
+      ],
+      "paired_median_percent": -9.410512277950334
+    }
+  },
+  "simd_prefix_synthetic": {
+    "synthetic_prefix_and_interval_checks": 41036,
+    "buffers": 64
+  }
+}
