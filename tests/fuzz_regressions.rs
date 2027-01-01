@@ -851,6 +851,8 @@ fn step_writer_handles_adversarial_model_strings() {
             part_materials: Default::default(),
             site_reference: None,
             site_footprints: Default::default(),
+            #[cfg(feature = "unstable-research")]
+            review_terrain: None,
         };
         let out = write_step_with_options(&model, &StepOptions { timestamp: Some(0) });
         assert!(out.contains("IFCPROJECT"));

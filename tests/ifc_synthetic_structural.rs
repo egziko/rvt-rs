@@ -303,6 +303,8 @@ fn synthetic_structural_ifc_has_expected_entity_counts() {
         part_materials: Default::default(),
         site_reference: None,
         site_footprints: Default::default(),
+        #[cfg(feature = "unstable-research")]
+        review_terrain: None,
     };
 
     let step = write_step(&model);

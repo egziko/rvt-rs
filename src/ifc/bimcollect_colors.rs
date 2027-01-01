@@ -120,6 +120,9 @@ pub struct ColorReport {
     pub model_materials: Vec<ModelMaterialColor>,
     pub elements: Vec<ElementColors>,
     pub coverage: ColorCoverage,
+    /// Source owners, not ordinary material assignments or geometry counts.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub terrain_review: Option<super::terrain_review_sidecars::TerrainReviewReport>,
 }
 
 fn rgb(packed: u32) -> Option<[u8; 3]> {
@@ -315,6 +318,9 @@ pub fn report(rf: &mut RevitFile, model: &IfcModel) -> ColorReport {
     };
     let mut elements = Vec::new();
     for (entity_index, entity) in model.entities.iter().enumerate() {
+        if super::terrain_review_sidecars::is_review_occurrence(model, entity_index) {
+            continue;
+        }
         let IfcEntity::BuildingElement {
             ifc_type,
             type_guid,
@@ -487,5 +493,6 @@ pub fn report(rf: &mut RevitFile, model: &IfcModel) -> ColorReport {
         model_materials,
         elements,
         coverage,
+        terrain_review: super::terrain_review_sidecars::for_model(model),
     }
 }

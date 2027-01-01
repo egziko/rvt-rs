@@ -61,6 +61,14 @@ impl ArtifactPaths {
         }
         Ok(Self { final_path, partial, previous, original })
     }
+
+    #[cfg(feature = "unstable-research")]
+    pub(super) fn require_fresh(&self) -> Result<()> {
+        if self.original.is_some() || metadata_optional(&self.final_path)?.is_some() {
+            bail!("terrain review requires fresh output paths: {}", self.final_path.display());
+        }
+        Ok(())
+    }
 }
 /// Check all final and scratch names together regardless of selected flags.
 /// Destination parents are canonicalized even for names not yet created.
@@ -247,6 +255,20 @@ mod tests {
     }
     impl Drop for TestDir {
         fn drop(&mut self) { let _ = fs::remove_dir_all(&self.0); }
+    }
+
+    #[cfg(feature = "unstable-research")]
+    #[test]
+    fn review_fresh_paths_refuse_existing_and_late_artifacts() {
+        let d = TestDir::new();
+        let path = d.0.join("out.ifc");
+        let fresh = ArtifactPaths::new(&path).unwrap();
+        fresh.require_fresh().unwrap();
+        fs::write(&path, b"late untouched").unwrap();
+        assert!(fresh.require_fresh().is_err());
+        let existing = ArtifactPaths::new(&path).unwrap();
+        assert!(existing.require_fresh().is_err());
+        assert_eq!(fs::read(&path).unwrap(), b"late untouched");
     }
 
     #[test]

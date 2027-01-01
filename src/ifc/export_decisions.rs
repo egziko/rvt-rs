@@ -121,6 +121,8 @@ pub enum DecisionStage {
     /// A value is left out because Revit's exporters disagree about it. Nothing
     /// is recorded under this stage yet: see the module documentation.
     ValueLeftOutExportersDisagree,
+    /// Source-proven open-surface geometry written only for review.
+    BodyReviewOnly,
 }
 
 impl DecisionStage {
@@ -134,6 +136,7 @@ impl DecisionStage {
             Self::OutlineNotRead => "outline_not_read",
             Self::StoreyNotBound => "storey_not_bound",
             Self::ValueLeftOutExportersDisagree => "value_left_out_exporters_disagree",
+            Self::BodyReviewOnly => "body_review_only",
         }
     }
 }

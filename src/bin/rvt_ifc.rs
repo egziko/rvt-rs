@@ -197,6 +197,18 @@ struct Args {
     /// Requires unstable-research; no standard IFC quantities are added for copies.
     #[arg(long, conflicts_with_all = ["placeholder", "diagnostic_proxies", "no_saved_meshes", "anonymize", "family_extrusions", "site_lines", "nested_parts", "review_faceted_ids"])]
     review_multistory: bool,
+    /// Exact pinned Revit 2024/2026 native legacy-terrain review (open surfaces,
+    /// no new quantities/materials, never production eligible). Requires an
+    /// unstable-research build, fresh IFC and all three ownership sidecars.
+    #[arg(long, requires_all = ["output", "diagnostics", "element_provenance", "export_decisions", "takeoff_report", "color_report"],
+        conflicts_with_all = ["placeholder", "diagnostic_proxies", "saved_meshes", "no_saved_meshes",
+            "saved_mesh_graph_values", "family_extrusions", "review_faceted_ids", "review_multistory",
+            "revit_property_sets", "revit_set_placement", "site", "site_lines", "nested_parts",
+            "no_base_quantities", "recover_quantities", "no_reinforcement", "phase", "anonymize",
+            "observation", "artifact_id", "allow_partial", "large_model", "profile_timings",
+            "max_walker_scan_bytes", "max_walker_candidates", "max_walker_trial_offsets",
+            "max_walker_record_decode_bytes", "max_walker_container_records", "max_stream_bytes", "max_inflate_bytes"])]
+    review_terrain: bool,
     /// Write a BIMCollect native material/element color evidence JSON sidecar.
     /// Includes project material names and IDs; not anonymized. Does not
     /// alter IFC geometry, quantities, or material associations.
@@ -331,6 +343,13 @@ fn main() -> std::process::ExitCode {
 }
 
 fn run(args: Args) -> anyhow::Result<()> {
+    if args.review_terrain {
+        #[cfg(not(feature = "unstable-research"))]
+        anyhow::bail!("--review-terrain requires an unstable-research build");
+        #[cfg(feature = "unstable-research")]
+        anyhow::ensure!(matches!(args.mode, CliExportQualityMode::Scaffold),
+            "--review-terrain requires the default scaffold content mode; ordinary geometry is independently validated");
+    }
     let timestamp = source_date_epoch()?;
     let out_path = args.output.clone().unwrap_or_else(|| {
         let mut p = args.input.clone();
@@ -352,6 +371,12 @@ fn run(args: Args) -> anyhow::Result<()> {
     let observation_path = args.observation.as_deref().map(ArtifactPaths::new).transpose()?;
     let paths = [Some(&ifc_path), diagnostics_path.as_ref(), takeoff_path.as_ref(), color_path.as_ref(), observation_path.as_ref()];
     output::check_paths(&args.input, &paths.into_iter().flatten().collect::<Vec<_>>())?;
+    #[cfg(feature = "unstable-research")]
+    if args.review_terrain {
+        // No ordinary run, refusal-diagnostics-only path, or generic writer
+        // can follow this explicit review route.
+        return run_terrain_review(&args, timestamp, &ifc_path, diagnostics_path.as_ref(), takeoff_path.as_ref(), color_path.as_ref());
+    }
     let profile_start = args.profile_timings.then(std::time::Instant::now);
     let mut rf = RevitFile::open_with_limits(
         &args.input,
@@ -559,6 +584,63 @@ fn run(args: Args) -> anyhow::Result<()> {
     }
     if let Some(json) = profile_json {
         let _ = writeln!(stderr, "rvt-ifc-profile: {json}");
+    }
+    Ok(())
+}
+
+#[cfg(feature = "unstable-research")]
+fn run_terrain_review(
+    args: &Args, timestamp: Option<i64>, ifc_path: &ArtifactPaths,
+    diagnostics_path: Option<&ArtifactPaths>, takeoff_path: Option<&ArtifactPaths>,
+    color_path: Option<&ArtifactPaths>,
+) -> anyhow::Result<()> {
+    use anyhow::Context;
+    use std::io::Read;
+    let diagnostics_path = diagnostics_path.context("terrain review requires --diagnostics")?;
+    let takeoff_path = takeoff_path.context("terrain review requires --takeoff-report")?;
+    let color_path = color_path.context("terrain review requires --color-report")?;
+    anyhow::ensure!(args.output.is_some() && args.element_provenance && args.export_decisions
+        && args.observation.is_none() && !args.allow_partial,
+        "terrain review requires explicit output and all ownership sidecars");
+    anyhow::ensure!(ifc_path.final_path.extension().and_then(|s|s.to_str()).is_some_and(|s|s.eq_ignore_ascii_case("ifc")),
+        "terrain review output must be an IFC file");
+    for path in [ifc_path, diagnostics_path, takeoff_path, color_path] { path.require_fresh()?; }
+    // Read once from a bounded buffer; the exact bytes consumed by the
+    // parser are verified within the native review constructor.
+    let max = rvt::ifc::TERRAIN_REVIEW_MAX_SOURCE_BYTES;
+    let metadata = std::fs::symlink_metadata(&args.input)?;
+    anyhow::ensure!(metadata.is_file() && metadata.len() <= max as u64,
+        "terrain review requires a bounded ordinary RVT file");
+    let opened = std::fs::File::open(&args.input)?;
+    anyhow::ensure!(opened.metadata()?.is_file(), "terrain review source is not an ordinary file");
+    let mut source = opened.take(max as u64 + 1);
+    let mut bytes = Vec::new();
+    source.read_to_end(&mut bytes)?;
+    anyhow::ensure!(bytes.len() <= max, "terrain review input budget exceeded");
+    let control = rvt::control::WalkerControl::default();
+    let review = rvt::ifc::render_pinned_terrain_review(bytes, &StepOptions { timestamp }, &control)?;
+    control.check()?;
+    let mut batch = ArtifactBatch::default();
+    for (path, bytes) in [
+        (ifc_path, review.ifc.as_slice()),
+        (diagnostics_path, review.diagnostics.as_slice()),
+        (takeoff_path, review.takeoff.as_slice()),
+        (color_path, review.colors.as_slice()),
+    ] {
+        control.check()?;
+        batch.stage_bytes(path, bytes)?;
+    }
+    control.check()?;
+    batch.commit(ifc_path)?;
+    let mut stderr = std::io::stderr().lock();
+    let _ = writeln!(stderr, "rvt-ifc: review only — native open terrain; production eligible=false");
+    for (label, path, len) in [
+        ("IFC", ifc_path, review.ifc.len()),
+        ("diagnostics", diagnostics_path, review.diagnostics.len()),
+        ("takeoff evidence", takeoff_path, review.takeoff.len()),
+        ("color evidence", color_path, review.colors.len()),
+    ] {
+        let _ = writeln!(stderr, "rvt-ifc: wrote {label} {len} bytes to {}", path.final_path.display());
     }
     Ok(())
 }

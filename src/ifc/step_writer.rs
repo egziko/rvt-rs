@@ -83,6 +83,8 @@ pub fn write_step_with_space_materials(model: &IfcModel, options: &StepOptions) 
 }
 
 fn write_step_string(model: &IfcModel, options: &StepOptions, space_materials: bool) -> String {
+    #[cfg(feature = "unstable-research")]
+    assert!(model.review_terrain.is_none(), "terrain review requires the checked internal STEP writer");
     let now = options.timestamp.unwrap_or_else(unix_seconds);
     let mut w = StepWriter::new(now);
     w.space_materials = space_materials;
@@ -104,6 +106,10 @@ pub fn write_step_to<W: std::io::Write>(
     options: &StepOptions,
     out: W,
 ) -> std::io::Result<u64> {
+    #[cfg(feature = "unstable-research")]
+    if model.review_terrain.is_some() {
+        return Err(std::io::Error::new(std::io::ErrorKind::InvalidInput, "terrain review requires checked internal STEP writer"));
+    }
     write_step_to_sink(model, options, false, out)
 }
 
@@ -118,7 +124,22 @@ pub fn write_step_to_with_space_materials<W: std::io::Write>(
     options: &StepOptions,
     out: W,
 ) -> std::io::Result<u64> {
+    #[cfg(feature = "unstable-research")]
+    if model.review_terrain.is_some() {
+        return Err(std::io::Error::new(std::io::ErrorKind::InvalidInput, "terrain review requires checked internal STEP writer"));
+    }
     write_step_to_sink(model, options, true, out)
+}
+
+/// Internal STEP-only lane. Call only after the dedicated review diagnostics
+/// and sidecars are finalized; not a public or production entrypoint.
+#[cfg(feature = "unstable-research")]
+pub(crate) fn write_terrain_review_to<W: std::io::Write>(
+    model: &IfcModel, options: &StepOptions, out: W,
+) -> std::io::Result<u64> {
+    super::terrain_review::validate(model)
+        .map_err(|e| std::io::Error::new(std::io::ErrorKind::InvalidInput, format!("{e:#}")))?;
+    write_step_to_sink(model, options, false, out)
 }
 
 fn write_step_to_sink<W: std::io::Write>(
@@ -565,6 +586,18 @@ pub fn type_objects(model: &IfcModel) -> TypeObjects {
         };
         if folded.contains(&entity_idx) {
             continue;
+        }
+        #[cfg(feature = "unstable-research")]
+        if let Some(owner) = model.review_terrain.as_ref().and_then(|r| r.geographic_owner(entity_idx)) {
+            if let super::terrain_review::AttachedCarrier::Geographic { type_guid: global_id, .. } = &owner.carrier {
+                groups.push(TypeObject {
+                    entity: "IFCGEOGRAPHICELEMENTTYPE".into(), name: owner.name.clone(),
+                    tag: owner.id.to_string(), property_sets: Vec::new(), elements: vec![entity_idx],
+                    type_id: owner.id, tail: ".NOTDEFINED.".into(), predefined: "NOTDEFINED".into(),
+                    userdefined_from_notdefined: false, global_id: Some(global_id.clone()), first_element: owner.id,
+                });
+                continue;
+            }
         }
         // #1977: Revit's export gives the copy of a multistory stair, its
         // flights and its landing no type object, though they share their
@@ -1730,6 +1763,20 @@ impl StepWriter<'_> {
         }
     }
 
+    /// Exact verified open review meshes, not solids or CSG operands.
+    #[cfg(feature = "unstable-research")]
+    fn emit_review_open_body<'m>(
+        &mut self, geom_ctx: usize, rep_type: &str,
+        meshes: impl IntoIterator<Item = super::terrain_review::MeshSlice<'m>>,
+    ) -> usize {
+        let items = meshes.into_iter().map(|(vertices, triangles)| {
+            format!("#{}", self.emit_face_set(vertices, triangles, ".F."))
+        }).collect::<Vec<_>>().join(",");
+        let body = self.id();
+        self.emit_entity(body, format!("IFCSHAPEREPRESENTATION(#{geom_ctx},'Body','{rep_type}',({items}))"));
+        body
+    }
+
     /// The `Body` representation of `shape`.
     fn emit_solid_body(
         &mut self,
@@ -2665,13 +2712,42 @@ impl StepWriter<'_> {
                 (angle(site.latitude), angle(site.longitude))
             },
         );
-        self.emit_entity(
-            site_id,
-            format!(
-                "IFCSITE('{}',#{owner_hist},'Default Site',$,$,#{site_placement},$,'Default Site',.ELEMENT.,{latitude},{longitude},$,$,$)",
-                site_gid,
-            ),
-        );
+        #[cfg(feature = "unstable-research")]
+        let terrain_site = model.review_terrain.as_ref();
+        #[cfg(feature = "unstable-research")]
+        if let Some(review) = terrain_site {
+            let body = self.emit_review_open_body(
+                geom_ctx, "SurfaceModel", review.site_meshes.iter().map(|m| (m.vertices_feet.as_slice(), m.triangles.as_slice())),
+            );
+            let shape = self.id();
+            self.emit_entity(shape, format!("IFCPRODUCTDEFINITIONSHAPE($,$,(#{body}))"));
+            let name = escape(&review.owners[&review.primary_owner].name);
+            self.emit_entity(site_id, format!(
+                "IFCSITE('{site_gid}',#{owner_hist},'{name}',$,$,#{site_placement},#{shape},$,.ELEMENT.,{latitude},{longitude},$,$,$)"
+            ));
+            if review.release == 2024 {
+                use super::entities::{Property, PropertyValue};
+                let set = PropertySet { name: "Pset_SiteCommon".into(), properties: vec![
+                    Property { name: "Reference".into(), value: PropertyValue::Identifier("Surface".into()) },
+                ] };
+                self.emit_property_set(owner_hist, site_id, &set,
+                    &stable_guid(&site_gid, &["terrain-review-pset", "Pset_SiteCommon"]),
+                    &stable_guid(&site_gid, &["terrain-review-rel", "Pset_SiteCommon"]));
+            }
+        }
+        #[cfg(feature = "unstable-research")]
+        let ordinary_site = terrain_site.is_none();
+        #[cfg(not(feature = "unstable-research"))]
+        let ordinary_site = true;
+        if ordinary_site {
+            self.emit_entity(
+                site_id,
+                format!(
+                    "IFCSITE('{}',#{owner_hist},'Default Site',$,$,#{site_placement},$,'Default Site',.ELEMENT.,{latitude},{longitude},$,$,$)",
+                    site_gid,
+                ),
+            );
+        }
 
         let building_placement = self.id();
         self.emit_entity(
@@ -3361,7 +3437,11 @@ impl StepWriter<'_> {
         // written as an element of its own.
         let (piece_bodies, folded_pieces) = fold_body_pieces(model);
         // A mesh that several elements have is written once, as a map of its own.
-        let repeated_meshes = super::repeated_meshes::find(&model.entities);
+        #[cfg(feature = "unstable-research")]
+        let ordinary_elements = model.review_terrain.as_ref().map_or(model.entities.as_slice(), |r| &model.entities[..r.ordinary_entity_count]);
+        #[cfg(not(feature = "unstable-research"))]
+        let ordinary_elements = model.entities.as_slice();
+        let repeated_meshes = super::repeated_meshes::find(ordinary_elements);
         let mut mesh_maps: HashMap<usize, usize> = HashMap::new();
         let mut unmoved: Option<usize> = None;
         let mut el_id_to_gid: HashMap<usize, &str> = HashMap::new();
@@ -3526,28 +3606,41 @@ impl StepWriter<'_> {
                         prod_shape_id
                     })
                 } else if let Some(shape) = solid_shape {
-                    let rep_id = match repeated_meshes.get(&entity_idx) {
-                        None => self.emit_solid_body(shape, solid_position, z_axis, geom_ctx),
-                        Some(first) => {
-                            let map = match mesh_maps.get(first) {
-                                Some(map) => *map,
-                                None => {
-                                    let body = self.emit_solid_body(
-                                        shape,
-                                        solid_position,
-                                        z_axis,
-                                        geom_ctx,
-                                    );
-                                    let map = self.id();
-                                    self.emit_entity(
-                                        map,
-                                        format!("IFCREPRESENTATIONMAP(#{axis_placement},#{body})"),
-                                    );
-                                    mesh_maps.insert(*first, map);
-                                    map
-                                }
-                            };
-                            self.emit_mapped_body(map, &mut unmoved, geom_ctx)
+                    #[cfg(feature = "unstable-research")]
+                    let review_body = model.review_terrain.as_ref()
+                        .and_then(|r| r.geographic_owner(entity_idx))
+                        .map(|_| self.emit_review_open_body(
+                            geom_ctx, "Tessellation",
+                            super::terrain_review::open_shape_items(shape).expect("validated open review geometry"),
+                        ));
+                    #[cfg(not(feature = "unstable-research"))]
+                    let review_body: Option<usize> = None;
+                    let rep_id = if let Some(body) = review_body {
+                        body
+                    } else {
+                        match repeated_meshes.get(&entity_idx) {
+                            None => self.emit_solid_body(shape, solid_position, z_axis, geom_ctx),
+                            Some(first) => {
+                                let map = match mesh_maps.get(first) {
+                                    Some(map) => *map,
+                                    None => {
+                                        let body = self.emit_solid_body(
+                                            shape,
+                                            solid_position,
+                                            z_axis,
+                                            geom_ctx,
+                                        );
+                                        let map = self.id();
+                                        self.emit_entity(
+                                            map,
+                                            format!("IFCREPRESENTATIONMAP(#{axis_placement},#{body})"),
+                                        );
+                                        mesh_maps.insert(*first, map);
+                                        map
+                                    }
+                                };
+                                self.emit_mapped_body(map, &mut unmoved, geom_ctx)
+                            }
                         }
                     };
                     let prod_shape_id = self.id();
@@ -5555,13 +5648,17 @@ impl StepWriter<'_> {
             } else {
                 format!(",{tail}")
             };
+            #[cfg(feature = "unstable-research")]
+            let review_type = model.review_terrain.as_ref().is_some_and(|review| elements.first().is_some_and(|index| review.geographic_owner(*index).is_some()));
+            #[cfg(not(feature = "unstable-research"))]
+            let review_type = false;
+            let set_refs = if review_type { "$".to_string() } else { format!("({})", set_ids.join(",")) };
             let type_el_id = self.id();
             self.emit_entity(
                 type_el_id,
                 format!(
-                    "{entity_name}('{type_gid}',#{owner_hist},{},$,$,({}),$,{tag_text},{element_type}{tail})",
+                    "{entity_name}('{type_gid}',#{owner_hist},{},$,$,{set_refs},$,{tag_text},{element_type}{tail})",
                     quoted_or_dollar(&escape(name)),
-                    set_ids.join(","),
                 ),
             );
             let rel_id = self.id();
@@ -6033,7 +6130,7 @@ fn epoch_to_ymdhms(secs: i64) -> (i32, u32, u32, u32, u32, u32) {
 /// nothing about the entity's position in the file, so it survives changes
 /// elsewhere in the model, and the namespace keeps it apart from GlobalIds
 /// other tools derive.
-fn stable_guid(seed: &str, key: &[&str]) -> String {
+pub(super) fn stable_guid(seed: &str, key: &[&str]) -> String {
     use sha2::{Digest, Sha256};
     let mut hasher = Sha256::new();
     hasher.update(b"rvt-rs ifc GlobalId v1\0");

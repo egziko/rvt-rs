@@ -753,6 +753,9 @@ pub struct TakeoffReport {
     /// Native physical measurements kept apart from exporter-specific Qto.
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub supplemental_review_quantities: Vec<super::bimcollect_quantity_recovery::RecoveryEntry>,
+    /// Review geometry ownership, not estimating rows or quantities.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub terrain_review: Option<super::terrain_review_sidecars::TerrainReviewReport>,
 }
 
 fn profile(class: &str) -> Option<(&'static str, &'static [&'static str])> {
@@ -843,6 +846,9 @@ pub(crate) fn report(
     let mut explicit_void_hosts = BTreeSet::new();
     let mut tag_counts = BTreeMap::<&str, usize>::new();
     for (index, entity) in model.entities.iter().enumerate() {
+        if super::terrain_review_sidecars::is_review_occurrence(model, index) {
+            continue;
+        }
         match entity {
             IfcEntity::ElementPropertySet { element, set } => {
                 sets.entry(*element).or_default().push(set);
@@ -883,8 +889,12 @@ pub(crate) fn report(
         corrected_quantities: Vec::new(),
         modern_slab_quantity_scope_refusal: None,
         supplemental_review_quantities: Vec::new(),
+        terrain_review: super::terrain_review_sidecars::for_model(model),
     };
     for (index, entity) in model.entities.iter().enumerate() {
+        if super::terrain_review_sidecars::is_review_occurrence(model, index) {
+            continue;
+        }
         let IfcEntity::BuildingElement {
             ifc_type,
             type_guid,

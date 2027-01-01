@@ -8,7 +8,7 @@ import sys
 import tempfile
 import unittest
 
-from acceptance_gate import ARTIFACTS, check_coverage, check_diagnostics, check_profile_scope, evaluate, read_policy, sha256
+from acceptance_gate import ARTIFACTS, check_coverage, check_diagnostics, check_profile_scope, evaluate, read_policy, sha256, terrain_review_ifc_forbidden
 from test_rvt_ifc_quality import make_model, takeoff, write_mesh, POINTS, TETRA, GUID
 from test_verify_colors import fixture as color_fixture
 
@@ -98,6 +98,65 @@ class GateTest(unittest.TestCase):
         self.assertEqual(r["bindings"]["artifact_sha256"], {k:sha256(v) for k,v in self.paths.items()})
         self.assertEqual(r["quantity_coverage"]["positive"], 1)
         self.assertEqual(r["quantity_coverage"]["physical_scope"]["unprofiled_nonopening_occurrences"], 0)
+
+    def test_terrain_review_sidecar_markers_never_admitted(self):
+        original = {k: json.loads(self.paths[k].read_text()) for k in
+                    ("diagnostics", "takeoff", "colors")}
+        for key, prior in original.items():
+            for marker in (None, False, 0, [], {}, {"review_only": False}):
+                with self.subTest(key=key, marker=marker):
+                    altered = copy.deepcopy(prior)
+                    altered["terrain_review"] = marker
+                    self.write(key, altered)
+                    self.qualify()
+                    r = self.gate()
+                    self.assertFalse(r["admitted"], r)
+                    self.assertEqual(r["reasons"], ["native_terrain_review_forbidden"], r)
+            self.write(key, prior)
+        altered = copy.deepcopy(original["diagnostics"])
+        altered["export_decisions"]["reasons"]["native_site_surface_exported_review_only"] = {
+            "stage": "body_review_only", "total": 4, "recorded": 4, "dropped": 0}
+        self.write("diagnostics", altered)
+        self.qualify()
+        r = self.gate()
+        self.assertFalse(r["admitted"], r)
+        self.assertEqual(r["reasons"], ["native_terrain_review_forbidden"], r)
+
+    def test_terrain_review_ifc_guard_independent_of_sidecars(self):
+        import ifcopenshell
+        import ifcopenshell.guid
+        from unittest.mock import patch
+        import acceptance_gate
+        f = ifcopenshell.open(str(self.paths["ifc"]))
+        site = f.create_entity("IfcSite", GlobalId=ifcopenshell.guid.new(), Name="ordinary site",
+                               CompositionType="ELEMENT")
+        f.write(str(self.paths["ifc"]))
+        self.qualify()
+        bound_source = sha256(self.input)
+        with patch.object(acceptance_gate, "_TERRAIN_REVIEW_SOURCE_SHA256",
+                          frozenset((bound_source,))):
+            self.assertFalse(terrain_review_ifc_forbidden(f, bound_source))
+            # No sidecar marker/decision. Actual site representation is
+            # independently sufficient, including exact qualified hashes.
+            context = f.by_type("IfcGeometricRepresentationContext")[0]
+            mesh = write_mesh(f, POINTS, TETRA, closed=False)
+            rep = f.create_entity("IfcShapeRepresentation", ContextOfItems=context,
+                                  RepresentationIdentifier="Body",
+                                  RepresentationType="SurfaceModel", Items=[mesh])
+            site.Representation = f.create_entity("IfcProductDefinitionShape", Representations=[rep])
+            self.assertFalse(terrain_review_ifc_forbidden(f, "0" * 64))
+            self.assertTrue(terrain_review_ifc_forbidden(f, bound_source))
+            f.write(str(self.paths["ifc"]))
+            self.qualify()
+            r = self.gate()
+            self.assertFalse(r["admitted"], r)
+            self.assertIn("native_terrain_review_forbidden", r["reasons"], r)
+            # 2026 also has genuine geographic products. Even without a
+            # represented site the exact-source independent guard refuses.
+            site.Representation = None
+            f.create_entity("IfcGeographicElement", GlobalId=ifcopenshell.guid.new())
+            self.assertTrue(terrain_review_ifc_forbidden(f, bound_source))
+            self.assertFalse(terrain_review_ifc_forbidden(f, "0" * 64))
 
     def test_modern_slab_scope_refusal_never_admitted_with_exact_qualification(self):
         t = json.loads(self.paths["takeoff"].read_text())

@@ -92,6 +92,7 @@ mod bimcollect_rebated_frame_recovery;
 mod bimcollect_room_topology;
 mod bimcollect_space_recovery;
 pub mod bimcollect_takeoff;
+pub mod terrain_review_sidecars;
 pub mod body_geometry;
 pub mod camera;
 pub mod category_map;
@@ -139,6 +140,8 @@ pub mod sheet;
 pub mod site_footprints;
 pub mod standard_property_sets;
 pub mod step_writer;
+#[cfg(feature = "unstable-research")]
+pub mod terrain_review;
 mod storey_properties;
 pub mod wall_columns;
 mod wall_cut_openings;
@@ -150,6 +153,9 @@ pub use export_pipeline::{
     ExportKind, ExportNote, ExportOptions, ExportRun, SavedMeshChoice, run_export,
     run_export_with_limits, run_export_with_limits_and_control,
 };
+#[cfg(feature = "unstable-research")]
+#[doc(hidden)]
+pub use export_pipeline::{TerrainReviewArtifacts, TERRAIN_REVIEW_MAX_SOURCE_BYTES, render_pinned_terrain_review};
 pub use from_decoded::{BuilderOptions, ElementInput, build_ifc_model};
 pub use step_writer::write_step;
 
@@ -352,6 +358,10 @@ pub struct IfcModel {
     /// lines (`ExportOptions::site_lines`); empty otherwise.
     #[serde(default, skip_serializing_if = "std::collections::BTreeMap::is_empty")]
     pub site_footprints: std::collections::BTreeMap<usize, Vec<entities::SiteFootprint>>,
+    /// Internal exact-source STEP review; absent from every ordinary export.
+    #[cfg(feature = "unstable-research")]
+    #[serde(default, skip_serializing_if = "Option::is_none", skip_deserializing, serialize_with = "terrain_review::refuse_model_serialization")]
+    pub review_terrain: Option<terrain_review::AttachedTerrain>,
 }
 
 /// A site as the IFC export writes it, in the form Revit's export writes it
@@ -588,6 +598,9 @@ pub struct ExportDiagnostics {
     /// every other export's diagnostics are the bytes they were.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub revit_property_sets_local_only_values: Option<usize>,
+    /// Separate owner/carrier evidence for explicit open-surface review.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub terrain_review: Option<terrain_review_sidecars::TerrainReviewReport>,
 }
 
 /// The rooms an export with no phase named writes from an earlier phase,
@@ -1447,6 +1460,8 @@ impl Exporter for PlaceholderExporter {
             part_materials: Default::default(),
             site_reference: None,
             site_footprints: Default::default(),
+            #[cfg(feature = "unstable-research")]
+            review_terrain: None,
         })
     }
 }
@@ -2048,6 +2063,8 @@ fn export_rvt_doc_reporting(
         part_materials: Default::default(),
         site_reference: None,
         site_footprints: Default::default(),
+        #[cfg(feature = "unstable-research")]
+        review_terrain: None,
     })
 }
 
@@ -5712,6 +5729,7 @@ pub(crate) fn build_export_diagnostics_and_decisions(
         export_decisions: None,
         room_phase_fallback,
         revit_property_sets_local_only_values: None,
+        terrain_review: None,
     };
     record_unread_streams(&mut diagnostics, rf.unread_streams());
     record_work_budget_stops(&mut diagnostics, rf.budget_stops());
@@ -7167,6 +7185,7 @@ mod recount_exported_tests {
             export_decisions: None,
             room_phase_fallback: None,
             revit_property_sets_local_only_values: None,
+            terrain_review: None,
         }
     }
 

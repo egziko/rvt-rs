@@ -1579,3 +1579,97 @@ fn run_export_steps(
         timings_ms,
     })
 }
+
+
+/// The explicit research-only, all-four-artifacts entry point is deliberately
+/// separate from ExportOptions/run_export. No review-bearing model escapes to
+/// a generic STEP, glTF, JSON, Python, MCP or wasm front end.
+#[cfg(feature = "unstable-research")]
+#[doc(hidden)]
+pub struct TerrainReviewArtifacts {
+    pub ifc: Vec<u8>,
+    pub diagnostics: Vec<u8>,
+    pub takeoff: Vec<u8>,
+    pub colors: Vec<u8>,
+}
+
+#[cfg(feature = "unstable-research")]
+#[doc(hidden)]
+pub const TERRAIN_REVIEW_MAX_SOURCE_BYTES: usize = crate::research::native_site_surface_review::MAX_FILE;
+
+/// Produce a complete bounded STEP-only review of the two licensed, pinned
+/// legacy-terrain files. Runs the ordinary pipeline *first*, with the exact
+/// default geometry and all ordinary evidence. Attaches the review registry to
+/// that same parsed document's model only after ordinary metrics/quantities,
+/// then reconciles the dedicated ownership evidence in all three sidecars.
+/// No incomplete/model-only result or generic review-bearing model is returned.
+#[cfg(feature = "unstable-research")]
+#[doc(hidden)]
+pub fn render_pinned_terrain_review(
+    bytes: Vec<u8>,
+    step: &super::step_writer::StepOptions,
+    control: &WalkerControl,
+) -> anyhow::Result<TerrainReviewArtifacts> {
+    use anyhow::{Context, ensure};
+    control.check()?;
+    let source_budget_notes = crate::budget::Notes::open();
+    let verified = crate::research::native_site_surface_review::read_verified(
+        bytes, crate::reader::OpenLimits::default(), control,
+    )?;
+    let source_stops = source_budget_notes.close();
+    ensure!(source_stops.is_empty(), "terrain source read budget stopped");
+    let (mut rf, registry) = verified.into_parts();
+    let options = ExportOptions::default()
+        .with_element_provenance(true)
+        .with_export_decisions(true)
+        .with_bimcollect_takeoff(true);
+    let mut run = run_export_with_limits_and_control(
+        &mut rf, &options, WalkerLimits::default(), control,
+    )?;
+    control.check()?;
+    ensure!(!run.diagnostics.is_partial() && run.diagnostics.work_budget_stops().is_none()
+        && run.unread.is_empty() && rf.unread_streams().is_empty() && rf.budget_stops().is_empty(),
+        "terrain ordinary export did not read the source completely");
+    ensure!(run.diagnostics.formats_latest_integrity.as_ref().is_some_and(|f|
+        f.integrity_status == crate::compression::FormatsIntegrityStatus::Ok && !f.schema_scan_truncated),
+        "terrain ordinary schema integrity unproven");
+    ExportQualityMode::Geometry.validate(&run.diagnostics)?;
+    let takeoff = run.takeoff_report.as_mut().context("terrain ordinary takeoff report absent")?;
+    ensure!(takeoff.modern_slab_quantity_scope_refusal.is_none() && takeoff.terrain_review.is_none(),
+        "terrain ordinary slab/quantity scope unproven");
+    // No ordinary metrics, provenance or quantity pass is allowed below this
+    // boundary: owner coverage is separate, not a BuildingElement denominator.
+    super::terrain_review::attach(&mut run.model, registry)?;
+    control.check()?;
+    let attached = run.model.review_terrain.as_ref().context("terrain attachment absent")?;
+    let marker = super::terrain_review_sidecars::finalize_diagnostics(&mut run.diagnostics, attached)?;
+    takeoff.terrain_review = Some(marker.clone());
+
+    let color_budget_notes = crate::budget::Notes::open();
+    let colors = super::bimcollect_colors::report(&mut rf, &run.model);
+    ensure!(color_budget_notes.close().is_empty() && rf.unread_streams().is_empty() && rf.budget_stops().is_empty(),
+        "terrain color evidence read incomplete");
+    ensure!(run.diagnostics.terrain_review.as_ref() == Some(&marker)
+        && takeoff.terrain_review.as_ref() == Some(&marker)
+        && colors.terrain_review.as_ref() == Some(&marker)
+        && marker.review_only && !marker.production_eligible,
+        "terrain review sidecar ownership evidence differs");
+    control.check()?;
+    drop(rf);
+
+    // The checked writer verifies ordinary STEP fingerprint and all mesh
+    // digests before output. Keep the tiny pinned review and JSON in memory;
+    // caller stages/publishes all four together, IFC last.
+    let mut ifc = Vec::new();
+    let written = super::step_writer::write_terrain_review_to(&run.model, step, &mut ifc)?;
+    ensure!(written == ifc.len() as u64 && !ifc.is_empty() && ifc.len() <= 2 * 1024 * 1024,
+        "terrain IFC output budget exceeded");
+    control.check()?;
+    let diagnostics = serde_json::to_vec_pretty(&run.diagnostics)?;
+    let takeoff = serde_json::to_vec_pretty(takeoff)?;
+    let colors = serde_json::to_vec_pretty(&colors)?;
+    ensure!([&diagnostics, &takeoff, &colors].iter().all(|b| !b.is_empty() && b.len() <= 4 * 1024 * 1024),
+        "terrain sidecar output budget exceeded");
+    control.check()?;
+    Ok(TerrainReviewArtifacts { ifc, diagnostics, takeoff, colors })
+}

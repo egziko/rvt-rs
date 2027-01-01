@@ -268,6 +268,26 @@ def check_profile_scope(model):
     return scope, ["unprofiled_ifc_element_class:" + k for k in omitted]
 
 
+# Exact public legacy-terrain bytes permitted by the research reader, not
+# production qualifications. An independent IFC-side guard protects the site
+# aggregate even if all editable diagnostic/quantity/color markers are removed.
+_TERRAIN_REVIEW_SOURCE_SHA256 = frozenset((
+    "b8649916734ffbaf5eec0a0c374836c9021b65804194bc0efa3886ce796be794",
+    "c3805c523b5bec657ac651e2c37e4bbf631df031bd600480316e183643188b0c",
+))
+
+
+def terrain_review_ifc_forbidden(model, source_sha256):
+    # Do not extend a fixture-pinned review refusal to unrelated future source
+    # files, nor claim a generic terrain detector. Exact source binding is
+    # recomputed and rechecked by evaluate().
+    if source_sha256 not in _TERRAIN_REVIEW_SOURCE_SHA256:
+        return False
+    if any(site.Representation is not None for site in model.by_type("IfcSite")):
+        return True
+    return model.schema == "IFC4" and bool(model.by_type("IfcGeographicElement"))
+
+
 def check_ifc_occurrence_evidence(model, diag, takeoff, color_elements, limits):
     """Cross-check writer counters against actual exported occurrence identities.
 
@@ -364,15 +384,21 @@ def evaluate(policy_path, input_path, converter_sha, paths):
     diag = quality.read_strict_json(paths["diagnostics"])
     version, diagnostic_counts, rs = check_diagnostics(diag, limits, policy["allowed_unsupported_features"])
     reasons.extend(rs)
+    if "terrain_review" in diag or "native_site_surface_exported_review_only" in diag["export_decisions"]["reasons"]:
+        reasons.append("native_terrain_review_forbidden")
     if record is not None and record["revit_version"] != version:
         reasons.append("release_not_qualified")
     t = quality.read_strict_json(paths["takeoff"])
+    if type(t) is dict and "terrain_review" in t:
+        reasons.append("native_terrain_review_forbidden")
     coverage, rs = check_coverage(t, policy["minimum_qto_coverage"], policy["minimum_qto_by_class"])
     reasons.extend(rs)
     preflight = quality.step_preflight(paths["ifc"], limits["max_step_bytes"])
     require(preflight is not None, "step_preflight_byte_budget")
     import ifcopenshell
     model = ifcopenshell.open(str(paths["ifc"]))
+    if terrain_review_ifc_forbidden(model, bindings["input_sha256"]):
+        reasons.append("native_terrain_review_forbidden")
     coverage["physical_scope"], rs = check_profile_scope(model)
     reasons.extend(rs)
     a = quality.audit(paths["ifc"], paths["takeoff"], paths["diagnostics"],
@@ -399,6 +425,8 @@ def evaluate(policy_path, input_path, converter_sha, paths):
            for k, v in a["geometry"]["unique_explicit_body_source_by_name"].items()):
         reasons.append("review_geometry_forbidden")
     colors = quality.read_strict_json(paths["colors"])
+    if type(colors) is dict and "terrain_review" in colors:
+        reasons.append("native_terrain_review_forbidden")
     _, _, elements, _ = verify_colors.validate_report(colors)
     c = verify_colors.compare_elements(elements, model, strict=True)
     if c.get("report_guid_missing", 0):

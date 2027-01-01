@@ -378,5 +378,7 @@ pub fn build_ifc_model(inputs: &[ElementInput<'_>], options: BuilderOptions) -> 
         part_materials: Default::default(),
         site_reference: None,
         site_footprints: Default::default(),
+        #[cfg(feature = "unstable-research")]
+        review_terrain: None,
     }
 }
