@@ -296,6 +296,26 @@ def terrain_review_ifc_forbidden(model, source_sha256):
     return model.schema == "IFC4" and bool(model.by_type("IfcGeographicElement"))
 
 
+# Unlike the legacy terrain review above, the selected planar review has no
+# fixture-specific source authorization. Its IFC writer reserves this exact
+# property-set name exclusively for review (never for native evidence).
+_PLANAR_TERRAIN_REVIEW_PSET = "Pset_BIMCollectPlanarTerrainReview"
+_PLANAR_TERRAIN_REVIEW_KEY = "planar_terrain_review"
+_PLANAR_TERRAIN_REVIEW_REASON = "planar_terrain_review_forbidden"
+
+
+def planar_terrain_review_ifc_forbidden(model):
+    """Refuse any actual reserved Pset, even detached from its occurrence.
+
+    Do not interpret ReviewOnly/ProductionEligible values: missing, invalid
+    or contradictory values, duplicate markers, or removal of the defining
+    relationship cannot make review evidence production eligible. This scans
+    parsed IFC property-set entities, not incidental strings or STEP comments.
+    """
+    return any(pset.Name == _PLANAR_TERRAIN_REVIEW_PSET
+               for pset in model.by_type("IfcPropertySet"))
+
+
 def check_ifc_occurrence_evidence(model, diag, takeoff, color_elements, limits):
     """Cross-check writer counters against actual exported occurrence identities.
 
@@ -397,11 +417,15 @@ def evaluate(policy_path, input_path, converter_sha, paths):
     reasons.extend(rs)
     if "terrain_review" in diag or "native_site_surface_exported_review_only" in diag["export_decisions"]["reasons"]:
         reasons.append("native_terrain_review_forbidden")
+    if _PLANAR_TERRAIN_REVIEW_KEY in diag:
+        reasons.append(_PLANAR_TERRAIN_REVIEW_REASON)
     if record is not None and record["revit_version"] != version:
         reasons.append("release_not_qualified")
     t = quality.read_strict_json(paths["takeoff"])
     if type(t) is dict and "terrain_review" in t:
         reasons.append("native_terrain_review_forbidden")
+    if type(t) is dict and _PLANAR_TERRAIN_REVIEW_KEY in t:
+        reasons.append(_PLANAR_TERRAIN_REVIEW_REASON)
     coverage, rs = check_coverage(t, policy["minimum_qto_coverage"], policy["minimum_qto_by_class"])
     reasons.extend(rs)
     preflight = quality.step_preflight(paths["ifc"], limits["max_step_bytes"])
@@ -410,6 +434,8 @@ def evaluate(policy_path, input_path, converter_sha, paths):
     model = ifcopenshell.open(str(paths["ifc"]))
     if terrain_review_ifc_forbidden(model, bindings["input_sha256"]):
         reasons.append("native_terrain_review_forbidden")
+    if planar_terrain_review_ifc_forbidden(model):
+        reasons.append(_PLANAR_TERRAIN_REVIEW_REASON)
     coverage["physical_scope"], rs = check_profile_scope(model)
     reasons.extend(rs)
     a = quality.audit(paths["ifc"], paths["takeoff"], paths["diagnostics"],
@@ -438,6 +464,8 @@ def evaluate(policy_path, input_path, converter_sha, paths):
     colors = quality.read_strict_json(paths["colors"])
     if type(colors) is dict and "terrain_review" in colors:
         reasons.append("native_terrain_review_forbidden")
+    if type(colors) is dict and _PLANAR_TERRAIN_REVIEW_KEY in colors:
+        reasons.append(_PLANAR_TERRAIN_REVIEW_REASON)
     _, _, elements, _ = verify_colors.validate_report(colors)
     c = verify_colors.compare_elements(elements, model, strict=True)
     if c.get("report_guid_missing", 0):

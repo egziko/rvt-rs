@@ -155,7 +155,7 @@ pub use export_pipeline::{
 };
 #[cfg(feature = "unstable-research")]
 #[doc(hidden)]
-pub use export_pipeline::{TerrainReviewArtifacts, TERRAIN_REVIEW_MAX_SOURCE_BYTES, render_pinned_terrain_review};
+pub use export_pipeline::{TerrainReviewArtifacts, TERRAIN_REVIEW_MAX_SOURCE_BYTES, render_pinned_terrain_review, PLANAR_TERRAIN_REVIEW_MAX_SOURCE_BYTES, render_planar_terrain_review};
 pub use from_decoded::{BuilderOptions, ElementInput, build_ifc_model};
 pub use step_writer::write_step;
 

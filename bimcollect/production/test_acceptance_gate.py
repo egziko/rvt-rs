@@ -8,7 +8,7 @@ import sys
 import tempfile
 import unittest
 
-from acceptance_gate import ARTIFACTS, check_coverage, check_diagnostics, check_profile_scope, evaluate, read_policy, sha256, terrain_review_ifc_forbidden
+from acceptance_gate import ARTIFACTS, check_coverage, check_diagnostics, check_profile_scope, evaluate, read_policy, sha256, terrain_review_ifc_forbidden, planar_terrain_review_ifc_forbidden
 from test_rvt_ifc_quality import make_model, takeoff, write_mesh, POINTS, TETRA, GUID
 from test_verify_colors import fixture as color_fixture
 
@@ -157,6 +157,126 @@ class GateTest(unittest.TestCase):
             f.create_entity("IfcGeographicElement", GlobalId=ifcopenshell.guid.new())
             self.assertTrue(terrain_review_ifc_forbidden(f, bound_source))
             self.assertFalse(terrain_review_ifc_forbidden(f, "0" * 64))
+
+    def test_planar_terrain_review_sidecar_key_never_admitted(self):
+        # Each sidecar independently refuses, without an IFC marker, even
+        # when the operator qualification is re-bound to the altered bytes.
+        for key in ("diagnostics", "takeoff", "colors"):
+            prior = json.loads(self.paths[key].read_text())
+            for marker in (None, False, 0, "", [], {},
+                           {"review_only": False, "production_eligible": True},
+                           {"review_only": True, "production_eligible": False}):
+                with self.subTest(key=key, marker=marker):
+                    altered = copy.deepcopy(prior)
+                    altered["planar_terrain_review"] = marker
+                    self.write(key, altered)
+                    self.qualify()
+                    r = self.gate()
+                    self.assertEqual(r["status"], "fallback")
+                    self.assertFalse(r["admitted"], r)
+                    self.assertEqual(r["reasons"], ["planar_terrain_review_forbidden"], r)
+                    self.assertEqual(r["bindings"]["artifact_sha256"],
+                                     {k: sha256(v) for k, v in self.paths.items()})
+            self.write(key, prior)
+        self.qualify()
+        self.assertTrue(self.gate()["admitted"])
+
+    @staticmethod
+    def add_planar_review_pset(f, properties, *, attached=True):
+        import ifcopenshell.guid
+        pset = f.create_entity("IfcPropertySet", GlobalId=ifcopenshell.guid.new(),
+                               Name="Pset_BIMCollectPlanarTerrainReview")
+        if properties is not None:
+            pset.HasProperties = [f.create_entity("IfcPropertySingleValue", Name=name,
+                                                   NominalValue=f.create_entity(kind, value))
+                                  for name, kind, value in properties]
+        if attached:
+            f.create_entity("IfcRelDefinesByProperties", GlobalId=ifcopenshell.guid.new(),
+                            RelatedObjects=[f.by_type("IfcWall")[0]],
+                            RelatingPropertyDefinition=pset)
+        return pset
+
+    def test_planar_terrain_review_ifc_only_guard_exact_qualification(self):
+        import ifcopenshell
+        f = ifcopenshell.open(str(self.paths["ifc"]))
+        self.assertFalse(planar_terrain_review_ifc_forbidden(f))
+        original_sidecars = {k: self.paths[k].read_bytes()
+                             for k in ("diagnostics", "takeoff", "colors")}
+        properties = [("ReviewOnly", "IfcBoolean", True),
+                      ("ProductionEligible", "IfcBoolean", False)]
+        self.add_planar_review_pset(f, properties)
+        self.assertTrue(planar_terrain_review_ifc_forbidden(f))
+        f.write(str(self.paths["ifc"]))
+        # The fixture has neither the legacy terrain source pin nor an M41
+        # withheld BodySource nor any sidecar markers. No warning allowance
+        # can override this reserved IFC marker, and exact hashes bind it.
+        self.assertFalse(terrain_review_ifc_forbidden(f, sha256(self.input)))
+        for key, raw in original_sidecars.items():
+            self.assertEqual(self.paths[key].read_bytes(), raw)
+            self.assertNotIn("planar_terrain_review", json.loads(raw))
+        self.p["allowed_audit_warning_counts"]["planar_terrain_review_forbidden"] = 100
+        self.qualify()
+        r = self.gate()
+        self.assertFalse(r["admitted"], r)
+        self.assertEqual(r["status"], "fallback")
+        self.assertEqual(r["reasons"], ["planar_terrain_review_forbidden"], r)
+        self.assertEqual(r["bindings"]["input_sha256"], sha256(self.input))
+        self.assertEqual(r["bindings"]["artifact_sha256"],
+                         {k: sha256(v) for k, v in self.paths.items()})
+        report = self.root / "planar-review-refused.json"
+        self.assertEqual(self.cli(report).returncode, 2)
+        self.assertEqual(json.loads(report.read_text())["reasons"], r["reasons"])
+
+    def test_planar_terrain_review_ifc_malformed_duplicate_detached_markers(self):
+        import ifcopenshell
+        original = self.paths["ifc"].read_text()
+        valid = [("ReviewOnly", "IfcBoolean", True),
+                 ("ProductionEligible", "IfcBoolean", False)]
+        for label, properties, attached, duplicate in (
+                ("empty", [], True, False),
+                ("missing", None, True, False),
+                ("contradictory", [("ReviewOnly", "IfcBoolean", False),
+                                  ("ProductionEligible", "IfcBoolean", True)], True, False),
+                ("malformed", [("ReviewOnly", "IfcLabel", "no")], True, False),
+                ("duplicate_properties", valid + [valid[0]], True, False),
+                ("duplicate_psets", valid, True, True),
+                ("detached_pset", valid, False, False)):
+            with self.subTest(label=label):
+                f = ifcopenshell.file.from_string(original)
+                self.add_planar_review_pset(f, properties, attached=attached)
+                if duplicate:
+                    self.add_planar_review_pset(f, valid)
+                f.write(str(self.paths["ifc"]))
+                self.qualify()
+                self.assertTrue(planar_terrain_review_ifc_forbidden(
+                    ifcopenshell.open(str(self.paths["ifc"]))))
+                r = self.gate()
+                self.assertFalse(r["admitted"], r)
+                self.assertEqual(r["status"], "fallback")
+                # Invalid IFC can also fail schema checks; the reserved-name
+                # refusal must not rely on those separate failures.
+                self.assertIn("planar_terrain_review_forbidden", r["reasons"], r)
+                self.assertNotIn("artifact_not_qualified", r["reasons"], r)
+                self.assertEqual(r["bindings"]["artifact_sha256"],
+                                 {k: sha256(v) for k, v in self.paths.items()})
+
+    def test_planar_terrain_review_reserved_pset_name_not_incidental_text(self):
+        import ifcopenshell
+        f = ifcopenshell.open(str(self.paths["ifc"]))
+        text = "Pset_BIMCollectPlanarTerrainReview"
+        f.by_type("IfcWall")[0].Description = text
+        pset = next(p for p in f.by_type("IfcPropertySet") if p.Name == "RvtBodyEvidence")
+        pset.HasProperties = list(pset.HasProperties) + [f.create_entity(
+            "IfcPropertySingleValue", Name=text, NominalValue=f.create_entity("IfcLabel", text))]
+        f.write(str(self.paths["ifc"]))
+        # A real STEP comment and string are not an actual named Pset.
+        raw = self.paths["ifc"].read_text().replace("DATA;", "DATA;\n/* " + text + " */", 1)
+        self.paths["ifc"].write_text(raw)
+        self.assertFalse(planar_terrain_review_ifc_forbidden(ifcopenshell.open(str(self.paths["ifc"]))))
+        self.qualify()
+        r = self.gate()
+        self.assertTrue(r["admitted"], r)
+        self.assertEqual(r["reasons"], [])
 
     def test_modern_slab_scope_refusal_never_admitted_with_exact_qualification(self):
         t = json.loads(self.paths["takeoff"].read_text())

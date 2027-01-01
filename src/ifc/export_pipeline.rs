@@ -1674,3 +1674,155 @@ pub fn render_pinned_terrain_review(
     control.check()?;
     Ok(TerrainReviewArtifacts { ifc, diagnostics, takeoff, colors })
 }
+
+/// The independent planar terrain review is deliberately not a variant of
+/// the legacy pinned open-terrain attachment or any ordinary ExportOptions.
+#[cfg(feature = "unstable-research")]
+#[doc(hidden)]
+pub const PLANAR_TERRAIN_REVIEW_MAX_SOURCE_BYTES: usize =
+    crate::research::native_planar_terrain_review::MAX_FILE;
+
+/// Append one marker to the already serialized ordinary JSON object. Preserve
+/// every ordinary byte up to the final closing newline/brace, including the
+/// exact serialization order and floating-point text.
+#[cfg(feature = "unstable-research")]
+fn append_planar_terrain_marker<T: serde::Serialize>(
+    ordinary: &T,
+    marker: &serde_json::Value,
+) -> anyhow::Result<Vec<u8>> {
+    use anyhow::ensure;
+    use super::step_writer::{ReviewBytes, PLANAR_REVIEW_MAX_SIDECAR_BYTES};
+    let mut bounded=ReviewBytes::new(PLANAR_REVIEW_MAX_SIDECAR_BYTES);
+    serde_json::to_writer_pretty(&mut bounded,ordinary)?;
+    let json=std::str::from_utf8(&bounded.bytes)?;
+    ensure!(json.starts_with("{\n") && json.ends_with("\n}")
+        && !json.contains("\"planar_terrain_review\"")
+        && marker.is_object(), "planar terrain review sidecar marker ambiguous");
+    // Marker is a bounded source-proof summary, never raw coordinates or
+    // another artifact; cap it separately as a defense against record growth.
+    let mut summary=ReviewBytes::new(1024 * 1024);
+    serde_json::to_writer_pretty(&mut summary,marker)?;
+    let summary=std::str::from_utf8(&summary.bytes)?;
+    let mut addition=String::from(",\n  \"planar_terrain_review\": ");
+    for (i,line) in summary.lines().enumerate() {
+        if i>0 { addition.push_str("\n  "); }
+        addition.push_str(line);
+    }
+    addition.push_str("\n}");
+    let prefix=bounded.bytes.len()-2;
+    ensure!(addition.len()<=PLANAR_REVIEW_MAX_SIDECAR_BYTES-prefix,
+        "planar terrain review sidecar budget exceeded");
+    bounded.bytes.truncate(prefix);
+    std::io::Write::write_all(&mut bounded,addition.as_bytes())?;
+    Ok(bounded.bytes)
+}
+
+/// Produce a complete, explicitly selected research-only STEP review on one
+/// verified owned RVT. All ordinary artifacts are prepared first and the
+/// ordinary IfcModel is never modified. The separate typed STEP writer lane
+/// replaces the unique selected withheld occurrence's absent representation;
+/// the original coverage/admission and takeoff evidence remain pre-review.
+/// No review-bearing model is returned or made available to generic readers.
+#[cfg(feature = "unstable-research")]
+#[doc(hidden)]
+pub fn render_planar_terrain_review(
+    bytes: Vec<u8>,
+    expected_sha256: &str,
+    owner: u32,
+    step: &super::step_writer::StepOptions,
+    control: &WalkerControl,
+) -> anyhow::Result<TerrainReviewArtifacts> {
+    use anyhow::{Context,ensure};
+    control.check()?;
+    let source_notes=crate::budget::Notes::open();
+    let verified=crate::research::native_planar_terrain_review::read_verified(
+        bytes,expected_sha256,owner,crate::reader::OpenLimits::default(),control,
+    )?;
+    ensure!(source_notes.close().is_empty(),"planar terrain review source read budget stopped");
+    let (mut rf,proof)=verified.into_parts();
+    ensure!(proof.owner==owner && proof.source_sha256==expected_sha256,
+        "planar terrain review source authority changed");
+    let options=ExportOptions::default()
+        .with_element_provenance(true)
+        .with_export_decisions(true)
+        .with_bimcollect_takeoff(true);
+    let run=run_export_with_limits_and_control(
+        &mut rf,&options,WalkerLimits::default(),control,
+    )?;
+    control.check()?;
+    ensure!(!run.diagnostics.is_partial() && run.diagnostics.work_budget_stops().is_none()
+        && run.unread.is_empty() && rf.unread_streams().is_empty() && rf.budget_stops().is_empty()
+        && run.diagnostics.exported.toposolid_bodies_withheld>0
+        && run.diagnostics.export_decisions.is_some() && run.diagnostics.terrain_review.is_none(),
+        "planar terrain review ordinary source/export evidence incomplete");
+    ensure!(run.diagnostics.formats_latest_integrity.as_ref().is_some_and(|f|
+        f.integrity_status==crate::compression::FormatsIntegrityStatus::Ok && !f.schema_scan_truncated),
+        "planar terrain review ordinary schema integrity unproven");
+    ExportQualityMode::Geometry.validate(&run.diagnostics)?;
+    let takeoff=run.takeoff_report.as_ref().context("planar terrain review ordinary takeoff absent")?;
+    ensure!(takeoff.modern_slab_quantity_scope_refusal.is_none() && takeoff.terrain_review.is_none(),
+        "planar terrain review ordinary quantity scope unproven");
+    let color_notes=crate::budget::Notes::open();
+    let colors=super::bimcollect_colors::report(&mut rf,&run.model);
+    ensure!(color_notes.close().is_empty() && rf.unread_streams().is_empty()
+        && rf.budget_stops().is_empty() && colors.terrain_review.is_none(),
+        "planar terrain review ordinary color evidence read incomplete");
+    control.check()?;
+    drop(rf);
+    // No mutable access to ordinary model, diagnostics or takeoff below this
+    // boundary. Review geometry and metadata are appended by private writers.
+    let reviewed=super::step_writer::render_planar_review_step(
+        &run.model,proof.owner,&proof.source_guid,proof.release,&proof.vertices_feet,
+        &proof.triangles,step,control,
+    )?;
+    control.check()?;
+    let marker=serde_json::json!({
+        "schema_version":1,
+        "review_only":true,
+        "production_eligible":false,
+        "authority_kind":"native_reciprocal_sketch_three_plane_history_v1",
+        "ordinary_evidence_scope":"pre_review_ordinary_export",
+        "owner":proof.owner,
+        "source_guid":proof.source_guid,
+        "source_sha256":proof.source_sha256,
+        "registry_sha256":proof.registry_sha256,
+        "release":proof.release,
+        "phase":proof.phase,
+        "record_witnesses":proof.record_witnesses,
+        "face_count":proof.face_count,
+        "edge_count":proof.edge_count,
+        "corrected_corner_count":proof.corrected_corner_count,
+        "vertex_count":proof.vertices_feet.len(),
+        "triangle_count":proof.triangles.len(),
+        "ordinary_step_sha256":reviewed.ordinary_step_sha256,
+        "local_mesh_sha256":reviewed.local_mesh_sha256,
+        "localization_origin_micrometers":reviewed.localization_origin_micrometers,
+    });
+    let diagnostics=append_planar_terrain_marker(&run.diagnostics,&marker)?;
+    control.check()?;
+    let takeoff=append_planar_terrain_marker(takeoff,&marker)?;
+    control.check()?;
+    let colors=append_planar_terrain_marker(&colors,&marker)?;
+    control.check()?;
+    Ok(TerrainReviewArtifacts{ifc:reviewed.ifc,diagnostics,takeoff,colors})
+}
+
+#[cfg(all(test,feature = "unstable-research"))]
+mod planar_terrain_review_writer_tests {
+    use super::*;
+    #[test]
+    fn planar_marker_preserves_ordinary_bytes_and_refuses_collision() {
+        #[derive(serde::Serialize)]
+        struct Ordinary { text:String, actual:f64, other:Vec<u32> }
+        let ordinary=Ordinary{text:"escaped \"quote\" and , #".into(),actual:0.000001,other:vec![2,3]};
+        let baseline=serde_json::to_vec_pretty(&ordinary).unwrap();
+        let marker=serde_json::json!({"review_only":true,"production_eligible":false});
+        let result=append_planar_terrain_marker(&ordinary,&marker).unwrap();
+        assert_eq!(&result[..baseline.len()-2],&baseline[..baseline.len()-2]);
+        let mut parsed:serde_json::Value=serde_json::from_slice(&result).unwrap();
+        assert_eq!(parsed.as_object_mut().unwrap().remove("planar_terrain_review"),Some(marker.clone()));
+        assert_eq!(parsed,serde_json::from_slice::<serde_json::Value>(&baseline).unwrap());
+        assert!(append_planar_terrain_marker(&serde_json::json!({"planar_terrain_review":null}),&marker).is_err());
+        assert!(append_planar_terrain_marker(&serde_json::json!([1]),&marker).is_err());
+    }
+}

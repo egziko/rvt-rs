@@ -970,6 +970,327 @@ fn element_attribute_tail(
     }
 }
 
+/// The private planning lane holds the exact ordinary row produced by the
+/// typed writer, not by searching or parsing an arbitrary caller IFC.
+#[cfg(feature = "unstable-research")]
+struct PlanarRowCapture {
+    entity_index: usize,
+    row: Option<PlanarCapturedRow>,
+    invalid: bool,
+}
+#[cfg(feature = "unstable-research")]
+struct PlanarCapturedRow {
+    old: String,
+    before_rep: String,
+    after_rep: String,
+    element_id: usize,
+    owner_history: usize,
+    context: usize,
+}
+
+#[cfg(feature = "unstable-research")]
+pub(super) const PLANAR_REVIEW_MAX_IFC_BYTES: usize = 32 * 1024 * 1024;
+#[cfg(feature = "unstable-research")]
+pub(super) const PLANAR_REVIEW_MAX_SIDECAR_BYTES: usize = 8 * 1024 * 1024;
+#[cfg(feature = "unstable-research")]
+const PLANAR_REVIEW_PSET: &str = "Pset_BIMCollectPlanarTerrainReview";
+
+/// Bounded, private in-memory artifact sink. Nothing reaches an output path
+/// until every review and artifact check has succeeded.
+#[cfg(feature = "unstable-research")]
+pub(super) struct ReviewBytes {
+    pub(super) bytes: Vec<u8>,
+    max: usize,
+}
+#[cfg(feature = "unstable-research")]
+impl ReviewBytes {
+    pub(super) fn new(max: usize) -> Self {
+        Self { bytes: Vec::new(), max }
+    }
+}
+#[cfg(feature = "unstable-research")]
+impl std::io::Write for ReviewBytes {
+    fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> {
+        let fail = || std::io::Error::other("planar terrain review artifact budget exceeded");
+        if buf.len() > self.max.saturating_sub(self.bytes.len()) {
+            return Err(fail());
+        }
+        self.bytes.try_reserve_exact(buf.len()).map_err(|_| fail())?;
+        self.bytes.extend_from_slice(buf);
+        Ok(buf.len())
+    }
+    fn flush(&mut self) -> std::io::Result<()> { Ok(()) }
+}
+
+#[cfg(feature = "unstable-research")]
+pub(super) struct PlanarReviewStep {
+    pub(super) ifc: Vec<u8>,
+    pub(super) ordinary_step_sha256: String,
+    pub(super) local_mesh_sha256: String,
+    pub(super) localization_origin_micrometers: [i64; 3],
+}
+
+/// Exact signed micrometres, using the same six-decimal writer formatting.
+/// Refuse very large coordinates rather than lose the integer grid witness.
+#[cfg(feature = "unstable-research")]
+fn review_grid(metres: f64) -> anyhow::Result<i64> {
+    use anyhow::{Context, ensure};
+    ensure!(metres.is_finite() && metres.abs() < 100_000.0, "planar terrain review coordinate outside writer grid");
+    let mut s = String::new();
+    push_f64_6(&mut s, metres);
+    let negative = s.starts_with('-');
+    let text = s.strip_prefix('-').unwrap_or(&s);
+    let (whole, fraction) = text.split_once('.').context("review decimal grid")?;
+    ensure!(fraction.len() == 6 && whole.bytes().all(|c| c.is_ascii_digit())
+        && fraction.bytes().all(|c| c.is_ascii_digit()), "review decimal grid syntax");
+    let n = whole.parse::<i64>()? * 1_000_000 + fraction.parse::<i64>()?;
+    Ok(if negative { -n } else { n })
+}
+
+/// Verify the private source shell's topology is preserved by the actual
+/// six-decimal STEP tessellation. This is not an IFC kernel certification;
+/// we intentionally emit the optional Closed attribute as unknown.
+#[cfg(feature = "unstable-research")]
+fn validate_planar_review_grid(
+    vertices: &[[f64; 3]],
+    triangles: &[[u32; 3]],
+) -> anyhow::Result<Vec<[i64; 3]>> {
+    use anyhow::{Context, ensure};
+    use std::collections::{BTreeSet, VecDeque};
+    ensure!((4..=2048).contains(&vertices.len()) && (4..=4096).contains(&triangles.len()),
+        "planar terrain review mesh size");
+    let grid = vertices.iter().map(|v| -> anyhow::Result<_> {
+        Ok([review_grid(v[0]*0.3048)?, review_grid(v[1]*0.3048)?, review_grid(v[2]*0.3048)?])
+    }).collect::<anyhow::Result<Vec<_>>>()?;
+    ensure!(grid.iter().copied().collect::<BTreeSet<_>>().len() == grid.len(),
+        "planar terrain review rounding merged vertices");
+    let mut directed = BTreeSet::new();
+    let mut graph = vec![BTreeSet::<usize>::new(); grid.len()];
+    let mut links = vec![BTreeMap::<usize,BTreeSet<usize>>::new(); grid.len()];
+    let mut seen_faces = BTreeSet::new();
+    let cross_i = |a: [i128;3], b: [i128;3]| -> [i128;3] {
+        [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]]
+    };
+    let difference_i = |a: [i64;3], b: [i64;3]| -> [i128;3] {
+        std::array::from_fn(|i| i128::from(a[i])-i128::from(b[i]))
+    };
+    let difference_f = |a: [f64;3], b: [f64;3]| -> [f64;3] {
+        std::array::from_fn(|i| a[i]-b[i])
+    };
+    let cross_f = |a: [f64;3], b: [f64;3]| -> [f64;3] {
+        [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]]
+    };
+    let mut raw_volume6 = 0.0;
+    let mut grid_volume6 = 0i128;
+    for &[a,b,c] in triangles {
+        let [a,b,c] = [a as usize,b as usize,c as usize];
+        ensure!(a<grid.len() && b<grid.len() && c<grid.len() && a!=b && b!=c && c!=a,
+            "planar terrain review triangle indices");
+        let mut face=[a,b,c]; face.sort_unstable();
+        ensure!(seen_faces.insert(face), "planar terrain review duplicate triangle");
+        let gi = cross_i(difference_i(grid[b],grid[a]),difference_i(grid[c],grid[a]));
+        let rf = cross_f(difference_f(vertices[b],vertices[a]),difference_f(vertices[c],vertices[a]));
+        let alignment=(0..3).map(|i| gi[i] as f64 * rf[i]).sum::<f64>();
+        ensure!(gi != [0;3] && alignment.is_finite() && alignment>0.0,
+            "planar terrain review rounding degenerated or reversed a triangle");
+        for (u,v,w) in [(a,b,c),(b,c,a),(c,a,b)] {
+            ensure!(directed.insert((u,v)), "planar terrain review repeated directed edge");
+            graph[u].insert(v); graph[v].insert(u);
+            ensure!(links[u].entry(v).or_default().insert(w)
+                && links[u].entry(w).or_default().insert(v), "planar terrain review nonmanifold link");
+        }
+        let p = difference_i(grid[a],grid[0]);
+        let q = difference_i(grid[b],grid[0]);
+        let r = difference_i(grid[c],grid[0]);
+        let area = cross_i(q,r);
+        for i in 0..3 {
+            grid_volume6=grid_volume6.checked_add(p[i].checked_mul(area[i]).context("review grid volume overflow")?)
+                .context("review grid volume overflow")?;
+        }
+        let p = difference_f(vertices[a],vertices[0]);
+        let q = difference_f(vertices[b],vertices[0]);
+        let r = difference_f(vertices[c],vertices[0]);
+        let area=cross_f(q,r);
+        raw_volume6 += (0..3).map(|i| p[i]*area[i]).sum::<f64>();
+    }
+    ensure!(directed.iter().all(|&(a,b)| directed.contains(&(b,a))),
+        "planar terrain review open or inconsistently oriented shell");
+    ensure!(grid.len() as i64 - (directed.len()/2) as i64 + triangles.len() as i64 == 2,
+        "planar terrain review shell Euler characteristic");
+    ensure!(grid_volume6>0 && raw_volume6.is_finite() && raw_volume6>0.0,
+        "planar terrain review nonpositive oriented volume");
+    let mut reachable=BTreeSet::from([0usize]);
+    let mut queue=VecDeque::from([0usize]);
+    while let Some(v)=queue.pop_front() {
+        for &n in &graph[v] {
+            if reachable.insert(n) { queue.push_back(n); }
+        }
+    }
+    ensure!(reachable.len()==grid.len(), "planar terrain review disconnected shell");
+    for link in &links {
+        let &start=link.keys().next().context("review unused vertex")?;
+        let mut reached=BTreeSet::from([start]);
+        let mut queue=VecDeque::from([start]);
+        while let Some(v)=queue.pop_front() {
+            let near=link.get(&v).context("review missing link")?;
+            ensure!(near.len()==2, "planar terrain review non-cycle vertex link");
+            for &n in near {
+                if reached.insert(n) { queue.push_back(n); }
+            }
+        }
+        ensure!(reached.len()==link.len(), "planar terrain review disconnected vertex link");
+    }
+    Ok(grid)
+}
+
+/// Internal writer-only overlay for the separately verified planar source
+/// proof. Capture a typed ordinary row at emission time. Only its absent
+/// Representation slot is replaced, then new entities allocated after the
+/// ordinary writer's final ID are appended. No model mutation, arbitrary IFC
+/// parser, ID renumbering or normal serializer overlay is involved.
+#[cfg(feature = "unstable-research")]
+pub(super) fn render_planar_review_step(
+    model: &IfcModel,
+    owner: u32,
+    source_guid: &str,
+    release: u32,
+    project_vertices_feet: &[[f64;3]],
+    triangles: &[[u32;3]],
+    options: &StepOptions,
+    control: &crate::control::WalkerControl,
+) -> anyhow::Result<PlanarReviewStep> {
+    use anyhow::{Context, ensure};
+    use sha2::{Digest,Sha256};
+    use super::entities::{BrepTriangle, IfcEntity, Property, PropertyValue};
+    control.check()?;
+    ensure!(owner > 0 && source_guid.len()==22 && source_guid.bytes().all(|b| b.is_ascii_alphanumeric() || b==b'_' || b==b'$')
+        && model.global_ids.revit_version == Some(release)
+        && model.review_terrain.is_none() && model.site_reference.is_none(),
+        "planar terrain review unsupported identity or site frame");
+    let tag=owner.to_string();
+    let selected: Vec<_>=model.entities.iter().enumerate().filter(|(_,e)|
+        matches!(e, IfcEntity::BuildingElement{type_guid:Some(t),..} if t==&tag)).collect();
+    ensure!(selected.len()==1, "planar terrain review owner occurrence not unique");
+    let (idx,entity)=selected[0];
+    let IfcEntity::BuildingElement{
+        ifc_type,predefined_type,property_set,location_feet,rotation_radians,
+        extrusion,solid_shape,representation_map_index,storey_index,host_element_index,..
+    }=entity else { anyhow::bail!("planar terrain review wrong occurrence") };
+    let storey=storey_index.context("planar terrain review storey absent")?;
+    // Ordinary writer's building and all storey local axes are identity; the
+    // selected occurrence must be independently contained there, and site
+    // reference/yaw are deliberately unsupported in this first lane.
+    ensure!(ifc_type=="IFCGEOGRAPHICELEMENT" && predefined_type.as_deref()==Some("TERRAIN")
+        && extrusion.is_none() && solid_shape.is_none() && representation_map_index.is_none()
+        && host_element_index.is_none() && rotation_radians.is_none_or(|yaw| yaw==0.0)
+        && storey<model.building_storeys.len()
+        && matches!(placements(model)[idx],Some(Placement::OnStorey(s)) if s==storey)
+        && !model.body_pieces.contains_key(&idx) && !model.body_pieces.values().any(|v|v.contains(&idx))
+        && !model.site_footprints.contains_key(&idx)
+        && !model.entities.iter().any(|e|matches!(e,IfcEntity::Aggregate{whole,parts} if *whole==idx || parts.contains(&idx))),
+        "planar terrain review ordinary occurrence not a unique bodyless terrain in supported placement");
+    let set=property_set.as_ref().context("planar terrain review BodySource absent")?;
+    ensure!(set.name==super::export_content::ELEMENT_RECORD_PROPERTY_SET,
+        "planar terrain review canonical ordinary provenance set absent");
+    let mut sources=set.properties.iter().filter(|p| p.name=="BodySource");
+    ensure!(sources.next().is_some_and(|p|matches!(&p.value,PropertyValue::Text(s) if s==super::saved_meshes::TOPOSOLID_NO_BODY_SOURCE))
+        && sources.next().is_none(), "planar terrain review withheld BodySource not uniquely present");
+    let ids=element_global_ids(model);
+    ensure!(model.global_ids.elements.get(&idx).is_some_and(|g|g==source_guid)
+        && ids[idx].as_deref()==Some(source_guid)
+        && ids.iter().filter(|g|g.as_deref()==Some(source_guid)).count()==1,
+        "planar terrain review native and ordinary identity differ");
+    let origin=location_feet.context("planar terrain review placement absent")?;
+    let origin_grid=[review_grid(origin[0]*0.3048)?, review_grid(origin[1]*0.3048)?, review_grid(origin[2]*0.3048)?];
+    // Invert the *emitted* ordinary translation rather than subtracting
+    // a storey's metadata elevation or recomputing a reference-fit frame.
+    let origin_ft=origin_grid.map(|m|m as f64 / 1_000_000.0 / 0.3048);
+    let local: Vec<_>=project_vertices_feet.iter().map(|p|std::array::from_fn(|i|p[i]-origin_ft[i])).collect();
+    let grid=validate_planar_review_grid(&local,triangles)?;
+    // Explicit frame round-trip: materialized local coordinate plus the
+    // ordinary writer's rounded translation must agree to one STEP unit max.
+    for (p, g) in project_vertices_feet.iter().zip(&grid) {
+        for i in 0..3 {
+            ensure!((p[i]*0.3048 - (g[i]+origin_grid[i]) as f64/1_000_000.0).abs()<=1e-6,
+                "planar terrain review ordinary placement mismatch");
+        }
+    }
+    let mut mesh_hash=Sha256::new();
+    mesh_hash.update(b"bimcollect-planar-review-grid-micrometres-v1\0");
+    mesh_hash.update((grid.len() as u64).to_le_bytes());
+    mesh_hash.update((triangles.len() as u64).to_le_bytes());
+    for p in &grid { for v in p { mesh_hash.update(v.to_le_bytes()); } }
+    for t in triangles { for v in t { mesh_hash.update(v.to_le_bytes()); } }
+    let local_mesh_sha256=mesh_hash.finalize().iter().map(|b|format!("{b:02x}")).collect();
+
+    let now=options.timestamp.unwrap_or_else(unix_seconds);
+    let mut bounded=ReviewBytes::new(PLANAR_REVIEW_MAX_IFC_BYTES);
+    let mut w=StepWriter::new(now);
+    w.planar_review_capture=Some(PlanarRowCapture{entity_index:idx,row:None,invalid:false});
+    w.sink=Some(Sink{writer:&mut bounded,written:0,error:None});
+    w.emit_header(model);
+    w.emit_data(model);
+    let capture=w.planar_review_capture.take().context("planar terrain review writer capture absent")?;
+    let next_id=w.next_id;
+    let written=w.finish_to_sink()?;
+    ensure!(written==bounded.bytes.len() as u64 && written>0 && !capture.invalid,
+        "planar terrain review ordinary writer incomplete");
+    let row=capture.row.context("planar terrain review ordinary row withheld or ambiguous")?;
+    control.check()?;
+    let ordinary_step_sha256=Sha256::digest(&bounded.bytes).iter().map(|b|format!("{b:02x}")).collect();
+    let mut ordinary=String::from_utf8(bounded.bytes)?;
+    let set_gid=stable_guid(source_guid,&["bimcollect-planar-terrain-review-pset-v1"]);
+    let rel_gid=stable_guid(source_guid,&["bimcollect-planar-terrain-review-rel-v1"]);
+    ensure!(ordinary.match_indices(&format!("('{source_guid}',")).count()==1,
+        "planar terrain review selected root identity collision");
+    ensure!(set_gid!=rel_gid && !ordinary.contains(PLANAR_REVIEW_PSET)
+        && !ordinary.contains(&format!("'{set_gid}'")) && !ordinary.contains(&format!("'{rel_gid}'")),
+        "planar terrain review stable marker identity collision");
+    // Complete row equality (including entity ID, escaped literals and
+    // newline), not parsing a string token from untrusted IFC text.
+    let mut matches=ordinary.match_indices(&row.old);
+    let (at,_)=matches.next().context("planar terrain review ordinary row missing")?;
+    ensure!(matches.next().is_none() && (at==0 || ordinary.as_bytes()[at-1]==b'\n')
+        && row.old==format!("{}${}",row.before_rep,row.after_rep),
+        "planar terrain review ordinary row ambiguous");
+    const FOOTER:&str="ENDSEC;\nEND-ISO-10303-21;\n";
+    ensure!(ordinary.ends_with(FOOTER) && at+row.old.len()<=ordinary.len()-FOOTER.len(),
+        "planar terrain review ordinary STEP envelope");
+    ensure!(row.owner_history>0 && row.owner_history<next_id && row.context>0 && row.context<next_id
+        && row.element_id>0 && row.element_id<next_id && next_id<usize::MAX-16,
+        "planar terrain review ordinary writer ID scope");
+    let mut appended=StepWriter::new(now);
+    appended.next_id=next_id;
+    let triangles:Vec<_>=triangles.iter().map(|t|BrepTriangle(t[0],t[1],t[2])).collect();
+    // Do not assert IFC solid closure; writer precision topology was checked
+    // above, but the independent downstream kernel gate is still external.
+    let mesh=appended.emit_face_set(&local,&triangles,"$");
+    let rep=appended.id();
+    appended.emit_entity(rep,format!("IFCSHAPEREPRESENTATION(#{},'Body','Tessellation',(#{mesh}))",row.context));
+    let shape=appended.id();
+    appended.emit_entity(shape,format!("IFCPRODUCTDEFINITIONSHAPE($,$,(#{rep}))"));
+    let marker=PropertySet{name:PLANAR_REVIEW_PSET.into(),properties:vec![
+        Property{name:"ReviewOnly".into(),value:PropertyValue::Boolean(true)},
+        Property{name:"ProductionEligible".into(),value:PropertyValue::Boolean(false)},
+    ]};
+    appended.emit_property_set(row.owner_history,row.element_id,&marker,&set_gid,&rel_gid);
+    ensure!(appended.non_finite.is_none() && appended.next_id==next_id+8 && !appended.out.is_empty(),
+        "planar terrain review appended writer incomplete");
+    let replacement=format!("{}#{shape}{}",row.before_rep,row.after_rep);
+    let final_size=ordinary.len().checked_sub(row.old.len()).and_then(|n|n.checked_add(replacement.len()))
+        .and_then(|n|n.checked_add(appended.out.len())).context("planar terrain review size")?;
+    ensure!(final_size<=PLANAR_REVIEW_MAX_IFC_BYTES, "planar terrain review IFC output budget");
+    ordinary.try_reserve_exact(final_size.saturating_sub(ordinary.len()))?;
+    ordinary.truncate(ordinary.len()-FOOTER.len());
+    ordinary.replace_range(at..at+row.old.len(),&replacement);
+    ordinary.push_str(&appended.out);
+    ordinary.push_str(FOOTER);
+    ensure!(ordinary.len()==final_size,"planar terrain review writer size mismatch");
+    control.check()?;
+    Ok(PlanarReviewStep{ifc:ordinary.into_bytes(),ordinary_step_sha256,local_mesh_sha256,
+        localization_origin_micrometers:origin_grid})
+}
+
 struct StepWriter<'a> {
     out: String,
     /// Where [`write_step_to`] sends the text: `out` is handed on whenever it
@@ -988,6 +1309,8 @@ struct StepWriter<'a> {
     /// ISO 10303-21's REAL cannot express: [`write_step_to`] refuses the
     /// model rather than write a file no IFC reader opens.
     non_finite: Option<usize>,
+    #[cfg(feature = "unstable-research")]
+    planar_review_capture: Option<PlanarRowCapture>,
 }
 
 /// A writer [`write_step_to`] streams to, the bytes it took and its first
@@ -1157,6 +1480,8 @@ impl StepWriter<'_> {
             timestamp,
             space_materials: false,
             non_finite: None,
+            #[cfg(feature = "unstable-research")]
+            planar_review_capture: None,
         }
     }
 
@@ -3850,6 +4175,25 @@ impl StepWriter<'_> {
                 let line = format!(
                     "{ifc_upper}('{global_id}',#{owner_hist},{name_quoted},$,{object_type_quoted},#{placement_id},{rep_slot},{tail})",
                 );
+                #[cfg(feature = "unstable-research")]
+                if let Some(capture) = self.planar_review_capture.as_mut()
+                    && capture.entity_index == entity_idx
+                {
+                    if capture.row.is_some() || shape_ref.is_some()
+                        || ifc_upper != "IFCGEOGRAPHICELEMENT" || predefined != Some("TERRAIN")
+                    {
+                        capture.invalid = true;
+                    } else {
+                        capture.row = Some(PlanarCapturedRow {
+                            old: format!("#{el_id}={line};\n"),
+                            before_rep: format!("#{el_id}={ifc_upper}('{global_id}',#{owner_hist},{name_quoted},$,{object_type_quoted},#{placement_id},"),
+                            after_rep: format!(",{tail});\n"),
+                            element_id: el_id,
+                            owner_history: owner_hist,
+                            context: geom_ctx,
+                        });
+                    }
+                }
                 self.emit_entity(el_id, line);
                 // RE-84: an opening standing for a door or window that draws
                 // no geometry voids its host and fills nothing. Like every
@@ -6448,5 +6792,96 @@ mod tests {
             "IFCSIUNIT(*,.LENGTHUNIT.,.MILLI.,.METRE.),IFCREAL(1.000000),#12,$,*,.INFORMATION."
         ));
         assert!(!holds_non_finite(""));
+    }
+}
+
+#[cfg(all(test,feature = "unstable-research"))]
+mod planar_review_tests {
+    use super::*;
+    use super::super::entities::{IfcEntity,Property,PropertyValue};
+    use sha2::{Digest,Sha256};
+    const TRIANGLES:[[u32;3];4]=[[0,2,1],[0,1,3],[0,3,2],[1,2,3]];
+    const ORIGIN:[f64;3]=[12.3456789,2.5,-9.0];
+    fn tetra_at_origin()->Vec<[f64;3]> {
+        [[0.,0.,0.],[1.,0.,0.],[0.,1.,0.],[0.,0.,1.]]
+            .map(|p|std::array::from_fn(|i|p[i]+ORIGIN[i])).to_vec()
+    }
+    fn withheld(tag:u32)->IfcEntity {
+        IfcEntity::BuildingElement{
+            ifc_type:"IFCGEOGRAPHICELEMENT".into(),name:"escaped 'quote', #99, $, (foo)".into(),
+            type_guid:Some(tag.to_string()),predefined_type:Some("TERRAIN".into()),
+            storey_index:Some(0),material_index:None,
+            property_set:Some(PropertySet{name:super::super::export_content::ELEMENT_RECORD_PROPERTY_SET.into(),properties:vec![
+                Property{name:"BodySource".into(),value:PropertyValue::Text(super::super::saved_meshes::TOPOSOLID_NO_BODY_SOURCE.into())}
+            ]}),
+            location_feet:Some(ORIGIN),rotation_radians:None,extrusion:None,
+            host_element_index:None,material_layer_set_index:None,material_profile_set_index:None,
+            solid_shape:None,representation_map_index:None,
+        }
+    }
+    fn setup()->(IfcModel,String,StepOptions){
+        let mut model=IfcModel::default();
+        model.building_storeys.push(super::super::Storey{name:"Level 1".into(),elevation_feet:32.0});
+        model.global_ids.revit_version=Some(2024);
+        let guid=stable_guid("synthetic-test",&["owner","41"]);
+        model.entities.push(withheld(41));
+        model.entities.push(withheld(42));
+        model.global_ids.elements.insert(0,guid.clone());
+        (model,guid,StepOptions{timestamp:Some(0)})
+    }
+    fn render(model:&IfcModel,guid:&str,opts:&StepOptions)->anyhow::Result<PlanarReviewStep>{
+        render_planar_review_step(model,41,guid,2024,&tetra_at_origin(),&TRIANGLES,opts,
+            &crate::control::WalkerControl::default())
+    }
+    #[test]
+    fn typed_overlay_changes_only_selected_representation_and_appends_new_ids() {
+        let (model,guid,opts)=setup();
+        let ordinary=write_step_with_options(&model,&opts);
+        let original_model=serde_json::to_vec(&model).unwrap();
+        let review=render(&model,&guid,&opts).unwrap();
+        let digest:String=Sha256::digest(ordinary.as_bytes()).iter().map(|b|format!("{b:02x}")).collect();
+        assert_eq!(review.ordinary_step_sha256,digest);
+        assert_eq!(review.localization_origin_micrometers,ORIGIN.map(|x|review_grid(x*0.3048).unwrap()));
+        assert_eq!(serde_json::to_vec(&model).unwrap(),original_model);
+        let old:Vec<_>=ordinary.lines().filter(|l|l.starts_with('#')).collect();
+        let reviewed=String::from_utf8(review.ifc).unwrap();
+        let new:Vec<_>=reviewed.lines().filter(|l|l.starts_with('#')).collect();
+        assert_eq!(new.len(),old.len()+8);
+        let diffs:Vec<_>=old.iter().zip(&new).filter(|(a,b)|*a!=*b).collect();
+        assert_eq!(diffs.len(),1);
+        let (before,after)=diffs[0];
+        assert!(before.contains(&format!("IFCGEOGRAPHICELEMENT('{guid}'")));
+        assert!(before.ends_with(",$,'41',.TERRAIN.);"));
+        let new_rep=after.rsplit_once(",'41',.TERRAIN.);").unwrap().0.rsplit_once(',').unwrap().1;
+        assert!(new_rep.starts_with('#'));
+        assert_eq!(after.replace(&format!(",{new_rep},'41',.TERRAIN.);"),",$,'41',.TERRAIN.);"),*before);
+        assert!(reviewed.contains("'Pset_BIMCollectPlanarTerrainReview'"));
+        assert!(reviewed.contains("'ReviewOnly',$,IFCBOOLEAN(.T.)"));
+        assert!(reviewed.contains("'ProductionEligible',$,IFCBOOLEAN(.F.)"));
+        assert!(reviewed.contains("'Body','Tessellation'"));
+        assert_eq!(write_step_with_options(&model,&opts),ordinary);
+    }
+    #[test]
+    fn typed_overlay_refuses_duplicate_owner_nonzero_yaw_and_marker_collision() {
+        let (mut model,guid,opts)=setup();
+        model.entities.push(withheld(41));
+        assert!(render(&model,&guid,&opts).is_err());
+        model.entities.pop();
+        if let IfcEntity::BuildingElement{rotation_radians,..}=&mut model.entities[0] {*rotation_radians=Some(0.1);}
+        assert!(render(&model,&guid,&opts).is_err());
+        if let IfcEntity::BuildingElement{rotation_radians,name,..}=&mut model.entities[0] {
+            *rotation_radians=None;*name=PLANAR_REVIEW_PSET.into();
+        }
+        assert!(render(&model,&guid,&opts).is_err());
+    }
+    #[test]
+    fn terrain_review_quantization_refuses_merged_vertices_open_or_reversed_mesh() {
+        let points=tetra_at_origin();
+        assert!(validate_planar_review_grid(&points,&TRIANGLES).is_ok());
+        let mut collapsed=points.clone();collapsed[1]=[points[0][0]+1e-8,points[0][1],points[0][2]];
+        assert!(validate_planar_review_grid(&collapsed,&TRIANGLES).is_err());
+        let mut reversed=TRIANGLES;reversed[0].swap(1,2);
+        assert!(validate_planar_review_grid(&points,&reversed).is_err());
+        assert!(validate_planar_review_grid(&points,&TRIANGLES[..3]).is_err());
     }
 }

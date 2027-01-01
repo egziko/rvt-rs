@@ -174,6 +174,8 @@ pub mod native_parametric_surface;
 pub mod native_phases;
 #[cfg(feature = "unstable-research")]
 pub(crate) mod native_site_surface_review;
+#[cfg(feature = "unstable-research")]
+pub(crate) mod native_planar_terrain_review;
 pub mod native_project_units;
 pub mod native_quantity_auxiliary_faces;
 pub mod native_railing_materials;

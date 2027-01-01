@@ -209,6 +209,25 @@ struct Args {
             "max_walker_scan_bytes", "max_walker_candidates", "max_walker_trial_offsets",
             "max_walker_record_decode_bytes", "max_walker_container_records", "max_stream_bytes", "max_inflate_bytes"])]
     review_terrain: bool,
+    /// Explicitly selected native modern Toposolid ElementId for a bounded
+    /// source-authority planar terrain review. Requires unstable-research,
+    /// an exact caller-supplied source digest, and four fresh output files.
+    /// This never qualifies production geometry or adds standard quantities.
+    #[arg(long, value_name = "ELEMENT_ID", value_parser = parse_planar_owner,
+        requires_all = ["review_source_sha256", "output", "diagnostics", "element_provenance", "export_decisions", "takeoff_report", "color_report"],
+        conflicts_with_all = ["placeholder", "diagnostic_proxies", "saved_meshes", "no_saved_meshes",
+            "saved_mesh_graph_values", "family_extrusions", "review_faceted_ids", "review_multistory", "review_terrain",
+            "revit_property_sets", "revit_set_placement", "site", "site_lines", "nested_parts",
+            "no_base_quantities", "recover_quantities", "no_reinforcement", "phase", "anonymize",
+            "observation", "artifact_id", "allow_partial", "large_model", "profile_timings",
+            "max_walker_scan_bytes", "max_walker_candidates", "max_walker_trial_offsets",
+            "max_walker_record_decode_bytes", "max_walker_container_records", "max_stream_bytes", "max_inflate_bytes"])]
+    review_planar_terrain: Option<u32>,
+    /// SHA-256 of the exact source bytes selected for --review-planar-terrain
+    /// (64 lowercase hexadecimal characters). Binds the input, not its
+    /// geometry qualification; the independent native proof is still required.
+    #[arg(long, value_name = "SHA256", value_parser = parse_planar_source_sha, requires = "review_planar_terrain")]
+    review_source_sha256: Option<String>,
     /// Write a BIMCollect native material/element color evidence JSON sidecar.
     /// Includes project material names and IDs; not anonymized. Does not
     /// alter IFC geometry, quantities, or material associations.
@@ -314,6 +333,24 @@ struct Args {
     allow_partial: bool,
 }
 
+fn parse_planar_owner(value: &str) -> Result<u32, String> {
+    if value.is_empty() || !value.bytes().all(|byte| byte.is_ascii_digit()) {
+        return Err("planar terrain owner must be a positive decimal u32 ElementId".into());
+    }
+    match value.parse::<u32>() {
+        Ok(owner) if owner > 0 => Ok(owner),
+        _ => Err("planar terrain owner must be a positive decimal u32 ElementId".into()),
+    }
+}
+
+fn parse_planar_source_sha(value: &str) -> Result<String, String> {
+    if value.len() == 64 && value.bytes().all(|byte| matches!(byte, b'0'..=b'9' | b'a'..=b'f')) {
+        Ok(value.to_owned())
+    } else {
+        Err("review source SHA-256 must contain exactly 64 lowercase hexadecimal characters".into())
+    }
+}
+
 /// A resource limit kept part of the input from being read, and
 /// `--allow-partial` was not given (#1075): exit status 3.
 #[derive(Debug)]
@@ -343,6 +380,14 @@ fn main() -> std::process::ExitCode {
 }
 
 fn run(args: Args) -> anyhow::Result<()> {
+    if args.review_planar_terrain.is_some() || args.review_source_sha256.is_some() {
+        #[cfg(not(feature = "unstable-research"))]
+        anyhow::bail!("--review-planar-terrain requires an unstable-research build");
+        #[cfg(feature = "unstable-research")]
+        anyhow::ensure!(args.review_planar_terrain.is_some() && args.review_source_sha256.is_some()
+            && matches!(args.mode, CliExportQualityMode::Scaffold),
+            "--review-planar-terrain requires a selected owner, exact source digest, and the default scaffold content mode");
+    }
     if args.review_terrain {
         #[cfg(not(feature = "unstable-research"))]
         anyhow::bail!("--review-terrain requires an unstable-research build");
@@ -351,7 +396,7 @@ fn run(args: Args) -> anyhow::Result<()> {
             "--review-terrain requires the default scaffold content mode; ordinary geometry is independently validated");
     }
     let timestamp = source_date_epoch()?;
-    if !args.review_terrain {
+    if !args.review_terrain && args.review_planar_terrain.is_none() {
         // A missing input's default output has the same missing parent.
         // Name the source before ArtifactPaths canonicalizes that parent;
         // keep the reader's I/O error format and follow ordinary input
@@ -384,6 +429,15 @@ fn run(args: Args) -> anyhow::Result<()> {
     let observation_path = args.observation.as_deref().map(ArtifactPaths::new).transpose()?;
     let paths = [Some(&ifc_path), diagnostics_path.as_ref(), takeoff_path.as_ref(), color_path.as_ref(), observation_path.as_ref()];
     output::check_paths(&args.input, &paths.into_iter().flatten().collect::<Vec<_>>())?;
+    #[cfg(feature = "unstable-research")]
+    if let Some(owner) = args.review_planar_terrain {
+        // No generic writer or ordinary refusal-diagnostics path can follow
+        // this opt-in route. The caller-supplied digest is verified against
+        // the very owned bytes the native proof reads.
+        let control = rvt::control::WalkerControl::default();
+        return run_planar_terrain_review(&args, owner, timestamp, &ifc_path,
+            diagnostics_path.as_ref(), takeoff_path.as_ref(), color_path.as_ref(), &control);
+    }
     #[cfg(feature = "unstable-research")]
     if args.review_terrain {
         // No ordinary run, refusal-diagnostics-only path, or generic writer
@@ -647,6 +701,126 @@ fn run_terrain_review(
     batch.commit(ifc_path)?;
     let mut stderr = std::io::stderr().lock();
     let _ = writeln!(stderr, "rvt-ifc: review only — native open terrain; production eligible=false");
+    for (label, path, len) in [
+        ("IFC", ifc_path, review.ifc.len()),
+        ("diagnostics", diagnostics_path, review.diagnostics.len()),
+        ("takeoff evidence", takeoff_path, review.takeoff.len()),
+        ("color evidence", color_path, review.colors.len()),
+    ] {
+        let _ = writeln!(stderr, "rvt-ifc: wrote {label} {len} bytes to {}", path.final_path.display());
+    }
+    Ok(())
+}
+
+/// The explicit planar review reads only a bounded regular source in the
+/// trusted job directory. Keep the opened file's identity and metadata bound
+/// to the checked path throughout the read; the native review additionally
+/// verifies the digest of exactly these owned bytes. This is not an openat
+/// transaction on an adversarially changing directory.
+#[cfg(feature = "unstable-research")]
+fn same_planar_source(a: &std::fs::Metadata, b: &std::fs::Metadata) -> bool {
+    if !a.is_file() || !b.is_file() || a.len() != b.len() {
+        return false;
+    }
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::MetadataExt;
+        a.dev() == b.dev() && a.ino() == b.ino() && a.mtime() == b.mtime()
+            && a.mtime_nsec() == b.mtime_nsec() && a.ctime() == b.ctime()
+            && a.ctime_nsec() == b.ctime_nsec()
+    }
+    #[cfg(not(unix))]
+    {
+        matches!((a.created(), b.created(), a.modified(), b.modified()),
+            (Ok(ac), Ok(bc), Ok(am), Ok(bm)) if ac == bc && am == bm)
+    }
+}
+
+#[cfg(feature = "unstable-research")]
+fn read_planar_review_source(
+    path: &std::path::Path,
+    max: usize,
+    control: &rvt::control::WalkerControl,
+) -> anyhow::Result<Vec<u8>> {
+    use std::io::{ErrorKind, Read};
+    control.check()?;
+    let before = std::fs::symlink_metadata(path)?;
+    anyhow::ensure!(before.file_type().is_file() && before.len() > 0 && before.len() <= max as u64,
+        "planar terrain review requires a nonempty bounded ordinary source file, not a symbolic link");
+    let opened = std::fs::File::open(path)?;
+    let opened_meta = opened.metadata()?;
+    anyhow::ensure!(same_planar_source(&before, &opened_meta)
+        && same_planar_source(&before, &std::fs::symlink_metadata(path)?),
+        "planar terrain review source changed while opening");
+    // Read through the one handle, with a hard byte bound even if its size
+    // changes and cancellation checks between small reads. Never reopen the
+    // path to construct the RevitFile or to hash a second set of bytes.
+    let mut limited = opened.take((max as u64).saturating_add(1));
+    let mut bytes = Vec::new();
+    bytes.try_reserve_exact(before.len().try_into()?)?;
+    let mut chunk = [0_u8; 64 * 1024];
+    loop {
+        control.check()?;
+        let n = match limited.read(&mut chunk) {
+            Ok(n) => n,
+            Err(e) if e.kind() == ErrorKind::Interrupted => continue,
+            Err(e) => return Err(e.into()),
+        };
+        if n == 0 { break; }
+        anyhow::ensure!(bytes.len().checked_add(n).is_some_and(|len| len <= max),
+            "planar terrain review input byte budget exceeded");
+        bytes.extend_from_slice(&chunk[..n]);
+    }
+    control.check()?;
+    anyhow::ensure!(bytes.len() as u64 == before.len()
+        && same_planar_source(&opened_meta, &limited.get_ref().metadata()?)
+        && same_planar_source(&opened_meta, &std::fs::symlink_metadata(path)?),
+        "planar terrain review source changed during read");
+    Ok(bytes)
+}
+
+#[cfg(feature = "unstable-research")]
+fn run_planar_terrain_review(
+    args: &Args, owner: u32, timestamp: Option<i64>, ifc_path: &ArtifactPaths,
+    diagnostics_path: Option<&ArtifactPaths>, takeoff_path: Option<&ArtifactPaths>,
+    color_path: Option<&ArtifactPaths>, control: &rvt::control::WalkerControl,
+) -> anyhow::Result<()> {
+    use anyhow::Context;
+    let expected_sha = args.review_source_sha256.as_deref().context("planar terrain review requires --review-source-sha256")?;
+    let diagnostics_path = diagnostics_path.context("planar terrain review requires --diagnostics")?;
+    let takeoff_path = takeoff_path.context("planar terrain review requires --takeoff-report")?;
+    let color_path = color_path.context("planar terrain review requires --color-report")?;
+    anyhow::ensure!(args.review_planar_terrain == Some(owner) && owner > 0
+        && args.output.is_some() && args.element_provenance && args.export_decisions
+        && args.observation.is_none() && !args.allow_partial && !args.review_terrain,
+        "planar terrain review requires explicit owner and output, and all ownership sidecars");
+    anyhow::ensure!(ifc_path.final_path.extension().and_then(|s|s.to_str()).is_some_and(|s|s.eq_ignore_ascii_case("ifc")),
+        "planar terrain review output must be an IFC file");
+    let paths = [ifc_path, diagnostics_path, takeoff_path, color_path];
+    for path in paths { path.require_fresh()?; }
+    control.check()?;
+    let bytes = read_planar_review_source(&args.input, rvt::ifc::PLANAR_TERRAIN_REVIEW_MAX_SOURCE_BYTES, control)?;
+    let review = rvt::ifc::render_planar_terrain_review(bytes, expected_sha, owner, &StepOptions { timestamp }, control)?;
+    control.check()?;
+    // No output name (including sidecars) may have appeared while proving
+    // the geometry. Staging is private and exclusive, and commit publishes
+    // IFC last, with existing rollback/no-replace guards.
+    output::check_paths(&args.input, &paths)?;
+    for path in paths { path.require_fresh()?; }
+    let mut batch = ArtifactBatch::default();
+    for (path, bytes) in [
+        (ifc_path, review.ifc.as_slice()),
+        (diagnostics_path, review.diagnostics.as_slice()),
+        (takeoff_path, review.takeoff.as_slice()),
+        (color_path, review.colors.as_slice()),
+    ] {
+        control.check()?;
+        batch.stage_bytes(path, bytes)?;
+    }
+    control.check()?;
+    batch.commit(ifc_path)?;
+    let mut stderr = std::io::stderr().lock();
+    let _ = writeln!(stderr, "rvt-ifc: review only — native planar terrain; production eligible=false");
     for (label, path, len) in [
         ("IFC", ifc_path, review.ifc.len()),
         ("diagnostics", diagnostics_path, review.diagnostics.len()),
@@ -1452,4 +1626,194 @@ fn warn_about_export_quality(diagnostics: &ExportDiagnostics) {
 /// `bytes` as lowercase hex, two digits a byte.
 fn lower_hex(bytes: &[u8]) -> String {
     bytes.iter().map(|b| format!("{b:02x}")).collect()
+}
+
+#[cfg(test)]
+mod planar_review_cli_tests {
+    use super::*;
+
+    const SHA: &str = "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef";
+
+    fn selection() -> Vec<&'static str> {
+        vec!["rvt-ifc", "input.rvt", "--review-planar-terrain", "1", "--review-source-sha256", SHA,
+            "--output", "out.ifc", "--diagnostics", "diagnostics.json", "--element-provenance",
+            "--export-decisions", "--takeoff-report", "takeoff.json", "--color-report", "colors.json"]
+    }
+
+    #[test]
+    fn planar_selection_requires_all_explicit_review_inputs() {
+        let args = Args::try_parse_from(selection()).unwrap();
+        assert_eq!(args.review_planar_terrain, Some(1));
+        assert_eq!(args.review_source_sha256.as_deref(), Some(SHA));
+        for (flag, values) in [("--review-planar-terrain", 1), ("--review-source-sha256", 1),
+            ("--output", 1), ("--diagnostics", 1), ("--takeoff-report", 1), ("--color-report", 1),
+            ("--element-provenance", 0), ("--export-decisions", 0)] {
+            let mut argv = selection();
+            let i = argv.iter().position(|&arg| arg == flag).unwrap();
+            drop(argv.drain(i..i + 1 + values));
+            assert!(Args::try_parse_from(argv).is_err(), "accepted without {flag}");
+        }
+        assert!(Args::try_parse_from(["rvt-ifc", "input.rvt", "--review-source-sha256", SHA]).is_err());
+        let ordinary = Args::try_parse_from(["rvt-ifc", "input.rvt"]).unwrap();
+        assert!(ordinary.review_planar_terrain.is_none());
+        assert!(ordinary.review_source_sha256.is_none());
+    }
+
+    #[test]
+    fn planar_selector_refuses_invalid_or_repeated_owner_and_digest() {
+        for owner in ["0", "-1", "+1", "4294967296", "1.0", "abc", ""] {
+            let mut argv = selection();
+            argv[3] = owner;
+            assert!(Args::try_parse_from(argv).is_err(), "accepted owner {owner:?}");
+        }
+        for sha in ["", "0123", "0123456789ABCDEF0123456789abcdef0123456789abcdef0123456789abcdef",
+            "x123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef"] {
+            let mut argv = selection();
+            argv[5] = sha;
+            assert!(Args::try_parse_from(argv).is_err());
+        }
+        let mut argv = selection();
+        argv.extend(["--review-planar-terrain", "1"]);
+        assert!(Args::try_parse_from(argv).is_err());
+        let mut argv = selection();
+        argv.extend(["--review-source-sha256", SHA]);
+        assert!(Args::try_parse_from(argv).is_err());
+    }
+
+    #[test]
+    fn planar_selection_conflicts_with_ordinary_geometry_and_partial_modes() {
+        let forbidden: &[&[&str]] = &[
+            &["--placeholder"], &["--diagnostic-proxies"], &["--saved-meshes"], &["--no-saved-meshes"],
+            &["--saved-mesh-graph-values", "100"], &["--family-extrusions"], &["--review-terrain"],
+            &["--review-faceted-id", "1"], &["--review-multistory"], &["--revit-property-sets"],
+            &["--revit-set-placement"], &["--site"], &["--site-lines"], &["--nested-parts"],
+            &["--no-base-quantities"], &["--recover-quantities"], &["--no-reinforcement"],
+            &["--phase", "1"], &["--anonymize"], &["--observation", "observation.json"],
+            &["--artifact-id", "id"], &["--allow-partial"], &["--large-model"], &["--profile-timings"],
+            &["--max-walker-scan-bytes", "1"], &["--max-walker-candidates", "1"],
+            &["--max-walker-trial-offsets", "1"], &["--max-walker-record-decode-bytes", "1"],
+            &["--max-walker-container-records", "1"], &["--max-stream-bytes", "1"],
+            &["--max-inflate-bytes", "1"],
+        ];
+        for extra in forbidden {
+            let mut argv = selection();
+            argv.extend_from_slice(extra);
+            assert!(Args::try_parse_from(argv).is_err(), "accepted conflicting {extra:?}");
+        }
+        for mode in ["strict", "geometry", "typed-no-geometry"] {
+            let mut argv = selection();
+            argv.extend(["--mode", mode]);
+            let error = run(Args::try_parse_from(argv).unwrap()).unwrap_err().to_string();
+            #[cfg(feature = "unstable-research")]
+            assert!(error.contains("default scaffold content mode"));
+            #[cfg(not(feature = "unstable-research"))]
+            assert!(error.contains("requires an unstable-research build"));
+        }
+    }
+
+    #[cfg(not(feature = "unstable-research"))]
+    #[test]
+    fn normal_build_refuses_planar_review_before_opening_input() {
+        let error = run(Args::try_parse_from(selection()).unwrap()).unwrap_err().to_string();
+        assert!(error.contains("requires an unstable-research build"));
+    }
+
+    #[cfg(feature = "unstable-research")]
+    struct TestDir(PathBuf);
+
+    #[cfg(feature = "unstable-research")]
+    impl TestDir {
+        fn new() -> Self {
+            use std::time::{SystemTime, UNIX_EPOCH};
+            let nonce = SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_nanos();
+            let dir = std::env::temp_dir().join(format!("rvt-planar-review-{}-{nonce}", std::process::id()));
+            std::fs::create_dir(&dir).unwrap();
+            Self(dir)
+        }
+
+        fn args(&self) -> Args {
+            let mut args = Args::try_parse_from(selection()).unwrap();
+            args.input = self.0.join("input.rvt");
+            args.output = Some(self.0.join("out.ifc"));
+            args.diagnostics = Some(self.0.join("diagnostics.json"));
+            args.takeoff_report = Some(self.0.join("takeoff.json"));
+            args.color_report = Some(self.0.join("colors.json"));
+            args
+        }
+    }
+
+    #[cfg(feature = "unstable-research")]
+    impl Drop for TestDir {
+        fn drop(&mut self) { let _ = std::fs::remove_dir_all(&self.0); }
+    }
+
+    #[cfg(feature = "unstable-research")]
+    #[test]
+    fn planar_reader_requires_regular_bounded_unchanged_source_and_cancellation() {
+        let d = TestDir::new();
+        let source = d.0.join("input.rvt");
+        let body = vec![5_u8; 64 * 1024 + 3];
+        std::fs::write(&source, &body).unwrap();
+        let control = rvt::control::WalkerControl::default();
+        assert_eq!(read_planar_review_source(&source, body.len(), &control).unwrap(), body);
+        assert!(read_planar_review_source(&source, body.len() - 1, &control).is_err());
+        assert!(read_planar_review_source(&d.0, body.len(), &control).is_err());
+        let cancel = rvt::control::CancelToken::new();
+        cancel.cancel();
+        let control = rvt::control::WalkerControl::new().with_cancel(cancel);
+        assert!(read_planar_review_source(&source, body.len(), &control).is_err());
+        assert_eq!(std::fs::read(&source).unwrap(), body);
+        #[cfg(unix)]
+        {
+            let link = d.0.join("alias.rvt");
+            std::os::unix::fs::symlink(&source, &link).unwrap();
+            assert!(read_planar_review_source(&link, body.len(), &rvt::control::WalkerControl::default()).is_err());
+        }
+        let empty = d.0.join("empty.rvt");
+        std::fs::write(&empty, []).unwrap();
+        assert!(read_planar_review_source(&empty, body.len(), &rvt::control::WalkerControl::default()).is_err());
+    }
+
+    #[cfg(feature = "unstable-research")]
+    #[test]
+    fn planar_review_preflight_refuses_aliases_existing_outputs_and_wrong_extension() {
+        let d = TestDir::new();
+        let mut args = d.args();
+        std::fs::write(&args.input, b"not a model").unwrap();
+        let original = args.input.clone();
+        args.output = Some(original.clone());
+        assert!(run(args).is_err());
+        let mut args = d.args();
+        args.diagnostics = args.output.clone();
+        assert!(run(args).is_err());
+        let args = d.args();
+        let existing = args.output.clone().unwrap();
+        std::fs::write(&existing, b"keep me").unwrap();
+        assert!(run(args).is_err());
+        assert_eq!(std::fs::read(&existing).unwrap(), b"keep me");
+        std::fs::remove_file(&existing).unwrap();
+        let mut args = d.args();
+        args.output = Some(d.0.join("out.txt"));
+        assert!(run(args).is_err());
+        assert_eq!(std::fs::read(&original).unwrap(), b"not a model");
+        assert_eq!(std::fs::read_dir(&d.0).unwrap().count(), 1);
+    }
+
+    #[cfg(feature = "unstable-research")]
+    #[test]
+    fn planar_review_cancelled_before_reader_never_stages_outputs() {
+        let d = TestDir::new();
+        let args = d.args();
+        std::fs::write(&args.input, b"not a model").unwrap();
+        let ifc = ArtifactPaths::new(args.output.as_deref().unwrap()).unwrap();
+        let diag = ArtifactPaths::new(args.diagnostics.as_deref().unwrap()).unwrap();
+        let takeoff = ArtifactPaths::new(args.takeoff_report.as_deref().unwrap()).unwrap();
+        let color = ArtifactPaths::new(args.color_report.as_deref().unwrap()).unwrap();
+        let cancel = rvt::control::CancelToken::new();
+        cancel.cancel();
+        let control = rvt::control::WalkerControl::new().with_cancel(cancel);
+        assert!(run_planar_terrain_review(&args, 1, Some(0), &ifc, Some(&diag), Some(&takeoff), Some(&color), &control).is_err());
+        assert_eq!(std::fs::read_dir(&d.0).unwrap().count(), 1);
+        assert_eq!(std::fs::read(&args.input).unwrap(), b"not a model");
+    }
 }
