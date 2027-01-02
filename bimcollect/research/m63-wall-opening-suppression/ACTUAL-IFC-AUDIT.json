@@ -1,0 +1,29 @@
+{
+  "suppressed_fields": 12,
+  "source_positive_walls": 6,
+  "gross_area_sum_m2": 104.749,
+  "held_gross_equals_net_area_sum_m2": 90.88900000000002,
+  "gross_volume_sum_m3": 10.474899999999918,
+  "held_gross_equals_net_volume_sum_m3": 9.088899999999933,
+  "source_cut_volume_sum_m3": 1.3859999999999861,
+  "max_relative_gross_understatement": 0.29806451612903145,
+  "whole_existing_graph_exact_entities": 16472,
+  "other_quantity_leaves_exact": 760,
+  "actual_filled_voids_exact": 6,
+  "kernel_before_after_exact_source": 12,
+  "color_and_diagnostics_exact": true,
+  "wall_coverage_before": {
+    "elements": 40,
+    "expected_fields": 320,
+    "reported_fields": 247,
+    "missing_fields": 73,
+    "missing_fields_with_review_alternative": 4
+  },
+  "wall_coverage_after": {
+    "elements": 40,
+    "expected_fields": 320,
+    "reported_fields": 235,
+    "missing_fields": 85,
+    "missing_fields_with_review_alternative": 4
+  }
+}

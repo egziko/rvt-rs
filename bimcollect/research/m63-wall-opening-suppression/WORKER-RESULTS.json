@@ -1,0 +1,271 @@
+{
+  "old": {
+    "gate_reasons": [
+      "insufficient_class_quantity_coverage:IFCSLAB",
+      "insufficient_class_quantity_coverage:IFCWALL",
+      "insufficient_quantity_coverage",
+      "limit_box_bodies",
+      "limit_diag_warnings",
+      "limit_uncut_openings",
+      "source_not_qualified",
+      "unapproved_ifc_audit_warning",
+      "unapproved_unsupported_features",
+      "unprofiled_ifc_element_class:IFCSTAIR"
+    ],
+    "audit": {
+      "error_count": 0,
+      "findings": {
+        "error": {},
+        "info": {},
+        "warning": {
+          "exact_zero_area_triangle": 8
+        }
+      },
+      "occurrence_count": 271,
+      "status": "pass_with_warnings",
+      "warning_count": 8
+    },
+    "quantity_coverage": {
+      "by_class": {
+        "IFCCOLUMN": {
+          "expected": 136,
+          "fraction": 0.25,
+          "positive": 34,
+          "reported": 34
+        },
+        "IFCCURTAINWALL": {
+          "expected": 6,
+          "fraction": 0.6666666666666666,
+          "positive": 4,
+          "reported": 4
+        },
+        "IFCDOOR": {
+          "expected": 57,
+          "fraction": 1.0,
+          "positive": 57,
+          "reported": 57
+        },
+        "IFCMEMBER": {
+          "expected": 312,
+          "fraction": 0.8525641025641025,
+          "positive": 266,
+          "reported": 266
+        },
+        "IFCPLATE": {
+          "expected": 48,
+          "fraction": 0.8125,
+          "positive": 39,
+          "reported": 39
+        },
+        "IFCRAILING": {
+          "expected": 22,
+          "fraction": 0.5454545454545454,
+          "positive": 12,
+          "reported": 12
+        },
+        "IFCRAMPFLIGHT": {
+          "expected": 8,
+          "fraction": 0.0,
+          "positive": 0,
+          "reported": 0
+        },
+        "IFCSLAB": {
+          "expected": 40,
+          "fraction": 0.3,
+          "positive": 12,
+          "reported": 12
+        },
+        "IFCSPACE": {
+          "expected": 85,
+          "fraction": 0.4,
+          "positive": 34,
+          "reported": 34
+        },
+        "IFCSTAIRFLIGHT": {
+          "expected": 12,
+          "fraction": 0.0,
+          "positive": 0,
+          "reported": 0
+        },
+        "IFCWALL": {
+          "expected": 320,
+          "fraction": 0.771875,
+          "positive": 247,
+          "reported": 247
+        },
+        "IFCWINDOW": {
+          "expected": 27,
+          "fraction": 1.0,
+          "positive": 27,
+          "reported": 27
+        }
+      },
+      "expected": 1073,
+      "fraction": 0.6821994408201305,
+      "physical_scope": {
+        "nonopening_ifc_element_occurrences": 254,
+        "nonopening_occurrences_by_class": {
+          "IFCCOLUMN": 34,
+          "IFCCURTAINWALL": 6,
+          "IFCDOOR": 19,
+          "IFCMEMBER": 78,
+          "IFCPLATE": 24,
+          "IFCRAILING": 22,
+          "IFCRAMPFLIGHT": 4,
+          "IFCSLAB": 10,
+          "IFCSTAIR": 2,
+          "IFCSTAIRFLIGHT": 6,
+          "IFCWALL": 40,
+          "IFCWINDOW": 9
+        },
+        "profile_supported_nonopening_occurrence_fraction": 0.9921259842519685,
+        "profile_supported_nonopening_occurrences": 252,
+        "unprofiled_nonopening_occurrences": 2,
+        "unprofiled_nonopening_occurrences_by_class": {
+          "IFCSTAIR": 2
+        }
+      },
+      "positive": 732,
+      "reported": 732
+    },
+    "artifact_hashes_exact_gate_binding": true
+  },
+  "new": {
+    "gate_reasons": [
+      "insufficient_class_quantity_coverage:IFCSLAB",
+      "insufficient_class_quantity_coverage:IFCWALL",
+      "insufficient_quantity_coverage",
+      "limit_box_bodies",
+      "limit_diag_warnings",
+      "limit_uncut_openings",
+      "source_not_qualified",
+      "suppressed_provisional_quantities_unqualified",
+      "unapproved_ifc_audit_warning",
+      "unapproved_unsupported_features",
+      "unprofiled_ifc_element_class:IFCSTAIR"
+    ],
+    "audit": {
+      "error_count": 0,
+      "findings": {
+        "error": {},
+        "info": {},
+        "warning": {
+          "exact_zero_area_triangle": 8
+        }
+      },
+      "occurrence_count": 271,
+      "status": "pass_with_warnings",
+      "warning_count": 8
+    },
+    "quantity_coverage": {
+      "by_class": {
+        "IFCCOLUMN": {
+          "expected": 136,
+          "fraction": 0.25,
+          "positive": 34,
+          "reported": 34
+        },
+        "IFCCURTAINWALL": {
+          "expected": 6,
+          "fraction": 0.6666666666666666,
+          "positive": 4,
+          "reported": 4
+        },
+        "IFCDOOR": {
+          "expected": 57,
+          "fraction": 1.0,
+          "positive": 57,
+          "reported": 57
+        },
+        "IFCMEMBER": {
+          "expected": 312,
+          "fraction": 0.8525641025641025,
+          "positive": 266,
+          "reported": 266
+        },
+        "IFCPLATE": {
+          "expected": 48,
+          "fraction": 0.8125,
+          "positive": 39,
+          "reported": 39
+        },
+        "IFCRAILING": {
+          "expected": 22,
+          "fraction": 0.5454545454545454,
+          "positive": 12,
+          "reported": 12
+        },
+        "IFCRAMPFLIGHT": {
+          "expected": 8,
+          "fraction": 0.0,
+          "positive": 0,
+          "reported": 0
+        },
+        "IFCSLAB": {
+          "expected": 40,
+          "fraction": 0.3,
+          "positive": 12,
+          "reported": 12
+        },
+        "IFCSPACE": {
+          "expected": 85,
+          "fraction": 0.4,
+          "positive": 34,
+          "reported": 34
+        },
+        "IFCSTAIRFLIGHT": {
+          "expected": 12,
+          "fraction": 0.0,
+          "positive": 0,
+          "reported": 0
+        },
+        "IFCWALL": {
+          "expected": 320,
+          "fraction": 0.734375,
+          "positive": 235,
+          "reported": 235
+        },
+        "IFCWINDOW": {
+          "expected": 27,
+          "fraction": 1.0,
+          "positive": 27,
+          "reported": 27
+        }
+      },
+      "expected": 1073,
+      "fraction": 0.6710158434296365,
+      "physical_scope": {
+        "nonopening_ifc_element_occurrences": 254,
+        "nonopening_occurrences_by_class": {
+          "IFCCOLUMN": 34,
+          "IFCCURTAINWALL": 6,
+          "IFCDOOR": 19,
+          "IFCMEMBER": 78,
+          "IFCPLATE": 24,
+          "IFCRAILING": 22,
+          "IFCRAMPFLIGHT": 4,
+          "IFCSLAB": 10,
+          "IFCSTAIR": 2,
+          "IFCSTAIRFLIGHT": 6,
+          "IFCWALL": 40,
+          "IFCWINDOW": 9
+        },
+        "profile_supported_nonopening_occurrence_fraction": 0.9921259842519685,
+        "profile_supported_nonopening_occurrences": 252,
+        "unprofiled_nonopening_occurrences": 2,
+        "unprofiled_nonopening_occurrences_by_class": {
+          "IFCSTAIR": 2
+        }
+      },
+      "positive": 720,
+      "reported": 720
+    },
+    "artifact_hashes_exact_gate_binding": true
+  },
+  "shadow": {
+    "converter_exit": 0,
+    "gate_exit": 2,
+    "wrapper_exit": 2,
+    "unchanged_source_no_output_or_stage": true
+  }
+}

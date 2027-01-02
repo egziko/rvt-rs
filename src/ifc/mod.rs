@@ -120,6 +120,8 @@ mod mesh_wall_ends;
 mod mesh_wall_quantities;
 mod m22_opening_cut_repair;
 mod m34_modern_slab_recovery;
+mod m62_wall_source;
+mod m62_wall_opening_suppression;
 mod multistory_stairs;
 #[cfg(feature = "unstable-research")]
 mod m30_multistory_review;

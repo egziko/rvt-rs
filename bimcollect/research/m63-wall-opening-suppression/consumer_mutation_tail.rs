@@ -1,0 +1,22 @@
+/// Test-only replay helpers appended to an exact copy of the proposed
+/// runtime wrapper. The source mutation never changes the test input RVT.
+pub(super) fn actual_controls(model:&IfcModel,p:&str,recovered:&[RecoveryEntry])->anyhow::Result<Vec<(&'static str,bool)>>{
+ use crate::native_document;let mut f=RevitFile::open(p)?;let mut graphs=BTreeMap::new();let opt=Options{selected_ids:[315670,315761,315445].into(),channels:[102,103].into(),releases:2026..=2026,..Default::default()};native_document::extract_graphs(&mut f,&opt,|x|{graphs.insert((x.identity.element_id,x.channel),x.graph.unwrap());Ok(())})?;
+ let w=wall_source::native_wall(&graphs[&(315670,102)],315670).unwrap();let n=wall_source::native_notch(&graphs[&(w.id,103)],&w,wall_source::door_midpoint(&graphs[&(w.door,102)],&w).unwrap()).unwrap();
+ let idx=|id:u64|model.entities.iter().position(|x|matches!(x,IfcEntity::BuildingElement{type_guid:Some(t),..}if t.parse::<u64>().ok()==Some(id))).unwrap();let wall=idx(w.id);let door=idx(w.door);let q=model.entities.iter().find_map(|x|match x{IfcEntity::ElementPropertySet{element,set}if *element==wall&&set.name==QTO=>Some(set),_=>None}).unwrap();let held=prior(q).unwrap();assert!(model_agrees(model,wall,door,&w,n,held).is_some());let mut out=vec![];
+ let mut m=model.clone();if let IfcEntity::BuildingElement{extrusion,..}=&mut m.entities[door]{*extrusion=None;}out.push(("bodyless_door",model_agrees(&m,wall,door,&w,n,held).is_none()));
+ for (label,kind) in [("negative_cut_x",0),("negative_cut_y",1),("negative_cut_height",2),("raised_sill",3),("shifted_cut",4),("partial_depth",5)]{let mut m=model.clone();let c=m.opening_cuts.get_mut(&door).unwrap();match kind{0=>c.x_dim_feet*=-1.,1=>c.y_dim_feet*=-1.,2=>c.z_range_feet.as_mut().unwrap()[1]*=-1.,3=>c.z_range_feet.as_mut().unwrap()[0]+=0.1,4=>c.centre_feet[0]+=0.1,5=>c.y_dim_feet*=0.5,_=>unreachable!()};out.push((label,model_agrees(&m,wall,door,&w,n,held).is_none()));}
+ let mut m=model.clone();if let IfcEntity::BuildingElement{rotation_radians,..}=&mut m.entities[wall]{*rotation_radians=Some(0.1);}out.push(("wrong_wall_rotation",model_agrees(&m,wall,door,&w,n,held).is_none()));
+ let mut m=model.clone();if let IfcEntity::BuildingElement{property_set:Some(s),..}=&mut m.entities[wall]{s.properties.iter_mut().find(|p|p.name=="LevelElementId").unwrap().value=PropertyValue::Integer(1);}out.push(("wrong_wall_level",model_agrees(&m,wall,door,&w,n,held).is_none()));
+ let mut m=model.clone();if let IfcEntity::BuildingElement{property_set:Some(s),..}=&mut m.entities[wall]{s.properties.push(s.properties.iter().find(|p|p.name=="LevelElementId").unwrap().clone());}out.push(("duplicate_wall_level",model_agrees(&m,wall,door,&w,n,held).is_none()));
+ let mut m=model.clone();if let IfcEntity::BuildingElement{property_set:Some(s),..}=&mut m.entities[wall]{s.properties.iter_mut().find(|p|p.name=="JoinTrimStart").unwrap().value=PropertyValue::LengthFeet(0.1);}out.push(("nonzero_join_trim",model_agrees(&m,wall,door,&w,n,held).is_none()));
+ let check=|mut m:IfcModel,rows:&[RecoveryEntry]|->anyhow::Result<bool>{let mut rf=RevitFile::open(p)?;let r=suppress(&mut rf,&mut m,rows,&WalkerControl::default());Ok(r.iter().all(|x|x.element_id!=w.id.to_string()))};
+ let mut m=model.clone();m.entities.push(IfcEntity::WallProfilePocket{host:wall,tag:"1".into(),name:"synthetic".into(),outline_feet:vec![],axis_turn_radians:0.,plane_offset_feet:0.,thickness_feet:0.1});out.push(("extra_wall_profile_pocket",check(m,recovered)?));
+ let mut m=model.clone();m.entities.push(IfcEntity::Aggregate{whole:wall,parts:vec![door]});out.push(("aggregate_owner",check(m,recovered)?));
+ let mut m=model.clone();m.body_pieces.insert(door,vec![wall]);out.push(("folded_wall",check(m,recovered)?));
+ let mut m=model.clone();m.entities.push(m.entities[wall].clone());out.push(("duplicate_wall_tag",check(m,recovered)?));
+ let mut m=model.clone();m.entities.push(IfcEntity::ElementPropertySet{element:wall,set:q.clone()});out.push(("duplicate_qto_set",check(m,recovered)?));
+ let mut m=model.clone();m.element_type_ids.insert(w.id as u32,315630);out.push(("model_type_pin_wrong",check(m,recovered)?));
+ let mut m=model.clone();m.element_type_ids.insert(w.id as u32,w.door as u32);out.push(("model_type_door_collision",check(m,recovered)?));
+ let mut rows=recovered.to_vec();rows.push(RecoveryEntry{element_id:w.id.to_string()});out.push(("recently_recovered",check(model.clone(),&rows)?));Ok(out)
+}

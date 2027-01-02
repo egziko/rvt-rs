@@ -1,0 +1,19 @@
+{
+  "searched_public_sources": [
+    {
+      "url": "https://github.com/DrunkOnJava/rvt-rs/discussions/1088",
+      "finding": "Public request for Revit 2025\u20132027 same-release native IFC exports has zero replies at check."
+    },
+    {
+      "url": "https://github.com/DrunkOnJava/rvt-rs/issues/408",
+      "finding": "Existing hemanth 2024\u20132027 files already tested M57; exact saved GUID mismatch. Other candidate references not independently newly qualified."
+    },
+    {
+      "url": "https://www.nordicsustainableconstruction.com/knowledge/2024/august/bim4lca-files",
+      "finding": "Prior M57 exact-revision terrain pair mismatch by one save count. Large full building archive members not downloaded in this bounded search."
+    }
+  ],
+  "new_exact_saved_reference_pairs": 0,
+  "private_model_reads": 0,
+  "decision": "No new standard quantity promotion. Independent current source proof only supports withholding existing erroneous gross fields."
+}
