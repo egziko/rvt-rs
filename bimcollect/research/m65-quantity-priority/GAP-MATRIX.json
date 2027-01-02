@@ -1,0 +1,410 @@
+{
+  "cross_save_historical_screen": {
+    "actual_comparison_pairs": 6,
+    "by_class": {
+      "IFCDOOR": {
+        "both_positive": 35,
+        "both_positive_outside_numeric_threshold": 0,
+        "missing_by_field": {
+          "Area": 7
+        },
+        "positive_native_reference_candidate_missing": 7
+      },
+      "IFCMEMBER": {
+        "both_positive": 1668,
+        "both_positive_outside_numeric_threshold": 414,
+        "missing_by_field": {},
+        "positive_native_reference_candidate_missing": 0
+      },
+      "IFCRAILING": {
+        "both_positive": 4,
+        "both_positive_outside_numeric_threshold": 0,
+        "missing_by_field": {
+          "Length": 3
+        },
+        "positive_native_reference_candidate_missing": 3
+      },
+      "IFCROOF": {
+        "both_positive": 0,
+        "both_positive_outside_numeric_threshold": 0,
+        "missing_by_field": {
+          "NetArea": 4,
+          "ProjectedArea": 4
+        },
+        "positive_native_reference_candidate_missing": 8
+      },
+      "IFCSLAB": {
+        "both_positive": 22,
+        "both_positive_outside_numeric_threshold": 4,
+        "missing_by_field": {
+          "NetArea": 5,
+          "NetVolume": 1
+        },
+        "positive_native_reference_candidate_missing": 6
+      },
+      "IFCSPACE": {
+        "both_positive": 62,
+        "both_positive_outside_numeric_threshold": 0,
+        "missing_by_field": {
+          "GrossFloorArea": 16,
+          "GrossVolume": 28,
+          "Height": 2,
+          "NetFloorArea": 16,
+          "NetVolume": 2
+        },
+        "positive_native_reference_candidate_missing": 64
+      },
+      "IFCWALL": {
+        "both_positive": 356,
+        "both_positive_outside_numeric_threshold": 0,
+        "missing_by_field": {
+          "GrossFootprintArea": 19,
+          "Length": 38
+        },
+        "positive_native_reference_candidate_missing": 57
+      },
+      "IFCWINDOW": {
+        "both_positive": 110,
+        "both_positive_outside_numeric_threshold": 0,
+        "missing_by_field": {
+          "Area": 22
+        },
+        "positive_native_reference_candidate_missing": 22
+      }
+    },
+    "exact_pairs": 0,
+    "quantity_report_sha256": "29f20cc982370093ce5a930324f9344fc420170188d7dd24443596143949ac8d",
+    "reference_qualification": false,
+    "revision_report_sha256": "b7728d062f19a07bb787bf088f977cb8d16e71aaa6e32d76f7a8b2ddc9e9cd31",
+    "total_pairs": 12
+  },
+  "exact_current_artifact_hashes_checked": 12,
+  "exact_distinct_models": 3,
+  "exact_three": {
+    "01_Walls": {
+      "candidate_products": 5,
+      "classes": {
+        "IFCWALL": {
+          "both_positive_fields": 40,
+          "candidate_occurrences": 5,
+          "candidate_positive_fields": 40,
+          "expected_matched_fields": 40,
+          "matched_class_guid_tag": 5,
+          "numeric_match_within_1pct_or_1e_minus5_SI": 40,
+          "reference_positive_fields": 40
+        }
+      },
+      "current_regression_artifact_sha256": {
+        "color.json": "76585dae0c41f6ce9b382ae141da0a6ac7baa0e9b294b13d17b8da2be662ccc6",
+        "diagnostics.json": "43df0de825d99033f73ce42ee9e1f64f12a4041e90377d4bfbb146ffd68fce88",
+        "model.ifc": "985cacd8e66295765074aaf3f8f1475660b92c8e3fa7656f1a02b44338fb9937",
+        "takeoff.json": "dfe2da93a2fb89798935926c7cdad5808ed4423c1c79b7ddd86ada00c228a919"
+      },
+      "exact_revision_witness": true,
+      "missing_positive_typed_reference_fields": {},
+      "native_release": 2025,
+      "operator_record_verified": false,
+      "reference_ifc_sha256": "ccc171c97b1dc82492e44e7bd0cbdf021fe15e0d2a84c46fdb07262f275f9572",
+      "reference_products": 5,
+      "source_sha256_from_verified_public_record": "c2c8bfab7df21f36b775e0f91b462374583d84c0e23f87cf1a73d0edca5d175a"
+    },
+    "11_RoofByExtrusion": {
+      "candidate_products": 8,
+      "classes": {
+        "IFCROOF": {
+          "both_positive_fields": 2,
+          "candidate_occurrences": 1,
+          "candidate_positive_fields": 2,
+          "expected_matched_fields": 2,
+          "matched_class_guid_tag": 1,
+          "numeric_match_within_1pct_or_1e_minus5_SI": 2,
+          "reference_positive_fields": 2
+        },
+        "IFCWALL": {
+          "both_positive_fields": 56,
+          "candidate_occurrences": 7,
+          "candidate_positive_fields": 56,
+          "expected_matched_fields": 56,
+          "matched_class_guid_tag": 7,
+          "numeric_match_within_1pct_or_1e_minus5_SI": 56,
+          "reference_positive_fields": 56
+        }
+      },
+      "current_regression_artifact_sha256": {
+        "color.json": "65b89d598054ca6d6a8c80737b4b702ad1792d4c6decbb5a3f4e8a0a5ab628d4",
+        "diagnostics.json": "1907f3f961e671bef55b3387398ae3d1aebe65fb8f6e1acd299fecee9d708c0e",
+        "model.ifc": "3b34049cb0caf41031b41182a735a33a785f38ef4ac083e7691bc2f1e1f7d402",
+        "takeoff.json": "0d45889509fb9d7e48722238ac93c4848794cdb85be297178fa04790183dc99f"
+      },
+      "exact_revision_witness": true,
+      "missing_positive_typed_reference_fields": {},
+      "native_release": 2025,
+      "operator_record_verified": false,
+      "reference_ifc_sha256": "26af7b65e351a08dccd850f57ae1fdd02b595b355c8101f51f1984bdade02cae",
+      "reference_products": 8,
+      "source_sha256_from_verified_public_record": "2b803582b82940ca51afc2f2a0321451a2b058c520bcfa4d9b3cb12cf927b334"
+    },
+    "18_WallJoins": {
+      "candidate_products": 9,
+      "classes": {
+        "IFCWALL": {
+          "both_positive_fields": 72,
+          "candidate_occurrences": 9,
+          "candidate_positive_fields": 72,
+          "expected_matched_fields": 72,
+          "matched_class_guid_tag": 9,
+          "numeric_match_within_1pct_or_1e_minus5_SI": 72,
+          "reference_positive_fields": 72
+        }
+      },
+      "current_regression_artifact_sha256": {
+        "color.json": "1cd281cdd77a41134352d76eb34e9afc61d6aee9cca334c04e81149f89fbbdbf",
+        "diagnostics.json": "eb86b95f733f4e0222d01d8a6e5990f182822e2c39d209dfa8aa49ce508db807",
+        "model.ifc": "642500609cf884fad2421c74134986707182beaebe96bada8bc80a1cdcc4e46e",
+        "takeoff.json": "d18dfd981aa7ba2a4aac26c05785d451582b216a184a53c499178588bf49e3f3"
+      },
+      "exact_revision_witness": true,
+      "missing_positive_typed_reference_fields": {},
+      "native_release": 2025,
+      "operator_record_verified": false,
+      "reference_ifc_sha256": "87f9564c593155206ff13cfcc71553e8243c6cdd6ee58e7446fb9c8f3f3f33a4",
+      "reference_products": 9,
+      "source_sha256_from_verified_public_record": "e1a415e779f3f7bad21ba6ac7be9e1716ea6d2df1d130bfbea2247f031fba686"
+    }
+  },
+  "preflight_report_sha256": "23275c8e9cfcb773cb0f12f33b3ed2fe59a05e9e96cd94b615d5a25e8ad639db",
+  "public_architecture_structural_gaps": {
+    "by_class": {
+      "IFCBUILDINGELEMENTPROXY": {
+        "expected": 97,
+        "missing": 0,
+        "missing_by_field": {},
+        "positive": 97
+      },
+      "IFCCOLUMN": {
+        "expected": 136,
+        "missing": 102,
+        "missing_by_field": {
+          "CrossSectionArea": 34,
+          "GrossVolume": 34,
+          "NetVolume": 34
+        },
+        "positive": 34
+      },
+      "IFCCURTAINWALL": {
+        "expected": 6,
+        "missing": 2,
+        "missing_by_field": {
+          "Length": 2
+        },
+        "positive": 4
+      },
+      "IFCDOOR": {
+        "expected": 81,
+        "missing": 0,
+        "missing_by_field": {},
+        "positive": 81
+      },
+      "IFCMEMBER": {
+        "expected": 320,
+        "missing": 48,
+        "missing_by_field": {
+          "CrossSectionArea": 16,
+          "Length": 4,
+          "NetSurfaceArea": 28
+        },
+        "positive": 272
+      },
+      "IFCPLATE": {
+        "expected": 48,
+        "missing": 9,
+        "missing_by_field": {
+          "Width": 9
+        },
+        "positive": 39
+      },
+      "IFCRAILING": {
+        "expected": 24,
+        "missing": 10,
+        "missing_by_field": {
+          "Length": 10
+        },
+        "positive": 14
+      },
+      "IFCRAMPFLIGHT": {
+        "expected": 8,
+        "missing": 8,
+        "missing_by_field": {
+          "NetVolume": 4,
+          "Width": 4
+        },
+        "positive": 0
+      },
+      "IFCROOF": {
+        "expected": 6,
+        "missing": 6,
+        "missing_by_field": {
+          "NetArea": 3,
+          "ProjectedArea": 3
+        },
+        "positive": 0
+      },
+      "IFCSLAB": {
+        "expected": 52,
+        "missing": 35,
+        "missing_by_field": {
+          "GrossArea": 11,
+          "GrossVolume": 11,
+          "NetArea": 7,
+          "NetVolume": 6
+        },
+        "positive": 17
+      },
+      "IFCSPACE": {
+        "expected": 135,
+        "missing": 77,
+        "missing_by_field": {
+          "GrossFloorArea": 25,
+          "GrossVolume": 27,
+          "NetFloorArea": 25
+        },
+        "positive": 58
+      },
+      "IFCSTAIRFLIGHT": {
+        "expected": 14,
+        "missing": 12,
+        "missing_by_field": {
+          "Length": 6,
+          "NetVolume": 6
+        },
+        "positive": 2
+      },
+      "IFCWALL": {
+        "expected": 512,
+        "missing": 129,
+        "missing_by_field": {
+          "GrossFootprintArea": 33,
+          "GrossSideArea": 19,
+          "GrossVolume": 19,
+          "Height": 5,
+          "Length": 32,
+          "NetSideArea": 13,
+          "NetVolume": 8
+        },
+        "positive": 383
+      },
+      "IFCWINDOW": {
+        "expected": 102,
+        "missing": 0,
+        "missing_by_field": {},
+        "positive": 102
+      }
+    },
+    "cases": {
+      "House 2026": {
+        "converter_sha256": "7616a57f16dd2b2f6b777fa48ca9b1420cc60441e5827e248637b73439f67ce9",
+        "expected": 215,
+        "gate_report_sha256": "ba90c3b5b16c4926fcf8e7c99bd3d4dd2e57ec22788c5e1ee90c88b1f26f62b0",
+        "lane": "M64_actual_worker",
+        "positive": 176,
+        "source_release": 2026,
+        "source_sha256_from_gate_record": "401eb1c3445f1bbbded0fc305a5751058f688df8d6407507808ff47461fcbfae",
+        "takeoff_sha256": "a9f62cfd218e71656f39b06c4fb584e9191a783f489a4acc888a6ccb7868be1c"
+      },
+      "Office 2024": {
+        "converter_sha256": "4a38506555aed49e83875c7da987a11982063746232346424f0eb0880ef47a59",
+        "expected": 180,
+        "gate_report_sha256": "8cd7247ef6ef0d6f1fb011d859cbf24e82a01fafa529053549f3bc024547c538",
+        "lane": "M63_gate_M64_takeoff_byte_parity",
+        "positive": 144,
+        "source_release": 2024,
+        "source_sha256_from_gate_record": "6f44f60f3997396f2058571fbabda766c8d71c7603c41710ad91f221a9280c7f",
+        "takeoff_sha256": "f4fb23acdea77fb5a254b383359baf9b039aba6d6b445e0815fe6a6df22d2c7d"
+      },
+      "Rooms doors windows 2025": {
+        "converter_sha256": "4a38506555aed49e83875c7da987a11982063746232346424f0eb0880ef47a59",
+        "expected": 73,
+        "gate_report_sha256": "6a0b6cafcdf9e53b919ba16a2655b4339ff718d581c29feaf84f9713d6369a75",
+        "lane": "M63_gate_M64_takeoff_byte_parity",
+        "positive": 63,
+        "source_release": 2025,
+        "source_sha256_from_gate_record": "24a0eabd4e91a7433a9760ad975f3ca1131fa29a4e2d721287541fee1dc7e3c7",
+        "takeoff_sha256": "55a559d03bc556db904f0c081a6c69aa948def98fd5abe487e705a402dd7194b"
+      },
+      "Villa 2026": {
+        "converter_sha256": "4a38506555aed49e83875c7da987a11982063746232346424f0eb0880ef47a59",
+        "expected": 1073,
+        "gate_report_sha256": "3e1ec11010997b25e180edf1ce545d6e5c3cf99556ab523fbe621d102a419e2a",
+        "lane": "M63_gate_M64_takeoff_byte_parity",
+        "positive": 720,
+        "source_release": 2026,
+        "source_sha256_from_gate_record": "a7c15b99cf075087f0a3540d0603473b85c2f0a05a285765166d5489fea3e078",
+        "takeoff_sha256": "ce7a0c1631baa221d611260527a65f1102f0bfeb7d151687128c58ab2c097646"
+      }
+    },
+    "reference_qualification": false,
+    "total_expected": 1541,
+    "total_positive": 1103,
+    "unprofiled_nonopening_occurrences": {
+      "IFCFURNITURE": 12,
+      "IFCSTAIR": 3
+    }
+  },
+  "public_mep_older_performance_fixture_gaps": {
+    "by_class": {
+      "IFCBUILDINGELEMENTPROXY": {
+        "expected": 273,
+        "missing": 198,
+        "missing_by_field": {
+          "NetVolume": 198
+        },
+        "positive": 75
+      },
+      "IFCCOVERING": {
+        "expected": 1363,
+        "missing": 1363,
+        "missing_by_field": {
+          "GrossArea": 1363
+        },
+        "positive": 0
+      },
+      "IFCDUCTSEGMENT": {
+        "expected": 701,
+        "missing": 0,
+        "missing_by_field": {},
+        "positive": 701
+      },
+      "IFCPIPESEGMENT": {
+        "expected": 6396,
+        "missing": 0,
+        "missing_by_field": {},
+        "positive": 6396
+      }
+    },
+    "cases": {
+      "Nordic HVAC 2024": {
+        "converter_sha256": "5a5d3d4f3fcdda9f94586f74e2cddef9cd0ca7323b52ab0569300934ee352ad0",
+        "expected": 8733,
+        "gate_report_sha256": "b354313f4f48718513d91a0b2d5e4dd5b65aeeb710945f1c4949cde4c861fd26",
+        "lane": "M61_performance_fixture",
+        "positive": 7172,
+        "source_release": 2024,
+        "source_sha256_from_gate_record": "7b8fec73381b87f4d44d6265ec0ac568deefd641ad93df796ca0f4eac47e24ba",
+        "takeoff_sha256": "fbd39424139d591fe8bb307eed4e1934112c3446458bfbd3777a2130016f70a3"
+      }
+    },
+    "reference_qualification": false,
+    "total_expected": 8733,
+    "total_positive": 7172,
+    "unprofiled_nonopening_occurrences": {
+      "IFCAIRTERMINAL": 110,
+      "IFCDUCTFITTING": 447,
+      "IFCFLOWTERMINAL": 87,
+      "IFCPIPEFITTING": 1728,
+      "IFCVALVE": 370
+    }
+  },
+  "regression_report_sha256": "c30b6581e98129c186df7a939164644f0bdaec70fe65e1872f173954fde33cba",
+  "revision_reference_report_sha256": "24b998965482752314086180423e98f6c70f000f0d189fc4f2f544c30757e8f1",
+  "scope": "public fixture prioritization, not source or production qualification"
+}
