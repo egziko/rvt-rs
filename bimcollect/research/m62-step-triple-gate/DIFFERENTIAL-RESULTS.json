@@ -1,0 +1,21 @@
+{
+  "totals": {
+    "ok": 10801,
+    "refuse": 21479
+  },
+  "cumulative_groups": {
+    "mixed triples and typed/list nesting": {
+      "ok": 10326,
+      "refuse": 19674
+    },
+    "mutated compact subtrees": {
+      "ok": 10755,
+      "refuse": 21421
+    },
+    "nesting and ID budget": {
+      "ok": 10801,
+      "refuse": 21479
+    }
+  },
+  "all_exact": true
+}

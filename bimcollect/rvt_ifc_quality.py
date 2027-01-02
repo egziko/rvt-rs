@@ -94,6 +94,15 @@ _STEP_WORD = re.compile(rb"[A-Za-z_][A-Za-z0-9_-]*")
 # arities, or cardinalities.
 _STEP_VALUE = re.compile(rb"[+-]?[0-9]+(?:\.[0-9]*(?:[Ee][+-]?[0-9]+)?)?|\.[A-Za-z_][A-Za-z0-9_]*\.|[A-Za-z_][A-Za-z0-9_]*")
 _STEP_DIGITS = re.compile(rb"[0-9]+")
+# The writer emits compact numeric triple lists for point coordinates and
+# triangle indices. A bounded strictly lexical subset can consume one whole
+# triple in the same parser state. All other tokens (including malformed,
+# comments, references, whitespace, longer numbers, typed aggregates) go
+# through the unchanged general stack machine. Bounds are acceleration
+# constraints, never new validity requirements.
+_STEP_FAST_NUMBER = rb"[+-]?[0-9]{1,32}(?:\.[0-9]{0,32}(?:[Ee][+-]?[0-9]{1,4})?)?"
+_STEP_FAST_TRIPLE = re.compile(rb"\(" + _STEP_FAST_NUMBER + rb"," + _STEP_FAST_NUMBER +
+                               rb"," + _STEP_FAST_NUMBER + rb"\)")
 _STEP_BINARY = re.compile(rb"[0-3][0-9A-Fa-f]*")
 _STEP_MAX_LOCAL_IDS = 5_000_000
 _STEP_MAX_HEADER_BYTES = 1024 * 1024
@@ -213,6 +222,15 @@ class _StepPreflight:
             # before descending into any nested list or typed parameter.
             stack[-1] = 4 if state == 3 else 2
             if c == b"(":
+                # A matched triple is a complete nested list of three
+                # existing _STEP_VALUE numeric tokens; it cannot contain
+                # references or any other state. Preserve the exact generic
+                # nesting guard (the virtual inner list has one more level).
+                if len(stack) < 256:
+                    triple = _STEP_FAST_TRIPLE.match(self.data, self.pos)
+                    if triple is not None:
+                        self.pos = triple.end()
+                        continue
                 self.pos += 1
                 stack.append(0)
             elif c in (b"'", b'"'):

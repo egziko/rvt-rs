@@ -1,0 +1,103 @@
+{
+  "roof": {
+    "exit": 2,
+    "same_events_except_timing": true,
+    "source_hash_unchanged": true,
+    "no_output_or_stage": true,
+    "events": [
+      {
+        "schema_version": 1,
+        "provider": "rvt-rs",
+        "event": "started",
+        "input_bytes": 491520,
+        "shadow": true
+      },
+      {
+        "schema_version": 1,
+        "provider": "rvt-rs",
+        "event": "converter_finished",
+        "duration_ms": 319,
+        "exit_code": 0
+      },
+      {
+        "schema_version": 1,
+        "provider": "rvt-rs",
+        "event": "gate_finished",
+        "duration_ms": 959,
+        "exit_code": 2
+      },
+      {
+        "schema_version": 1,
+        "provider": "rvt-rs",
+        "event": "gate_refusal",
+        "reason_codes": [
+          "limit_diag_warnings",
+          "source_not_qualified",
+          "unapproved_unsupported_features"
+        ],
+        "reason_count": 3
+      },
+      {
+        "schema_version": 1,
+        "provider": "rvt-rs",
+        "event": "not_admitted",
+        "reason": "gate_refused",
+        "code": 2,
+        "duration_ms": 1408
+      }
+    ]
+  },
+  "slab": {
+    "exit": 2,
+    "same_events_except_timing": true,
+    "source_hash_unchanged": true,
+    "no_output_or_stage": true,
+    "events": [
+      {
+        "schema_version": 1,
+        "provider": "rvt-rs",
+        "event": "started",
+        "input_bytes": 38592512,
+        "shadow": true
+      },
+      {
+        "schema_version": 1,
+        "provider": "rvt-rs",
+        "event": "converter_finished",
+        "duration_ms": 7293,
+        "exit_code": 0
+      },
+      {
+        "schema_version": 1,
+        "provider": "rvt-rs",
+        "event": "gate_finished",
+        "duration_ms": 1085,
+        "exit_code": 2
+      },
+      {
+        "schema_version": 1,
+        "provider": "rvt-rs",
+        "event": "gate_refusal",
+        "reason_codes": [
+          "insufficient_class_quantity_coverage:IFCSLAB",
+          "insufficient_class_quantity_coverage:IFCWALL",
+          "insufficient_quantity_coverage",
+          "limit_diag_warnings",
+          "source_not_qualified",
+          "suppressed_provisional_quantities_unqualified",
+          "unapproved_unsupported_features",
+          "unprofiled_ifc_element_class:IFCFURNITURE"
+        ],
+        "reason_count": 8
+      },
+      {
+        "schema_version": 1,
+        "provider": "rvt-rs",
+        "event": "not_admitted",
+        "reason": "gate_refused",
+        "code": 2,
+        "duration_ms": 8711
+      }
+    ]
+  }
+}

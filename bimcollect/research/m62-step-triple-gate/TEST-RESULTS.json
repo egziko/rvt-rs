@@ -1,0 +1,14 @@
+{
+  "production_worker": {
+    "passed": 66,
+    "seconds": 27.072,
+    "status": "pass",
+    "log_sha256": "399b70126d3bc4788de5e045c8dc436d06ebd675a5b6a69088e81043acbe9f81"
+  },
+  "quality_and_colors": {
+    "passed": 29,
+    "seconds": 0.742,
+    "status": "pass",
+    "log_sha256": "b81beab8a192c08aa1e0986724878c47648eda99076d635a33476c08dbcdfa70"
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "baseline_commit": "74b078d36c7df5f583f70a416c1aec9969cd14fa",
+  "baseline_bin_sha256": "5a5d3d4f3fcdda9f94586f74e2cddef9cd0ca7323b52ab0569300934ee352ad0",
+  "source_pin": {
+    "sha256": "7b8fec73381b87f4d44d6265ec0ac568deefd641ad93df796ca0f4eac47e24ba",
+    "bytes": 89026560
+  },
+  "actual_cli": {
+    "wall_s": 26.903,
+    "user_s": 24.926,
+    "system_s": 5.708,
+    "timings_ms": {
+      "build_takeoff_report": 179.002246,
+      "collect_takeoff": 4.931781,
+      "color_report": 10.994622000000001,
+      "decode_and_build": 19013.793944,
+      "element_provenance": 14.308171999999999,
+      "export_total": 25178.319397,
+      "finalize_model": 16.275351,
+      "initialize_export": 0.0024040000000000003,
+      "open": 239.224886,
+      "options_setup": 0.0033309999999999998,
+      "post_mesh_geometry": 7.372335,
+      "pre_mesh_geometry": 0.958565,
+      "revit_parameter_sets": 3952.782781,
+      "saved_meshes": 1988.8657749999998,
+      "sidecars_and_summary": 75.352301,
+      "step_writer": 1302.210335,
+      "total": 26806.652005
+    },
+    "source_date_epoch": 946684800,
+    "flags": [
+      "--mode",
+      "geometry",
+      "--revit-property-sets",
+      "--element-provenance",
+      "--export-decisions",
+      "--diagnostics",
+      "diagnostics.json",
+      "--takeoff-report",
+      "takeoff.json",
+      "--color-report",
+      "colors.json",
+      "--recover-quantities",
+      "--profile-timings"
+    ],
+    "artifacts": {
+      "model.ifc": {
+        "sha256": "8e16327d6867f923f0495a654495b5d6be8aa69762d620d0d0f31a446daa208d",
+        "bytes": 110308323
+      },
+      "diagnostics.json": {
+        "sha256": "a7615df6fdeed41915682859398192c8fde136d1c29c33cea2b2b40feb392a41",
+        "bytes": 7397072
+      },
+      "takeoff.json": {
+        "sha256": "fbd39424139d591fe8bb307eed4e1934112c3446458bfbd3777a2130016f70a3",
+        "bytes": 2959600
+      },
+      "colors.json": {
+        "sha256": "a5eb1d206b5e642996aba3595c6c18909e6358b9453794f83f4fcc30307cc5e9",
+        "bytes": 4545947
+      }
+    }
+  },
+  "stream_census": {
+    "streams": 2,
+    "stored_bytes": 81911740,
+    "prepared_bytes": 81468725,
+    "inflated_bytes": 522533599,
+    "magic_candidates": 6000,
+    "successful_members": 5999,
+    "member_size_p50": 115759,
+    "member_size_p95": 131072,
+    "member_size_max": 131088,
+    "main_stream": {
+      "stored_bytes": 81909757,
+      "prepared_bytes": 81466742,
+      "inflated_bytes": 522527543,
+      "magic_candidates": 5997,
+      "successful_members": 5996,
+      "max_member_bytes": 131088,
+      "read_wall_s": 0.475121132,
+      "prepare_wall_s": 0.311709743,
+      "offset_scan_wall_s": 0.084121291,
+      "production_inflate_from_stored_wall_s": 3.204391969
+    },
+    "caveat": "Each nested operation timed separately; from_stored includes prepare and scan; not additive."
+  },
+  "in_process_screen": {
+    "reference_wall_s": 3.032320922,
+    "variants": [
+      [
+        "fresh",
+        2.448114219
+      ],
+      [
+        "reset",
+        1.511618738
+      ],
+      [
+        "zero",
+        1.355836748
+      ],
+      [
+        "reserve64",
+        1.182696982
+      ],
+      [
+        "reserve",
+        1.630108771
+      ],
+      [
+        "reserve8",
+        1.491976911
+      ],
+      [
+        "parallel2",
+        1.122857414
+      ],
+      [
+        "parallel4",
+        0.743346764
+      ],
+      [
+        "fresh",
+        1.292261718
+      ]
+    ],
+    "exact_complete_bytes_and_member_table_comparisons": 9,
+    "caveat": "Confounded order/allocation reuse. Cold independent screen published separately."
+  }
+}

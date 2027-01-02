@@ -1,0 +1,162 @@
+{
+  "walljoins": {
+    "positive/expected": "72/72",
+    "same_reports": 4,
+    "pairs": [
+      {
+        "order": "AB",
+        "A": {
+          "exit": 2,
+          "wall_s": 0.6138137439993443,
+          "cpu_s": 1.437311,
+          "peak_rss_kib": 72580,
+          "report_sha256": "3a84c4596527aad8d5ebf3c9105b924a88456cf460ae8f6a6e7a0da2172873a0"
+        },
+        "B": {
+          "exit": 2,
+          "wall_s": 0.4268198170029791,
+          "cpu_s": 1.264264,
+          "peak_rss_kib": 72752,
+          "report_sha256": "3a84c4596527aad8d5ebf3c9105b924a88456cf460ae8f6a6e7a0da2172873a0"
+        }
+      },
+      {
+        "order": "BA",
+        "B": {
+          "exit": 2,
+          "wall_s": 0.40075449900177773,
+          "cpu_s": 1.335529,
+          "peak_rss_kib": 72504,
+          "report_sha256": "3a84c4596527aad8d5ebf3c9105b924a88456cf460ae8f6a6e7a0da2172873a0"
+        },
+        "A": {
+          "exit": 2,
+          "wall_s": 0.5215962349975598,
+          "cpu_s": 1.393585,
+          "peak_rss_kib": 72724,
+          "report_sha256": "3a84c4596527aad8d5ebf3c9105b924a88456cf460ae8f6a6e7a0da2172873a0"
+        }
+      }
+    ]
+  },
+  "rooms": {
+    "positive/expected": "63/73",
+    "same_reports": 4,
+    "pairs": [
+      {
+        "order": "AB",
+        "A": {
+          "exit": 2,
+          "wall_s": 0.5919724740015226,
+          "cpu_s": 1.521316,
+          "peak_rss_kib": 73576,
+          "report_sha256": "f3422f604aae8466911c38773dbbee110cdd70e01cf8a2e8aff6c1ed2ed87444"
+        },
+        "B": {
+          "exit": 2,
+          "wall_s": 0.48383152300084475,
+          "cpu_s": 1.415865,
+          "peak_rss_kib": 73732,
+          "report_sha256": "f3422f604aae8466911c38773dbbee110cdd70e01cf8a2e8aff6c1ed2ed87444"
+        }
+      },
+      {
+        "order": "BA",
+        "B": {
+          "exit": 2,
+          "wall_s": 0.6565137720026542,
+          "cpu_s": 1.588796,
+          "peak_rss_kib": 73648,
+          "report_sha256": "f3422f604aae8466911c38773dbbee110cdd70e01cf8a2e8aff6c1ed2ed87444"
+        },
+        "A": {
+          "exit": 2,
+          "wall_s": 0.614465183003631,
+          "cpu_s": 1.515577,
+          "peak_rss_kib": 73816,
+          "report_sha256": "f3422f604aae8466911c38773dbbee110cdd70e01cf8a2e8aff6c1ed2ed87444"
+        }
+      }
+    ]
+  },
+  "roof": {
+    "positive/expected": "58/58",
+    "same_reports": 4,
+    "pairs": [
+      {
+        "order": "AB",
+        "A": {
+          "exit": 2,
+          "wall_s": 1.0254370629991172,
+          "cpu_s": 1.954528,
+          "peak_rss_kib": 78732,
+          "report_sha256": "d977a9980275c148996647f878ba7f5953ccde2227302f823a4e03bdc2e5f173"
+        },
+        "B": {
+          "exit": 2,
+          "wall_s": 0.8675455739939935,
+          "cpu_s": 1.7970760000000001,
+          "peak_rss_kib": 78636,
+          "report_sha256": "d977a9980275c148996647f878ba7f5953ccde2227302f823a4e03bdc2e5f173"
+        }
+      },
+      {
+        "order": "BA",
+        "B": {
+          "exit": 2,
+          "wall_s": 0.8591778059999342,
+          "cpu_s": 1.7891479999999997,
+          "peak_rss_kib": 78676,
+          "report_sha256": "d977a9980275c148996647f878ba7f5953ccde2227302f823a4e03bdc2e5f173"
+        },
+        "A": {
+          "exit": 2,
+          "wall_s": 1.259753610000189,
+          "cpu_s": 2.152062,
+          "peak_rss_kib": 78712,
+          "report_sha256": "d977a9980275c148996647f878ba7f5953ccde2227302f823a4e03bdc2e5f173"
+        }
+      }
+    ]
+  },
+  "slab": {
+    "positive/expected": "144/180",
+    "same_reports": 4,
+    "pairs": [
+      {
+        "order": "AB",
+        "A": {
+          "exit": 2,
+          "wall_s": 1.1787144709960558,
+          "cpu_s": 2.1062320000000003,
+          "peak_rss_kib": 79180,
+          "report_sha256": "755fab182450a121215695563f5978772ef8ebb7ffbc59832e2b9b6981b43d3a"
+        },
+        "B": {
+          "exit": 2,
+          "wall_s": 0.8787365179960034,
+          "cpu_s": 1.733837,
+          "peak_rss_kib": 79256,
+          "report_sha256": "755fab182450a121215695563f5978772ef8ebb7ffbc59832e2b9b6981b43d3a"
+        }
+      },
+      {
+        "order": "BA",
+        "B": {
+          "exit": 2,
+          "wall_s": 0.7725575340009527,
+          "cpu_s": 1.7050919999999998,
+          "peak_rss_kib": 79208,
+          "report_sha256": "755fab182450a121215695563f5978772ef8ebb7ffbc59832e2b9b6981b43d3a"
+        },
+        "A": {
+          "exit": 2,
+          "wall_s": 1.072259946995473,
+          "cpu_s": 1.9351289999999999,
+          "peak_rss_kib": 79132,
+          "report_sha256": "755fab182450a121215695563f5978772ef8ebb7ffbc59832e2b9b6981b43d3a"
+        }
+      }
+    ]
+  }
+}
