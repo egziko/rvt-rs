@@ -1,0 +1,13 @@
+use rvt::{RevitFile,research::native_document::{self,Options}};
+pub use rvt::research::{graph_value,native_parameters,native_saved_mesh};
+#[path="../../../src/ifc/m64_cut_ghosts.rs"] mod ghost;
+use native_parameters::ObjectGraph;
+use graph_value::Fv;
+use serde_json::{Value,json};
+fn mutate(g:&ObjectGraph,cls:&str,k:usize,path:&str,value:Value)->ObjectGraph{let mut g=g.clone();let o=g.objects.iter_mut().filter(|o|o.class_name==cls).nth(k).unwrap();let mut f=o.fields.to_json();*f.pointer_mut(path).unwrap()=value;o.fields=Fv::from_json(&f,&mut Default::default());g}
+fn main()->anyhow::Result<()> { let mut r=RevitFile::open(std::env::args().nth(1).unwrap())?;let opt=Options{selected_ids:[1240492].into(),channels:[103].into(),releases:2026..=2026,max_graph_objects:1024,max_graph_values:40_000,..Default::default()};let mut g=None;let s=native_document::extract_graphs(&mut r,&opt,|rec|{assert_eq!(rec.status,"complete_bounded_graph");g=rec.graph;Ok(())})?;assert_eq!(s.complete_graph_records,1);let g=g.unwrap();assert!(ghost::explicit_dormant_faces(&g).is_some());let mut labels=Vec::new();
+for (label,cls,k,path,v) in [
+ ("ghost_tag","Face",6,"/m_GInfo/m_tag",json!(99)),("ghost_flags","Face",6,"/m_GInfo/m_flags",json!(557572)),("ghost_face_flags","Face",6,"/m_faceFlags_v9",json!(4)),("ghost_loop","Face",6,"/m_pFirstLoop/pointer_token",json!(48)),("ghost_filling","Face",7,"/m_pGFilling/pointer_token",json!(49)),("ghost_face_region","Face",7,"/m_faceRegions",json!([1])),("ghost_background","Face",6,"/m_oBackgroundFilling/pointer_token",json!(15)),("ghost_cuttype","Face",6,"/m_cutType",json!(1)),("active_loop","Face",0,"/m_pFirstLoop/pointer_token",json!(0)),("active_filling","Face",1,"/m_pGFilling/pointer_token",json!(0)),("dormant_edge_tag","Edge",12,"/m_GInfo/m_tag",json!(99)),("dormant_edge_flags","Edge",12,"/m_flags",json!(6)),("dormant_edge_next","Edge",12,"/m_next/0/pointer_token",json!(16)),("dormant_edge_prev","Edge",12,"/m_prev/0/pointer_token",json!(16)),("dormant_edge_face","Edge",12,"/m_pFace/0/pointer_token",json!(4)),("dormant_edge_stations","Edge",12,"/m_interiorEdgePnts",json!([1])),("live_edge_face","Edge",0,"/m_pFace/0/pointer_token",json!(10)),("live_edge_prev","Edge",0,"/m_prev/0/pointer_token",json!(0)),("geometry_flags","Geometry",0,"/m_flags",json!(0)),("shared_geometry","Geometry",0,"/m_sharedSurfInfo",json!([1])),("owner","GElement",0,"/m_elementId",json!(0))] {
+ let bad=mutate(&g,cls,k,path,v);assert!(ghost::explicit_dormant_faces(&bad).is_none(),"accepted {label}");labels.push(label);
+ }
+ println!("{}",serde_json::json!({"positive_actual_ghost_census":1,"negative_mutations_refused":labels.len(),"labels":labels}));Ok(()) }

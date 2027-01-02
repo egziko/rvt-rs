@@ -1,0 +1,49 @@
+{
+  "source_sha256": "401eb1c3445f1bbbded0fc305a5751058f688df8d6407507808ff47461fcbfae",
+  "ifc_sha256": "d1721d3041aefd490479bab0c09534f927a0d2b1597f510255aa3c0d835e858c",
+  "source_complete_records": 14,
+  "slabs": [
+    {
+      "cut": false,
+      "source_outer_area_m2": 95.99999999999999,
+      "source_void_area_m2": 0.0,
+      "source_depth_m": 0.3048,
+      "source_net_volume_m3": 29.2608,
+      "typed_existing_net_m3": 29.2608,
+      "serialized_geometry_m3": 29.260800000000007,
+      "kernel_geometry_m3": 29.260800000000007,
+      "topology": {
+        "active_faces": 6,
+        "ghost_faces": 0,
+        "active_edges": 12,
+        "dormant_edges": 0,
+        "complete_loops": 6,
+        "max_reciprocal_endpoint_error_feet": 0.0,
+        "all_sides_match_authored_profile": true,
+        "source_to_serialized_vertex_error_m": 1.9860273225978185e-15,
+        "source_to_kernel_vertex_error_m": 1.9860273225978185e-15
+      }
+    },
+    {
+      "cut": true,
+      "source_outer_area_m2": 95.99999999999999,
+      "source_void_area_m2": 6.579999999999997,
+      "source_depth_m": 0.3048,
+      "source_net_volume_m3": 27.255215999999997,
+      "typed_existing_net_m3": 29.2608,
+      "serialized_geometry_m3": 27.255216000000004,
+      "kernel_geometry_m3": 27.255216000000004,
+      "topology": {
+        "active_faces": 10,
+        "ghost_faces": 2,
+        "active_edges": 24,
+        "dormant_edges": 8,
+        "complete_loops": 12,
+        "max_reciprocal_endpoint_error_feet": 8.881784197001252e-16,
+        "all_sides_match_authored_profile": true,
+        "source_to_serialized_vertex_error_m": 3.0778618220402334e-14,
+        "source_to_kernel_vertex_error_m": 3.0778618220402334e-14
+      }
+    }
+  ]
+}

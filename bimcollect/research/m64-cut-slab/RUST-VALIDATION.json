@@ -1,0 +1,17 @@
+{
+  "normal_binary_sha256": "7616a57f16dd2b2f6b777fa48ca9b1420cc60441e5827e248637b73439f67ce9",
+  "first_safe_refusal_binary_sha256": "1472b3f9d0604182ad789c2ee96cb1fe1ee73168dc63ee96a89572d279e7364a",
+  "cargo_lock_sha256": "6d0f4ea431c8e30ab57fbf079783f6ddd5434516dc33b23b189294203ca981c1",
+  "normal_rust_lib_tests": 510,
+  "normal_cli_tests": 15,
+  "failed": 0,
+  "ignored": 0,
+  "new_unit_tests": 3,
+  "external_actual_ghost_mutations_refused": 21,
+  "external_actual_native_graph_mutations_refused": 41,
+  "normal_rust_tests_log_sha256": "3a4d63f2b0a1b07b0228de7b0435d8f0dbe4ced89cb64288dec40fc29761b4a7",
+  "locked_offline_profile_ci": true,
+  "feature_binary_sha256": "32155e63b99eec0725585f1c51657697562d7cdc0d79e409dec53550bd0b2fa5",
+  "actual_feature_cases": 13,
+  "actual_feature_artifact_hashes": 52
+}

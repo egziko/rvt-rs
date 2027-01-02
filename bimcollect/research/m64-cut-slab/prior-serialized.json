@@ -1,0 +1,74 @@
+{
+  "artifact_sha256": "d1721d3041aefd490479bab0c09534f927a0d2b1597f510255aa3c0d835e858c",
+  "schema": "IFC4",
+  "slabs": [
+    {
+      "serialized": {
+        "unique_vertices": 8,
+        "triangles": 12,
+        "oriented_closed": true,
+        "cap_areas_m2": [
+          96.0,
+          96.0
+        ],
+        "depth_m": 0.3048,
+        "side_area_m2": 12.192000000000002,
+        "volume_m3": 29.260800000000007
+      },
+      "kernel": {
+        "unique_vertices": 8,
+        "triangles": 12,
+        "oriented_closed": true,
+        "cap_areas_m2": [
+          96.0,
+          96.0
+        ],
+        "depth_m": 0.3048,
+        "side_area_m2": 12.192000000000002,
+        "volume_m3": 29.260800000000007
+      },
+      "typed": {
+        "GrossArea": 96.0,
+        "Depth": 0.3048,
+        "GrossVolume": 29.2608,
+        "NetVolume": 29.2608
+      },
+      "bbox_volume_m3": 29.260800000000003,
+      "net_overstatement_m3": -7.105427357601002e-15
+    },
+    {
+      "serialized": {
+        "unique_vertices": 16,
+        "triangles": 32,
+        "oriented_closed": true,
+        "cap_areas_m2": [
+          89.42,
+          89.42000000000002
+        ],
+        "depth_m": 0.3048,
+        "side_area_m2": 15.910559999999998,
+        "volume_m3": 27.255216000000004
+      },
+      "kernel": {
+        "unique_vertices": 16,
+        "triangles": 32,
+        "oriented_closed": true,
+        "cap_areas_m2": [
+          89.42,
+          89.42000000000002
+        ],
+        "depth_m": 0.3048,
+        "side_area_m2": 15.910559999999998,
+        "volume_m3": 27.255216000000004
+      },
+      "typed": {
+        "GrossArea": 96.0,
+        "Depth": 0.3048,
+        "GrossVolume": 29.2608,
+        "NetVolume": 29.2608
+      },
+      "bbox_volume_m3": 29.260800000000003,
+      "net_overstatement_m3": 2.0055839999999954
+    }
+  ]
+}

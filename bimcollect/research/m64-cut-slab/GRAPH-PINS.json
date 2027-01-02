@@ -1,0 +1,52 @@
+[
+  {
+    "owner": 441449,
+    "channel": 102,
+    "canonical_graph_sha256": "00f5714d2e38400d74ef693cfa0b7c85231b58a0c34486c0dba5a3aeba843f4b"
+  },
+  {
+    "owner": 441449,
+    "channel": 103,
+    "canonical_graph_sha256": "6cd728dd4fae5b898a10aa70c2d4cf309cab6dac08053021ff58875c80261f10"
+  },
+  {
+    "owner": 1240491,
+    "channel": 102,
+    "canonical_graph_sha256": "32a5cb1e0300ef8cd74377d0900ce4468bcc12e3f2fb4665f1ff742639c13f3b"
+  },
+  {
+    "owner": 1240491,
+    "channel": 103,
+    "canonical_graph_sha256": "02b5ab493f50804b23564a17bc5fff1825393256244fcbbe6f489ffa02937b7f"
+  },
+  {
+    "owner": 1240492,
+    "channel": 102,
+    "canonical_graph_sha256": "9deb1146bb98dbbe9ed161cac4152a9ada20da825f962157319fe19bf7eb7eec"
+  },
+  {
+    "owner": 1240492,
+    "channel": 103,
+    "canonical_graph_sha256": "46d821966ab3667a809f1361a3a8ddd19031f9e82472f8a2f6c2a1a9c09eba77"
+  },
+  {
+    "owner": 1240518,
+    "channel": 102,
+    "canonical_graph_sha256": "f21ef9ed20b97f4b42174bb2f2c2d5ca48403e9b502fae3a2815474dbd7bae9a"
+  },
+  {
+    "owner": 1240518,
+    "channel": 103,
+    "canonical_graph_sha256": "f985b2cfe617bd7186e3735c15310aea0ebf61ea539d14d93c5ac7e510490f0f"
+  },
+  {
+    "owner": 1240523,
+    "channel": 102,
+    "canonical_graph_sha256": "b970d9ee3288d9135927d83a2e30a6c7162715abaef7f9aed5f013fc0715fe44"
+  },
+  {
+    "owner": 1240523,
+    "channel": 103,
+    "canonical_graph_sha256": "27598706282210e2c9677b2b8e80535e321d8bdd8637958baf1a2e7166a0aa72"
+  }
+]

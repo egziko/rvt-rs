@@ -1,0 +1,22 @@
+{
+  "suppressed_fields": 1,
+  "all_remaining_step_entity_graphs_exact": 6646,
+  "other_quantity_leaves_exact": 199,
+  "both_serialized_and_kernel_slab_geometry_exact": true,
+  "color_diagnostics_exact": true,
+  "review_only_mesh_volume_m3": 27.255216,
+  "slab_coverage_before": {
+    "elements": 2,
+    "expected_fields": 8,
+    "reported_fields": 6,
+    "missing_fields": 2,
+    "missing_fields_with_review_alternative": 0
+  },
+  "slab_coverage_after": {
+    "elements": 2,
+    "expected_fields": 8,
+    "reported_fields": 5,
+    "missing_fields": 3,
+    "missing_fields_with_review_alternative": 1
+  }
+}

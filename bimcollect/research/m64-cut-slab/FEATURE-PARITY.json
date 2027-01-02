@@ -1,0 +1,86 @@
+{
+  "normal_sha": "7616a57f16dd2b2f6b777fa48ca9b1420cc60441e5827e248637b73439f67ce9",
+  "feature_sha": "32155e63b99eec0725585f1c51657697562d7cdc0d79e409dec53550bd0b2fa5",
+  "actual_feature_cases": 13,
+  "actual_artifact_hashes": 52,
+  "cases": {
+    "11_RoofByExtrusion-off": {
+      "model.ifc": "60fec67d9e6ad5cfd3377318e183f223bfc2412ae08ef5f9c8dc503ac89693b0",
+      "diagnostics.json": "7100a763f907785c71042a36dabbf9e90d5dd8f605dc601cf9cf11710ec04f38",
+      "takeoff.json": "c6e5e592e9bbe72ba782ca150e8320a45c568e9fa6bbffc45555bc63acbb9abb",
+      "color.json": "65b89d598054ca6d6a8c80737b4b702ad1792d4c6decbb5a3f4e8a0a5ab628d4"
+    },
+    "11_RoofByExtrusion-on": {
+      "model.ifc": "3b34049cb0caf41031b41182a735a33a785f38ef4ac083e7691bc2f1e1f7d402",
+      "diagnostics.json": "1907f3f961e671bef55b3387398ae3d1aebe65fb8f6e1acd299fecee9d708c0e",
+      "takeoff.json": "0d45889509fb9d7e48722238ac93c4848794cdb85be297178fa04790183dc99f",
+      "color.json": "65b89d598054ca6d6a8c80737b4b702ad1792d4c6decbb5a3f4e8a0a5ab628d4"
+    },
+    "rvt-holdout-office-2024-off": {
+      "model.ifc": "ed0f166fef5a50e6de48cda753cd9b52ca0fcac8023e37387442895c4fb0c982",
+      "diagnostics.json": "3efbd4c10f2c6bb26614a7507a643965d0d25a8c2910d60ab6b791735cf813ef",
+      "takeoff.json": "9ecd140880b35852b7761a2d91004c018feeb599d146737f839769d23e49c5f2",
+      "color.json": "d714e692c5f4962b746b21f422443fb47cb0e566d562433762af04980ac0a0c9"
+    },
+    "rvt-holdout-office-2024-on": {
+      "model.ifc": "bd414e8bbffc2f6a6bb15a2a4be6c4bc658ebe822526889fb3a649f9621b551c",
+      "diagnostics.json": "3efbd4c10f2c6bb26614a7507a643965d0d25a8c2910d60ab6b791735cf813ef",
+      "takeoff.json": "f4fb23acdea77fb5a254b383359baf9b039aba6d6b445e0815fe6a6df22d2c7d",
+      "color.json": "d714e692c5f4962b746b21f422443fb47cb0e566d562433762af04980ac0a0c9"
+    },
+    "12_Rooms_Door_Windows-on": {
+      "model.ifc": "c99d42be246adb9abda23e995c75f1665abeb59a034a8c08ed1aa1614bbf603d",
+      "diagnostics.json": "4d0bdb30a8a22174d8839f754851490a14822e6d84b68247537bd15e0f71a217",
+      "takeoff.json": "55a559d03bc556db904f0c081a6c69aa948def98fd5abe487e705a402dd7194b",
+      "color.json": "ad274b97b441c8a3e6eaa049caca616e18322a40e6d3a2dd105dc2bca72dcaba"
+    },
+    "ARK_NordicLCA_Office_Terrain_Concrete_BuildingPermit-on": {
+      "model.ifc": "227ac661c80875e85aa93bee586f2f7951060ab9ed5749dd7698cdafe41d9b49",
+      "diagnostics.json": "74599a5ff4f0206fac2c7ec94aa9bb80e16ad1912b0c3b9e80248c3fb90591d0",
+      "takeoff.json": "c61813f0d0edacf99fe854414639b928ff78f05ded26b9f5cbbb22a3aace2a4c",
+      "color.json": "0bbb1613a0450256d95cb2ee69dddd71903ab16cc62aabbfa6211669d2c510bf"
+    },
+    "ARK_NordicLCA_Housing_Terrain-Concrete_BuildingPermit-on": {
+      "model.ifc": "99f5a095b058ca7ba90b2c474a70b677d5cb9c31abd785951ef5becae7c32de6",
+      "diagnostics.json": "4920829a7e21c9ad14d7f1f5b2650c7baede4d92003723ad3f13addf78312e21",
+      "takeoff.json": "318b0fe1b59c59639b3ae7f1bb09a45103d2b38347d5fa2ed4c95466f0354043",
+      "color.json": "d3cc160fadd0b6cecf460690043654419404b7b9e7c4ee0b0a31e4a8496b66e9"
+    },
+    "VillaSavoye-off": {
+      "model.ifc": "b9f3c5f8bcb449fd3422376a70937ddbb8d96073b9d3b08fe15452b28d5371dc",
+      "diagnostics.json": "2db33577510288329cd1db2da2ff8a4894cdbdae15d9aa520ee97f618a895220",
+      "takeoff.json": "8191ef0beba23a4b7d043745401962812cfaa44ca9d37504faa75b9f7ec3a159",
+      "color.json": "4acdead0e4c82c8aaadec55b3cf33b6f3410e4051f5700f1aca59906d945fd99"
+    },
+    "VillaSavoye-on": {
+      "model.ifc": "a5825535bcf0157e0960f7ac9a9200761c3bf01c41eeaeb4a970ed5e70b09684",
+      "diagnostics.json": "7fce58924a11e9b256d16521b775ab2bb1290b8b89dde298b8e216a82061136f",
+      "takeoff.json": "ce7a0c1631baa221d611260527a65f1102f0bfeb7d151687128c58ab2c097646",
+      "color.json": "4acdead0e4c82c8aaadec55b3cf33b6f3410e4051f5700f1aca59906d945fd99"
+    },
+    "rvt-holdout-2026-on": {
+      "model.ifc": "abf15b1d21875b7e3ad4614de53d91ef876550b37f2f5dbb70f4a292f609cb77",
+      "diagnostics.json": "bd5403fe385178ded513ec93f5ef76cecfcfdd2ca0af9ef0c615f20601d9270d",
+      "takeoff.json": "a9f62cfd218e71656f39b06c4fb584e9191a783f489a4acc888a6ccb7868be1c",
+      "color.json": "4e656a99bec9225e4fc77a5545a9e10c6aa4b7d57172f915b0f0f6984e21e969"
+    },
+    "rvt-holdout-office-2027-on": {
+      "model.ifc": "98e051eeb3d53ed6d49d359c74333494784a171c996ff29d10ea5c0c0964567c",
+      "diagnostics.json": "465744e283f4ae24afac8093c1faa88c8e0065d3e1b2d6dcfc2a8a5fcd928fa4",
+      "takeoff.json": "2e81ee53af2b3a70254224a21bba76c2b6701ede43a00b6142588a9d2c5bec93",
+      "color.json": "276bdd28511aa8206cb28d7443139f2899f67c2e112471d36461a39dd1e1d7f0"
+    },
+    "VillaSavoye-worker-flags": {
+      "model.ifc": "f8b510e18a7dd8772f49e084f5bf120e40a1020ad69c0210b0c1cd38984602ad",
+      "diagnostics.json": "52b8c335d5717aa9d534bee15ae96983970b93fa40f4cc035c264e42a3b3dc54",
+      "takeoff.json": "ce7a0c1631baa221d611260527a65f1102f0bfeb7d151687128c58ab2c097646",
+      "color.json": "4acdead0e4c82c8aaadec55b3cf33b6f3410e4051f5700f1aca59906d945fd99"
+    },
+    "rvt-holdout-2026-worker-flags": {
+      "model.ifc": "949b4be23d98a2b6a2a91afea605962241c82cf1f444f6f2853d2795965c75e7",
+      "diagnostics.json": "a4aecfe8248f92f843c763ddb2158bbf7c52fa637f5cb29c7ef5d443ef951202",
+      "takeoff.json": "a9f62cfd218e71656f39b06c4fb584e9191a783f489a4acc888a6ccb7868be1c",
+      "color.json": "4e656a99bec9225e4fc77a5545a9e10c6aa4b7d57172f915b0f0f6984e21e969"
+    }
+  }
+}

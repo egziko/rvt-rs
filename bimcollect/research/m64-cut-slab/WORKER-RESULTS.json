@@ -1,0 +1,241 @@
+{
+  "old": {
+    "gate_reasons": [
+      "insufficient_class_quantity_coverage:IFCSLAB",
+      "insufficient_class_quantity_coverage:IFCWALL",
+      "insufficient_quantity_coverage",
+      "limit_box_bodies",
+      "limit_diag_warnings",
+      "source_not_qualified",
+      "unapproved_unsupported_features",
+      "unprofiled_ifc_element_class:IFCFURNITURE",
+      "unprofiled_ifc_element_class:IFCSTAIR"
+    ],
+    "audit": {
+      "error_count": 0,
+      "findings": {
+        "error": {},
+        "info": {},
+        "warning": {}
+      },
+      "occurrence_count": 90,
+      "status": "pass",
+      "warning_count": 0
+    },
+    "quantity_coverage": {
+      "by_class": {
+        "IFCBUILDINGELEMENTPROXY": {
+          "expected": 48,
+          "fraction": 1.0,
+          "positive": 48,
+          "reported": 48
+        },
+        "IFCDOOR": {
+          "expected": 9,
+          "fraction": 1.0,
+          "positive": 9,
+          "reported": 9
+        },
+        "IFCMEMBER": {
+          "expected": 8,
+          "fraction": 0.75,
+          "positive": 6,
+          "reported": 6
+        },
+        "IFCRAILING": {
+          "expected": 2,
+          "fraction": 1.0,
+          "positive": 2,
+          "reported": 2
+        },
+        "IFCROOF": {
+          "expected": 2,
+          "fraction": 0.0,
+          "positive": 0,
+          "reported": 0
+        },
+        "IFCSLAB": {
+          "expected": 8,
+          "fraction": 0.75,
+          "positive": 6,
+          "reported": 6
+        },
+        "IFCSPACE": {
+          "expected": 20,
+          "fraction": 0.4,
+          "positive": 8,
+          "reported": 8
+        },
+        "IFCSTAIRFLIGHT": {
+          "expected": 2,
+          "fraction": 1.0,
+          "positive": 2,
+          "reported": 2
+        },
+        "IFCWALL": {
+          "expected": 80,
+          "fraction": 0.75,
+          "positive": 60,
+          "reported": 60
+        },
+        "IFCWINDOW": {
+          "expected": 36,
+          "fraction": 1.0,
+          "positive": 36,
+          "reported": 36
+        }
+      },
+      "expected": 215,
+      "fraction": 0.8232558139534883,
+      "physical_scope": {
+        "nonopening_ifc_element_occurrences": 86,
+        "nonopening_occurrences_by_class": {
+          "IFCBUILDINGELEMENTPROXY": 48,
+          "IFCDOOR": 3,
+          "IFCFURNITURE": 4,
+          "IFCMEMBER": 2,
+          "IFCRAILING": 2,
+          "IFCROOF": 1,
+          "IFCSLAB": 2,
+          "IFCSTAIR": 1,
+          "IFCSTAIRFLIGHT": 1,
+          "IFCWALL": 10,
+          "IFCWINDOW": 12
+        },
+        "profile_supported_nonopening_occurrence_fraction": 0.9418604651162791,
+        "profile_supported_nonopening_occurrences": 81,
+        "unprofiled_nonopening_occurrences": 5,
+        "unprofiled_nonopening_occurrences_by_class": {
+          "IFCFURNITURE": 4,
+          "IFCSTAIR": 1
+        }
+      },
+      "positive": 177,
+      "reported": 177
+    },
+    "artifact_hashes_exact_gate_binding": true
+  },
+  "new": {
+    "gate_reasons": [
+      "insufficient_class_quantity_coverage:IFCSLAB",
+      "insufficient_class_quantity_coverage:IFCWALL",
+      "insufficient_quantity_coverage",
+      "limit_box_bodies",
+      "limit_diag_warnings",
+      "source_not_qualified",
+      "suppressed_provisional_quantities_unqualified",
+      "unapproved_unsupported_features",
+      "unprofiled_ifc_element_class:IFCFURNITURE",
+      "unprofiled_ifc_element_class:IFCSTAIR"
+    ],
+    "audit": {
+      "error_count": 0,
+      "findings": {
+        "error": {},
+        "info": {},
+        "warning": {}
+      },
+      "occurrence_count": 90,
+      "status": "pass",
+      "warning_count": 0
+    },
+    "quantity_coverage": {
+      "by_class": {
+        "IFCBUILDINGELEMENTPROXY": {
+          "expected": 48,
+          "fraction": 1.0,
+          "positive": 48,
+          "reported": 48
+        },
+        "IFCDOOR": {
+          "expected": 9,
+          "fraction": 1.0,
+          "positive": 9,
+          "reported": 9
+        },
+        "IFCMEMBER": {
+          "expected": 8,
+          "fraction": 0.75,
+          "positive": 6,
+          "reported": 6
+        },
+        "IFCRAILING": {
+          "expected": 2,
+          "fraction": 1.0,
+          "positive": 2,
+          "reported": 2
+        },
+        "IFCROOF": {
+          "expected": 2,
+          "fraction": 0.0,
+          "positive": 0,
+          "reported": 0
+        },
+        "IFCSLAB": {
+          "expected": 8,
+          "fraction": 0.625,
+          "positive": 5,
+          "reported": 5
+        },
+        "IFCSPACE": {
+          "expected": 20,
+          "fraction": 0.4,
+          "positive": 8,
+          "reported": 8
+        },
+        "IFCSTAIRFLIGHT": {
+          "expected": 2,
+          "fraction": 1.0,
+          "positive": 2,
+          "reported": 2
+        },
+        "IFCWALL": {
+          "expected": 80,
+          "fraction": 0.75,
+          "positive": 60,
+          "reported": 60
+        },
+        "IFCWINDOW": {
+          "expected": 36,
+          "fraction": 1.0,
+          "positive": 36,
+          "reported": 36
+        }
+      },
+      "expected": 215,
+      "fraction": 0.8186046511627907,
+      "physical_scope": {
+        "nonopening_ifc_element_occurrences": 86,
+        "nonopening_occurrences_by_class": {
+          "IFCBUILDINGELEMENTPROXY": 48,
+          "IFCDOOR": 3,
+          "IFCFURNITURE": 4,
+          "IFCMEMBER": 2,
+          "IFCRAILING": 2,
+          "IFCROOF": 1,
+          "IFCSLAB": 2,
+          "IFCSTAIR": 1,
+          "IFCSTAIRFLIGHT": 1,
+          "IFCWALL": 10,
+          "IFCWINDOW": 12
+        },
+        "profile_supported_nonopening_occurrence_fraction": 0.9418604651162791,
+        "profile_supported_nonopening_occurrences": 81,
+        "unprofiled_nonopening_occurrences": 5,
+        "unprofiled_nonopening_occurrences_by_class": {
+          "IFCFURNITURE": 4,
+          "IFCSTAIR": 1
+        }
+      },
+      "positive": 176,
+      "reported": 176
+    },
+    "artifact_hashes_exact_gate_binding": true
+  },
+  "shadow": {
+    "converter_exit": 0,
+    "gate_exit": 2,
+    "wrapper_exit": 2,
+    "unchanged_source_no_output_or_stage": true
+  }
+}

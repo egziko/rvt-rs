@@ -1,0 +1,356 @@
+{
+  "source_sha": "a7c15b99cf075087f0a3540d0603473b85c2f0a05a285765166d5489fea3e078",
+  "pairs": [
+    {
+      "order": "AB",
+      "warmup": true,
+      "A": {
+        "wall_s": 2.227031449,
+        "cpu_s": 2.46798,
+        "peak_rss_kib": 137872,
+        "artifacts": {
+          "model.ifc": "f8b510e18a7dd8772f49e084f5bf120e40a1020ad69c0210b0c1cd38984602ad",
+          "diagnostics.json": "52b8c335d5717aa9d534bee15ae96983970b93fa40f4cc035c264e42a3b3dc54",
+          "takeoff.json": "ce7a0c1631baa221d611260527a65f1102f0bfeb7d151687128c58ab2c097646",
+          "color.json": "4acdead0e4c82c8aaadec55b3cf33b6f3410e4051f5700f1aca59906d945fd99"
+        },
+        "suppressed": 12,
+        "stages_ms": {
+          "build_takeoff_report": 16.109987,
+          "collect_takeoff": 0.368269,
+          "color_report": 0.429454,
+          "decode_and_build": 1661.099166,
+          "element_provenance": 1.097005,
+          "export_total": 2130.450886,
+          "finalize_model": 8.700897000000001,
+          "initialize_export": 0.001829,
+          "open": 6.99217,
+          "options_setup": 0.004978,
+          "post_mesh_geometry": 0.938434,
+          "pre_mesh_geometry": 0.019057,
+          "revit_parameter_sets": 190.237612,
+          "saved_meshes": 251.84155600000003,
+          "sidecars_and_summary": 12.128879,
+          "step_writer": 61.599172,
+          "total": 2211.895922
+        }
+      },
+      "B": {
+        "wall_s": 1.901349391,
+        "cpu_s": 2.1148939999999996,
+        "peak_rss_kib": 138908,
+        "artifacts": {
+          "model.ifc": "f8b510e18a7dd8772f49e084f5bf120e40a1020ad69c0210b0c1cd38984602ad",
+          "diagnostics.json": "52b8c335d5717aa9d534bee15ae96983970b93fa40f4cc035c264e42a3b3dc54",
+          "takeoff.json": "ce7a0c1631baa221d611260527a65f1102f0bfeb7d151687128c58ab2c097646",
+          "color.json": "4acdead0e4c82c8aaadec55b3cf33b6f3410e4051f5700f1aca59906d945fd99"
+        },
+        "suppressed": 12,
+        "stages_ms": {
+          "build_takeoff_report": 16.952754,
+          "collect_takeoff": 0.20069700000000001,
+          "color_report": 0.460571,
+          "decode_and_build": 1411.974926,
+          "element_provenance": 1.071065,
+          "export_total": 1786.103853,
+          "finalize_model": 9.353289,
+          "initialize_export": 0.00239,
+          "open": 6.087414,
+          "options_setup": 0.003639,
+          "post_mesh_geometry": 0.383421,
+          "pre_mesh_geometry": 0.022300999999999998,
+          "revit_parameter_sets": 199.67704899999998,
+          "saved_meshes": 146.420027,
+          "sidecars_and_summary": 17.682401,
+          "step_writer": 73.563818,
+          "total": 1884.030923
+        }
+      }
+    },
+    {
+      "order": "BA",
+      "warmup": false,
+      "B": {
+        "wall_s": 1.548057021,
+        "cpu_s": 1.740306,
+        "peak_rss_kib": 137736,
+        "artifacts": {
+          "model.ifc": "f8b510e18a7dd8772f49e084f5bf120e40a1020ad69c0210b0c1cd38984602ad",
+          "diagnostics.json": "52b8c335d5717aa9d534bee15ae96983970b93fa40f4cc035c264e42a3b3dc54",
+          "takeoff.json": "ce7a0c1631baa221d611260527a65f1102f0bfeb7d151687128c58ab2c097646",
+          "color.json": "4acdead0e4c82c8aaadec55b3cf33b6f3410e4051f5700f1aca59906d945fd99"
+        },
+        "suppressed": 12,
+        "stages_ms": {
+          "build_takeoff_report": 12.242612999999999,
+          "collect_takeoff": 0.229046,
+          "color_report": 0.377707,
+          "decode_and_build": 1222.5173300000001,
+          "element_provenance": 1.2464799999999998,
+          "export_total": 1487.054335,
+          "finalize_model": 5.261277,
+          "initialize_export": 0.0021119999999999997,
+          "open": 5.438574,
+          "options_setup": 0.0042710000000000005,
+          "post_mesh_geometry": 0.4062,
+          "pre_mesh_geometry": 0.018109,
+          "revit_parameter_sets": 133.002728,
+          "saved_meshes": 112.070768,
+          "sidecars_and_summary": 8.405347,
+          "step_writer": 35.046245,
+          "total": 1536.384959
+        }
+      },
+      "A": {
+        "wall_s": 1.90425241,
+        "cpu_s": 2.0373989999999997,
+        "peak_rss_kib": 137764,
+        "artifacts": {
+          "model.ifc": "f8b510e18a7dd8772f49e084f5bf120e40a1020ad69c0210b0c1cd38984602ad",
+          "diagnostics.json": "52b8c335d5717aa9d534bee15ae96983970b93fa40f4cc035c264e42a3b3dc54",
+          "takeoff.json": "ce7a0c1631baa221d611260527a65f1102f0bfeb7d151687128c58ab2c097646",
+          "color.json": "4acdead0e4c82c8aaadec55b3cf33b6f3410e4051f5700f1aca59906d945fd99"
+        },
+        "suppressed": 12,
+        "stages_ms": {
+          "build_takeoff_report": 12.632828,
+          "collect_takeoff": 0.213114,
+          "color_report": 0.484582,
+          "decode_and_build": 1519.4962130000001,
+          "element_provenance": 1.1045770000000001,
+          "export_total": 1822.65348,
+          "finalize_model": 9.136312,
+          "initialize_export": 0.0016380000000000001,
+          "open": 5.156801,
+          "options_setup": 0.009037,
+          "post_mesh_geometry": 0.23741800000000002,
+          "pre_mesh_geometry": 0.019004999999999998,
+          "revit_parameter_sets": 148.71494199999998,
+          "saved_meshes": 131.038544,
+          "sidecars_and_summary": 11.152414,
+          "step_writer": 50.372893000000005,
+          "total": 1890.037726
+        }
+      }
+    },
+    {
+      "order": "AB",
+      "warmup": false,
+      "A": {
+        "wall_s": 1.622182197,
+        "cpu_s": 1.818433,
+        "peak_rss_kib": 138048,
+        "artifacts": {
+          "model.ifc": "f8b510e18a7dd8772f49e084f5bf120e40a1020ad69c0210b0c1cd38984602ad",
+          "diagnostics.json": "52b8c335d5717aa9d534bee15ae96983970b93fa40f4cc035c264e42a3b3dc54",
+          "takeoff.json": "ce7a0c1631baa221d611260527a65f1102f0bfeb7d151687128c58ab2c097646",
+          "color.json": "4acdead0e4c82c8aaadec55b3cf33b6f3410e4051f5700f1aca59906d945fd99"
+        },
+        "suppressed": 12,
+        "stages_ms": {
+          "build_takeoff_report": 14.12222,
+          "collect_takeoff": 0.250102,
+          "color_report": 0.377458,
+          "decode_and_build": 1265.992752,
+          "element_provenance": 1.050675,
+          "export_total": 1540.190352,
+          "finalize_model": 7.937715,
+          "initialize_export": 0.00172,
+          "open": 4.773492,
+          "options_setup": 0.003111,
+          "post_mesh_geometry": 0.173946,
+          "pre_mesh_geometry": 0.018024,
+          "revit_parameter_sets": 136.338884,
+          "saved_meshes": 114.247814,
+          "sidecars_and_summary": 16.408777,
+          "step_writer": 50.847387,
+          "total": 1612.820784
+        }
+      },
+      "B": {
+        "wall_s": 1.937465345,
+        "cpu_s": 2.101475,
+        "peak_rss_kib": 137840,
+        "artifacts": {
+          "model.ifc": "f8b510e18a7dd8772f49e084f5bf120e40a1020ad69c0210b0c1cd38984602ad",
+          "diagnostics.json": "52b8c335d5717aa9d534bee15ae96983970b93fa40f4cc035c264e42a3b3dc54",
+          "takeoff.json": "ce7a0c1631baa221d611260527a65f1102f0bfeb7d151687128c58ab2c097646",
+          "color.json": "4acdead0e4c82c8aaadec55b3cf33b6f3410e4051f5700f1aca59906d945fd99"
+        },
+        "suppressed": 12,
+        "stages_ms": {
+          "build_takeoff_report": 10.53454,
+          "collect_takeoff": 0.243621,
+          "color_report": 0.602175,
+          "decode_and_build": 1444.03393,
+          "element_provenance": 1.728823,
+          "export_total": 1775.490794,
+          "finalize_model": 5.522093,
+          "initialize_export": 0.0025069999999999997,
+          "open": 28.792477,
+          "options_setup": 0.023115,
+          "post_mesh_geometry": 0.33925099999999997,
+          "pre_mesh_geometry": 0.018018,
+          "revit_parameter_sets": 170.95395299999998,
+          "saved_meshes": 142.042025,
+          "sidecars_and_summary": 50.960059,
+          "step_writer": 67.28946900000001,
+          "total": 1923.3519970000002
+        }
+      }
+    },
+    {
+      "order": "BA",
+      "warmup": false,
+      "B": {
+        "wall_s": 1.810966651,
+        "cpu_s": 2.000842,
+        "peak_rss_kib": 137760,
+        "artifacts": {
+          "model.ifc": "f8b510e18a7dd8772f49e084f5bf120e40a1020ad69c0210b0c1cd38984602ad",
+          "diagnostics.json": "52b8c335d5717aa9d534bee15ae96983970b93fa40f4cc035c264e42a3b3dc54",
+          "takeoff.json": "ce7a0c1631baa221d611260527a65f1102f0bfeb7d151687128c58ab2c097646",
+          "color.json": "4acdead0e4c82c8aaadec55b3cf33b6f3410e4051f5700f1aca59906d945fd99"
+        },
+        "suppressed": 12,
+        "stages_ms": {
+          "build_takeoff_report": 19.194246000000003,
+          "collect_takeoff": 0.216932,
+          "color_report": 0.426764,
+          "decode_and_build": 1373.4905820000001,
+          "element_provenance": 1.6047259999999999,
+          "export_total": 1730.21742,
+          "finalize_model": 6.149293999999999,
+          "initialize_export": 0.002038,
+          "open": 4.498444,
+          "options_setup": 0.003255,
+          "post_mesh_geometry": 0.332407,
+          "pre_mesh_geometry": 0.02157,
+          "revit_parameter_sets": 177.04002599999998,
+          "saved_meshes": 152.113746,
+          "sidecars_and_summary": 9.975534,
+          "step_writer": 52.42462,
+          "total": 1798.098302
+        }
+      },
+      "A": {
+        "wall_s": 1.727911289,
+        "cpu_s": 1.869125,
+        "peak_rss_kib": 137880,
+        "artifacts": {
+          "model.ifc": "f8b510e18a7dd8772f49e084f5bf120e40a1020ad69c0210b0c1cd38984602ad",
+          "diagnostics.json": "52b8c335d5717aa9d534bee15ae96983970b93fa40f4cc035c264e42a3b3dc54",
+          "takeoff.json": "ce7a0c1631baa221d611260527a65f1102f0bfeb7d151687128c58ab2c097646",
+          "color.json": "4acdead0e4c82c8aaadec55b3cf33b6f3410e4051f5700f1aca59906d945fd99"
+        },
+        "suppressed": 12,
+        "stages_ms": {
+          "build_takeoff_report": 10.971216,
+          "collect_takeoff": 0.22938599999999998,
+          "color_report": 0.35184000000000004,
+          "decode_and_build": 1310.9747679999998,
+          "element_provenance": 2.92158,
+          "export_total": 1644.329886,
+          "finalize_model": 7.234660000000001,
+          "initialize_export": 0.002003,
+          "open": 5.771751,
+          "options_setup": 0.004863,
+          "post_mesh_geometry": 0.22674,
+          "pre_mesh_geometry": 0.425517,
+          "revit_parameter_sets": 195.27169899999998,
+          "saved_meshes": 116.034258,
+          "sidecars_and_summary": 12.164287,
+          "step_writer": 53.001115,
+          "total": 1715.681405
+        }
+      }
+    },
+    {
+      "order": "AB",
+      "warmup": false,
+      "A": {
+        "wall_s": 2.011437983,
+        "cpu_s": 2.1546610000000004,
+        "peak_rss_kib": 138060,
+        "artifacts": {
+          "model.ifc": "f8b510e18a7dd8772f49e084f5bf120e40a1020ad69c0210b0c1cd38984602ad",
+          "diagnostics.json": "52b8c335d5717aa9d534bee15ae96983970b93fa40f4cc035c264e42a3b3dc54",
+          "takeoff.json": "ce7a0c1631baa221d611260527a65f1102f0bfeb7d151687128c58ab2c097646",
+          "color.json": "4acdead0e4c82c8aaadec55b3cf33b6f3410e4051f5700f1aca59906d945fd99"
+        },
+        "suppressed": 12,
+        "stages_ms": {
+          "build_takeoff_report": 15.407637,
+          "collect_takeoff": 0.201473,
+          "color_report": 0.472095,
+          "decode_and_build": 1650.5920939999999,
+          "element_provenance": 1.244195,
+          "export_total": 1933.512714,
+          "finalize_model": 8.91163,
+          "initialize_export": 0.001764,
+          "open": 4.528022,
+          "options_setup": 0.003252,
+          "post_mesh_geometry": 0.547274,
+          "pre_mesh_geometry": 0.022394,
+          "revit_parameter_sets": 131.644711,
+          "saved_meshes": 124.88378,
+          "sidecars_and_summary": 12.369134,
+          "step_writer": 50.224811,
+          "total": 2001.163677
+        }
+      },
+      "B": {
+        "wall_s": 1.745273525,
+        "cpu_s": 1.8981309999999998,
+        "peak_rss_kib": 138068,
+        "artifacts": {
+          "model.ifc": "f8b510e18a7dd8772f49e084f5bf120e40a1020ad69c0210b0c1cd38984602ad",
+          "diagnostics.json": "52b8c335d5717aa9d534bee15ae96983970b93fa40f4cc035c264e42a3b3dc54",
+          "takeoff.json": "ce7a0c1631baa221d611260527a65f1102f0bfeb7d151687128c58ab2c097646",
+          "color.json": "4acdead0e4c82c8aaadec55b3cf33b6f3410e4051f5700f1aca59906d945fd99"
+        },
+        "suppressed": 12,
+        "stages_ms": {
+          "build_takeoff_report": 10.419338,
+          "collect_takeoff": 0.220025,
+          "color_report": 2.305409,
+          "decode_and_build": 1294.358853,
+          "element_provenance": 0.934926,
+          "export_total": 1642.467038,
+          "finalize_model": 8.59327,
+          "initialize_export": 0.002274,
+          "open": 6.371894,
+          "options_setup": 0.003466,
+          "post_mesh_geometry": 5.238345,
+          "pre_mesh_geometry": 0.019466999999999998,
+          "revit_parameter_sets": 162.629816,
+          "saved_meshes": 159.99988000000002,
+          "sidecars_and_summary": 15.311278,
+          "step_writer": 65.630682,
+          "total": 1732.148587
+        }
+      }
+    }
+  ],
+  "measured_medians": {
+    "wall_s": {
+      "baseline": 1.8160818495,
+      "candidate": 1.778120088,
+      "relative_change": -0.020903111558794207
+    },
+    "cpu_s": {
+      "baseline": 1.9532619999999998,
+      "candidate": 1.9494865,
+      "relative_change": -0.001932920417230255
+    },
+    "peak_rss_kib": {
+      "baseline": 137964.0,
+      "candidate": 137800.0,
+      "relative_change": -0.0011887158969006162
+    },
+    "takeoff_stage_ms": {
+      "A": 13.377524000000001,
+      "B": 11.3885765
+    }
+  }
+}

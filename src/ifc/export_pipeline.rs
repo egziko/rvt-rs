@@ -1504,7 +1504,8 @@ fn run_export_steps(
         && options.review_faceted_ids.is_empty() && model.global_ids.revit_version==Some(2026)
     {
         control.check()?;
-        let result=super::m62_wall_opening_suppression::suppress(rf,&mut model,&recovered,control);
+        let mut result=super::m62_wall_opening_suppression::suppress(rf,&mut model,&recovered,control);
+        result.extend(super::m64_cut_slab_suppression::suppress(rf,&mut model,&recovered,control));
         control.check()?;
         if !result.is_empty(){recount_exported(&mut diagnostics,&model);}
         result

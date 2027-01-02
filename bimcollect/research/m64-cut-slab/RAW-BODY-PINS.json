@@ -1,0 +1,72 @@
+{
+  "source_sha256": "401eb1c3445f1bbbded0fc305a5751058f688df8d6407507808ff47461fcbfae",
+  "schema_sha256": "6459a9a93ebde32c26e4190de2756bf7a4592e63a0d142feca43c392ecdf8ac2",
+  "physical_census": {
+    "content_sections": 634,
+    "segments": 2815,
+    "groups": 2763,
+    "signature_markers": 634
+  },
+  "records": [
+    {
+      "owner": 441449,
+      "channel": 102,
+      "body_bytes": 475,
+      "body_sha256": "071dcd53d0f7f4f3ef3c34afc762f0932b903cf4c96e9a08ade6bfca1f1fca5d"
+    },
+    {
+      "owner": 441449,
+      "channel": 103,
+      "body_bytes": 2,
+      "body_sha256": "834f6e0ef6f1005bc64ce90168844b4ac9618fb9e6b50e56bbfd8217babe816c"
+    },
+    {
+      "owner": 1240491,
+      "channel": 102,
+      "body_bytes": 2807,
+      "body_sha256": "799810f42db4a5e4e05f939c8122ca874e09a1d1d0ddade6e0667c10114f60c6"
+    },
+    {
+      "owner": 1240491,
+      "channel": 103,
+      "body_bytes": 588,
+      "body_sha256": "ee8411f9061549cbd1eac5bf843b2c656b3c9946ac98d0bdce442a5cb2a71a98"
+    },
+    {
+      "owner": 1240492,
+      "channel": 102,
+      "body_bytes": 3939,
+      "body_sha256": "1a353664a16d7fd99dfff7299e80bde3100c5e8649b2aa0f8b900a68cda19ff0"
+    },
+    {
+      "owner": 1240492,
+      "channel": 103,
+      "body_bytes": 7920,
+      "body_sha256": "70d46dc47ed66312bb8a0aa1bb1f0927f8cb303e2c59b487aaebcd6e0acd558a"
+    },
+    {
+      "owner": 1240518,
+      "channel": 102,
+      "body_bytes": 2018,
+      "body_sha256": "7f48cce9fe97e693bce644ae093cd0e0de827c0c290975b0e0798afc9ff6dfac"
+    },
+    {
+      "owner": 1240518,
+      "channel": 103,
+      "body_bytes": 498,
+      "body_sha256": "2f62d853759f4e33fe1c45bae8fbfedfcbb10db7872646cf47bffca09678cad4"
+    },
+    {
+      "owner": 1240523,
+      "channel": 102,
+      "body_bytes": 132,
+      "body_sha256": "e81241a9bce98e1e2fdd1ff78d81ed8a6eaac55b93fa11af6443bf6e8b21e8ea"
+    },
+    {
+      "owner": 1240523,
+      "channel": 103,
+      "body_bytes": 1218,
+      "body_sha256": "5f064ae33715802acf1f38c613e0004d26b96521d5921af8d31f27143ff517ee"
+    }
+  ]
+}
