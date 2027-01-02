@@ -1,0 +1,32 @@
+{
+  "IFC4": {
+    "attributes": 524,
+    "positive_compiled": 463,
+    "candidate_predicate_calls": 33820,
+    "candidate_accepts_checked": 2207,
+    "fallback_cases": 31613,
+    "full_model_cases": 30,
+    "diagnostics": 25,
+    "errors": 25
+  },
+  "IFC4X3_ADD2": {
+    "attributes": 578,
+    "positive_compiled": 516,
+    "candidate_predicate_calls": 38290,
+    "candidate_accepts_checked": 2746,
+    "fallback_cases": 35544,
+    "full_model_cases": 30,
+    "diagnostics": 25,
+    "errors": 25
+  },
+  "IFC2X3": {
+    "attributes": 475,
+    "positive_compiled": 421,
+    "candidate_predicate_calls": 30404,
+    "candidate_accepts_checked": 1927,
+    "fallback_cases": 28477,
+    "full_model_cases": 30,
+    "diagnostics": 30,
+    "errors": 30
+  }
+}

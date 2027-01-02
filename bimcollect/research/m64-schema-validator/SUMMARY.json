@@ -1,0 +1,53 @@
+{
+  "scope": "Isolated research only. No runtime default, existing dependency lock, production deployment, package distribution or admission changed.",
+  "converter_sha256": "4a38506555aed49e83875c7da987a11982063746232346424f0eb0880ef47a59",
+  "gate_sha256": "eb822321062e832ae9f91323f784d5feadae1b1b17dfee50ceaf36584d49f604",
+  "quality_sha256": "a36a14beff0790c1350ceabd5603763268dd92332b5941742ff68f988bd2bc5a",
+  "policy_sha256": "71ecba6df1d72944e5739a1af6602ed7d50c9dc5e58c51017dd0704986f4f926",
+  "ifcopenshell_version": "0.9.0.post1",
+  "upstream_validator_sha256_before_after": "9b05409415c849308d0c244a1fa5b36791f67ec7eb72e1a3dd10089e6755a19d",
+  "candidate_validator_sha256_before_after": "02fa90d919da7ebd2b39cddb9b86f9aa971a50be1292b3f1f060a3635cfac139",
+  "original_wheel_sha256_before_after": "39fb69217fca787264ada575e10b46b2c038c96f85810bc5275b6b505fa91f7e",
+  "candidate_diff_sha256": "0c6d19feb8336e61114ee66d68e1043ddf258e6ca3200a6744cbba28ad84115f",
+  "hardened_generator_optimized_python_regenerated_exact_source_and_patch": true,
+  "hardened_generator_refused_existing_destination": true,
+  "large_gate": {
+    "actual_AB_BA_runs": 4,
+    "report_sha256": "7614066a56efd56253a3411a015696c512c423941fb12a69d6f5618abadebe34",
+    "all_fallback_exit_2_exact_bindings": true,
+    "profile_calls": 124186036,
+    "profile_isinstance_calls": 90200512,
+    "median": {
+      "wall_s": {
+        "A": 78.62657653949282,
+        "B": 54.63710894099495
+      },
+      "cpu_s": {
+        "A": 79.37585899999999,
+        "B": 55.385408
+      },
+      "peak_rss_kib": {
+        "A": 637404.0,
+        "B": 638000.0
+      }
+    }
+  },
+  "differential": {
+    "predicate_calls": 102514,
+    "independently_checked_fast_positives": 6880,
+    "full_model_cases_exact": 90,
+    "identical_full_error_statements": 80
+  },
+  "additional_gate_actual_runs_exact_pairs": 26,
+  "additional_positive_public_controls": 5,
+  "malformed_lexical_refusals": 4,
+  "malformed_schema_refusals": 4,
+  "suites_passed": {
+    "production": 66,
+    "quality": 29
+  },
+  "real_local_shadow_refusal_cases": 6,
+  "all_original_sources_unchanged_and_no_output_or_stage": true,
+  "candidate_environment_full_independent_regular_file_copy_no_hardlinks": true,
+  "distribution_and_general_performance_qualification_pending": true
+}

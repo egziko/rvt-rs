@@ -1,0 +1,396 @@
+[
+  {
+    "name": "roof",
+    "lane": "A",
+    "status": "fallback",
+    "exit": 2,
+    "wall_s": 1.3742014489980647,
+    "report_sha256": "04eb63ef93e6f7a58f43a0913df4af783acdd6bbcbfa6f7140b4f93701bdac2a",
+    "reasons": [
+      "limit_diag_warnings",
+      "source_not_qualified",
+      "unapproved_unsupported_features"
+    ],
+    "schema_errors": 0
+  },
+  {
+    "name": "roof",
+    "lane": "B",
+    "status": "fallback",
+    "exit": 2,
+    "wall_s": 1.405299902005936,
+    "report_sha256": "04eb63ef93e6f7a58f43a0913df4af783acdd6bbcbfa6f7140b4f93701bdac2a",
+    "reasons": [
+      "limit_diag_warnings",
+      "source_not_qualified",
+      "unapproved_unsupported_features"
+    ],
+    "schema_errors": 0
+  },
+  {
+    "name": "rooms",
+    "lane": "A",
+    "status": "fallback",
+    "exit": 2,
+    "wall_s": 0.5914656279928749,
+    "report_sha256": "6a0b6cafcdf9e53b919ba16a2655b4339ff718d581c29feaf84f9713d6369a75",
+    "reasons": [
+      "insufficient_class_quantity_coverage:IFCWALL",
+      "insufficient_quantity_coverage",
+      "limit_diag_warnings",
+      "source_not_qualified",
+      "unapproved_unsupported_features"
+    ],
+    "schema_errors": 0
+  },
+  {
+    "name": "rooms",
+    "lane": "B",
+    "status": "fallback",
+    "exit": 2,
+    "wall_s": 0.9647720569919329,
+    "report_sha256": "6a0b6cafcdf9e53b919ba16a2655b4339ff718d581c29feaf84f9713d6369a75",
+    "reasons": [
+      "insufficient_class_quantity_coverage:IFCWALL",
+      "insufficient_quantity_coverage",
+      "limit_diag_warnings",
+      "source_not_qualified",
+      "unapproved_unsupported_features"
+    ],
+    "schema_errors": 0
+  },
+  {
+    "name": "slab",
+    "lane": "A",
+    "status": "fallback",
+    "exit": 2,
+    "wall_s": 0.9171557730005588,
+    "report_sha256": "8cd7247ef6ef0d6f1fb011d859cbf24e82a01fafa529053549f3bc024547c538",
+    "reasons": [
+      "insufficient_class_quantity_coverage:IFCSLAB",
+      "insufficient_class_quantity_coverage:IFCWALL",
+      "insufficient_quantity_coverage",
+      "limit_diag_warnings",
+      "source_not_qualified",
+      "suppressed_provisional_quantities_unqualified",
+      "unapproved_unsupported_features",
+      "unprofiled_ifc_element_class:IFCFURNITURE"
+    ],
+    "schema_errors": 0
+  },
+  {
+    "name": "slab",
+    "lane": "B",
+    "status": "fallback",
+    "exit": 2,
+    "wall_s": 1.2007294469949557,
+    "report_sha256": "8cd7247ef6ef0d6f1fb011d859cbf24e82a01fafa529053549f3bc024547c538",
+    "reasons": [
+      "insufficient_class_quantity_coverage:IFCSLAB",
+      "insufficient_class_quantity_coverage:IFCWALL",
+      "insufficient_quantity_coverage",
+      "limit_diag_warnings",
+      "source_not_qualified",
+      "suppressed_provisional_quantities_unqualified",
+      "unapproved_unsupported_features",
+      "unprofiled_ifc_element_class:IFCFURNITURE"
+    ],
+    "schema_errors": 0
+  },
+  {
+    "name": "villa",
+    "lane": "A",
+    "status": "fallback",
+    "exit": 2,
+    "wall_s": 2.467419331005658,
+    "report_sha256": "3e1ec11010997b25e180edf1ce545d6e5c3cf99556ab523fbe621d102a419e2a",
+    "reasons": [
+      "insufficient_class_quantity_coverage:IFCSLAB",
+      "insufficient_class_quantity_coverage:IFCWALL",
+      "insufficient_quantity_coverage",
+      "limit_box_bodies",
+      "limit_diag_warnings",
+      "limit_uncut_openings",
+      "source_not_qualified",
+      "suppressed_provisional_quantities_unqualified",
+      "unapproved_ifc_audit_warning",
+      "unapproved_unsupported_features",
+      "unprofiled_ifc_element_class:IFCSTAIR"
+    ],
+    "schema_errors": 0
+  },
+  {
+    "name": "villa",
+    "lane": "B",
+    "status": "fallback",
+    "exit": 2,
+    "wall_s": 2.0749426760012284,
+    "report_sha256": "3e1ec11010997b25e180edf1ce545d6e5c3cf99556ab523fbe621d102a419e2a",
+    "reasons": [
+      "insufficient_class_quantity_coverage:IFCSLAB",
+      "insufficient_class_quantity_coverage:IFCWALL",
+      "insufficient_quantity_coverage",
+      "limit_box_bodies",
+      "limit_diag_warnings",
+      "limit_uncut_openings",
+      "source_not_qualified",
+      "suppressed_provisional_quantities_unqualified",
+      "unapproved_ifc_audit_warning",
+      "unapproved_unsupported_features",
+      "unprofiled_ifc_element_class:IFCSTAIR"
+    ],
+    "schema_errors": 0
+  },
+  {
+    "name": "walljoins",
+    "lane": "A",
+    "status": "fallback",
+    "exit": 2,
+    "wall_s": 0.37925181500031613,
+    "report_sha256": "f45ca0bc3466457b7821b3f9eb7bc31e57cd144ef7a67d1451b594c9f29539f6",
+    "reasons": [
+      "limit_diag_warnings",
+      "source_not_qualified",
+      "unapproved_unsupported_features"
+    ],
+    "schema_errors": 0
+  },
+  {
+    "name": "walljoins",
+    "lane": "B",
+    "status": "fallback",
+    "exit": 2,
+    "wall_s": 0.8561289819917874,
+    "report_sha256": "f45ca0bc3466457b7821b3f9eb7bc31e57cd144ef7a67d1451b594c9f29539f6",
+    "reasons": [
+      "limit_diag_warnings",
+      "source_not_qualified",
+      "unapproved_unsupported_features"
+    ],
+    "schema_errors": 0
+  },
+  {
+    "name": "trailing_after_step",
+    "lane": "A",
+    "status": "input_error",
+    "exit": 1,
+    "wall_s": 0.23165835600229912,
+    "report_sha256": "abde0fcede85ec31a8c829a5e130f18b91bdd37c19b87139c9e7e329a291a593",
+    "reasons": [
+      "validation_input_error"
+    ],
+    "schema_errors": 0,
+    "step_preflight_error": "trailing_step_content"
+  },
+  {
+    "name": "trailing_after_step",
+    "lane": "B",
+    "status": "input_error",
+    "exit": 1,
+    "wall_s": 0.27705681799852755,
+    "report_sha256": "abde0fcede85ec31a8c829a5e130f18b91bdd37c19b87139c9e7e329a291a593",
+    "reasons": [
+      "validation_input_error"
+    ],
+    "schema_errors": 0,
+    "step_preflight_error": "trailing_step_content"
+  },
+  {
+    "name": "truncated_footer",
+    "lane": "A",
+    "status": "input_error",
+    "exit": 1,
+    "wall_s": 0.28109080299327616,
+    "report_sha256": "5980c6b66c5f915b8ce50b222ca4fb78d04dc7bd3374c93cc5dc3a15dbe0f09e",
+    "reasons": [
+      "validation_input_error"
+    ],
+    "schema_errors": 0,
+    "step_preflight_error": "invalid_step_envelope"
+  },
+  {
+    "name": "truncated_footer",
+    "lane": "B",
+    "status": "input_error",
+    "exit": 1,
+    "wall_s": 0.23524871800327674,
+    "report_sha256": "5980c6b66c5f915b8ce50b222ca4fb78d04dc7bd3374c93cc5dc3a15dbe0f09e",
+    "reasons": [
+      "validation_input_error"
+    ],
+    "schema_errors": 0,
+    "step_preflight_error": "invalid_step_envelope"
+  },
+  {
+    "name": "duplicate_step_id",
+    "lane": "A",
+    "status": "input_error",
+    "exit": 1,
+    "wall_s": 0.23345579000306316,
+    "report_sha256": "877b892b5dbb47ea76c62802d2641f471b1e3e69034cf7e6998384c513a5ec36",
+    "reasons": [
+      "validation_input_error"
+    ],
+    "schema_errors": 0,
+    "step_preflight_error": "duplicate_step_definition"
+  },
+  {
+    "name": "duplicate_step_id",
+    "lane": "B",
+    "status": "input_error",
+    "exit": 1,
+    "wall_s": 0.22110511500795837,
+    "report_sha256": "877b892b5dbb47ea76c62802d2641f471b1e3e69034cf7e6998384c513a5ec36",
+    "reasons": [
+      "validation_input_error"
+    ],
+    "schema_errors": 0,
+    "step_preflight_error": "duplicate_step_definition"
+  },
+  {
+    "name": "malformed_numeric_token",
+    "lane": "A",
+    "status": "input_error",
+    "exit": 1,
+    "wall_s": 0.20688654399418738,
+    "report_sha256": "ba6a5da80a7f9683257fc121ec81bec6fa98f6ed576ddb8d1aaaef8e8a67aee9",
+    "reasons": [
+      "validation_input_error"
+    ],
+    "schema_errors": 0,
+    "step_preflight_error": "invalid_step_argument_list"
+  },
+  {
+    "name": "malformed_numeric_token",
+    "lane": "B",
+    "status": "input_error",
+    "exit": 1,
+    "wall_s": 0.2037670249992516,
+    "report_sha256": "ba6a5da80a7f9683257fc121ec81bec6fa98f6ed576ddb8d1aaaef8e8a67aee9",
+    "reasons": [
+      "validation_input_error"
+    ],
+    "schema_errors": 0,
+    "step_preflight_error": "invalid_step_argument_list"
+  },
+  {
+    "name": "bad_mandatory_point",
+    "lane": "A",
+    "status": "fallback",
+    "exit": 2,
+    "wall_s": 1.0943317269993713,
+    "report_sha256": "f11d41f8b11c0ecc2b98efa1e21c296919383a094d901df4a042054c1e05efeb",
+    "reasons": [
+      "ifc_self_consistency_failed",
+      "limit_diag_warnings",
+      "source_not_qualified",
+      "unapproved_unsupported_features"
+    ],
+    "schema_errors": 1
+  },
+  {
+    "name": "bad_mandatory_point",
+    "lane": "B",
+    "status": "fallback",
+    "exit": 2,
+    "wall_s": 1.5367819859966403,
+    "report_sha256": "f11d41f8b11c0ecc2b98efa1e21c296919383a094d901df4a042054c1e05efeb",
+    "reasons": [
+      "ifc_self_consistency_failed",
+      "limit_diag_warnings",
+      "source_not_qualified",
+      "unapproved_unsupported_features"
+    ],
+    "schema_errors": 1
+  },
+  {
+    "name": "bad_four_coordinate_point",
+    "lane": "A",
+    "status": "fallback",
+    "exit": 2,
+    "wall_s": 1.0355687179981032,
+    "report_sha256": "1dfb95b1f6da7912c0e877530bbdf71d5f56a02159e64fc234e6311030fd5537",
+    "reasons": [
+      "ifc_self_consistency_failed",
+      "limit_diag_warnings",
+      "source_not_qualified",
+      "unapproved_unsupported_features"
+    ],
+    "schema_errors": 1
+  },
+  {
+    "name": "bad_four_coordinate_point",
+    "lane": "B",
+    "status": "fallback",
+    "exit": 2,
+    "wall_s": 1.4726185030012857,
+    "report_sha256": "1dfb95b1f6da7912c0e877530bbdf71d5f56a02159e64fc234e6311030fd5537",
+    "reasons": [
+      "ifc_self_consistency_failed",
+      "limit_diag_warnings",
+      "source_not_qualified",
+      "unapproved_unsupported_features"
+    ],
+    "schema_errors": 1
+  },
+  {
+    "name": "bad_inverse_cardinality",
+    "lane": "A",
+    "status": "fallback",
+    "exit": 2,
+    "wall_s": 1.3626228279899806,
+    "report_sha256": "764791ab32cb348715851d877f4634dcb0d4ecaa944261b962cb1b50919563b9",
+    "reasons": [
+      "ifc_self_consistency_failed",
+      "limit_diag_warnings",
+      "source_not_qualified",
+      "unapproved_unsupported_features"
+    ],
+    "schema_errors": 3
+  },
+  {
+    "name": "bad_inverse_cardinality",
+    "lane": "B",
+    "status": "fallback",
+    "exit": 2,
+    "wall_s": 1.446295302012004,
+    "report_sha256": "764791ab32cb348715851d877f4634dcb0d4ecaa944261b962cb1b50919563b9",
+    "reasons": [
+      "ifc_self_consistency_failed",
+      "limit_diag_warnings",
+      "source_not_qualified",
+      "unapproved_unsupported_features"
+    ],
+    "schema_errors": 3
+  },
+  {
+    "name": "bad_select_type",
+    "lane": "A",
+    "status": "fallback",
+    "exit": 2,
+    "wall_s": 1.1922722790041007,
+    "report_sha256": "d03d7a77bdfd0ad8658a26b88badb85c14693841955891c4c3a2849f017f0edb",
+    "reasons": [
+      "ifc_self_consistency_failed",
+      "limit_diag_warnings",
+      "source_not_qualified",
+      "unapproved_unsupported_features"
+    ],
+    "schema_errors": 1
+  },
+  {
+    "name": "bad_select_type",
+    "lane": "B",
+    "status": "fallback",
+    "exit": 2,
+    "wall_s": 1.440797763003502,
+    "report_sha256": "d03d7a77bdfd0ad8658a26b88badb85c14693841955891c4c3a2849f017f0edb",
+    "reasons": [
+      "ifc_self_consistency_failed",
+      "limit_diag_warnings",
+      "source_not_qualified",
+      "unapproved_unsupported_features"
+    ],
+    "schema_errors": 1
+  }
+]

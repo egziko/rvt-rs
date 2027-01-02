@@ -1,0 +1,110 @@
+{
+  "roof": {
+    "source_sha256": "2b803582b82940ca51afc2f2a0321451a2b058c520bcfa4d9b3cb12cf927b334",
+    "converter_exit": 0,
+    "gate_exit": 2,
+    "wrapper_exit": 2,
+    "reasons": [
+      "limit_diag_warnings",
+      "source_not_qualified",
+      "unapproved_unsupported_features"
+    ],
+    "input_unchanged_no_output": true,
+    "converter_ms": 372,
+    "gate_ms": 1629
+  },
+  "rooms": {
+    "source_sha256": "24a0eabd4e91a7433a9760ad975f3ca1131fa29a4e2d721287541fee1dc7e3c7",
+    "converter_exit": 0,
+    "gate_exit": 2,
+    "wrapper_exit": 2,
+    "reasons": [
+      "insufficient_class_quantity_coverage:IFCWALL",
+      "insufficient_quantity_coverage",
+      "limit_diag_warnings",
+      "source_not_qualified",
+      "unapproved_unsupported_features"
+    ],
+    "input_unchanged_no_output": true,
+    "converter_ms": 687,
+    "gate_ms": 565
+  },
+  "slab": {
+    "source_sha256": "6f44f60f3997396f2058571fbabda766c8d71c7603c41710ad91f221a9280c7f",
+    "converter_exit": 0,
+    "gate_exit": 2,
+    "wrapper_exit": 2,
+    "reasons": [
+      "insufficient_class_quantity_coverage:IFCSLAB",
+      "insufficient_class_quantity_coverage:IFCWALL",
+      "insufficient_quantity_coverage",
+      "limit_diag_warnings",
+      "source_not_qualified",
+      "suppressed_provisional_quantities_unqualified",
+      "unapproved_unsupported_features",
+      "unprofiled_ifc_element_class:IFCFURNITURE"
+    ],
+    "input_unchanged_no_output": true,
+    "converter_ms": 8272,
+    "gate_ms": 870
+  },
+  "villa": {
+    "source_sha256": "a7c15b99cf075087f0a3540d0603473b85c2f0a05a285765166d5489fea3e078",
+    "converter_exit": 0,
+    "gate_exit": 2,
+    "wrapper_exit": 2,
+    "reasons": [
+      "insufficient_class_quantity_coverage:IFCSLAB",
+      "insufficient_class_quantity_coverage:IFCWALL",
+      "insufficient_quantity_coverage",
+      "limit_box_bodies",
+      "limit_diag_warnings",
+      "limit_uncut_openings",
+      "source_not_qualified",
+      "suppressed_provisional_quantities_unqualified",
+      "unapproved_ifc_audit_warning",
+      "unapproved_unsupported_features",
+      "unprofiled_ifc_element_class:IFCSTAIR"
+    ],
+    "input_unchanged_no_output": true,
+    "converter_ms": 1869,
+    "gate_ms": 2055
+  },
+  "walljoins": {
+    "source_sha256": "e1a415e779f3f7bad21ba6ac7be9e1716ea6d2df1d130bfbea2247f031fba686",
+    "converter_exit": 0,
+    "gate_exit": 2,
+    "wrapper_exit": 2,
+    "reasons": [
+      "limit_diag_warnings",
+      "source_not_qualified",
+      "unapproved_unsupported_features"
+    ],
+    "input_unchanged_no_output": true,
+    "converter_ms": 198,
+    "gate_ms": 384
+  },
+  "office": {
+    "source_sha256": "12477111d81ffca78d87a22a64d5e1f69ff1f8d027148c749e7c2d570087ecad",
+    "converter_exit": 0,
+    "gate_exit": 2,
+    "wrapper_exit": 2,
+    "reasons": [
+      "insufficient_quantity_coverage",
+      "limit_box_bodies",
+      "limit_diag_warnings",
+      "limit_missing_geometry",
+      "limit_observed_ifc_box_bodies",
+      "native_terrain_coverage_unproven",
+      "source_not_qualified",
+      "unapproved_ifc_audit_warning",
+      "unapproved_unsupported_features",
+      "unprofiled_ifc_element_class:IFCGEOGRAPHICELEMENT",
+      "unprofiled_ifc_element_class:IFCRAMP",
+      "unprofiled_ifc_element_class:IFCWASTETERMINAL"
+    ],
+    "input_unchanged_no_output": true,
+    "converter_ms": 1642,
+    "gate_ms": 1426
+  }
+}
